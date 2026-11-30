@@ -1,0 +1,35 @@
+if attr67add . holding ( ) then 
+if pc . getf ( "add_attr67" , "wait_time" ) > get_global_time ( ) then 
+say_title ( "Seon-Hae" ) 
+say ( "L'ajout d'un bonus supplémentaire peut[ENTER]prendre un certain temps." ) 
+say ( "[INSERT_ITEM_TOOLTIP_BY_CELL window_type;" .. attr67add . window_type ( ) .. "|cell;" .. attr67add . window_cell ( ) .. "]" ) 
+say_reward ( string . format ( "Remaining time: %s" , wait_time_to_str ( pc . getf ( "add_attr67" , "wait_time" ) ) ) ) 
+say ( color ( 255 , 0 , 0 ) .. "Vous pouvez utiliser une spirale temporelle[ENTER]pour accélérer le processus." .. color ( 196 , 196 , 196 ) ) 
+if pc . is_gm ( ) then 
+say ( "GM - Should the time be set to zero?" ) 
+local s = select ( "Oui" , "Non" ) 
+if s == 1 then 
+pc . setf ( "add_attr67" , "wait_time" , 0 ) 
+end 
+end 
+else 
+say_title ( "Seon-Hae" ) 
+say_reward ( "Résultat" ) 
+if attr67add . success ( ) then 
+say ( "Bonus ajouté avec succès !" ) 
+else 
+say ( "Le bonus supplémentaire n'a pas pu être ajoutés." ) 
+end 
+say ( "[INSERT_ITEM_TOOLTIP_BY_CELL window_type;" .. attr67add . window_type ( ) .. "|cell;" .. attr67add . window_cell ( ) .. "]" ) 
+if select ( "OK" ) == 1 then 
+if pc . enough_inventory ( attr67add . item_vnum ( ) ) then 
+attr67add . collect ( ) 
+else 
+say ( "Il n'y a pas assez de place dans votre inventaire." ) 
+end 
+else return end 
+end 
+else 
+setskin ( NOWINDOW ) 
+cmdchat ( "__OpenAttr67AddDlg" ) 
+end 

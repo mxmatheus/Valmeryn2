@@ -1,0 +1,13 @@
+# Ignore all
+/*
+
+# Except:
+# Don't ignore gitignore
+!.gitignore
+
+# Packs (format: !pack_name)
+!root
+!locale
+
+root/ip.py
+root/.idea

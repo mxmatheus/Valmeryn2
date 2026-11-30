@@ -1,0 +1,1 @@
+send_letter ( "Quête de chasse " .. pc . getqf ( "current_mission" ) ) 

@@ -1,0 +1,15 @@
+<<<<<<< HEAD
+ScriptType               MotionData
+
+MotionFileName           "D:/Ymir Work/npc2/npc_samemonster/wait.GR2"
+MotionDuration           5.333333
+Accumulation             0.00	0.00	0.00
+
+=======
+ScriptType               MotionData
+
+MotionFileName           "D:/Ymir Work/npc2/npc_samemonster/wait.GR2"
+MotionDuration           5.333333
+Accumulation             0.00	0.00	0.00
+
+>>>>>>> 8fcc1df6f5b5b9248173afcdb9dfecc9e01545b9

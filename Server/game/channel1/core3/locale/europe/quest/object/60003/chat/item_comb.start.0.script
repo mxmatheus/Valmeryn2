@@ -1,0 +1,4 @@
+say ( "You can transfer your bonuses from an item to a[ENTER]target item. First activate the window and drag[ENTER]the transfer item into it. You can then select[ENTER]the source and target items.[ENTER][ENTER]The source item will be destroyed during the[ENTER]transfer. Do you want to continue?" ) 
+if select ( "Oui, continuer" , "Non, je ne veux pas" ) ~= 2 then 
+cmdchat ( "ShowItemCombinationDialog" ) 
+end 

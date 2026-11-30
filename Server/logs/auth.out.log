@@ -1,0 +1,165 @@
+HOSTNAME: auth
+AsyncSQL: locale 
+AsyncSQL: connected to localhost
+CommonSQL connected
+Setting Locale "europe" (Path: locale/europe)
+Setting DB to locale latin1
+	--mysql_set_character_set(latin1)
+	--mysql_set_character_set(latin1)
+AsyncSQL: locale latin1
+AsyncSQL: locale latin1
+AsyncSQL: connected to localhost
+AsyncSQL: locale latin1
+AsyncSQL: connected to localhost
+AsyncSQL: connected to localhost
+PlayerSQL connected
+AsyncSQL: locale latin1
+LogSQL connected
+AsyncSQL: connected to localhost
+SKILL_POWER_BY_LEVEL 0 5 6 8 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 50 52 54 56 58 60 63 66 69 72 82 85 88 91 94 98 102 106 110 115 125 125 125 125 125
+SKILL_POWER_BY_JOB 0 0 5 6 8 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 50 52 54 56 58 60 63 66 69 72 82 85 88 91 94 98 102 106 110 115 125 125 125 125 125
+SKILL_POWER_BY_JOB 1 0 5 6 8 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 50 52 54 56 58 60 63 66 69 72 82 85 88 91 94 98 102 106 110 115 125 125 125 125 125
+SKILL_POWER_BY_JOB 2 0 5 6 8 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 50 52 54 56 58 60 63 66 69 72 82 85 88 91 94 98 102 106 110 115 125 125 125 125 125
+SKILL_POWER_BY_JOB 3 0 5 6 8 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 50 52 54 56 58 60 63 66 69 72 82 85 88 91 94 98 102 106 110 115 125 125 125 125 125
+SKILL_POWER_BY_JOB 4 0 5 6 8 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 50 52 54 56 58 60 63 66 69 72 82 85 88 91 94 98 102 106 110 115 125 125 125 125 125
+SKILL_POWER_BY_JOB 5 0 5 6 8 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 50 52 54 56 58 60 63 66 69 72 82 85 88 91 94 98 102 106 110 115 125 125 125 125 125
+SKILL_POWER_BY_JOB 6 0 5 6 8 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 50 52 54 56 58 60 63 66 69 72 82 85 88 91 94 98 102 106 110 115 125 125 125 125 125
+SKILL_POWER_BY_JOB 7 0 5 6 8 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 50 52 54 56 58 60 63 66 69 72 82 85 88 91 94 98 102 106 110 115 125 125 125 125 125
+AUTH_SERVER: I am the master
+Load locale/europe/lang1.cvt
+Load locale/europe/lang2.cvt
+Load locale/europe/lang3.cvt
+Setting command privilege: who -> 4
+Setting command privilege: item -> 4
+Setting command privilege: purge -> 4
+Setting command privilege: set -> 4
+Setting command privilege: level -> 4
+Setting command privilege: polyitem -> 4
+Setting command privilege: kill -> 4
+Setting command privilege: stun -> 4
+Setting command privilege: slow -> 4
+Setting command privilege: shutdown -> 4
+Setting command privilege: setskillother -> 4
+Setting command privilege: saveati -> 6
+Setting command privilege: setqf -> 4
+Setting command privilege: delqf -> 4
+Setting command privilege: mob -> 4
+Setting command privilege: flush -> 6
+Setting command privilege: getqf -> 4
+Setting command privilege: affect_remove -> 4
+Setting command privilege: setmonarch -> 4
+Setting command privilege: rmmonarch -> 4
+Setting command privilege: reset_subskill -> 4
+Setting command privilege: priv_empire -> 4
+Setting command privilege: priv_guild -> 4
+Setting command privilege: horse_level -> 4
+Setting command privilege: ma -> 4
+Setting command privilege: mc -> 4
+Setting command privilege: mm -> 4
+Setting command privilege: ipurge -> 4
+Setting command privilege: grrandom -> 4
+Setting command privilege: advance -> 4
+SYSTEM: BINDING TCP PORT ON [11150] (fd 660)
+SYSTEM: BINDING TCP PORT ON [11250] (fd 672)
+SYSTEM: Trying to connect to localhost:11000
+SYSTEM: connected to server (fd 784, ptr 01054BD8)
+Initializing Guild
+	No need for auth server
+FISH: 꽝                      vnum     0 prob 3000 3000 2100 2000 len 0 0 0
+FISH: 금반지                vnum 50002 prob   50   50  200  200 len 0 0 0
+FISH: 피라미                vnum 27802 prob 2000 1800  800 2200 len 500 550 600
+FISH: 붕어                   vnum 27803 prob 1950 1600  800  700 len 1000 2500 2800
+FISH: 쏘가리                vnum 27804 prob  900  800  700  600 len 2000 3500 3800
+FISH: 월척붕어             vnum 27805 prob  700  700  700  600 len 3030 3500 4300
+FISH: 잉어                   vnum 27806 prob  200  300  600  800 len 4000 6000 10000
+FISH: 연어                   vnum 27807 prob  200  200  500  600 len 6000 8000 10000
+FISH: 향어                   vnum 27808 prob  100  100  250  200 len 1500 3000 3800
+FISH: 송어                   vnum 27809 prob  100  100  250  350 len 5000 7000 8000
+FISH: 민물장어             vnum 27810 prob    0  100  250  200 len 4000 5000 6000
+FISH: 무지개송어          vnum 27811 prob    0  100  250  150 len 5000 7000 8000
+FISH: 강송어                vnum 27812 prob    0  100  250  150 len 4000 6000 7000
+FISH: 러드                   vnum 27813 prob    0  100  200  100 len 4000 6000 10000
+FISH: 퍼치                   vnum 27814 prob    0  100  200  100 len 3000 4000 5000
+FISH: 텐치                   vnum 27815 prob    0   50  200  100 len 3500 5500 8000
+FISH: 메기                   vnum 27816 prob   50   50  200  100 len 3000 5000 10000
+FISH: 미꾸라지             vnum 27817 prob    0    0    0    0 len 1800 2200 3000
+FISH: 백련                   vnum 27818 prob   50   50  200  100 len 5000 8000 10000
+FISH: 은어                   vnum 27819 prob    0    0    0    0 len 1500 3000 3800
+FISH: 빙어                   vnum 27820 prob    0    0    0    0 len 1500 3000 3800
+FISH: 쉬리                   vnum 27821 prob    0    0    0    0 len 1000 1500 2000
+FISH: 비늘잉어             vnum 27822 prob    0    0    0    0 len 4000 6000 10000
+FISH: 황금붕어             vnum 27823 prob    0    0    0    0 len 1000 3000 3500
+FISH: 탈색약                vnum 70201 prob  100  100    0    0 len 0 0 0
+FISH: 염색약(흰색)        vnum 70202 prob   85   85    0    0 len 0 0 0
+FISH: 염색약(금색)        vnum 70203 prob   85   85    0    0 len 0 0 0
+FISH: 염색약(빨간색)     vnum 70204 prob   85   85    0    0 len 0 0 0
+FISH: 염색약(갈색)        vnum 70205 prob   85   85    0    0 len 0 0 0
+FISH: 염색약(검은색)     vnum 70206 prob   85   85    0    0 len 0 0 0
+FISH: 은둔자의 망토      vnum 70048 prob   25   25  200  100 len 0 0 0
+FISH: 행운의 반지         vnum 70049 prob   25   25  200  100 len 0 0 0
+FISH: 선왕의 증표         vnum 70050 prob   25   25  200  100 len 0 0 0
+FISH: 선왕의 장갑         vnum 70051 prob   25   25  200  100 len 0 0 0
+FISH: 금덩어리             vnum 80008 prob   25   25  100  100 len 0 0 0
+FISH: 은열쇠                vnum 50009 prob    0    0  150  100 len 0 0 0
+FISH: 금열쇠                vnum 50008 prob    0    0  100   50 len 0 0 0
+FISH: prob table 0 9950
+FISH: prob table 1 9950
+FISH: prob table 2 9800
+FISH: prob table 3 9900
+CubeRenewal_Init locale/europe/cube.txt
+Blend_Item_init locale/europe/blend.txt 
+[PackageCryptInfo] . is not crypt file. pass!
+[PackageCryptInfo] .. is not crypt file. pass!
+SYSTEM: new connection from [127.0.0.1] fd: 832 handshake 665216951 output input_len 0, ptr 035D9978
+Handshake: client_time 0 server_time 24312
+AUTH_PHASE 035D9978
+InputAuth::Login : mxmatheus(9) desc 035D9978
+SetLoginKey 26790
+InputAuth::Login : key 26790:0x312b5334 login mxmatheus
+QID_AUTH_LOGIN: START 26790 035D9978
+Create_Time 0 19700101
+Block Time -1 
+SetRemainSecs mxmatheus 0
+SendAuthLogin mxmatheus language 11 key 8
+AuthLogin result 1 key 26790
+SYSTEM: closing socket. DESC #832
+SYSTEM: new connection from [127.0.0.1] fd: 928 handshake 3341506197 output input_len 0, ptr 035D9978
+Handshake: lower than zero -8
+Handshake: client_time 0 server_time 126343
+AUTH_PHASE 035D9978
+InputAuth::Login : mxmatheus(9) desc 035D9978
+SetLoginKey 32467
+InputAuth::Login : key 32467:0xbcabf9b login mxmatheus
+QID_AUTH_LOGIN: START 32467 035D9978
+Create_Time 0 19700101
+Block Time -1 
+SetRemainSecs mxmatheus 0
+SendAuthLogin mxmatheus language 11 key 8
+AuthLogin result 1 key 32467
+SYSTEM: closing socket. DESC #928
+SYSTEM: new connection from [127.0.0.1] fd: 1244 handshake 472530239 output input_len 0, ptr 035D9978
+Handshake: client_time 0 server_time 402546
+AUTH_PHASE 035D9978
+InputAuth::Login : mxmatheus(9) desc 035D9978
+SetLoginKey 12082
+InputAuth::Login : key 12082:0x6f99193 login mxmatheus
+QID_AUTH_LOGIN: START 12082 035D9978
+Create_Time 0 19700101
+Block Time -1 
+SetRemainSecs mxmatheus 0
+SendAuthLogin mxmatheus language 11 key 8
+AuthLogin result 1 key 12082
+SYSTEM: closing socket. DESC #1244
+SYSTEM: new connection from [127.0.0.1] fd: 924 handshake 2871523409 output input_len 0, ptr 035D9978
+Handshake: client_time 0 server_time 492906
+AUTH_PHASE 035D9978
+InputAuth::Login : mxmatheus(9) desc 035D9978
+SetLoginKey 25611
+InputAuth::Login : key 25611:0x29c4f058 login mxmatheus
+QID_AUTH_LOGIN: START 25611 035D9978
+Create_Time 0 19700101
+Block Time -1 
+SetRemainSecs mxmatheus 0
+SendAuthLogin mxmatheus language 11 key 8
+AuthLogin result 1 key 25611
+SYSTEM: closing socket. DESC #924

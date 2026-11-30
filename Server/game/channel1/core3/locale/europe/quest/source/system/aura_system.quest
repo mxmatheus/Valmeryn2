@@ -1,0 +1,16 @@
+quest aura_system begin
+	state start begin
+		when 60003.chat."L'absorption de la tenue d'Aura" begin
+			setskin(NOWINDOW)
+			game.open_aura_absorb_window()
+		end
+		when 60003.chat."Raffinement de la tenue d'Aura" begin
+			setskin(NOWINDOW)
+			game.open_aura_growth_window()
+		end
+		when 60003.chat."Évolution de la tenue d'Aura" begin
+			setskin(NOWINDOW)
+			game.open_aura_evolve_window()
+		end
+	end
+end

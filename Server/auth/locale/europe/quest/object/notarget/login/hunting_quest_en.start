@@ -1,0 +1,5 @@
+if pc . get_level ( ) >= 2 then pc . setqf ( "lv_next" , 2 ) 
+pc . setqf ( "current_mission" , 1 ) 
+pc . setqf ( "LV_MAX" , 90 ) 
+set_state ( "information" ) 
+ return end 

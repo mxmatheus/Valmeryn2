@@ -1,0 +1,5 @@
+local v = find_npc_by_vnum ( 20003 ) 
+if v ~= 0 then 
+target . vid ( "__TARGET__" , v , gameforge . soul_system . _8234_npcChat ) 
+end 
+send_letter ( gameforge . soul_system . _8223_npcChat ) 

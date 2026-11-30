@@ -1,0 +1,13 @@
+local s1 = select ( locale_quest ( 1458 ) , locale_quest ( 1650 ) ) 
+if s1 == 1 then 
+say_title ( locale_quest ( 1458 ) ) 
+say ( locale_quest ( 1459 ) ) 
+say ( locale_quest ( 1460 ) ) 
+say ( locale_quest ( 1461 ) ) 
+say ( locale_quest ( 1462 ) ) 
+say ( "" ) 
+local s2 = select ( locale_quest ( 1475 ) , locale_quest ( 1476 ) ) 
+if s2 == 1 then 
+pc . open_gaya_shop ( ) 
+end 
+end 

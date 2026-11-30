@@ -1,0 +1,10 @@
+say_title ( "Quête de chasse " .. pc . getqf ( "current_mission" ) ) 
+say ( "Choisissez un monstre:" ) 
+local s = select ( hunting_quest . monsters_num0 [ pc . getqf ( "current_mission" ) ] .. " " .. mob_name ( hunting_quest . monsters_value0 [ pc . getqf ( "current_mission" ) ] ) , hunting_quest . monsters_num1 [ pc . getqf ( "current_mission" ) ] .. " " .. mob_name ( hunting_quest . monsters_value1 [ pc . getqf ( "current_mission" ) ] ) , "Annulla" ) 
+if s == 1 then 
+pc . setqf ( "_s" , 1 ) 
+set_state ( "running" ) 
+elseif s == 2 then 
+pc . setqf ( "_s" , 2 ) 
+set_state ( "running" ) 
+end 

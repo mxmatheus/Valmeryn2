@@ -1,0 +1,2 @@
+if item . vnum == 50926 then gaya . CreateGaya ( ) 
+ return end 

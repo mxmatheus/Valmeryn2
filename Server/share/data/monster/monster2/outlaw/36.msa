@@ -1,0 +1,11 @@
+<<<<<<< HEAD
+ScriptType               MotionData
+
+MotionFileName           "d:/ymir work/monster2/outlaw/36.gr2"
+MotionDuration           1.333333
+=======
+ScriptType               MotionData
+
+MotionFileName           "d:/ymir work/monster2/outlaw/36.gr2"
+MotionDuration           1.333333
+>>>>>>> 8fcc1df6f5b5b9248173afcdb9dfecc9e01545b9

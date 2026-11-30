@@ -1,0 +1,6 @@
+local item_vnum = item . get_vnum ( ) ; 
+pc . remove_item ( item_vnum , 1 ) ; 
+local contained_books = ( math . mod ( item_vnum , 2 ) == 0 ) and 10 or 25 ; 
+for i = 1 , contained_books begin 
+pc . give_item2 ( 50529 + math . random ( 6 ) , 1 ) ; 
+end 

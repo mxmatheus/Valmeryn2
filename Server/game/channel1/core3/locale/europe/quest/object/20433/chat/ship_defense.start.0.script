@@ -1,0 +1,6 @@
+say ( locale_quest ( 10157 ) ) 
+if select ( locale_quest ( 10842 ) , locale_quest ( 10843 ) ) == 1 then 
+warp_to_village ( ) 
+else 
+say ( locale_quest ( 10158 ) ) 
+end 

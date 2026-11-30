@@ -1,0 +1,16 @@
+if not npc . is_pc ( ) then if pc . getqf ( "_s" ) == 1 then 
+if npc . get_race ( ) == hunting_quest . monsters_value0 [ pc . getqf ( "current_mission" ) ] then 
+pc . setqf ( "_kill" , pc . getqf ( "_kill" ) + 1 ) 
+end 
+if pc . getqf ( "_kill" ) >= hunting_quest . monsters_num0 [ pc . getqf ( "current_mission" ) ] then 
+set_state ( "reward" ) 
+end 
+elseif pc . getqf ( "_s" ) == 2 then 
+if npc . get_race ( ) == hunting_quest . monsters_value1 [ pc . getqf ( "current_mission" ) ] then 
+pc . setqf ( "_kill" , pc . getqf ( "_kill" ) + 1 ) 
+end 
+if pc . getqf ( "_kill" ) >= hunting_quest . monsters_num1 [ pc . getqf ( "current_mission" ) ] then 
+set_state ( "reward" ) 
+end 
+end 
+ return end 

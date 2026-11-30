@@ -1,0 +1,7 @@
+say_title ( "Quête de chasse " .. pc . getqf ( "current_mission" ) ) 
+say ( "Objectif:" ) 
+if pc . getqf ( "_s" ) == 1 then 
+say_reward ( "Tuer " .. hunting_quest . monsters_num0 [ pc . getqf ( "current_mission" ) ] - pc . getqf ( "_kill" ) .. " " .. mob_name ( hunting_quest . monsters_value0 [ pc . getqf ( "current_mission" ) ] ) ) 
+else 
+say_reward ( "Tuer " .. hunting_quest . monsters_num1 [ pc . getqf ( "current_mission" ) ] - pc . getqf ( "_kill" ) .. " " .. mob_name ( hunting_quest . monsters_value1 [ pc . getqf ( "current_mission" ) ] ) ) 
+end 

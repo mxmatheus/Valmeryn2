@@ -1,0 +1,114 @@
+quest glove_system_1 begin
+	state start begin
+		when login or levelup with pc.get_conqueror_level() >= 1 and pc.get_map_index() == 373 begin
+			set_state("information")
+		end
+	end
+	
+	state information begin
+		when enter begin
+			pc.setqf("kill_count", 0)
+		end
+		
+		when letter begin
+			local v = find_npc_by_vnum(20406)
+			if v != 0 then
+				target.vid("theowahdan", v, "Theowahdan")
+			end
+			
+			send_letter("Licence de gants ")
+		end
+		
+		when button or info begin
+			say_title("Licence de gants ")
+			say("Theowahdan veut te voir. Rends-lui visite et ")
+			say("écouter son histoire. ")
+		end
+
+		when theowahdan.target.click or 20406.chat."Licence de gants " begin
+			target.delete("theowahdan")
+			
+			say_title(mob_name(20406))
+			say("")
+			say("Ah, tu es là ! J'ai découvert quelque chose d'inhabituel :")
+			say("Un nouvel équipement appelé gants.")
+			say("")
+			say("Ce gant te confère des pouvoirs spéciaux.")
+			say("")
+			say("Mais vous avez besoin de la")
+			say("Licence de gant pour mettre le gant")
+			say("de pouvoir le faire.")
+			say("Je peux mettre cet objet à votre disposition.")
+			wait()
+			say_title(mob_name(20406))
+			say("")
+			say("Si vous accédez à ma demande.")
+			say("Tout ce que vous avez à faire")
+			say("Détruisez l'avant-poste des trolls.")
+			say("Ces avant-postes sont gardés par des monstres.")
+			say("Je suis sûr que vous pouvez les détruire.")
+			say("")
+			say("Allez détruire les avant-postes.")
+			say("")
+			set_state("killMonsters")
+		end
+
+	end
+
+	state killMonsters begin
+		when letter begin
+			send_letter("Licence de gants ")
+		end
+
+		when button or info begin
+			say_title("Theowahdan: ")
+			say("")
+			say("20 avant-postes de trolls ")
+			say("il faut le détruire. ")
+			say("Avant-poste total détruit :".." "..pc.getqf("kill_count").." ".."")
+		end
+		
+		when 8625.kill begin
+			local n = pc.getqf("kill_count") + 1
+			pc.setqf("kill_count", n)
+			if n == 20 then
+				pc.setqf("kill_count", 0)
+				say_title("Theowahdan: ")
+				say("")
+				say("Allez, venez ici. ")
+				say("vous méritez quelque chose. ")
+				set_state(killReward)
+			end
+		end
+	end
+	
+	state killReward begin
+		when letter begin
+			target.vid("Observateur")
+		end
+		
+		when button or info begin
+			say_title("Theowahdan: ")
+			say("")
+			say("Mission : Détruire l'avant-poste des trolls ")
+			say("vous l'avez achevé. ")
+			say("Theowahdan vous attend. ")
+			say("")
+		end
+		
+		when 20406.chat."Licence de gants " begin
+			say_title("Theowahdan: ")
+			say("")
+			say("Félicitations ! ")
+			say("Vous avez détruit 20 avant-postes de ")
+			say("trolls et voici votre cadeau.")
+			say_item("Licence de gants ", 72352, "")
+			target.delete("Observateur")
+			pc.give_item2(72352, 1)
+			clear_letter()
+			set_state (__COMPLETE__)
+		end
+	end
+	state __COMPLETE__ begin
+	end
+end

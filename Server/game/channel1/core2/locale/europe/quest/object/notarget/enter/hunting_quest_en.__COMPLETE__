@@ -1,0 +1,3 @@
+pc . delqf ( "current_mission" ) 
+pc . delqf ( "lv_next" ) 
+pc . delqf ( "_kill" ) 

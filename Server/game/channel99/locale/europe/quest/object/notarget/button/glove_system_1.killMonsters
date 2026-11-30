@@ -1,0 +1,5 @@
+say_title ( "Theowahdan: " ) 
+say ( "" ) 
+say ( "20 avant-postes de trolls " ) 
+say ( "il faut le détruire. " ) 
+say ( "Avant-poste total détruit :" .. " " .. pc . getqf ( "kill_count" ) .. " " .. "" ) 

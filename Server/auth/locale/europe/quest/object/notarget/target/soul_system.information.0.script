@@ -1,0 +1,11 @@
+target . delete ( "__TARGET__" ) 
+say_title ( gameforge . soul_system . _8223_npcChat ) 
+say ( gameforge . soul_system . _8224_chat ) 
+say ( gameforge . soul_system . _8225_chat ) 
+say ( gameforge . soul_system . _8226_chat ) 
+if select ( gameforge . soul_system . _8227_select , gameforge . soul_system . _8228_select ) == 1 then 
+say ( gameforge . soul_system . _8230_chat ) 
+set_state ( "hunt_wolves" ) 
+else 
+say ( gameforge . soul_system . _8229_chat ) 
+end 

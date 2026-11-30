@@ -1,0 +1,10 @@
+local n = pc . getqf ( "kill_count" ) + 1 
+pc . setqf ( "kill_count" , n ) 
+if n == 20 then 
+pc . setqf ( "kill_count" , 0 ) 
+say_title ( "Theowahdan: " ) 
+say ( "" ) 
+say ( "Allez, venez ici. " ) 
+say ( "vous méritez quelque chose. " ) 
+set_state ( "killReward" ) 
+end 

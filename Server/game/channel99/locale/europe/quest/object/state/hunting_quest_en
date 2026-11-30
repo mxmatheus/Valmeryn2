@@ -1,0 +1,27 @@
+hunting_quest_en={["start"]=0,["__COMPLETE__"]=668443392,["check_level"]=11599825,["information"]=695801987,["reward"]=1322349139,["running"]=790727023,GetYangReward= function (lv_next)local goldRange1 , goldrange2 
+goldRange1 = hunting_quest . yang_reward [ lv_next ] [ 1 ] 
+goldRange2 = hunting_quest . yang_reward [ lv_next ] [ 2 ] 
+return number ( goldRange1 , goldrange2 ) 
+end ,GetExpReward= function (current_mission,lv_next)local _FirstPerc , _SecondPerc 
+local exp_for_this_level = hunting_quest . exp_table [ lv_next ] 
+if current_mission <= 20 then 
+_FirstPerc = exp_for_this_level * ( 1 - 0.9 ) 
+_SecondPerc = _FirstPerc 
+elseif current_mission <= 30 then 
+_FirstPerc = exp_for_this_level * ( 1 - 0.98 ) 
+_SecondPerc = exp_for_this_level * ( 1 - 0.9 ) 
+elseif current_mission <= 50 then 
+_FirstPerc = exp_for_this_level * ( 1 - 0.98 ) 
+_SecondPerc = exp_for_this_level * ( 1 - 0.95 ) 
+elseif current_mission <= 60 then 
+_FirstPerc = exp_for_this_level * ( 1 - 0.99 ) 
+_SecondPerc = exp_for_this_level * ( 1 - 0.96 ) 
+elseif current_mission <= 83 then 
+_FirstPerc = exp_for_this_level * ( 1 - 0.98 ) 
+_SecondPerc = exp_for_this_level * ( 1 - 0.96 ) 
+elseif current_mission <= 90 then 
+_FirstPerc = exp_for_this_level * ( 1 - 0.95 ) 
+_SecondPerc = exp_for_this_level * ( 1 - 0.9 ) 
+end 
+return number ( _FirstPerc , _SecondPerc ) 
+end }

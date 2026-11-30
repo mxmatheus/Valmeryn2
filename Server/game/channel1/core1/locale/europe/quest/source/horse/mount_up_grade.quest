@@ -1,0 +1,9 @@
+define NPC_VNUM 20349
+quest mount_up_grade begin
+	state start begin
+		when NPC_VNUM.chat."Augmentation du niveau du cheval " begin
+			setskin(NOWINDOW)
+			game.open_mount_up_grade()
+		end
+	end
+end

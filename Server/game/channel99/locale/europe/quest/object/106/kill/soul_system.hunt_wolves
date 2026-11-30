@@ -1,0 +1,5 @@
+if math . random ( 1 , 100 ) == 1 then 
+game . drop_item_with_ownership ( 70601 , 1 ) 
+notice_multiline ( gameforge . soul_system . _8235_notice , notice ) 
+set_state ( "return_to_ahyu" ) 
+end 

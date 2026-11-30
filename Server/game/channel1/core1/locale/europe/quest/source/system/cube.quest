@@ -1,0 +1,83 @@
+quest npc_cube begin
+	state start begin
+		when 20018.chat.locale_quest(223) with pc.level >= 15 begin
+			setskin(NOWINDOW)
+			command(string.format("cube %d", npc.get_vnum0()))
+		end
+
+		when 20017.chat.locale_quest(223) with pc.level >= 30 begin
+			setskin(NOWINDOW)
+			command(string.format("cube %d", npc.get_vnum0()))
+		end
+
+		when 20022.chat.locale_quest(223) with pc.level >=45 begin
+			setskin(NOWINDOW)
+			command(string.format("cube %d", npc.get_vnum0()))
+		end
+
+		when 20383.chat.locale_quest(223) with pc.level >= 15 begin
+			setskin(NOWINDOW)
+			command(string.format("cube %d", npc.get_vnum0()))
+		end
+
+		when 20413.chat.locale_quest(223) with pc.level >= 15 begin
+			setskin(NOWINDOW)
+			command(string.format("cube %d", npc.get_vnum0()))
+		end
+
+		when 20473.chat.locale_quest(223) with pc.level >= 15 begin
+			setskin(NOWINDOW)
+			command(string.format("cube %d", npc.get_vnum0()))
+		end
+
+		when 20474.chat.locale_quest(223) with pc.level >= 15 begin
+			setskin(NOWINDOW)
+			command(string.format("cube %d", npc.get_vnum0()))
+		end
+
+		when 20823.chat.locale_quest(223) with pc.level >= 15 begin
+			setskin(NOWINDOW)
+			command(string.format("cube %d", npc.get_vnum0()))
+		end
+
+		when 20433.chat.locale_quest(223) with pc.level >= 15 begin
+			setskin(NOWINDOW)
+			command(string.format("cube %d", npc.get_vnum0()))
+		end
+
+		when 20475.chat.locale_quest(223) with pc.level >= 15 begin
+			setskin(NOWINDOW)
+			command(string.format("cube %d", npc.get_vnum0()))
+		end
+
+		when 20476.chat.locale_quest(223) with pc.level >= 15 begin
+			setskin(NOWINDOW)
+			command(string.format("cube %d", npc.get_vnum0()))
+		end
+
+		when 20477.chat.locale_quest(223) with pc.level >= 15 begin
+			setskin(NOWINDOW)
+			command(string.format("cube %d", npc.get_vnum0()))
+		end
+
+		when 20478.chat.locale_quest(223) with pc.level >= 15 begin
+			setskin(NOWINDOW)
+			command(string.format("cube %d", npc.get_vnum0()))
+		end
+
+		when 20479.chat.locale_quest(223) with pc.level >= 15 begin
+			setskin(NOWINDOW)
+			command(string.format("cube %d", npc.get_vnum0()))
+		end
+
+		when 20810.chat.locale_quest(223) with pc.level >= 15 begin
+			setskin(NOWINDOW)
+			command(string.format("cube %d", npc.get_vnum0()))
+		end
+
+		when 20807.chat.locale_quest(223) with pc.level >= 15 begin
+			setskin(NOWINDOW)
+			command(string.format("cube %d", npc.get_vnum0()))
+		end
+	end
+end

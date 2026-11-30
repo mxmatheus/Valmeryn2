@@ -1,0 +1,82 @@
+# Build & IDE Artifacts
+.vs/
+*.obj
+*.pch
+*.pdb
+*.idb
+*.ilk
+*.exp
+*.lib
+*.tlog
+*.lastbuildstate
+*.ipch
+*.sdf
+*.opensdf
+*.user
+*.suo
+
+# Client Source Build Outputs
+Client Source/VSFiles/
+Client Source/Binary/
+Client Source/.vs/
+
+# Server Source Build Outputs
+Server Source/**/Release/
+Server Source/**/Debug/
+Server Source/**/.vs/
+Server Source/Source/game/game.exe
+Server Source/Source/db/db.exe
+
+# Client Runtime, Packs (.data/.idx) & Logs
+Client/Metin2Release.exe
+Client/syserr/
+Client/syslog/
+Client/lib/
+Client/mark/
+Client/miles/
+Client/pack/*.data
+Client/pack/*.idx
+Client/pack/PackMakerLite.log
+
+# Server Runtime, Executables & Logs
+Server/**/game.exe
+Server/**/db.exe
+Server/**/auth.exe
+Server/**/syslog
+Server/**/syserr.txt
+Server/**/PTS
+Server/**/pid
+Server/**/log/
+Server/**/p2p_packet_info.txt
+Server/**/packet_info.txt
+
+# Backups & Archives
+_Yedek_Eski/
+*.tar.gz
+*.zip
+*.rar
+
+# Runtime MySQL Data & Logs
+Server DB/
+*.pid
+*.log
+PTS.txt
+syslog.txt
+syserr.txt
+
+
+# Large Client Runtime DLLs (CEF etc.)
+Client/*.dll
+Client/swiftshader/
+
+
+# Integrated System Source Kits & Root Install Notes
+Artı Basarken Pencere Açık Kalsın mı Sistemi/
+AutoSell_Vergili/
+Dracarys/
+Efsun Botu/
+Metin2-Official-OutlineWindow-Class-main/
+Mob-Drop-tem-v2-main/
+Sandık Aynası/
+git/
+/*.txt

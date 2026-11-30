@@ -1,0 +1,6 @@
+say_title ( "Theowahdan: " ) 
+say ( "" ) 
+say ( "Mission : Détruire l'avant-poste des trolls " ) 
+say ( "vous l'avez achevé. " ) 
+say ( "Theowahdan vous attend. " ) 
+say ( "" ) 

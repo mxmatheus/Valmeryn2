@@ -1,0 +1,12 @@
+quest cube_opener_list begin
+	state start begin
+		when
+			20383.take or 20018.take or 20017.take or 20413.take or 20473.take or 
+			20474.take or 20823.take or 20433.take or 20475.take or 20476.take or
+			20477.take or 20478.take or 20479.take or 20810.take or 20807.take
+		begin
+
+			command("cube open")
+		end
+	end
+end

@@ -1,0 +1,10 @@
+[0817/152154.392:ERROR:alloy_main_delegate.cc(545)] Could not load resources.pak
+[0817/152154.463:ERROR:extension_system.cc(69)] Failed to parse extension manifest.
+[0817/152154.515:ERROR:alloy_main_delegate.cc(545)] Could not load resources.pak
+[0818/004526.959:ERROR:alloy_main_delegate.cc(545)] Could not load resources.pak
+[0818/004527.039:ERROR:extension_system.cc(69)] Failed to parse extension manifest.
+[0818/004527.105:ERROR:alloy_main_delegate.cc(545)] Could not load resources.pak
+[0824/201958.558:ERROR:alloy_main_delegate.cc(545)] Could not load resources.pak
+[0824/201958.662:ERROR:extension_system.cc(69)] Failed to parse extension manifest.
+[0824/201958.709:ERROR:alloy_main_delegate.cc(545)] Could not load resources.pak
+[0824/202014.093:INFO:child_thread_impl.cc(854)] ChildThreadImpl::EnsureConnected()

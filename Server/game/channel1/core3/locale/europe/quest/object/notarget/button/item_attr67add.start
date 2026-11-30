@@ -1,0 +1,2 @@
+say ( "Il est possible d'ajouter un sixième ou un septième bonus[ENTER]à un objet d'équipement qui en possède déjà cinq.[ENTER]Seon-Hae est l'expert en la matière. Allez lui[ENTER]parler si cela vous intéresse." ) 
+set_state ( "talk" ) 

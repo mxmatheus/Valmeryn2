@@ -1,0 +1,369 @@
+#include "stdafx.h"
+#include "PythonExchange.h"
+
+PyObject* exchangeInitTrading(PyObject* poSelf, PyObject* poArgs)
+{
+	CPythonExchange::Instance().End();
+	return Py_BuildNone();
+}
+
+PyObject* exchangeisTrading(PyObject* poSelf, PyObject* poArgs)
+{
+	return Py_BuildValue("i", CPythonExchange::Instance().isTrading());
+}
+
+PyObject* exchangeGetElkFromSelf(PyObject* poSelf, PyObject* poArgs)
+{
+	return Py_BuildValue("i", CPythonExchange::Instance().GetElkFromSelf());
+}
+
+PyObject* exchangeGetElkFromTarget(PyObject* poSelf, PyObject* poArgs)
+{
+	return Py_BuildValue("i", CPythonExchange::Instance().GetElkFromTarget());
+}
+
+PyObject* exchangeGetAcceptFromSelf(PyObject* poSelf, PyObject* poArgs)
+{
+	return Py_BuildValue("i", CPythonExchange::Instance().GetAcceptFromSelf());
+}
+
+#if defined(ENABLE_CHEQUE_SYSTEM)
+PyObject* exchangeGetChequeFromSelf(PyObject* poSelf, PyObject* poArgs)
+{
+	return Py_BuildValue("i", CPythonExchange::Instance().GetChequeFromSelf());
+}
+
+PyObject* exchangeGetChequeFromTarget(PyObject* poSelf, PyObject* poArgs)
+{
+	return Py_BuildValue("i", CPythonExchange::Instance().GetChequeFromTarget());
+}
+#endif
+
+PyObject* exchangeGetAcceptFromTarget(PyObject* poSelf, PyObject* poArgs)
+{
+	return Py_BuildValue("i", CPythonExchange::Instance().GetAcceptFromTarget());
+}
+
+PyObject* exchangeGetItemVnumFromSelf(PyObject* poSelf, PyObject* poArgs)
+{
+	int pos;
+
+	if (!PyTuple_GetInteger(poArgs, 0, &pos))
+		return Py_BuildException();
+
+	return Py_BuildValue("i", CPythonExchange::Instance().GetItemVnumFromSelf((char)pos));
+}
+
+PyObject* exchangeGetItemVnumFromTarget(PyObject* poTarget, PyObject* poArgs)
+{
+	int pos;
+
+	if (!PyTuple_GetInteger(poArgs, 0, &pos))
+		return Py_BuildException();
+
+	return Py_BuildValue("i", CPythonExchange::Instance().GetItemVnumFromTarget((char)pos));
+}
+
+PyObject* exchangeGetItemCountFromSelf(PyObject* poSelf, PyObject* poArgs)
+{
+	int pos;
+
+	if (!PyTuple_GetInteger(poArgs, 0, &pos))
+		return Py_BuildException();
+
+	return Py_BuildValue("i", CPythonExchange::Instance().GetItemCountFromSelf((char)pos));
+}
+
+PyObject* exchangeGetItemCountFromTarget(PyObject* poTarget, PyObject* poArgs)
+{
+	int pos;
+
+	if (!PyTuple_GetInteger(poArgs, 0, &pos))
+		return Py_BuildException();
+
+	return Py_BuildValue("i", CPythonExchange::Instance().GetItemCountFromTarget((char)pos));
+}
+
+PyObject* exchangeGetNameFromSelf(PyObject* poTarget, PyObject* poArgs)
+{
+	return Py_BuildValue("s", CPythonExchange::Instance().GetNameFromSelf());
+}
+
+PyObject* exchangeGetNameFromTarget(PyObject* poTarget, PyObject* poArgs)
+{
+	return Py_BuildValue("s", CPythonExchange::Instance().GetNameFromTarget());
+}
+
+PyObject* exchangeGetLevelFromTarget(PyObject* poTarget, PyObject* poArgs)
+{
+	return Py_BuildValue("i", CPythonExchange::Instance().GetLevelFromTarget());
+}
+
+PyObject* exchangeGetItemMetinSocketFromTarget(PyObject* poTarget, PyObject* poArgs)
+{
+	int pos;
+	if (!PyTuple_GetInteger(poArgs, 0, &pos))
+		return Py_BuildException();
+	int iMetinSocketPos;
+	if (!PyTuple_GetInteger(poArgs, 1, &iMetinSocketPos))
+		return Py_BuildException();
+	return Py_BuildValue("i", CPythonExchange::Instance().GetItemMetinSocketFromTarget(pos, iMetinSocketPos));
+}
+
+PyObject* exchangeGetItemMetinSocketFromSelf(PyObject* poTarget, PyObject* poArgs)
+{
+	int pos;
+	if (!PyTuple_GetInteger(poArgs, 0, &pos))
+		return Py_BuildException();
+	int iMetinSocketPos;
+	if (!PyTuple_GetInteger(poArgs, 1, &iMetinSocketPos))
+		return Py_BuildException();
+	return Py_BuildValue("i", CPythonExchange::Instance().GetItemMetinSocketFromSelf(pos, iMetinSocketPos));
+}
+
+PyObject* exchangeGetItemAttributeFromTarget(PyObject* poTarget, PyObject* poArgs)
+{
+	int pos;
+	if (!PyTuple_GetInteger(poArgs, 0, &pos))
+		return Py_BuildException();
+	int iAttrSlotPos;
+	if (!PyTuple_GetInteger(poArgs, 1, &iAttrSlotPos))
+		return Py_BuildException();
+
+	WORD wType;
+	short sValue;
+	CPythonExchange::Instance().GetItemAttributeFromTarget(pos, iAttrSlotPos, &wType, &sValue);
+
+	return Py_BuildValue("ii", wType, sValue);
+}
+
+PyObject* exchangeGetItemAttributeFromSelf(PyObject* poTarget, PyObject* poArgs)
+{
+	int pos;
+	if (!PyTuple_GetInteger(poArgs, 0, &pos))
+		return Py_BuildException();
+	int iAttrSlotPos;
+	if (!PyTuple_GetInteger(poArgs, 1, &iAttrSlotPos))
+		return Py_BuildException();
+
+	WORD wType;
+	short sValue;
+	CPythonExchange::Instance().GetItemAttributeFromSelf(pos, iAttrSlotPos, &wType, &sValue);
+
+	return Py_BuildValue("ii", wType, sValue);
+}
+
+#if defined(ENABLE_APPLY_RANDOM)
+PyObject* exchangeGetItemApplyRandomFromTarget(PyObject* poTarget, PyObject* poArgs)
+{
+	int iPos;
+	if (!PyTuple_GetInteger(poArgs, 0, &iPos))
+		return Py_BuildException();
+
+	int iApplySlotPos;
+	if (!PyTuple_GetInteger(poArgs, 1, &iApplySlotPos))
+		return Py_BuildException();
+
+	WORD wType;
+	short sValue;
+	CPythonExchange::Instance().GetItemApplyRandomFromTarget(iPos, iApplySlotPos, &wType, &sValue);
+
+	return Py_BuildValue("ii", wType, sValue);
+}
+
+PyObject* exchangeGetItemApplyRandomFromSelf(PyObject* poTarget, PyObject* poArgs)
+{
+	int iPos;
+	if (!PyTuple_GetInteger(poArgs, 0, &iPos))
+		return Py_BuildException();
+
+	int iApplySlotPos;
+	if (!PyTuple_GetInteger(poArgs, 1, &iApplySlotPos))
+		return Py_BuildException();
+
+	WORD wType;
+	short sValue;
+	CPythonExchange::Instance().GetItemApplyRandomFromSelf(iPos, iApplySlotPos, &wType, &sValue);
+
+	return Py_BuildValue("ii", wType, sValue);
+}
+#endif
+
+#if defined(ENABLE_ITEM_VALUE10)
+PyObject* exchangeGetItemMinMaxValueFromTarget(PyObject* poTarget, PyObject* poArgs)
+{
+	int iPos;
+	if (!PyTuple_GetInteger(poArgs, 0, &iPos))
+		return Py_BuildException();
+
+	int iApplySlotPos;
+	if (!PyTuple_GetInteger(poArgs, 1, &iApplySlotPos))
+		return Py_BuildException();
+
+	long lValue = CPythonExchange::Instance().GetItemMinMaxValueFromTarget(iPos, iApplySlotPos);
+
+	return Py_BuildValue("i", lValue);
+}
+
+PyObject* exchangeGetItemMinMaxValueFromSelf(PyObject* poTarget, PyObject* poArgs)
+{
+	int iPos;
+	if (!PyTuple_GetInteger(poArgs, 0, &iPos))
+		return Py_BuildException();
+
+	int iApplySlotPos;
+	if (!PyTuple_GetInteger(poArgs, 1, &iApplySlotPos))
+		return Py_BuildException();
+
+	long lValue = CPythonExchange::Instance().GetItemMinMaxValueFromSelf(iPos, iApplySlotPos);
+
+	return Py_BuildValue("i", lValue);
+}
+#endif
+
+PyObject* exchangeGetElkMode(PyObject* poTarget, PyObject* poArgs)
+{
+	return Py_BuildValue("b", CPythonExchange::Instance().GetElkMode());
+}
+
+PyObject* exchangeSetElkMode(PyObject* poTarget, PyObject* poArgs)
+{
+	int elk_mode;
+
+	if (!PyTuple_GetInteger(poArgs, 0, &elk_mode))
+		return Py_BuildException();
+
+	CPythonExchange::Instance().SetElkMode(elk_mode ? true : false);
+	return Py_BuildNone();
+}
+
+#if defined(ENABLE_CHANGE_LOOK_SYSTEM)
+PyObject* exchangeGetChangeLookVnumFromSelf(PyObject* poSelf, PyObject* poArgs)
+{
+	int pos;
+	if (!PyTuple_GetInteger(poArgs, 0, &pos))
+		return Py_BuildException();
+
+	const DWORD dwTransmutationVnum = CPythonExchange::Instance().GetItemChangeLookVnumToSelf(pos);
+	return Py_BuildValue("i", dwTransmutationVnum);
+}
+
+PyObject* exchangeGetChangeLookVnumFromTarget(PyObject* poSelf, PyObject* poArgs)
+{
+	int pos;
+	if (!PyTuple_GetInteger(poArgs, 0, &pos))
+		return Py_BuildException();
+
+	const DWORD dwTransmutationVnum = CPythonExchange::Instance().GetItemChangeLookVnumToTarget(pos);
+	return Py_BuildValue("i", dwTransmutationVnum);
+}
+#endif
+
+#if defined(ENABLE_REFINE_ELEMENT)
+PyObject* exchangeGetItemRefineElementFromSelf(PyObject* poTarget, PyObject* poArgs)
+{
+	BYTE bPos;
+	if (!PyTuple_GetByte(poArgs, 0, &bPos))
+		return Py_BuildException();
+	
+	return Py_BuildValue("i", CPythonExchange::Instance().GetItemRefineElementFromSelf(bPos));
+}
+
+PyObject* exchangeGetItemRefineElementFromTarget(PyObject* poTarget, PyObject* poArgs)
+{
+	BYTE bPos;
+	if (!PyTuple_GetByte(poArgs, 0, &bPos))
+		return Py_BuildException();
+	
+	return Py_BuildValue("i", CPythonExchange::Instance().GetItemRefineElementFromTarget(bPos));
+}
+#endif
+
+#if defined(ENABLE_SET_ITEM)
+PyObject* exchangeGetItemSetValueFromTarget(PyObject* poTarget, PyObject* poArgs)
+{
+	int pos;
+	if (!PyTuple_GetInteger(poArgs, 0, &pos))
+		return Py_BuildException();
+
+	return Py_BuildValue("i", CPythonExchange::Instance().GetItemSetValueFromTarget(pos));
+}
+
+PyObject* exchangeGetItemSetValueFromSelf(PyObject* poTarget, PyObject* poArgs)
+{
+	int pos;
+	if (!PyTuple_GetInteger(poArgs, 0, &pos))
+		return Py_BuildException();
+
+	return Py_BuildValue("i", CPythonExchange::Instance().GetItemSetValueFromSelf(pos));
+}
+#endif
+
+void initTrade()
+{
+	static PyMethodDef s_methods[] =
+	{
+		{ "InitTrading", exchangeInitTrading, METH_VARARGS },
+		{ "isTrading", exchangeisTrading, METH_VARARGS },
+
+		{ "GetElkFromSelf", exchangeGetElkFromSelf, METH_VARARGS },
+		{ "GetElkFromTarget", exchangeGetElkFromTarget, METH_VARARGS },
+
+#if defined(ENABLE_CHEQUE_SYSTEM)
+		{ "GetChequeFromSelf", exchangeGetChequeFromSelf, METH_VARARGS },
+		{ "GetChequeFromTarget", exchangeGetChequeFromTarget, METH_VARARGS },
+#endif
+
+		{ "GetItemVnumFromSelf", exchangeGetItemVnumFromSelf, METH_VARARGS },
+		{ "GetItemVnumFromTarget", exchangeGetItemVnumFromTarget, METH_VARARGS },
+
+		{ "GetItemCountFromSelf", exchangeGetItemCountFromSelf, METH_VARARGS },
+		{ "GetItemCountFromTarget", exchangeGetItemCountFromTarget, METH_VARARGS },
+
+		{ "GetAcceptFromSelf", exchangeGetAcceptFromSelf, METH_VARARGS },
+		{ "GetAcceptFromTarget", exchangeGetAcceptFromTarget, METH_VARARGS },
+
+		{ "GetNameFromSelf", exchangeGetNameFromSelf, METH_VARARGS },
+		{ "GetNameFromTarget", exchangeGetNameFromTarget, METH_VARARGS },
+		{ "GetLevelFromTarget", exchangeGetLevelFromTarget, METH_VARARGS },
+
+		{ "GetItemMetinSocketFromTarget", exchangeGetItemMetinSocketFromTarget, METH_VARARGS },
+		{ "GetItemMetinSocketFromSelf", exchangeGetItemMetinSocketFromSelf, METH_VARARGS },
+
+		{ "GetItemAttributeFromTarget", exchangeGetItemAttributeFromTarget, METH_VARARGS },
+		{ "GetItemAttributeFromSelf", exchangeGetItemAttributeFromSelf, METH_VARARGS },
+
+#if defined(ENABLE_APPLY_RANDOM)
+		{ "GetItemApplyRandomFromTarget", exchangeGetItemApplyRandomFromTarget, METH_VARARGS },
+		{ "GetItemApplyRandomFromSelf", exchangeGetItemApplyRandomFromSelf, METH_VARARGS },
+#endif
+
+#if defined(ENABLE_ITEM_VALUE10)
+		{ "GetItemMinMaxValueFromTarget", exchangeGetItemMinMaxValueFromTarget, METH_VARARGS },
+		{ "GetItemMinMaxValueFromSelf", exchangeGetItemMinMaxValueFromSelf, METH_VARARGS },
+#endif
+
+		{ "GetElkMode", exchangeGetElkMode, METH_VARARGS },
+		{ "SetElkMode", exchangeSetElkMode, METH_VARARGS },
+
+#if defined(ENABLE_CHANGE_LOOK_SYSTEM)
+		{ "GetChangeLookVnumFromSelf", exchangeGetChangeLookVnumFromSelf, METH_VARARGS },
+		{ "GetChangeLookVnumFromTarget", exchangeGetChangeLookVnumFromTarget, METH_VARARGS },
+#endif
+
+#if defined(ENABLE_REFINE_ELEMENT)
+		{ "GetItemRefineElementFromSelf", exchangeGetItemRefineElementFromSelf, METH_VARARGS},
+		{ "GetItemRefineElementFromTarget", exchangeGetItemRefineElementFromTarget, METH_VARARGS},
+#endif
+
+#if defined(ENABLE_SET_ITEM)
+		{ "GetItemSetValueFromTarget", exchangeGetItemSetValueFromTarget, METH_VARARGS },
+		{ "GetItemSetValueFromSelf", exchangeGetItemSetValueFromSelf, METH_VARARGS },
+#endif
+
+		{ NULL, NULL },
+	};
+
+	PyObject* poModule = Py_InitModule("exchange", s_methods);
+	PyModule_AddIntConstant(poModule, "EXCHANGE_ITEM_MAX_NUM", CPythonExchange::EXCHANGE_ITEM_MAX_NUM);
+}

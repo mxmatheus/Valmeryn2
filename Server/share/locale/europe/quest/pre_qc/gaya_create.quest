@@ -1,0 +1,102 @@
+quest gaya begin
+	state start begin
+		function CreateGaya()
+			say(locale_quest(1466))
+			say(locale_quest(1467))
+			say(locale_quest(1468))
+			say(locale_quest(1469))
+			say("")
+			say(locale_quest(1470))
+
+			local s = select(locale_quest(1475), locale_quest(1476))
+			if s == 1 then
+				if pc.get_gold() < 5000 then
+					return
+				end
+
+				if pc.get_gem() >= (999999 - 3) then
+					return say(locale_quest(1472))
+				end
+
+				local SELECTED_CELL = select_item_ex()
+				if SELECTED_CELL == 6969 then
+					return
+				end
+				
+				local old_item = item.get_id()
+				if not item.select_cell(SELECTED_CELL) then
+					say("Vous avez terminé la création de Gayas.")
+					say("")
+					return
+				end
+
+				if item.vnum < 28000 or item.vnum >= 28400 then
+					say("Vous avez choisi le mauvais objet.")
+					say("")
+					return
+				end
+
+				item.select(old_item)
+				
+				if pc.create_gaya(5000, 30, SELECTED_CELL, 10) then
+					syschat("[Gaya] Nombre de Gaya reçu : 20") -- 20 length.h
+				else
+					syschat("[Gaya] Processus échoué.")
+				end
+				
+				gaya.CreateGayaWithoutText()
+			end
+		end
+		
+		function CreateGayaWithoutText()
+			local SELECTED_CELL = select_item_ex()
+			if SELECTED_CELL == 6969 then
+				return
+			end
+			
+			local old_item = item.get_id()
+			if not item.select_cell(SELECTED_CELL) then
+				say("Vous avez terminé la création de Gayas.")
+				say("")
+				return
+			end
+
+			if item.vnum < 28000 or item.vnum >= 28400 then
+				say("Vous avez choisi le mauvais objet.")
+				say("")
+				return
+			end
+
+			item.select(old_item)
+			
+			if pc.create_gaya(5000, 30, SELECTED_CELL, 10) then
+				syschat("[Gaya] Nombre de Gaya reçu : 20") -- 20 length.h
+			else
+				syschat("[Gaya] Processus échoué.")
+			end
+			
+			gaya.CreateGayaWithoutText()
+		end
+
+		when 20503.take with item.vnum == 50926 begin
+			gaya.CreateGaya()
+		end
+		
+		when 20504.click begin
+			local s1=select(locale_quest(1458), locale_quest(1650))
+			if s1==1 then
+				say_title(locale_quest(1458))
+				say(locale_quest(1459))
+				say(locale_quest(1460))
+				say(locale_quest(1461))
+				say(locale_quest(1462))
+				say("")	
+				local s2=select(locale_quest(1475), locale_quest(1476))
+				if s2==1 then
+					pc.open_gaya_shop()
+				end
+			end
+		end
+		
+	end
+end

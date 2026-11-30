@@ -1,0 +1,13 @@
+chat ( "GROWTH_USE" ) 
+local pet_info = growth_pet_system . get_pet_info ( item . get_vnum ( ) ) 
+if nil ~= pet_info then 
+local mobVnum = pet_info [ 1 ] 
+local petName = pet_info [ 2 ] 
+if true == growth_pet . is_summon ( mobVnum ) then 
+growth_pet . unsummon ( mobVnum ) 
+else 
+if growth_pet . count_summoned ( ) < 1 then 
+growth_pet . summon ( mobVnum , petName ) 
+end 
+end 
+end 

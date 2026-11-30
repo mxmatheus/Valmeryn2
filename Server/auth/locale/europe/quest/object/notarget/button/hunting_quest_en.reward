@@ -1,0 +1,15 @@
+say_title ( "Récompense de la quête de chasse " .. pc . getqf ( "current_mission" ) ) 
+say ( "Bien joué " .. pc . get_name ( ) .. "!" ) 
+say ( "Vous avez terminé le numéro de la mission " .. pc . getqf ( "current_mission" ) .. "," ) 
+say ( "sc'est donc votre récompense!" ) 
+say_reward ( "Vous avez reçu:" ) 
+say_reward ( "Expérience et Yang." ) 
+pc . give_exp2 ( hunting_quest_en . GetExpReward ( pc . getqf ( "current_mission" ) , pc . getqf ( "lv_next" ) ) ) 
+pc . changegold ( hunting_quest_en . GetYangReward ( pc . getqf ( "lv_next" ) ) ) 
+if pc . getqf ( "current_mission" ) == pc . getqf ( "LV_MAX" ) then 
+set_state ( "__COMPLETE__" ) 
+return 
+end 
+pc . setqf ( "lv_next" , pc . getqf ( "lv_next" ) + 1 ) 
+pc . setqf ( "current_mission" , pc . getqf ( "current_mission" ) + 1 ) 
+set_state ( "check_level" ) 

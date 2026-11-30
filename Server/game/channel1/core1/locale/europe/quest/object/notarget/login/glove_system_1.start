@@ -1,0 +1,2 @@
+if pc . get_conqueror_level ( ) >= 1 and pc . get_map_index ( ) == 373 then set_state ( "information" ) 
+ return end 

@@ -1,0 +1,2 @@
+if pc . get_level ( ) >= pc . getqf ( "lv_next" ) then set_state ( "information" ) 
+ return end 

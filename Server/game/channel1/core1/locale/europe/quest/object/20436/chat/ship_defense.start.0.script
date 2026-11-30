@@ -1,0 +1,12 @@
+say ( locale_quest ( 10107 ) ) 
+if select ( locale_quest ( 10842 ) , locale_quest ( 10843 ) ) == 1 then 
+if ship_defense_mgr . is_running ( ) then 
+say ( locale_quest ( 10111 ) ) 
+return 
+end 
+local remove_ticket = true 
+if ship_defense . check_requirements ( remove_ticket ) then 
+say ( locale_quest ( 10098 ) ) 
+ship_defense_mgr . start ( ) 
+end 
+end 

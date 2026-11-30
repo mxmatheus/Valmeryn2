@@ -1,0 +1,36 @@
+quest give_basic_weapon begin
+	state start begin
+		when login begin
+			if pc.getqf("basic_weapon") == 0 then
+				pc.setqf("basic_weapon", 1)
+				cmdchat(string.format("OpenSpecialInventoryWindow %d", 3)) -- Show special inventory window
+
+		-- Equipement pour Guerrier
+				if pc.job == 0 then
+					pc.give_item2(50187, 1) -- Coffre de l'apprenti I
+					pc.set_skill_level(131, 1) -- Equitation 1
+
+		-- Equipement pour Ninja
+				elseif pc.job == 1 then
+					pc.give_item2(50212, 1) -- Coffre de l'apprenti I
+					pc.set_skill_level(131, 1) -- Equitation 1
+
+		-- Equipement pour Sura
+				elseif pc.job == 2 then
+					pc.give_item2(54041, 1) -- Coffre de l'apprenti I
+					pc.set_skill_level(131, 1) -- Equitation 1
+
+		-- Equipement pour Chamane
+				elseif pc.job == 3 then
+					pc.give_item2(50213, 1) -- Coffre de l'apprenti I
+					pc.set_skill_level(131, 1) -- Equitation 1
+
+		-- Equipement pour Wolfman
+				elseif pc.job == 4 then
+					pc.give_item2(54043, 1) -- Coffre de l'apprenti I
+					pc.set_skill_level(131, 1) -- Equitation 1
+				end
+			end
+		end
+	end
+end
