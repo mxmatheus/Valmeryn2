@@ -1,6 +1,6 @@
 #pragma once
 
-#include <d3dx8.h>
+#include <d3dx9.h>
 
 #include "../EterLib/TextFileLoader.h"
 
@@ -25,7 +25,7 @@ public:
 	{
 		return m_iLoopCount;
 	}
-	void InitializeLight(D3DLIGHT8& light);
+	void InitializeLight(D3DLIGHT9& light);
 
 protected:
 	void OnClear();

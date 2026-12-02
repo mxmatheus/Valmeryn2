@@ -38,8 +38,8 @@
 #ifndef __INC_ETER_LIB_STATE_MANAGER_H__
 #define __INC_ETER_LIB_STATE_MANAGER_H__
 
-#include <d3d8.h>
-#include <d3dx8.h>
+#include <d3d9.h>
+#include <d3dx9.h>
 
 #include <vector>
 
@@ -55,6 +55,7 @@
 
 static const DWORD STATEMANAGER_MAX_RENDERSTATES = 256;
 static const DWORD STATEMANAGER_MAX_TEXTURESTATES = 128;
+static const DWORD STATEMANAGER_MAX_SAMPLERSTATES = 16;
 static const DWORD STATEMANAGER_MAX_STAGES = 8;
 static const DWORD STATEMANAGER_MAX_VCONSTANTS = 96;
 static const DWORD STATEMANAGER_MAX_PCONSTANTS = 8;
@@ -64,24 +65,26 @@ static const DWORD STATEMANAGER_MAX_STREAMS = 16;
 class CStreamData
 {
 public:
-	CStreamData(LPDIRECT3DVERTEXBUFFER8 pStreamData = NULL, UINT Stride = 0) : m_lpStreamData(pStreamData), m_Stride(Stride)
+	CStreamData(LPDIRECT3DVERTEXBUFFER9 pStreamData = NULL, UINT Stride = 0, UINT OffsetInBytes = 0)
+		: m_lpStreamData(pStreamData), m_Stride(Stride), m_OffsetInBytes(OffsetInBytes)
 	{
 	}
 
 	bool operator == (const CStreamData& rhs) const
 	{
-		return ((m_lpStreamData == rhs.m_lpStreamData) && (m_Stride == rhs.m_Stride));
+		return ((m_lpStreamData == rhs.m_lpStreamData) && (m_Stride == rhs.m_Stride) && (m_OffsetInBytes == rhs.m_OffsetInBytes));
 	}
 
-	LPDIRECT3DVERTEXBUFFER8 m_lpStreamData;
+	LPDIRECT3DVERTEXBUFFER9 m_lpStreamData;
 	UINT m_Stride;
+	UINT m_OffsetInBytes;
 
 };
 
 class CIndexData
 {
 public:
-	CIndexData(LPDIRECT3DINDEXBUFFER8 pIndexData = NULL, UINT BaseVertexIndex = 0)
+	CIndexData(LPDIRECT3DINDEXBUFFER9 pIndexData = NULL, UINT BaseVertexIndex = 0)
 		: m_lpIndexData(pIndexData),
 		m_BaseVertexIndex(BaseVertexIndex)
 	{
@@ -92,7 +95,7 @@ public:
 		return ((m_lpIndexData == rhs.m_lpIndexData) && (m_BaseVertexIndex == rhs.m_BaseVertexIndex));
 	}
 
-	LPDIRECT3DINDEXBUFFER8 m_lpIndexData;
+	LPDIRECT3DINDEXBUFFER9 m_lpIndexData;
 	UINT m_BaseVertexIndex;
 
 };
@@ -104,6 +107,7 @@ typedef enum eStateType
 	STATE_RENDER,
 	STATE_TEXTURE,
 	STATE_TEXTURESTAGE,
+	STATE_SAMPLER,
 	STATE_VSHADER,
 	STATE_PSHADER,
 	STATE_TRANSFORM,
@@ -174,6 +178,10 @@ public:
 			for (y = 0; y < STATEMANAGER_MAX_TEXTURESTATES; y++)
 				m_TextureStates[i][y] = 0x7FFFFFFF;
 
+		for (i = 0; i < STATEMANAGER_MAX_STAGES; i++)
+			for (y = 0; y < STATEMANAGER_MAX_SAMPLERSTATES; y++)
+				m_SamplerStates[i][y] = 0x7FFFFFFF;
+
 		for (i = 0; i < STATEMANAGER_MAX_STREAMS; i++)
 			m_StreamData[i] = CStreamData();
 
@@ -193,8 +201,10 @@ public:
 		for (i = 0; i < STATEMANAGER_MAX_PCONSTANTS; i++)
 			m_PixelShaderConstants[i] = D3DXVECTOR4(0.0f, 0.0f, 0.0f, 0.0f);
 
-		m_dwPixelShader = 0;
-		m_dwVertexShader = D3DFVF_XYZ;
+		m_lpPixelShader = NULL;
+		m_lpVertexShader = NULL;
+		m_lpVertexDeclaration = NULL;
+		m_dwFVF = D3DFVF_XYZ;
 
 		ZeroMemory(&m_Matrices, sizeof(D3DXMATRIX) * STATEMANAGER_MAX_TRANSFORMSTATES);
 	}
@@ -205,6 +215,9 @@ public:
 	// Texture stage states
 	DWORD m_TextureStates[STATEMANAGER_MAX_STAGES][STATEMANAGER_MAX_TEXTURESTATES];
 
+	// Sampler states
+	DWORD m_SamplerStates[STATEMANAGER_MAX_STAGES][STATEMANAGER_MAX_SAMPLERSTATES];
+
 	// Vertex shader constants
 	D3DXVECTOR4 m_VertexShaderConstants[STATEMANAGER_MAX_VCONSTANTS];
 
@@ -212,15 +225,17 @@ public:
 	D3DXVECTOR4 m_PixelShaderConstants[STATEMANAGER_MAX_PCONSTANTS];
 
 	// Textures
-	LPDIRECT3DBASETEXTURE8 m_Textures[STATEMANAGER_MAX_STAGES];
+	LPDIRECT3DBASETEXTURE9 m_Textures[STATEMANAGER_MAX_STAGES];
 
-	// Shaders
-	DWORD m_dwPixelShader;
-	DWORD m_dwVertexShader;
+	// Shaders & FVF
+	LPDIRECT3DPIXELSHADER9 m_lpPixelShader;
+	LPDIRECT3DVERTEXSHADER9 m_lpVertexShader;
+	LPDIRECT3DVERTEXDECLARATION9 m_lpVertexDeclaration;
+	DWORD m_dwFVF;
 
 	D3DXMATRIX m_Matrices[STATEMANAGER_MAX_TRANSFORMSTATES];
 
-	D3DMATERIAL8 m_D3DMaterial;
+	D3DMATERIAL9 m_D3DMaterial;
 
 	CStreamData m_StreamData[STATEMANAGER_MAX_STREAMS];
 	CIndexData m_IndexData;
@@ -230,7 +245,7 @@ public:
 class CStateManager : public CSingleton<CStateManager>
 {
 public:
-	CStateManager(LPDIRECT3DDEVICE8 lpDevice);
+	CStateManager(LPDIRECT3DDEVICE9EX lpDevice);
 	virtual ~CStateManager();
 
 	void SetDefaultState();
@@ -241,13 +256,13 @@ public:
 
 	// Material
 	void SaveMaterial();
-	void SaveMaterial(const D3DMATERIAL8* pMaterial);
+	void SaveMaterial(const D3DMATERIAL9* pMaterial);
 	void RestoreMaterial();
-	void SetMaterial(const D3DMATERIAL8* pMaterial);
-	void GetMaterial(D3DMATERIAL8* pMaterial);
+	void SetMaterial(const D3DMATERIAL9* pMaterial);
+	void GetMaterial(D3DMATERIAL9* pMaterial);
 
-	void SetLight(DWORD index, CONST D3DLIGHT8* pLight);
-	void GetLight(DWORD index, D3DLIGHT8* pLight);
+	void SetLight(DWORD index, CONST D3DLIGHT9* pLight);
+	void GetLight(DWORD index, D3DLIGHT9* pLight);
 
 	// Renderstates
 	void SaveRenderState(D3DRENDERSTATETYPE Type, DWORD dwValue);
@@ -256,29 +271,47 @@ public:
 	void GetRenderState(D3DRENDERSTATETYPE Type, DWORD* pdwValue);
 
 	// Textures
-	void SaveTexture(DWORD dwStage, LPDIRECT3DBASETEXTURE8 pTexture);
+	void SaveTexture(DWORD dwStage, LPDIRECT3DBASETEXTURE9 pTexture);
 	void RestoreTexture(DWORD dwStage);
-	void SetTexture(DWORD dwStage, LPDIRECT3DBASETEXTURE8 pTexture);
-	void GetTexture(DWORD dwStage, LPDIRECT3DBASETEXTURE8* ppTexture);
+	void SetTexture(DWORD dwStage, LPDIRECT3DBASETEXTURE9 pTexture);
+	void GetTexture(DWORD dwStage, LPDIRECT3DBASETEXTURE9* ppTexture);
 
 	// Texture stage states
 	void SaveTextureStageState(DWORD dwStage, D3DTEXTURESTAGESTATETYPE Type, DWORD dwValue);
 	void RestoreTextureStageState(DWORD dwStage, D3DTEXTURESTAGESTATETYPE Type);
 	void SetTextureStageState(DWORD dwStage, D3DTEXTURESTAGESTATETYPE Type, DWORD dwValue);
 	void GetTextureStageState(DWORD dwStage, D3DTEXTURESTAGESTATETYPE Type, DWORD* pdwValue);
+
+	// Sampler states
+	void SaveSamplerState(DWORD dwStage, D3DSAMPLERSTATETYPE Type, DWORD dwValue);
+	void RestoreSamplerState(DWORD dwStage, D3DSAMPLERSTATETYPE Type);
+	void SetSamplerState(DWORD dwStage, D3DSAMPLERSTATETYPE Type, DWORD dwValue);
+	void GetSamplerState(DWORD dwStage, D3DSAMPLERSTATETYPE Type, DWORD* pdwValue);
 	void SetBestFiltering(DWORD dwStage); // if possible set anisotropy filtering, or use trilinear
 
+	// FVF
+	void SaveFVF(DWORD dwFVF);
+	void RestoreFVF();
+	void SetFVF(DWORD dwFVF);
+	void GetFVF(DWORD* pdwFVF);
+
 	// Vertex Shader
-	void SaveVertexShader(DWORD dwShader);
+	void SaveVertexShader(LPDIRECT3DVERTEXSHADER9 lpShader);
 	void RestoreVertexShader();
-	void SetVertexShader(DWORD dwShader);
-	void GetVertexShader(DWORD* pdwShader);
+	void SetVertexShader(LPDIRECT3DVERTEXSHADER9 lpShader);
+	void GetVertexShader(LPDIRECT3DVERTEXSHADER9* lppShader);
+
+	// Vertex Declaration
+	void SaveVertexDeclaration(LPDIRECT3DVERTEXDECLARATION9 lpDecl);
+	void RestoreVertexDeclaration();
+	void SetVertexDeclaration(LPDIRECT3DVERTEXDECLARATION9 lpDecl);
+	void GetVertexDeclaration(LPDIRECT3DVERTEXDECLARATION9* lppDecl);
 
 	// Pixel Shader
-	void SavePixelShader(DWORD dwShader);
+	void SavePixelShader(LPDIRECT3DPIXELSHADER9 lpShader);
 	void RestorePixelShader();
-	void SetPixelShader(DWORD dwShader);
-	void GetPixelShader(DWORD* pdwShader);
+	void SetPixelShader(LPDIRECT3DPIXELSHADER9 lpShader);
+	void GetPixelShader(LPDIRECT3DPIXELSHADER9* lppShader);
 
 	// *** These states are cached, but not protected from multiple sends of the same value.
 	// Transform
@@ -299,25 +332,26 @@ public:
 	void RestorePixelShaderConstant(DWORD dwRegister, DWORD dwConstantCount);
 	void SetPixelShaderConstant(DWORD dwRegister, CONST void* pConstantData, DWORD dwConstantCount);
 
-	void SaveStreamSource(UINT StreamNumber, LPDIRECT3DVERTEXBUFFER8 pStreamData, UINT Stride);
+	void SaveStreamSource(UINT StreamNumber, LPDIRECT3DVERTEXBUFFER9 pStreamData, UINT Stride, UINT OffsetInBytes = 0);
 	void RestoreStreamSource(UINT StreamNumber);
-	void SetStreamSource(UINT StreamNumber, LPDIRECT3DVERTEXBUFFER8 pStreamData, UINT Stride);
+	void SetStreamSource(UINT StreamNumber, LPDIRECT3DVERTEXBUFFER9 pStreamData, UINT Stride, UINT OffsetInBytes = 0);
 
-	void SaveIndices(LPDIRECT3DINDEXBUFFER8 pIndexData, UINT BaseVertexIndex);
+	void SaveIndices(LPDIRECT3DINDEXBUFFER9 pIndexData, UINT BaseVertexIndex = 0);
 	void RestoreIndices();
-	void SetIndices(LPDIRECT3DINDEXBUFFER8 pIndexData, UINT BaseVertexIndex);
+	void SetIndices(LPDIRECT3DINDEXBUFFER9 pIndexData, UINT BaseVertexIndex = 0);
 
 	HRESULT DrawPrimitive(D3DPRIMITIVETYPE PrimitiveType, UINT StartVertex, UINT PrimitiveCount);
 	HRESULT DrawPrimitiveUP(D3DPRIMITIVETYPE PrimitiveType, UINT PrimitiveCount, const void* pVertexStreamZeroData, UINT VertexStreamZeroStride);
 	HRESULT DrawIndexedPrimitive(D3DPRIMITIVETYPE PrimitiveType, UINT minIndex, UINT NumVertices, UINT startIndex, UINT primCount);
+	HRESULT DrawIndexedPrimitive(D3DPRIMITIVETYPE PrimitiveType, INT BaseVertexIndex, UINT minIndex, UINT NumVertices, UINT startIndex, UINT primCount);
 	HRESULT DrawIndexedPrimitiveUP(D3DPRIMITIVETYPE PrimitiveType, UINT MinVertexIndex, UINT NumVertexIndices, UINT PrimitiveCount, CONST void* pIndexData, D3DFORMAT IndexDataFormat, CONST void* pVertexStreamZeroData, UINT VertexStreamZeroStride);
 
 	// Codes For Debug
 	DWORD GetRenderState(D3DRENDERSTATETYPE Type);
-	LPDIRECT3DDEVICE8 GetDevice() { return m_lpD3DDev; }
+	LPDIRECT3DDEVICE9EX GetDevice() { return m_lpD3DDev; }
 
 private:
-	void SetDevice(LPDIRECT3DDEVICE8 lpDevice);
+	void SetDevice(LPDIRECT3DDEVICE9EX lpDevice);
 
 private:
 	CStateManagerState m_ChipState;
@@ -328,12 +362,13 @@ private:
 	bool m_bScene;
 	DWORD m_dwBestMinFilter;
 	DWORD m_dwBestMagFilter;
-	LPDIRECT3DDEVICE8 m_lpD3DDev;
+	LPDIRECT3DDEVICE9EX m_lpD3DDev;
 
 #ifdef _DEBUG
 	// Saving Flag
 	BOOL m_bRenderStateSavingFlag[STATEMANAGER_MAX_RENDERSTATES];
 	BOOL m_bTextureStageStateSavingFlag[STATEMANAGER_MAX_STAGES][STATEMANAGER_MAX_TEXTURESTATES];
+	BOOL m_bSamplerStateSavingFlag[STATEMANAGER_MAX_STAGES][STATEMANAGER_MAX_SAMPLERSTATES];
 	BOOL m_bTransformSavingFlag[STATEMANAGER_MAX_TRANSFORMSTATES];
 #endif _DEBUG
 

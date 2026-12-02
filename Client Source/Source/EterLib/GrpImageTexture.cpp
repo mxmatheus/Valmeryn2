@@ -45,7 +45,7 @@ bool CGraphicImageTexture::CreateDeviceObjects()
 	if (m_stFileName.empty())
 	{
 		// 폰트 텍스쳐
-		if (FAILED(ms_lpd3dDevice->CreateTexture(m_width, m_height, 1, 0, m_d3dFmt, D3DPOOL_MANAGED, &m_lpd3dTexture)))
+		if (FAILED(ms_lpd3dDevice->CreateTexture(m_width, m_height, 1, D3DUSAGE_DYNAMIC, m_d3dFmt, D3DPOOL_DEFAULT, &m_lpd3dTexture, NULL)))
 			return false;
 	}
 	else
@@ -101,8 +101,8 @@ bool CGraphicImageTexture::CreateDDSTexture(CDXTCImage& image, const BYTE* /*c_p
 	int mipmapCount = image.m_dwMipMapCount == 0 ? 1 : image.m_dwMipMapCount;
 
 	D3DFORMAT format;
-	LPDIRECT3DTEXTURE8 lpd3dTexture;
-	D3DPOOL pool = ms_bSupportDXT ? D3DPOOL_MANAGED : D3DPOOL_SCRATCH;;
+	LPDIRECT3DTEXTURE9 lpd3dTexture;
+	D3DPOOL pool = ms_bSupportDXT ? D3DPOOL_SYSTEMMEM : D3DPOOL_SCRATCH;;
 
 	if (image.m_CompFormat == PF_DXT5)
 		format = D3DFMT_DXT5;
@@ -151,7 +151,15 @@ bool CGraphicImageTexture::CreateDDSTexture(CDXTCImage& image, const BYTE* /*c_p
 
 	if (ms_bSupportDXT)
 	{
-		m_lpd3dTexture = lpd3dTexture;
+		if (FAILED(D3DXCreateTexture(ms_lpd3dDevice, image.m_nWidth, image.m_nHeight,
+			mipmapCount, 0, format, D3DPOOL_DEFAULT, &m_lpd3dTexture)))
+		{
+			lpd3dTexture->Release();
+			TraceError("CreateDDSTexture: Cannot create default texture");
+			return false;
+		}
+		ms_lpd3dDevice->UpdateTexture(lpd3dTexture, m_lpd3dTexture);
+		lpd3dTexture->Release();
 	}
 	else
 	{
@@ -172,19 +180,19 @@ bool CGraphicImageTexture::CreateDDSTexture(CDXTCImage& image, const BYTE* /*c_p
 		}
 
 		if (FAILED(D3DXCreateTexture(ms_lpd3dDevice, imgWidth, imgHeight,
-			mipmapCount, 0, format, D3DPOOL_MANAGED, &m_lpd3dTexture)))
+			mipmapCount, D3DUSAGE_DYNAMIC, format, D3DPOOL_DEFAULT, &m_lpd3dTexture)))
 		{
 			TraceError("CreateDDSTexture: Cannot creatre texture");
 			return false;
 		}
 
-		IDirect3DTexture8* pkTexSrc = lpd3dTexture;
-		IDirect3DTexture8* pkTexDst = m_lpd3dTexture;
+		IDirect3DTexture9* pkTexSrc = lpd3dTexture;
+		IDirect3DTexture9* pkTexDst = m_lpd3dTexture;
 
 		for (int i = 0; i < mipmapCount; ++i)
 		{
-			IDirect3DSurface8* ppsSrc = NULL;
-			IDirect3DSurface8* ppsDst = NULL;
+			IDirect3DSurface9* ppsSrc = NULL;
+			IDirect3DSurface9* ppsDst = NULL;
 
 			if (SUCCEEDED(pkTexSrc->GetSurfaceLevel(i, &ppsSrc)))
 			{
@@ -230,7 +238,7 @@ bool CGraphicImageTexture::CreateFromMemoryFile(UINT bufSize, const void* c_pvBu
 			D3DX_DEFAULT,
 			0,
 			d3dFmt,
-			D3DPOOL_MANAGED,
+			D3DPOOL_DEFAULT,
 			dwFilter,
 			dwFilter,
 			0xffff00ff,
@@ -267,17 +275,17 @@ bool CGraphicImageTexture::CreateFromMemoryFile(UINT bufSize, const void* c_pvBu
 		if (IsLowTextureMemory())
 			if (uTexBias || format != imageInfo.Format)
 			{
-				IDirect3DTexture8* pkTexSrc = m_lpd3dTexture;
-				IDirect3DTexture8* pkTexDst;
+				IDirect3DTexture9* pkTexSrc = m_lpd3dTexture;
+				IDirect3DTexture9* pkTexDst;
 
 				if (SUCCEEDED(D3DXCreateTexture(
 					ms_lpd3dDevice,
 					imageInfo.Width >> uTexBias,
 					imageInfo.Height >> uTexBias,
 					imageInfo.MipLevels,
-					0,
+					D3DUSAGE_DYNAMIC,
 					format,
-					D3DPOOL_MANAGED,
+					D3DPOOL_DEFAULT,
 					&pkTexDst)))
 				{
 					m_lpd3dTexture = pkTexDst;
@@ -285,8 +293,8 @@ bool CGraphicImageTexture::CreateFromMemoryFile(UINT bufSize, const void* c_pvBu
 					for (int i = 0; i < imageInfo.MipLevels; ++i)
 					{
 
-						IDirect3DSurface8* ppsSrc = NULL;
-						IDirect3DSurface8* ppsDst = NULL;
+						IDirect3DSurface9* ppsSrc = NULL;
+						IDirect3DSurface9* ppsDst = NULL;
 
 						if (SUCCEEDED(pkTexSrc->GetSurfaceLevel(i, &ppsSrc)))
 						{

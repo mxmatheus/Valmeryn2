@@ -18,7 +18,7 @@ public:
 	void PushState();
 	void PopState();
 
-	LPDIRECT3D8 GetD3D();
+	LPDIRECT3D9EX GetD3D();
 
 	float GetOrthoDepth();
 	void SetInterfaceRenderState();
@@ -68,7 +68,7 @@ protected:
 
 	CCullingManager m_CullingManager;
 
-	D3DVIEWPORT8 m_backupViewport;
+	D3DVIEWPORT9 m_backupViewport;
 
 	float m_fOrthoDepth;
 

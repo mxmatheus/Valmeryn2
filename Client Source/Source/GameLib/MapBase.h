@@ -30,7 +30,7 @@ public:
 	virtual float GetHeight(float fx, float fy) = 0;
 	virtual void OnBeginEnvironment() = 0; // Called at render time, this is where you set things related to the environment.
 
-	virtual void ApplyLight(DWORD dwVersion, const D3DLIGHT8& c_rkLight) = 0;
+	virtual void ApplyLight(DWORD dwVersion, const D3DLIGHT9& c_rkLight) = 0;
 
 protected:
 	virtual void OnRender() = 0;

@@ -6,8 +6,8 @@
 
 void CPythonSystem::SetInterfaceHandler(PyObject* poHandler)
 {
-	// NOTE : ∑π∆€∑±Ω∫ ƒ´øÓ∆Æ¥¬ πŸ≤Ÿ¡ˆ æ ¥¬¥Ÿ. ∑π∆€∑±Ω∫∞° ≥≤æ∆ ¿÷æÓ Pythonø°º≠ øœ¿¸»˜ ¡ˆøˆ¡ˆ¡ˆ æ ±‚ ∂ßπÆ.
-	// ¥ÎΩ≈ø° __del__∂ß Destroy∏¶ »£√‚«ÿ Handler∏¶ NULL∑Œ º¬∆√«—¥Ÿ. - [levites]
+	// NOTE : Î†àÌçºÎü∞Ïä§ Ïπ¥Ïö¥Ìä∏Îäî Î∞îÍæ∏ÏßÄ ÏïäÎäîÎã§. Î†àÌçºÎü∞Ïä§Í∞Ä ÎÇ®ÏïÑ ÏûàÏñ¥ PythonÏóêÏÑú ÏôÑÏ†ÑÌûà ÏßÄÏõåÏßÄÏßÄ ÏïäÍ∏∞ ÎïåÎ¨∏.
+	// ÎåÄÏã†Ïóê __del__Îïå DestroyÎ•º Ìò∏Ï∂úÌï¥ HandlerÎ•º NULLÎ°ú ÏÖãÌåÖÌïúÎã§. - [levites]
 	//if (m_poInterfaceHandler)
 	//	Py_DECREF(m_poInterfaceHandler);
 
@@ -36,29 +36,31 @@ void CPythonSystem::GetDisplaySettings()
 	memset(m_ResolutionList, 0, sizeof(TResolution) * RESOLUTION_MAX_NUM);
 	m_ResolutionCount = 0;
 
-	LPDIRECT3D8 lpD3D = CPythonGraphic::Instance().GetD3D();
+	LPDIRECT3D9EX lpD3D = CPythonGraphic::Instance().GetD3D();
 
-	D3DADAPTER_IDENTIFIER8 d3dAdapterIdentifier;
+	D3DADAPTER_IDENTIFIER9 d3dAdapterIdentifier;
 	D3DDISPLAYMODE d3ddmDesktop;
 
-	lpD3D->GetAdapterIdentifier(0, D3DENUM_NO_WHQL_LEVEL, &d3dAdapterIdentifier);
+	lpD3D->GetAdapterIdentifier(0, 0, &d3dAdapterIdentifier);
 	lpD3D->GetAdapterDisplayMode(0, &d3ddmDesktop);
 
-	// ¿Ã æÓµ™≈Õ∞° ∞°¡ˆ∞Ì ¿÷¥¬ µΩ∫«√∑°¿Ã ∏µÂ∞πºˆ∏¶ ≥™ø≠«—¥Ÿ..
-	DWORD dwNumAdapterModes = lpD3D->GetAdapterModeCount(0);
-
-	for (UINT iMode = 0; iMode < dwNumAdapterModes; iMode++)
+	static const D3DFORMAT c_aFormats[] = { D3DFMT_R5G6B5, D3DFMT_X8R8G8B8 };
+	for (UINT iFmt = 0; iFmt < _countof(c_aFormats); ++iFmt)
 	{
-		D3DDISPLAYMODE DisplayMode;
-		lpD3D->EnumAdapterModes(0, iMode, &DisplayMode);
+		DWORD dwNumAdapterModes = lpD3D->GetAdapterModeCount(0, c_aFormats[iFmt]);
+
+		for (UINT iMode = 0; iMode < dwNumAdapterModes; iMode++)
+		{
+			D3DDISPLAYMODE DisplayMode;
+			lpD3D->EnumAdapterModes(0, c_aFormats[iFmt], iMode, &DisplayMode);
 		DWORD bpp = 0;
 
-		// 800 600 ¿ÃªÛ∏∏ ∞…∑Ø≥Ω¥Ÿ.
+		// 800 600 Ïù¥ÏÉÅÎßå Í±∏Îü¨ÎÇ∏Îã§.
 		if (DisplayMode.Width < 800 || DisplayMode.Height < 600)
 			continue;
 
-		// ¿œ¥‹ 16bbp øÕ 32bbp∏∏ √Î±ﬁ«œ¿⁄.
-		// 16bbp∏∏ √≥∏Æ«œ∞‘≤˚ «ﬂ¿Ω - [levites]
+		// ÏùºÎã® 16bbp ÏôÄ 32bbpÎßå Ï∑®Í∏âÌïòÏûê.
+		// 16bbpÎßå Ï≤òÎ¶¨ÌïòÍ≤åÎÅî ÌñàÏùå - [levites]
 		if (DisplayMode.Format == D3DFMT_R5G6B5)
 			bpp = 16;
 		else if (DisplayMode.Format == D3DFMT_X8R8G8B8)
@@ -77,7 +79,7 @@ void CPythonSystem::GetDisplaySettings()
 
 			int check_fre = false;
 
-			// «¡∏ÆƒˆΩ√∏∏ ¥Ÿ∏£π«∑Œ «¡∏ÆƒˆΩ√∏∏ º¬∆√«ÿ¡ÿ¥Ÿ.
+			// ÌîÑÎ¶¨ÌÄÄÏãúÎßå Îã§Î•¥ÎØÄÎ°ú ÌîÑÎ¶¨ÌÄÄÏãúÎßå ÏÖãÌåÖÌï¥Ï§ÄÎã§.
 			for (int j = 0; j < m_ResolutionList[i].frequency_count; ++j)
 			{
 				if (m_ResolutionList[i].frequency[j] == DisplayMode.RefreshRate)
@@ -96,7 +98,7 @@ void CPythonSystem::GetDisplaySettings()
 
 		if (!check_res)
 		{
-			// ªı∑ŒøÓ ∞≈¥œ±Ó √ﬂ∞°«ÿ¡÷¿⁄.
+			// ÏÉàÎ°úÏö¥ Í±∞ÎãàÍπå Ï∂îÍ∞ÄÌï¥Ï£ºÏûê.
 			if (m_ResolutionCount < RESOLUTION_MAX_NUM)
 			{
 				m_ResolutionList[m_ResolutionCount].width = DisplayMode.Width;
@@ -107,6 +109,7 @@ void CPythonSystem::GetDisplaySettings()
 
 				++m_ResolutionCount;
 			}
+		}
 		}
 	}
 }

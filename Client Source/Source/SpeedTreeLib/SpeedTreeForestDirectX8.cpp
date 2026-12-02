@@ -31,9 +31,9 @@
 #include "StdAfx.h"
 
 #include <stdio.h>
-#include <d3d8.h>
-#include <d3d8types.h>
-#include <d3dx8.h>
+#include <d3d9.h>
+#include <d3d9types.h>
+#include <d3dx9.h>
 
 #include "../EterBase/Timer.h"
 #include "../Eterlib/StateManager.h"
@@ -76,7 +76,7 @@ bool CSpeedTreeForestDirectX8::InitVertexShaders(void)
 		return false;
 }
 
-bool CSpeedTreeForestDirectX8::SetRenderingDevice(LPDIRECT3DDEVICE8 lpDevice)
+bool CSpeedTreeForestDirectX8::SetRenderingDevice(LPDIRECT3DDEVICE9EX lpDevice)
 {
 	m_pDx = lpDevice;
 
@@ -194,16 +194,16 @@ void CSpeedTreeForestDirectX8::Render(unsigned long ulRenderBitVector)
 		STATEMANAGER.SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
 		STATEMANAGER.SetTextureStageState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
 		STATEMANAGER.SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
-		STATEMANAGER.SetTextureStageState(0, D3DTSS_MINFILTER, D3DTEXF_LINEAR);
-		STATEMANAGER.SetTextureStageState(0, D3DTSS_MAGFILTER, D3DTEXF_LINEAR);
-		STATEMANAGER.SetTextureStageState(0, D3DTSS_MIPFILTER, D3DTEXF_LINEAR);
+		STATEMANAGER.SetSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR);
+		STATEMANAGER.SetSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
+		STATEMANAGER.SetSamplerState(0, D3DSAMP_MIPFILTER, D3DTEXF_LINEAR);
 
 		STATEMANAGER.SetTextureStageState(1, D3DTSS_COLORARG1, D3DTA_TEXTURE);
 		STATEMANAGER.SetTextureStageState(1, D3DTSS_COLORARG2, D3DTA_CURRENT);
 		STATEMANAGER.SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_MODULATE);
 		STATEMANAGER.SetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
-		STATEMANAGER.SetTextureStageState(1, D3DTSS_ADDRESSU, D3DTADDRESS_WRAP);
-		STATEMANAGER.SetTextureStageState(1, D3DTSS_ADDRESSV, D3DTADDRESS_WRAP);
+		STATEMANAGER.SetSamplerState(1, D3DSAMP_ADDRESSU, D3DTADDRESS_WRAP);
+		STATEMANAGER.SetSamplerState(1, D3DSAMP_ADDRESSV, D3DTADDRESS_WRAP);
 	}
 
 	STATEMANAGER.SaveRenderState(D3DRS_ALPHATESTENABLE, TRUE);
@@ -219,7 +219,7 @@ void CSpeedTreeForestDirectX8::Render(unsigned long ulRenderBitVector)
 	}
 
 	// choose fixed function pipeline or custom shader for fronds and branches
-	STATEMANAGER.SetVertexShader(m_dwBranchVertexShader);
+	STATEMANAGER.SetFVF(m_dwBranchVertexShader);
 
 	// render branches
 	if (ulRenderBitVector & Forest_RenderBranches)
@@ -275,7 +275,9 @@ void CSpeedTreeForestDirectX8::Render(unsigned long ulRenderBitVector)
 	// render leaves
 	if (ulRenderBitVector & Forest_RenderLeaves)
 	{
-		STATEMANAGER.SetVertexShader(m_dwLeafVertexShader);
+		STATEMANAGER.SetVertexShader(NULL);
+		STATEMANAGER.SetVertexDeclaration(NULL);
+		STATEMANAGER.SetFVF(m_dwLeafVertexShader);
 
 		if (STATEMANAGER.GetRenderState(D3DRS_FOGENABLE))
 		{
@@ -318,6 +320,9 @@ void CSpeedTreeForestDirectX8::Render(unsigned long ulRenderBitVector)
 			STATEMANAGER.SetRenderState(D3DRS_ALPHAFUNC, D3DCMP_GREATER);
 			STATEMANAGER.RestoreRenderState(D3DRS_ALPHAREF);
 		}
+
+		STATEMANAGER.SetVertexShader(NULL);
+		STATEMANAGER.SetVertexDeclaration(NULL);
 	}
 
 	// render billboards
@@ -353,8 +358,8 @@ void CSpeedTreeForestDirectX8::Render(unsigned long ulRenderBitVector)
 	STATEMANAGER.SetRenderState(D3DRS_COLORVERTEX, dwColorVertexState);
 	STATEMANAGER.SetRenderState(D3DRS_FOGVERTEXMODE, dwFogVertexMode);
 
-	// ºø«¡º®µµøÏ∑Œ æ≤¥¬ TextureStage 1¿« COLOROPøÕ ALPHAOP∏¶ ≤®¡‡æﬂ ¥Ÿ¿Ω ∑ª¥ı∏µ «“ ≥µÈ¿Ã
-	// ¡¶¥Î∑Œ ≥™ø¬¥Ÿ. (æ»±◊∑Ø∏È ∞À∞‘ ≥™ø√ ∞°¥…º∫¿Ã..)
+	// ÏÖÄÌîÑÏÑÄÎèÑÏö∞Î°ú Ïì∞Îäî TextureStage 1Ïùò COLOROPÏôÄ ALPHAOPÎ•º Í∫ºÏ§òÏïº Îã§Ïùå Î†åÎçîÎßÅ Ìï† ÎÜàÎì§Ïù¥
+	// Ï†úÎåÄÎ°ú ÎÇòÏò®Îã§. (ÏïàÍ∑∏Îü¨Î©¥ Í≤ÄÍ≤å ÎÇòÏò¨ Í∞ÄÎä•ÏÑ±Ïù¥..)
 	if (!(ulRenderBitVector & Forest_RenderToShadow))
 	{
 		STATEMANAGER.SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_DISABLE);

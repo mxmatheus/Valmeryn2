@@ -17,6 +17,6 @@ protected:
 	void Initialize();
 
 protected:
-	DWORD m_handle;
+	LPDIRECT3DPIXELSHADER9 m_handle;
 
 };

@@ -898,6 +898,8 @@ void CheckMD5Filenames()
 
 int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
+	SetProcessDPIAware();
+
 #if defined(ENABLE_MD5_FILE_CHECK) && !defined(__DEV_CLIENT__)
 	CheckMD5Filenames();
 #endif

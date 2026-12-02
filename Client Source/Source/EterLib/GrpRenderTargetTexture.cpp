@@ -64,7 +64,7 @@ bool CGraphicRenderTargetTexture::CreateRenderTexture(const int width, const int
 {
 	m_d3dFormat = format;
 
-	if (FAILED(ms_lpd3dDevice->CreateTexture(width, height, 1, D3DUSAGE_RENDERTARGET, m_d3dFormat, D3DPOOL_DEFAULT, &m_lpd3dRenderTexture)))
+	if (FAILED(ms_lpd3dDevice->CreateTexture(width, height, 1, D3DUSAGE_RENDERTARGET, m_d3dFormat, D3DPOOL_DEFAULT, &m_lpd3dRenderTexture, NULL)))
 		return false;
 
 
@@ -78,19 +78,21 @@ bool CGraphicRenderTargetTexture::CreateRenderDepthStencil(const int width, cons
 {
 	m_depthStencilFormat = format;
 
-	return (ms_lpd3dDevice->CreateDepthStencilSurface(width, height, m_depthStencilFormat, D3DMULTISAMPLE_NONE, &m_lpd3dDepthSurface)) == D3D_OK;
+	return (ms_lpd3dDevice->CreateDepthStencilSurface(width, height, m_depthStencilFormat, D3DMULTISAMPLE_NONE, 0, TRUE, &m_lpd3dDepthSurface, NULL)) == D3D_OK;
 }
 
 void CGraphicRenderTargetTexture::SetRenderTarget()
 {
-	ms_lpd3dDevice->GetRenderTarget(&m_lpd3dOriginalRenderTarget);
+	ms_lpd3dDevice->GetRenderTarget(0, &m_lpd3dOriginalRenderTarget);
 	ms_lpd3dDevice->GetDepthStencilSurface(&m_lpd3dOldDepthBufferSurface);
-	ms_lpd3dDevice->SetRenderTarget(m_lpd3dRenderTargetSurface, m_lpd3dDepthSurface);
+	ms_lpd3dDevice->SetRenderTarget(0, m_lpd3dRenderTargetSurface);
+	ms_lpd3dDevice->SetDepthStencilSurface(m_lpd3dDepthSurface);
 }
 
 void CGraphicRenderTargetTexture::ResetRenderTarget()
 {
-	ms_lpd3dDevice->SetRenderTarget(m_lpd3dOriginalRenderTarget, m_lpd3dOldDepthBufferSurface);
+	ms_lpd3dDevice->SetRenderTarget(0, m_lpd3dOriginalRenderTarget);
+	ms_lpd3dDevice->SetDepthStencilSurface(m_lpd3dOldDepthBufferSurface);
 
 	safe_release(m_lpd3dOriginalRenderTarget);
 	safe_release(m_lpd3dOldDepthBufferSurface);
@@ -111,7 +113,7 @@ RECT* CGraphicRenderTargetTexture::GetRenderingRect()
 	return &m_renderRect;
 }
 
-LPDIRECT3DTEXTURE8 CGraphicRenderTargetTexture::GetRenderTargetTexture() const
+LPDIRECT3DTEXTURE9 CGraphicRenderTargetTexture::GetRenderTargetTexture() const
 {
 	return m_lpd3dRenderTexture;
 }
@@ -231,7 +233,7 @@ void CGraphicRenderTargetTexture::Render() const
 
 		STATEMANAGER.SetTexture(0, GetRenderTargetTexture());
 		STATEMANAGER.SetTexture(1, nullptr);
-		STATEMANAGER.SetVertexShader(D3DFVF_XYZ | D3DFVF_TEX1 | D3DFVF_DIFFUSE);
+		STATEMANAGER.SetFVF(D3DFVF_XYZ | D3DFVF_TEX1 | D3DFVF_DIFFUSE);
 		STATEMANAGER.DrawIndexedPrimitive(D3DPT_TRIANGLELIST, 0, 4, 0, 2);
 	}
 }

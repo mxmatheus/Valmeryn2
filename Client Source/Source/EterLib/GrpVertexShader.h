@@ -9,7 +9,7 @@ public:
 	virtual ~CVertexShader();
 
 	void Destroy();
-	bool CreateFromDiskFile(const char* c_szFileName, const DWORD* c_pdwVertexDecl);
+	bool CreateFromDiskFile(const char* c_szFileName, const D3DVERTEXELEMENT9* pVertexElements);
 
 	void Set();
 
@@ -17,6 +17,7 @@ protected:
 	void Initialize();
 
 protected:
-	DWORD m_handle;
+	LPDIRECT3DVERTEXSHADER9 m_handle;
+	LPDIRECT3DVERTEXDECLARATION9 m_lpVertexDecl;
 
 };

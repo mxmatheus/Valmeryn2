@@ -20,7 +20,7 @@ public:
 	void ResetRenderTarget();
 	void SetRenderingRect(RECT* rect);
 	RECT* GetRenderingRect();
-	LPDIRECT3DTEXTURE8 GetRenderTargetTexture() const;
+	LPDIRECT3DTEXTURE9 GetRenderTargetTexture() const;
 	void ReleaseTextures();
 	static void Clear();
 
@@ -32,12 +32,12 @@ public:
 
 protected:
 	void Reset();
-	LPDIRECT3DTEXTURE8 m_lpd3dRenderTexture{};
-	LPDIRECT3DSURFACE8 m_lpd3dRenderTargetSurface{};
-	LPDIRECT3DSURFACE8 m_lpd3dDepthSurface{};
+	LPDIRECT3DTEXTURE9 m_lpd3dRenderTexture{};
+	LPDIRECT3DSURFACE9 m_lpd3dRenderTargetSurface{};
+	LPDIRECT3DSURFACE9 m_lpd3dDepthSurface{};
 
-	LPDIRECT3DSURFACE8 m_lpd3dOriginalRenderTarget{};
-	LPDIRECT3DSURFACE8 m_lpd3dOldDepthBufferSurface{};
+	LPDIRECT3DSURFACE9 m_lpd3dOriginalRenderTarget{};
+	LPDIRECT3DSURFACE9 m_lpd3dOldDepthBufferSurface{};
 	D3DFORMAT m_d3dFormat;
 	D3DFORMAT m_depthStencilFormat;
 	RECT m_renderRect{};

@@ -29,7 +29,7 @@ void CScreen::RenderLine3d(float sx, float sy, float sz, float ex, float ey, flo
 	{
 		STATEMANAGER.SetTexture(0, NULL);
 		STATEMANAGER.SetTexture(1, NULL);
-		STATEMANAGER.SetVertexShader(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+		STATEMANAGER.SetFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
 		STATEMANAGER.DrawPrimitive(D3DPT_LINELIST, 0, 1);
 	}
 }
@@ -53,7 +53,7 @@ void CScreen::RenderBox3d(float sx, float sy, float sz, float ex, float ey, floa
 		{ ex, ey, ez, ms_diffuseColor, 0.0f, 0.0f }, // 3
 
 		{ sx, ey, ez, ms_diffuseColor, 0.0f, 0.0f }, // 2
-		{ ex + 1.0f, ey, ez, ms_diffuseColor, 0.0f, 0.0f } // 3, (x°¡ 1Áõ°¡µÈ 3)
+		{ ex + 1.0f, ey, ez, ms_diffuseColor, 0.0f, 0.0f } // 3, (xê°€ 1ì¦ê°€ëœ 3)
 	};
 
 	// 2004.11.18.myevan.DrawIndexPrimitiveUP -> DynamicVertexBuffer
@@ -61,7 +61,7 @@ void CScreen::RenderBox3d(float sx, float sy, float sz, float ex, float ey, floa
 	{
 		STATEMANAGER.SetTexture(0, NULL);
 		STATEMANAGER.SetTexture(1, NULL);
-		STATEMANAGER.SetVertexShader(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+		STATEMANAGER.SetFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
 		STATEMANAGER.DrawPrimitive(D3DPT_LINELIST, 0, 4);
 	}
 }
@@ -82,7 +82,7 @@ void CScreen::RenderBar3d(float sx, float sy, float sz, float ex, float ey, floa
 	{
 		STATEMANAGER.SetTexture(0, NULL);
 		STATEMANAGER.SetTexture(1, NULL);
-		STATEMANAGER.SetVertexShader(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+		STATEMANAGER.SetFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
 		STATEMANAGER.DrawPrimitive(D3DPT_TRIANGLESTRIP, 0, 2);
 	}
 }
@@ -103,7 +103,7 @@ void CScreen::RenderBar3d(const D3DXVECTOR3* c_pv3Positions)
 	{
 		STATEMANAGER.SetTexture(0, NULL);
 		STATEMANAGER.SetTexture(1, NULL);
-		STATEMANAGER.SetVertexShader(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+		STATEMANAGER.SetFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
 		STATEMANAGER.DrawPrimitive(D3DPT_TRIANGLESTRIP, 0, 2);
 	}
 }
@@ -126,7 +126,7 @@ void CScreen::RenderGradationBar3d(float sx, float sy, float sz, float ex, float
 	{
 		STATEMANAGER.SetTexture(0, NULL);
 		STATEMANAGER.SetTexture(1, NULL);
-		STATEMANAGER.SetVertexShader(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+		STATEMANAGER.SetFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
 		STATEMANAGER.DrawPrimitive(D3DPT_TRIANGLESTRIP, 0, 2);
 	}
 }
@@ -149,7 +149,7 @@ void CScreen::RenderLineCube(float sx, float sy, float sz, float ex, float ey, f
 	{
 		STATEMANAGER.SetTexture(0, NULL);
 		STATEMANAGER.SetTexture(1, NULL);
-		STATEMANAGER.SetVertexShader(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+		STATEMANAGER.SetFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
 		STATEMANAGER.SetTransform(D3DTS_WORLD, ms_lpd3dMatStack->GetTop());
 		SetDefaultIndexBuffer(DEFAULT_IB_LINE_CUBE);
 
@@ -175,7 +175,7 @@ void CScreen::RenderCube(float sx, float sy, float sz, float ex, float ey, float
 	{
 		STATEMANAGER.SetTexture(0, NULL);
 		STATEMANAGER.SetTexture(1, NULL);
-		STATEMANAGER.SetVertexShader(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+		STATEMANAGER.SetFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
 		STATEMANAGER.SetTransform(D3DTS_WORLD, ms_lpd3dMatStack->GetTop());
 
 		SetDefaultIndexBuffer(DEFAULT_IB_FILL_CUBE);
@@ -215,7 +215,7 @@ void CScreen::RenderCube(float sx, float sy, float sz, float ex, float ey, float
 	{
 		STATEMANAGER.SetTexture(0, NULL);
 		STATEMANAGER.SetTexture(1, NULL);
-		STATEMANAGER.SetVertexShader(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+		STATEMANAGER.SetFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
 		STATEMANAGER.SetTransform(D3DTS_WORLD, ms_lpd3dMatStack->GetTop());
 
 		SetDefaultIndexBuffer(DEFAULT_IB_FILL_CUBE);
@@ -310,7 +310,7 @@ public:
 
 	CD3DXMeshRenderingOption(D3DFILLMODE d3dFillMode, const D3DXMATRIX& c_rmatWorld)
 	{
-		ms_lpd3dDevice->GetVertexShader(&m_dwVS);
+		ms_lpd3dDevice->GetFVF(&m_dwVS);
 
 		STATEMANAGER.SaveTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TFACTOR);
 		STATEMANAGER.SaveTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
@@ -324,7 +324,7 @@ public:
 
 	virtual ~CD3DXMeshRenderingOption()
 	{
-		ms_lpd3dDevice->SetVertexShader(m_dwVS);
+		ms_lpd3dDevice->SetFVF(m_dwVS);
 
 		STATEMANAGER.RestoreTransform(D3DTS_WORLD);
 		STATEMANAGER.RestoreTextureStageState(0, D3DTSS_COLORARG1);
@@ -351,11 +351,11 @@ void CScreen::RenderD3DXMesh(LPD3DXMESH lpMesh, const D3DXMATRIX* c_pmatWorld, f
 	}
 
 	CD3DXMeshRenderingOption SetRenderingOption(d3dFillMode, matWorld);
-	LPDIRECT3DINDEXBUFFER8 lpIndexBuffer;
-	LPDIRECT3DVERTEXBUFFER8 lpVertexBuffer;
+	LPDIRECT3DINDEXBUFFER9 lpIndexBuffer;
+	LPDIRECT3DVERTEXBUFFER9 lpVertexBuffer;
 	lpMesh->GetIndexBuffer(&lpIndexBuffer);
 	lpMesh->GetVertexBuffer(&lpVertexBuffer);
-	STATEMANAGER.SetVertexShader(lpMesh->GetFVF());
+	STATEMANAGER.SetFVF(lpMesh->GetFVF());
 	STATEMANAGER.SetIndices(lpIndexBuffer, 0);
 	STATEMANAGER.SetStreamSource(0, lpVertexBuffer, 24);
 	STATEMANAGER.DrawIndexedPrimitive(D3DPT_TRIANGLELIST, 0, lpMesh->GetNumVertices(), 0, lpMesh->GetNumFaces());
@@ -396,7 +396,7 @@ void CScreen::RenderTextureBox(float sx, float sy, float ex, float ey, float z, 
 #ifdef WORLD_EDITOR
 	STATEMANAGER.SetTransform(D3DTS_WORLD, ms_lpd3dMatStack->GetTop());
 #endif
-	STATEMANAGER.SetVertexShader(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+	STATEMANAGER.SetFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
 
 	// 2004.11.18.myevan.DrawIndexPrimitiveUP -> DynamicVertexBuffer
 	SetDefaultIndexBuffer(DEFAULT_IB_FILL_RECT);
@@ -426,7 +426,7 @@ void CScreen::RenderBillboard(D3DXVECTOR3* Position, D3DXCOLOR& Color)
 	vertices[3].diffuse = Color;
 	vertices[3].texCoord = TTextureCoordinate(1, 1);
 
-	STATEMANAGER.SetVertexShader(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+	STATEMANAGER.SetFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
 
 	// 2004.11.18.myevan.DrawIndexPrimitiveUP -> DynamicVertexBuffer
 	SetDefaultIndexBuffer(DEFAULT_IB_FILL_RECT);
@@ -504,11 +504,11 @@ void CScreen::SetCursorPosition(int x, int y, int hres, int vres)
 	ms_vtPickRayOrig.y = matViewInverse._42;
 	ms_vtPickRayOrig.z = matViewInverse._43;
 
-	// 2003. 9. 9 µ¿Çö Ãß°¡
-	// ÁöÇü pickingÀ» À§ÇÑ »¹Áþ... ¤Ñ¤Ñ; À§¿¡ °Í°ú ÅëÇÕ ÇÊ¿ä...
+	// 2003. 9. 9 ë™í˜„ ì¶”ê°€
+	// ì§€í˜• pickingì„ ìœ„í•œ ë»˜ì§“... ã…¡ã…¡; ìœ„ì— ê²ƒê³¼ í†µí•© í•„ìš”...
 	ms_Ray.SetStartPoint(ms_vtPickRayOrig);
 	ms_Ray.SetDirection(-ms_vtPickRayDir, 51200.0f);
-	// 2003. 9. 9 µ¿Çö Ãß°¡
+	// 2003. 9. 9 ë™í˜„ ì¶”ê°€
 }
 
 bool CScreen::GetCursorPosition(float* px, float* py, float* pz)
@@ -625,9 +625,9 @@ BOOL CScreen::IsLostDevice()
 	if (!ms_lpd3dDevice)
 		return true;
 
-	IDirect3DDevice8& rkD3DDev = *ms_lpd3dDevice;
-	HRESULT hrTestCooperativeLevel = rkD3DDev.TestCooperativeLevel();
-	if (FAILED(hrTestCooperativeLevel))
+	IDirect3DDevice9Ex& rkD3DDev = *ms_lpd3dDevice;
+	HRESULT hr = rkD3DDev.CheckDeviceState(ms_hWnd);
+	if (hr == D3DERR_DEVICELOST || hr == D3DERR_DEVICENOTRESET || hr == D3DERR_DEVICEHUNG || hr == S_PRESENT_MODE_CHANGED)
 		return true;
 
 	return false;
@@ -639,43 +639,50 @@ BOOL CScreen::RestoreDevice()
 		return false;
 
 	UINT iD3DAdapterInfo = ms_iD3DAdapterInfo;
-	IDirect3D8& rkD3D = *ms_lpd3d;
-	IDirect3DDevice8& rkD3DDev = *ms_lpd3dDevice;
+	IDirect3D9Ex& rkD3D = *ms_lpd3d;
+	IDirect3DDevice9Ex& rkD3DDev = *ms_lpd3dDevice;
 	D3DPRESENT_PARAMETERS& rkD3DPP = ms_d3dPresentParameter;
 	D3D_CDisplayModeAutoDetector& rkD3DDetector = ms_kD3DDetector;
 
-	HRESULT hrTestCooperativeLevel = rkD3DDev.TestCooperativeLevel();
+	HRESULT hr = rkD3DDev.CheckDeviceState(ms_hWnd);
 
-	if (FAILED(hrTestCooperativeLevel))
+	if (hr == D3DERR_DEVICELOST || hr == D3DERR_DEVICENOTRESET || hr == D3DERR_DEVICEHUNG || hr == S_PRESENT_MODE_CHANGED)
 	{
-		if (D3DERR_DEVICELOST == hrTestCooperativeLevel)
+		D3D_CAdapterInfo* pkD3DAdapterInfo = rkD3DDetector.GetD3DAdapterInfop(ms_iD3DAdapterInfo);
+
+		if (!pkD3DAdapterInfo)
+			return false;
+
+		D3DDISPLAYMODE& rkD3DDMDesktop = pkD3DAdapterInfo->GetDesktopD3DDisplayModer();
+
+		if (FAILED(rkD3D.GetAdapterDisplayMode(iD3DAdapterInfo, &rkD3DDMDesktop)))
+			return false;
+
+		if (rkD3DPP.Windowed)
+			rkD3DPP.BackBufferFormat = rkD3DDMDesktop.Format;
+
+		D3DDISPLAYMODEEX dm;
+		D3DDISPLAYMODEEX* pFullscreenDM = NULL;
+		if (!rkD3DPP.Windowed)
+		{
+			ZeroMemory(&dm, sizeof(dm));
+			dm.Size = sizeof(D3DDISPLAYMODEEX);
+			dm.Width = rkD3DPP.BackBufferWidth;
+			dm.Height = rkD3DPP.BackBufferHeight;
+			dm.RefreshRate = rkD3DPP.FullScreen_RefreshRateInHz;
+			dm.Format = rkD3DPP.BackBufferFormat;
+			dm.ScanLineOrdering = D3DSCANLINEORDERING_PROGRESSIVE;
+			pFullscreenDM = &dm;
+		}
+
+		HRESULT hrReset = rkD3DDev.ResetEx(&rkD3DPP, pFullscreenDM);
+
+		if (FAILED(hrReset))
 		{
 			return false;
 		}
 
-		if (D3DERR_DEVICENOTRESET == hrTestCooperativeLevel)
-		{
-			D3D_CAdapterInfo* pkD3DAdapterInfo = rkD3DDetector.GetD3DAdapterInfop(ms_iD3DAdapterInfo);
-
-			if (!pkD3DAdapterInfo)
-				return false;
-
-			D3DDISPLAYMODE& rkD3DDMDesktop = pkD3DAdapterInfo->GetDesktopD3DDisplayModer();
-
-			if (FAILED(rkD3D.GetAdapterDisplayMode(iD3DAdapterInfo, &rkD3DDMDesktop)))
-				return false;
-
-			rkD3DPP.BackBufferFormat = rkD3DDMDesktop.Format;
-
-			HRESULT hrReset = rkD3DDev.Reset(&rkD3DPP);
-
-			if (FAILED(hrReset))
-			{
-				return false;
-			}
-
-			STATEMANAGER.SetDefaultState();
-		}
+		STATEMANAGER.SetDefaultState();
 	}
 
 	return true;
@@ -787,7 +794,7 @@ void CScreen::RenderTriangle3d(float ax, float ay, float az, float bx, float by,
 	{
 		STATEMANAGER.SetTexture(0, NULL);
 		STATEMANAGER.SetTexture(1, NULL);
-		STATEMANAGER.SetVertexShader(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+		STATEMANAGER.SetFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
 		STATEMANAGER.DrawPrimitive(D3DPT_TRIANGLELIST, 0, 1);
 	}
 }

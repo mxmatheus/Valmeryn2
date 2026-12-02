@@ -72,12 +72,12 @@ granny_model* CGrannyModel::GetGrannyModelPointer()
 	return m_pgrnModel;
 }
 
-LPDIRECT3DINDEXBUFFER8 CGrannyModel::GetD3DIndexBuffer() const
+LPDIRECT3DINDEXBUFFER9 CGrannyModel::GetD3DIndexBuffer() const
 {
 	return m_idxBuf.GetD3DIndexBuffer();
 }
 
-LPDIRECT3DVERTEXBUFFER8 CGrannyModel::GetPNTD3DVertexBuffer() const
+LPDIRECT3DVERTEXBUFFER9 CGrannyModel::GetPNTD3DVertexBuffer() const
 {
 	return m_pntVtxBuf.GetD3DVertexBuffer();
 }
@@ -109,7 +109,7 @@ bool CGrannyModel::LoadPNTVertices()
 
 	assert(m_meshs != NULL);
 
-	if (!m_pntVtxBuf.Create(m_rigidVtxCount, m_dwFvF, D3DUSAGE_WRITEONLY, D3DPOOL_MANAGED))
+	if (!m_pntVtxBuf.Create(m_rigidVtxCount, m_dwFvF, D3DUSAGE_WRITEONLY, D3DPOOL_DEFAULT))
 		return false;
 
 	void* vertices;
@@ -369,8 +369,8 @@ bool CGrannyModel::__LoadVertices()
 
 	//assert((m_dwFvF & (D3DFVF_XYZ | D3DFVF_NORMAL | D3DFVF_TEX1)) == m_dwFvF);
 
-	//if (!m_pntVtxBuf.Create(m_rigidVtxCount, D3DFVF_XYZ | D3DFVF_NORMAL | D3DFVF_TEX1, D3DUSAGE_WRITEONLY, D3DPOOL_MANAGED))
-	if (!m_pntVtxBuf.Create(m_rigidVtxCount, m_dwFvF, D3DUSAGE_WRITEONLY, D3DPOOL_MANAGED))
+	//if (!m_pntVtxBuf.Create(m_rigidVtxCount, D3DFVF_XYZ | D3DFVF_NORMAL | D3DFVF_TEX1, D3DUSAGE_WRITEONLY, D3DPOOL_DEFAULT))
+	if (!m_pntVtxBuf.Create(m_rigidVtxCount, m_dwFvF, D3DUSAGE_WRITEONLY, D3DPOOL_DEFAULT))
 		return false;
 
 	void* vertices;

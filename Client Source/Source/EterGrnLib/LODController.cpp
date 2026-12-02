@@ -59,8 +59,8 @@ static CGraphicVertexBuffer* __AllocDeformVertexBuffer(unsigned deformableVertex
 	if (!pkNewVB->Create(
 		capacity,
 		D3DFVF_XYZ | D3DFVF_NORMAL | D3DFVF_TEX1,
-		D3DUSAGE_WRITEONLY,
-		D3DPOOL_MANAGED))
+		D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY,
+		D3DPOOL_DEFAULT))
 	{
 		TraceError("NEW_ERROR %8d: %d(%d)", time(NULL) - base, capacity, deformableVertexCount);
 	}
@@ -102,8 +102,8 @@ void __ReserveSharedVertexBuffers(unsigned index, unsigned count)
 		pkNewVB->Create(
 			capacity,
 			D3DFVF_XYZ | D3DFVF_NORMAL | D3DFVF_TEX1,
-			D3DUSAGE_WRITEONLY,
-			D3DPOOL_MANAGED);
+			D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY,
+			D3DPOOL_DEFAULT);
 		gs_vbs[index].push_back(pkNewVB);
 	}
 	NANOEND

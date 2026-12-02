@@ -14,8 +14,8 @@ public:
 		if (IsEmpty())
 			return;
 
-		STATEMANAGER.SetVertexShader(ms_pnt2VS);
-		LPDIRECT3DVERTEXBUFFER8 lpd3dRigidPNTVtxBuf = m_pModel->GetPNTD3DVertexBuffer();
+		STATEMANAGER.SetFVF(ms_pnt2VS);
+		LPDIRECT3DVERTEXBUFFER9 lpd3dRigidPNTVtxBuf = m_pModel->GetPNTD3DVertexBuffer();
 		if (lpd3dRigidPNTVtxBuf)
 		{
 			STATEMANAGER.SetStreamSource(0, lpd3dRigidPNTVtxBuf, sizeof(TPNT2Vertex));
@@ -36,8 +36,8 @@ public:
 		STATEMANAGER.SaveRenderState(D3DRS_SRCBLEND, D3DBLEND_ZERO);
 		STATEMANAGER.SaveRenderState(D3DRS_DESTBLEND, D3DBLEND_SRCCOLOR);
 
-		STATEMANAGER.SetVertexShader(ms_pnt2VS);
-		LPDIRECT3DVERTEXBUFFER8 lpd3dRigidPNTVtxBuf = m_pModel->GetPNTD3DVertexBuffer();
+		STATEMANAGER.SetFVF(ms_pnt2VS);
+		LPDIRECT3DVERTEXBUFFER9 lpd3dRigidPNTVtxBuf = m_pModel->GetPNTD3DVertexBuffer();
 		if (lpd3dRigidPNTVtxBuf)
 		{
 			STATEMANAGER.SetStreamSource(0, lpd3dRigidPNTVtxBuf, sizeof(TPNT2Vertex));
@@ -227,7 +227,7 @@ bool CDungeonBlock::Load(const char* c_szFileName)
 			dwVertexCount,
 			D3DFVF_XYZ | D3DFVF_NORMAL | D3DFVF_TEX1,
 			D3DUSAGE_WRITEONLY,
-			D3DPOOL_MANAGED);
+			D3DPOOL_DEFAULT);
 		m_ModelInstanceContainer.push_back(pModelInstance);
 	}
 

@@ -1349,7 +1349,14 @@ bool CPythonApplication::Create(PyObject* poSelf, const char* c_szName, int widt
 		GRAPHICS_CAPS_SOFTWARE_TILING = m_pySystem.IsSoftwareTiling();
 
 	// Device
-	if (!CreateDevice(m_pySystem.GetWidth(), m_pySystem.GetHeight(), Windowed, m_pySystem.GetBPP(), m_pySystem.GetFrequency()))
+	DWORD dwDeviceWidth = m_pySystem.GetWidth();
+	DWORD dwDeviceHeight = m_pySystem.GetHeight();
+	if (m_isWindowFullScreenEnable || !Windowed)
+	{
+		dwDeviceWidth = GetSystemMetrics(SM_CXSCREEN);
+		dwDeviceHeight = GetSystemMetrics(SM_CYSCREEN);
+	}
+	if (!CreateDevice(dwDeviceWidth, dwDeviceHeight, Windowed, m_pySystem.GetBPP(), m_pySystem.GetFrequency()))
 		return false;
 
 	GrannyCreateSharedDeformBuffer();
@@ -1372,9 +1379,14 @@ bool CPythonApplication::Create(PyObject* poSelf, const char* c_szName, int widt
 
 	SetVisibleMode(true);
 
-	if (m_isWindowFullScreenEnable) //m_pySystem.IsUseDefaultIME() && !m_pySystem.IsWindowed())
+	if (m_isWindowFullScreenEnable || !Windowed) //m_pySystem.IsUseDefaultIME() && !m_pySystem.IsWindowed())
 	{
-		SetWindowPos(GetWindowHandle(), HWND_TOP, 0, 0, width, height, SWP_SHOWWINDOW);
+		int fsWidth = GetSystemMetrics(SM_CXSCREEN);
+		int fsHeight = GetSystemMetrics(SM_CYSCREEN);
+		HWND hWnd = GetWindowHandle();
+		SetWindowLongPtr(hWnd, GWL_STYLE, WS_POPUP | WS_VISIBLE);
+		SetWindowLongPtr(hWnd, GWL_EXSTYLE, GetWindowLongPtr(hWnd, GWL_EXSTYLE) | WS_EX_TOPMOST);
+		SetWindowPos(hWnd, HWND_TOPMOST, 0, 0, fsWidth, fsHeight, SWP_FRAMECHANGED | SWP_SHOWWINDOW);
 	}
 
 	if (!InitializeKeyboard(GetWindowHandle()))

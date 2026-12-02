@@ -207,7 +207,7 @@ void CGraphicExpandedImageInstance::OnRender()
 
 		STATEMANAGER.SetTexture(0, NULL);
 		STATEMANAGER.SetTexture(1, NULL);
-		STATEMANAGER.SetVertexShader(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+		STATEMANAGER.SetFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
 		STATEMANAGER.DrawIndexedPrimitive(D3DPT_TRIANGLELIST, 0, 4, 0, 2);
 
 		STATEMANAGER.SetRenderState(D3DRS_STENCILFAIL, D3DSTENCILOP_KEEP);
@@ -218,11 +218,11 @@ void CGraphicExpandedImageInstance::OnRender()
 	}
 
 	DWORD minF, magF, mipF;
-	STATEMANAGER.GetTextureStageState(0, D3DTSS_MINFILTER, &minF);
-	STATEMANAGER.GetTextureStageState(0, D3DTSS_MAGFILTER, &magF);
-	STATEMANAGER.GetTextureStageState(0, D3DTSS_MIPFILTER, &mipF);
+	STATEMANAGER.GetSamplerState(0, D3DSAMP_MINFILTER, &minF);
+	STATEMANAGER.GetSamplerState(0, D3DSAMP_MAGFILTER, &magF);
+	STATEMANAGER.GetSamplerState(0, D3DSAMP_MIPFILTER, &mipF);
 	STATEMANAGER.SetBestFiltering(0);
-	STATEMANAGER.SetTextureStageState(0, D3DTSS_MIPFILTER, mipF);
+	STATEMANAGER.SetSamplerState(0, D3DSAMP_MIPFILTER, mipF);
 #endif
 
 	// 2004.11.18.myevan.ctrl+alt+del
@@ -232,15 +232,15 @@ void CGraphicExpandedImageInstance::OnRender()
 
 		STATEMANAGER.SetTexture(0, pTexture->GetD3DTexture());
 		STATEMANAGER.SetTexture(1, NULL);
-		STATEMANAGER.SetVertexShader(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+		STATEMANAGER.SetFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
 		STATEMANAGER.DrawIndexedPrimitive(D3DPT_TRIANGLELIST, 0, 4, 0, 2);
 	}
 	//STATEMANAGER.DrawIndexedPrimitiveUP(D3DPT_TRIANGLELIST, 0, 4, 2, c_FillRectIndices, D3DFMT_INDEX16, vertices, sizeof(TPDTVertex));
 	/////////////////////////////////////////////////////////////
 
 #if defined(ENABLE_CLIP_MASK)
-	STATEMANAGER.SetTextureStageState(0, D3DTSS_MINFILTER, minF);
-	STATEMANAGER.SetTextureStageState(0, D3DTSS_MAGFILTER, magF);
+	STATEMANAGER.SetSamplerState(0, D3DSAMP_MINFILTER, minF);
+	STATEMANAGER.SetSamplerState(0, D3DSAMP_MAGFILTER, magF);
 
 	if (rMask)
 		STATEMANAGER.RestoreRenderState(D3DRS_STENCILENABLE);
@@ -511,7 +511,7 @@ void CGraphicExpandedImageInstance::OnRenderCoolTime(float fCoolTime)
 #ifdef ENABLE_D3DX9
 			STATEMANAGER.SetFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
 #else
-			STATEMANAGER.SetVertexShader(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+			STATEMANAGER.SetFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
 #endif
 			STATEMANAGER.DrawPrimitive(D3DPT_TRIANGLEFAN, 0, iTriCount);
 		}

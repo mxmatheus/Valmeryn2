@@ -2,7 +2,7 @@
 
 #include <granny.h>
 #include <windows.h>
-#include <d3d8.h>
+#include <d3d9.h>
 
 #include "../EterLib/ReferenceObject.h"
 #include "../EterLib/Ref.h"
@@ -59,7 +59,7 @@ public:
 	const CGraphicTexture* GetDiffuseTexture() const;
 	const CGraphicTexture* GetOpacityTexture() const;
 
-	LPDIRECT3DTEXTURE8 GetD3DTexture(int iStage) const;
+	LPDIRECT3DTEXTURE9 GetD3DTexture(int iStage) const;
 	float GetSpecularPower() const;
 
 	bool IsTwoSided() const { return m_bTwoSideRender; }

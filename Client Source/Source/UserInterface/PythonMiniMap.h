@@ -208,7 +208,7 @@ protected:
 
 	float m_fMiniMapRadius;
 
-	LPDIRECT3DTEXTURE8 m_lpMiniMapTexture[AROUND_AREA_NUM];
+	LPDIRECT3DTEXTURE9 m_lpMiniMapTexture[AROUND_AREA_NUM];
 
 	CGraphicImageInstance m_MiniMapFilterGraphicImageInstance;
 	CGraphicExpandedImageInstance m_MiniMapCameraraphicImageInstance;

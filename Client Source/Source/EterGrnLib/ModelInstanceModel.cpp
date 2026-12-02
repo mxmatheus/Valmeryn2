@@ -207,7 +207,7 @@ bool CGrannyModelInstance::__IsDeformableVertexBuffer()
 	return m_kLocalDeformableVertexBuffer.IsEmpty();
 }
 
-IDirect3DVertexBuffer8* CGrannyModelInstance::__GetDeformableD3DVertexBufferPtr()
+IDirect3DVertexBuffer9* CGrannyModelInstance::__GetDeformableD3DVertexBufferPtr()
 {
 	return __GetDeformableVertexBufferRef().GetD3DVertexBuffer();
 }
@@ -233,7 +233,7 @@ void CGrannyModelInstance::__CreateDynamicVertexBuffer()
 			D3DFVF_XYZ | D3DFVF_NORMAL | D3DFVF_TEX1,
 			//D3DUSAGE_DYNAMIC, D3DPOOL_SYSTEMMEM
 
-			D3DUSAGE_WRITEONLY, D3DPOOL_MANAGED
+			D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY, D3DPOOL_DEFAULT
 		))
 			return;
 	}
