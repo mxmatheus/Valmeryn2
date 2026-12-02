@@ -219,12 +219,17 @@ void CPythonBackground::SetViewDistanceSet(int eNum, float fFarClip)
 	if (!m_pkMap)
 		return;
 
-	m_ViewDistanceSet[eNum].m_fFogStart = fFarClip * 0.5f; //0.3333333f;
-	m_ViewDistanceSet[eNum].m_fFogEnd = fFarClip * 0.7f; //0.6666667f;
+	// Extend FarPlane and fog distances for wider view and smoother horizon fade
+	float fExtendedFarClip = fFarClip * 1.8f;
+	if (fExtendedFarClip < 45000.0f)
+		fExtendedFarClip = 45000.0f;
 
-	float fSkyBoxScale = fFarClip * 0.6f; //0.5773502f;
+	m_ViewDistanceSet[eNum].m_fFogStart = fExtendedFarClip * 0.55f;
+	m_ViewDistanceSet[eNum].m_fFogEnd = fExtendedFarClip * 0.92f;
+
+	float fSkyBoxScale = fExtendedFarClip * 0.6f; //0.5773502f;
 	m_ViewDistanceSet[eNum].m_v3SkyBoxScale = D3DXVECTOR3(fSkyBoxScale, fSkyBoxScale, fSkyBoxScale);
-	m_ViewDistanceSet[eNum].m_fFarClip = fFarClip;
+	m_ViewDistanceSet[eNum].m_fFarClip = fExtendedFarClip;
 
 	if (eNum == m_eViewDistanceNum)
 		SelectViewDistanceNum(eNum);
@@ -233,12 +238,12 @@ void CPythonBackground::SetViewDistanceSet(int eNum, float fFarClip)
 float CPythonBackground::GetFarClip()
 {
 	if (!m_pkMap)
-		return 50000.0f;
+		return 65000.0f;
 
 	if (m_ViewDistanceSet[m_eViewDistanceNum].m_fFarClip == 0.0f)
 	{
 		TraceError("CPythonBackground::GetFarClip m_eViewDistanceNum=%d", m_eViewDistanceNum);
-		m_ViewDistanceSet[m_eViewDistanceNum].m_fFarClip = 25600.0f;
+		m_ViewDistanceSet[m_eViewDistanceNum].m_fFarClip = 45000.0f;
 	}
 
 	return m_ViewDistanceSet[m_eViewDistanceNum].m_fFarClip;

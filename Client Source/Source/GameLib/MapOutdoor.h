@@ -115,6 +115,8 @@ public:
 
 	bool BeginRenderCharacterShadowToTexture();
 	void EndRenderCharacterShadowToTexture();
+	void RenderDirectionalShadowCasters();
+	const D3DXMATRIX& GetLightViewProj() const { return m_matLightViewProj; }
 	void RenderWater();
 	void RenderMarkedArea();
 	void RecurseRenderAttr(CTerrainQuadtreeNode* Node, bool bCullEnable = TRUE);
@@ -444,6 +446,14 @@ protected:
 	LPDIRECT3DSURFACE9 m_lpCharacterShadowMapDepthSurface;
 	D3DVIEWPORT9 m_ShadowMapViewport;
 	WORD m_wShadowMapSize;
+
+	// D3D9Ex HLSL Directional Shadow Mapping
+	LPDIRECT3DVERTEXSHADER9 m_lpShadowCasterVS;
+	LPDIRECT3DPIXELSHADER9  m_lpShadowCasterPS;
+	LPDIRECT3DPIXELSHADER9  m_lpSpeedTreeShadowCasterPS;
+	LPDIRECT3DVERTEXSHADER9 m_lpTerrainShadowReceiverVS;
+	LPDIRECT3DPIXELSHADER9  m_lpTerrainShadowReceiverPS;
+	D3DXMATRIX m_matLightViewProj;
 
 	// Backup Device Context
 	LPDIRECT3DSURFACE9 m_lpBackupRenderTargetSurface;

@@ -800,14 +800,14 @@ bool CPythonSystem::LoadConfig()
 
 	if (m_Config.bWindowed)
 	{
-		unsigned screen_width = GetSystemMetrics(SM_CXFULLSCREEN);
-		unsigned screen_height = GetSystemMetrics(SM_CYFULLSCREEN);
+		unsigned screen_width = GetSystemMetrics(SM_CXSCREEN);
+		unsigned screen_height = GetSystemMetrics(SM_CYSCREEN);
 
-		if (m_Config.width >= screen_width)
+		if (m_Config.width > screen_width)
 		{
 			m_Config.width = screen_width;
 		}
-		if (m_Config.height >= screen_height)
+		if (m_Config.height > screen_height)
 		{
 			m_Config.height = screen_height;
 		}

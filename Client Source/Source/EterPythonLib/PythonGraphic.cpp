@@ -209,17 +209,42 @@ bool CPythonGraphic::SaveScreenShot(const char* c_pszFileName)
 		return false;
 	}
 
+	LPDIRECT3DSURFACE9 lpLockSurface = lpSurface;
+	LPDIRECT3DSURFACE9 lpResolvedSurface = NULL;
+	LPDIRECT3DSURFACE9 lpSysMemSurface = NULL;
+	if (stSurfaceDesc.MultiSampleType != D3DMULTISAMPLE_NONE)
+	{
+		if (SUCCEEDED(ms_lpd3dDevice->CreateRenderTarget(uWidth, uHeight, stSurfaceDesc.Format, D3DMULTISAMPLE_NONE, 0, FALSE, &lpResolvedSurface, NULL)) &&
+			SUCCEEDED(ms_lpd3dDevice->StretchRect(lpSurface, NULL, lpResolvedSurface, NULL, D3DTEXF_NONE)) &&
+			SUCCEEDED(ms_lpd3dDevice->CreateOffscreenPlainSurface(uWidth, uHeight, stSurfaceDesc.Format, D3DPOOL_SYSTEMMEM, &lpSysMemSurface, NULL)) &&
+			SUCCEEDED(ms_lpd3dDevice->GetRenderTargetData(lpResolvedSurface, lpSysMemSurface)))
+		{
+			lpLockSurface = lpSysMemSurface;
+		}
+		else
+		{
+			SAFE_RELEASE(lpResolvedSurface);
+			SAFE_RELEASE(lpSysMemSurface);
+			SAFE_RELEASE(lpSurface);
+			return false;
+		}
+	}
+
 	D3DLOCKED_RECT lockRect;
-	if (FAILED(hr = lpSurface->LockRect(&lockRect, NULL, D3DLOCK_NO_DIRTY_UPDATE | D3DLOCK_READONLY | D3DLOCK_NOSYSLOCK)))
+	if (FAILED(hr = lpLockSurface->LockRect(&lockRect, NULL, D3DLOCK_NO_DIRTY_UPDATE | D3DLOCK_READONLY | D3DLOCK_NOSYSLOCK)))
 	{
 		TraceError("Failed to lock the surface (0x%08x)", hr);
+		SAFE_RELEASE(lpResolvedSurface);
+		SAFE_RELEASE(lpSysMemSurface);
 		SAFE_RELEASE(lpSurface);
 		return false;
 	}
 
 	BYTE* pbyBuffer = new BYTE[uWidth * uHeight * 3];
 	if (pbyBuffer == NULL) {
-		lpSurface->UnlockRect();
+		lpLockSurface->UnlockRect();
+		SAFE_RELEASE(lpResolvedSurface);
+		SAFE_RELEASE(lpSysMemSurface);
 		lpSurface->Release();
 		lpSurface = NULL;
 		TraceError("Failed to allocate screenshot buffer");
@@ -285,8 +310,11 @@ bool CPythonGraphic::SaveScreenShot(const char* c_pszFileName)
 		pbySource += lockRect.Pitch;
 	}
 
+	if (lpLockSurface)
+		lpLockSurface->UnlockRect();
+	SAFE_RELEASE(lpResolvedSurface);
+	SAFE_RELEASE(lpSysMemSurface);
 	if (lpSurface) {
-		lpSurface->UnlockRect();
 		lpSurface->Release();
 		lpSurface = NULL;
 	}

@@ -67,6 +67,11 @@ struct FGetPickingPoint
 };
 
 CMapOutdoor::CMapOutdoor()
+	: m_lpShadowCasterVS(NULL)
+	, m_lpShadowCasterPS(NULL)
+	, m_lpSpeedTreeShadowCasterPS(NULL)
+	, m_lpTerrainShadowReceiverVS(NULL)
+	, m_lpTerrainShadowReceiverPS(NULL)
 {
 	//CGraphicImage* pAlphaFogImage = (CGraphicImage*)CResourceManager::Instance().GetResourcePointer("D:/ymir work/special/fog.tga");
 	CGraphicImage* pAttrImage = (CGraphicImage*)CResourceManager::Instance().GetResourcePointer("d:/ymir work/special/white.dds");
@@ -192,7 +197,7 @@ bool CMapOutdoor::Initialize()
 	m_bEnableTerrainOnlyForHeight = FALSE;
 	m_bEnablePortal = FALSE;
 
-	m_wShadowMapSize = 512;
+	m_wShadowMapSize = 2048;
 	return true;
 }
 

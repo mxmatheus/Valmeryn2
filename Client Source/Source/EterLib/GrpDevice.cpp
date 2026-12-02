@@ -389,9 +389,29 @@ RETRY:
 		ms_d3dPresentParameter.FullScreen_RefreshRateInHz = iReflashRate;
 	}
 
-	ms_d3dPresentParameter.Flags = D3DPRESENTFLAG_LOCKABLE_BACKBUFFER;
 	ms_d3dPresentParameter.EnableAutoDepthStencil = true;
 	ms_d3dPresentParameter.AutoDepthStencilFormat = pkD3DModeInfo->m_eD3DFmtDepthStencil;
+
+	D3DMULTISAMPLE_TYPE eMultiSample = D3DMULTISAMPLE_NONE;
+	DWORD dwQualityLevels = 0;
+	const D3DMULTISAMPLE_TYPE aeTrySamples[] = { D3DMULTISAMPLE_4_SAMPLES, D3DMULTISAMPLE_2_SAMPLES };
+	for (int m = 0; m < 2; ++m)
+	{
+		DWORD dwBBQual = 0, dwDSQual = 0;
+		if (SUCCEEDED(ms_lpd3d->CheckDeviceMultiSampleType(ms_iD3DAdapterInfo, D3DDEVTYPE_HAL, ms_d3dPresentParameter.BackBufferFormat, Windowed, aeTrySamples[m], &dwBBQual)) &&
+			SUCCEEDED(ms_lpd3d->CheckDeviceMultiSampleType(ms_iD3DAdapterInfo, D3DDEVTYPE_HAL, ms_d3dPresentParameter.AutoDepthStencilFormat, Windowed, aeTrySamples[m], &dwDSQual)))
+		{
+			eMultiSample = aeTrySamples[m];
+			dwQualityLevels = (dwBBQual < dwDSQual) ? dwBBQual : dwDSQual;
+			if (dwQualityLevels > 0)
+				dwQualityLevels -= 1;
+			break;
+		}
+	}
+
+	ms_d3dPresentParameter.MultiSampleType = eMultiSample;
+	ms_d3dPresentParameter.MultiSampleQuality = (eMultiSample != D3DMULTISAMPLE_NONE) ? dwQualityLevels : 0;
+	ms_d3dPresentParameter.Flags = (eMultiSample != D3DMULTISAMPLE_NONE) ? 0 : D3DPRESENTFLAG_LOCKABLE_BACKBUFFER;
 
 	ms_dwD3DBehavior = pkD3DModeInfo->m_dwD3DBehavior;
 

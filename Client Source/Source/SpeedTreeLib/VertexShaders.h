@@ -98,7 +98,9 @@ static const char g_achSimpleVertexProgram[] =
 	"mad		r1,			r2,			r3.x,		v0\n"	// perform interpolation
 
 	"add		r2,			c[52],		r1\n"				// translate to tree's position
-	"m4x4		oPos,		r2,			c[0]\n"				// project to screen
+	"m4x4		r4,			r2,			c[0]\n"				// project to screen
+	"mov		oPos,		r4\n"
+	"mov		oT2,		r4\n"
 
 #ifdef WRAPPER_USE_FOG
 	"dp4		r1,			r2,			c[2]\n"				 // find distance to vertex
@@ -238,7 +240,9 @@ static const char g_achLeafVertexProgram[] =
 #endif
 
 	"add		r0,		c[52],		r0\n"				// translate to tree's position
-	"m4x4		oPos,	r0,			c[0]\n"				// project to screen
+	"m4x4		r4,		r0,			c[0]\n"				// project to screen
+	"mov		oPos,	r4\n"
+	"mov		oT2,	r4\n"
 
 #ifdef WRAPPER_USE_FOG
 	"dp4		r1,			r0,			c[2]\n"			// find distance to vertex

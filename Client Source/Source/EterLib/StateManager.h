@@ -350,6 +350,10 @@ public:
 	DWORD GetRenderState(D3DRENDERSTATETYPE Type);
 	LPDIRECT3DDEVICE9EX GetDevice() { return m_lpD3DDev; }
 
+	// Shadow Caster Helper (D3D9Ex HLSL)
+	void SetShadowCasterLightVP(const D3DXMATRIX* pMatLightVP);
+	bool IsShadowCasterMode() const { return m_bShadowCasterMode; }
+
 private:
 	void SetDevice(LPDIRECT3DDEVICE9EX lpDevice);
 
@@ -360,6 +364,8 @@ private:
 	TStateID m_DirtyStates;
 	bool m_bForce;
 	bool m_bScene;
+	bool m_bShadowCasterMode;
+	D3DXMATRIX m_matShadowLightVP;
 	DWORD m_dwBestMinFilter;
 	DWORD m_dwBestMagFilter;
 	LPDIRECT3DDEVICE9EX m_lpD3DDev;

@@ -55,6 +55,8 @@ void CStateManager::EndScene()
 CStateManager::CStateManager(LPDIRECT3DDEVICE9EX lpDevice) : m_lpD3DDev(NULL)
 {
 	m_bScene = false;
+	m_bShadowCasterMode = false;
+	D3DXMatrixIdentity(&m_matShadowLightVP);
 	m_dwBestMinFilter = D3DTEXF_LINEAR;
 	m_dwBestMagFilter = D3DTEXF_LINEAR;
 	SetDevice(lpDevice);
@@ -96,7 +98,7 @@ void CStateManager::SetDevice(LPDIRECT3DDEVICE9EX lpDevice)
 		m_dwBestMinFilter = D3DTEXF_LINEAR;
 
 	DWORD dwMax = d3dCaps.MaxAnisotropy;
-	dwMax = dwMax < 4 ? dwMax : 4;
+	dwMax = dwMax < 16 ? dwMax : 16;
 
 	for (int i = 0; i < 8; ++i)
 		m_lpD3DDev->SetSamplerState(i, D3DSAMP_MAXANISOTROPY, dwMax);
@@ -292,11 +294,17 @@ void CStateManager::SetDefaultState()
 	SetTextureStageState(6, D3DTSS_TEXCOORDINDEX, 6);
 	SetTextureStageState(7, D3DTSS_TEXCOORDINDEX, 7);
 
+	D3DCAPS9 d3dCaps;
+	DWORD dwMaxAnisotropy = 16;
+	if (m_lpD3DDev && SUCCEEDED(m_lpD3DDev->GetDeviceCaps(&d3dCaps)))
+		dwMaxAnisotropy = d3dCaps.MaxAnisotropy < 16 ? d3dCaps.MaxAnisotropy : 16;
+
 	for (int i = 0; i < 8; ++i)
 	{
-		SetSamplerState(i, D3DSAMP_MINFILTER, D3DTEXF_LINEAR);
-		SetSamplerState(i, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
+		SetSamplerState(i, D3DSAMP_MINFILTER, m_dwBestMinFilter);
+		SetSamplerState(i, D3DSAMP_MAGFILTER, m_dwBestMagFilter);
 		SetSamplerState(i, D3DSAMP_MIPFILTER, D3DTEXF_LINEAR);
+		SetSamplerState(i, D3DSAMP_MAXANISOTROPY, dwMaxAnisotropy);
 		SetSamplerState(i, D3DSAMP_ADDRESSU, D3DTADDRESS_WRAP);
 		SetSamplerState(i, D3DSAMP_ADDRESSV, D3DTADDRESS_WRAP);
 	}
@@ -677,6 +685,24 @@ void CStateManager::RestoreTransform(D3DTRANSFORMSTATETYPE Type)
 }
 
 // Don't cache-check the transform.  To much to do
+void CStateManager::SetShadowCasterLightVP(const D3DXMATRIX* pMatLightVP)
+{
+	if (pMatLightVP)
+	{
+		m_bShadowCasterMode = true;
+		m_matShadowLightVP = *pMatLightVP;
+		D3DXMATRIX matWVP;
+		D3DXMatrixMultiply(&matWVP, &m_CurrentState.m_Matrices[D3DTS_WORLD], &m_matShadowLightVP);
+		D3DXMatrixTranspose(&matWVP, &matWVP);
+		if (m_lpD3DDev)
+			m_lpD3DDev->SetVertexShaderConstantF(0, (const float*)&matWVP, 4);
+	}
+	else
+	{
+		m_bShadowCasterMode = false;
+	}
+}
+
 void CStateManager::SetTransform(D3DTRANSFORMSTATETYPE Type, const D3DMATRIX* pMatrix)
 {
 	if (m_bScene)
@@ -689,6 +715,14 @@ void CStateManager::SetTransform(D3DTRANSFORMSTATETYPE Type, const D3DMATRIX* pM
 	}
 
 	m_CurrentState.m_Matrices[Type] = *pMatrix;
+
+	if (m_bShadowCasterMode && Type == D3DTS_WORLD && m_lpD3DDev)
+	{
+		D3DXMATRIX matWVP;
+		D3DXMatrixMultiply(&matWVP, (const D3DXMATRIX*)pMatrix, &m_matShadowLightVP);
+		D3DXMatrixTranspose(&matWVP, &matWVP);
+		m_lpD3DDev->SetVertexShaderConstantF(0, (const float*)&matWVP, 4);
+	}
 }
 
 void CStateManager::GetTransform(D3DTRANSFORMSTATETYPE Type, D3DMATRIX* pMatrix)
