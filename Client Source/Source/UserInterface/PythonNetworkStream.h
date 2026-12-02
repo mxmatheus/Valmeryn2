@@ -263,9 +263,27 @@ public:
 	bool SendAnswerMakeGuildPacket(const char* c_szName);
 	bool SendQuestInputStringPacket(const char* c_szString);
 	bool SendQuestConfirmPacket(BYTE byAnswer, DWORD dwPID);
+	bool SendRequestEventQuest(const char* c_szName);
 
 	// Event
 	bool SendOnClickPacket(DWORD vid);
+#ifdef ENABLE_EVENT_MANAGER
+	bool SendRequestEventData(int iMonth);
+	bool RecvEventInformation();
+	bool RecvEventReload();
+#endif
+#if defined(ENABLE_TREASURE_HUNT)
+	bool SendTreasureHuntRequestInfo();
+	bool SendTreasureHuntLeaveDungeon();
+	bool SendTreasureHuntGoblinArrived();
+	bool SendTreasureHuntRewardSetting();
+	bool SendTreasureHuntRewardReset();
+	bool SendTreasureHuntClaim();
+	bool SendTreasureHuntRequestAccumulatedInfo();
+	bool SendTreasureHuntGetAccumulatedReward();
+	bool SendTreasureHuntRequestRanking();
+	bool RecvTreasureHuntPacket();
+#endif
 
 	// Fly
 	bool SendFlyTargetingPacket(DWORD dwTargetVID, const TPixelPosition& kPPosTarget);
@@ -532,6 +550,17 @@ public:
 	bool SendMessengerAddByVIDPacket(DWORD vid);
 	bool SendMessengerAddByNamePacket(const char* c_szName);
 	bool SendMessengerRemovePacket(const char* c_szKey, const char* c_szName);
+#if defined(ENABLE_MESSENGER_RENEWAL)
+	void RequestMessengerRefresh();
+	bool SendMessengerSetConnectionStatePacket(BYTE bConnectionState);
+	bool SendMessengerSetStatusMessagePacket(const char* c_szMessage);
+	bool SendMessengerDeleteStatusMessagePacket();
+#endif
+#if defined(ENABLE_LEFT_SEAT)
+	bool SendLeftSeatWaitTimeIndexPacket(BYTE bIndex);
+	bool SendLeftSeatOffPacket(BYTE bIndex);
+	bool DisableLeftSeatLogOutState();
+#endif
 #if defined(ENABLE_MESSENGER_BLOCK)
 	bool SendMessengerBlockAddByVIDPacket(DWORD vid);
 	bool SendMessengerBlockAddByNamePacket(const char* c_szName);
@@ -1076,5 +1105,20 @@ public:
 	bool MountUpGrade(const uint8_t iSubHeader);
 	bool RecvMountUpGrade();
 	bool RecvMountUpGradeChat();
+#endif
+
+#if defined(ENABLE_LEFT_SEAT)
+public:
+	void SetLeftSeatLogOutState(bool bLeftSeatLogOutState) { m_bIsLeftSeatLogOutState = bLeftSeatLogOutState; }
+	bool IsLeftSeatLogOutState() const { return m_bIsLeftSeatLogOutState; }
+
+protected:
+	bool m_bIsLeftSeatLogOutState;
+#endif
+
+#if defined(__ENABLE_SKILL_SELECT__)
+public:
+	bool SendSkillSelect(uint8_t skill_group);
+	bool RecvOpenSkillSelectPacket();
 #endif
 };

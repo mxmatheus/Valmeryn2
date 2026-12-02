@@ -825,7 +825,7 @@ class LoginWindow(ui.ScriptWindow):
 					username = line.replace("id:","").replace("\n","")
 					if username:
 						self.save_info["save_date_slot_%d" % i] = 1
-						self.save_info["save_name_%d" % i].SetText("Compte " + "%d - "%i + username)
+						self.save_info["save_name_%d" % i].SetText(uiScriptLocale.LOGIN_AUTOSAVE_ACCOUNT + " %d - %s" % (i, username))
 						self.save_info["button_delete_%d" % i].Show()
 						self.save_info["button_login_%d" % i].Show()
 						self.save_info["button_save_%d" % i].Hide()

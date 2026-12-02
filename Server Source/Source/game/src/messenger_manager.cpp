@@ -44,7 +44,25 @@ void MessengerManager::Login(const std::string& account)
 		return;
 
 	DBManager::instance().FuncQuery(std::bind(&MessengerManager::LoadList, this, std::placeholders::_1),
+#if defined(__MESSENGER_RENEWAL__)
+		"SELECT `messenger_list`.`account`, `messenger_list`.`companion`, IFNULL(`player`.`status_message`, '') "
+		"FROM `messenger_list%s` AS `messenger_list` "
+		"LEFT JOIN `player%s` AS `player` ON `player`.`name` = `messenger_list`.`companion` "
+		"WHERE `messenger_list`.`account` = '%s'", get_table_postfix(), get_table_postfix(), account.c_str());
+#else
 		"SELECT `account`, `companion` FROM messenger_list%s WHERE `account` = '%s'", get_table_postfix(), account.c_str());
+#endif
+
+#if defined(__MESSENGER_RENEWAL__)
+	{
+		char szEscapedAccount[CHARACTER_NAME_MAX_LEN * 2 + 1] = {};
+		DBManager::instance().EscapeString(szEscapedAccount, sizeof(szEscapedAccount),
+			account.c_str(), account.length());
+		DBManager::instance().FuncQuery(std::bind(&MessengerManager::__LoadMyStatusMessage, this, std::placeholders::_1),
+			"SELECT IFNULL(`status_message`, ''), `name` FROM `player%s` WHERE `name`='%s' LIMIT 1",
+			get_table_postfix(), szEscapedAccount);
+	}
+#endif
 
 #if defined(__MESSENGER_GM__)
 	DBManager::instance().FuncQuery(std::bind(&MessengerManager::LoadGMList, this, std::placeholders::_1),
@@ -130,6 +148,10 @@ void MessengerManager::LoadList(SQLMsg* msg)
 
 			m_Relation[row[0]].insert(row[1]);
 			m_InverseRelation[row[1]].insert(row[0]);
+#if defined(__MESSENGER_RENEWAL__)
+			if (row[2])
+				m_map_strStatusMessage[row[1]] = row[2];
+#endif
 		}
 	}
 
@@ -162,7 +184,17 @@ void MessengerManager::RequestToAdd(LPCHARACTER ch, LPCHARACTER target)
 
 	m_set_requestToAdd.insert(dwComplex);
 
+#if defined(__MESSENGER_RENEWAL__)
+	BYTE bLevel = ch->GetLevel();
+#if defined(__CONQUEROR_LEVEL__)
+	if (ch->GetConquerorLevel() > 0)
+		bLevel = ch->GetConquerorLevel();
+#endif
+	target->ChatPacket(CHAT_TYPE_COMMAND, "messenger_auth %s %u %u %ld",
+		ch->GetName(), static_cast<unsigned>(bLevel), static_cast<unsigned>(g_bChannel), ch->GetMapIndex());
+#else
 	target->ChatPacket(CHAT_TYPE_COMMAND, "messenger_auth %s", ch->GetName());
+#endif
 }
 
 void MessengerManager::AuthToAdd(const std::string& account, const std::string& companion, bool bDeny)
@@ -385,6 +417,12 @@ void MessengerManager::SendList(const std::string& account)
 
 	d->BufferedPacket(&pack, sizeof(TPacketGCMessenger));
 	d->Packet(buf.read_peek(), buf.size());
+
+#if defined(__MESSENGER_RENEWAL__)
+	for (const std::string& rCompanion : m_Relation[account])
+		__SendRenewalDetails(account, rCompanion);
+	__SendMyStatusMessage(ch);
+#endif
 }
 
 void MessengerManager::SendLogin(const std::string& account, const std::string& companion)
@@ -412,6 +450,10 @@ void MessengerManager::SendLogin(const std::string& account, const std::string& 
 	d->BufferedPacket(&pack, sizeof(TPacketGCMessenger));
 	d->BufferedPacket(&bLen, sizeof(BYTE));
 	d->Packet(companion.c_str(), companion.size());
+
+#if defined(__MESSENGER_RENEWAL__)
+	__SendRenewalDetails(account, companion);
+#endif
 }
 
 void MessengerManager::SendLogout(const std::string& account, const std::string& companion)
@@ -814,5 +856,228 @@ void MessengerManager::RemoveAllBlockList(keyA account)
 	}
 
 	company.clear();
+}
+#endif
+
+#if defined(__MESSENGER_RENEWAL__)
+void MessengerManager::__SendRenewalDetails(const std::string& c_strAccount, const std::string& c_strCompanion)
+{
+	LPCHARACTER ch = CHARACTER_MANAGER::instance().FindPC(c_strAccount.c_str());
+	if (!ch || !ch->GetDesc())
+		return;
+
+	TPacketGCMessengerRenewalInfo info = {};
+	strlcpy(info.szName, c_strCompanion.c_str(), sizeof(info.szName));
+	strlcpy(info.szStatusMessage, __GetStatusMessage(c_strCompanion.c_str()), sizeof(info.szStatusMessage));
+
+	const bool bOnline = (m_set_loginAccount.find(c_strCompanion) != m_set_loginAccount.end());
+	info.bConnected = bOnline ? 1 : 0;
+
+	if (bOnline)
+	{
+		if (LPCHARACTER pkCompanion = CHARACTER_MANAGER::instance().FindPC(c_strCompanion.c_str()))
+		{
+			info.bLevel = static_cast<BYTE>(pkCompanion->GetLevel());
+#if defined(__CONQUEROR_LEVEL__)
+			if (pkCompanion->GetConquerorLevel() > 0)
+			{
+				info.bLevel = static_cast<BYTE>(pkCompanion->GetConquerorLevel());
+				info.bIsConqueror = 1;
+			}
+#endif
+			info.bChannel = g_bChannel;
+			info.lMapIndex = pkCompanion->GetMapIndex();
+			info.bConnectionState = pkCompanion->GetMessengerConnectionState();
+		}
+		else
+		{
+			info.bConnectionState = MESSENGER_CONNECTION_STATE_CONNECT;
+		}
+	}
+
+	TPacketGCMessenger pack = {};
+	pack.header = HEADER_GC_MESSENGER;
+	pack.size = sizeof(TPacketGCMessenger) + sizeof(info);
+	pack.subheader = MESSENGER_SUBHEADER_GC_RENEWAL_DETAILS;
+
+	ch->GetDesc()->BufferedPacket(&pack, sizeof(pack));
+	ch->GetDesc()->Packet(&info, sizeof(info));
+}
+
+void MessengerManager::__SendConnectionState(const std::string& c_strAccount, const std::string& c_strCompanion, BYTE bConnectionState)
+{
+	LPCHARACTER ch = CHARACTER_MANAGER::instance().FindPC(c_strAccount.c_str());
+	if (!ch || !ch->GetDesc())
+		return;
+
+	TPacketGCMessengerRenewalInfo info = {};
+	strlcpy(info.szName, c_strCompanion.c_str(), sizeof(info.szName));
+	info.bConnected = 1;
+	info.bConnectionState = bConnectionState;
+	strlcpy(info.szStatusMessage, __GetStatusMessage(c_strCompanion.c_str()), sizeof(info.szStatusMessage));
+
+	if (LPCHARACTER pkCompanion = CHARACTER_MANAGER::instance().FindPC(c_strCompanion.c_str()))
+	{
+		info.bLevel = static_cast<BYTE>(pkCompanion->GetLevel());
+#if defined(__CONQUEROR_LEVEL__)
+		if (pkCompanion->GetConquerorLevel() > 0)
+		{
+			info.bLevel = static_cast<BYTE>(pkCompanion->GetConquerorLevel());
+			info.bIsConqueror = 1;
+		}
+#endif
+		info.bChannel = g_bChannel;
+		info.lMapIndex = pkCompanion->GetMapIndex();
+	}
+
+	TPacketGCMessenger pack = {};
+	pack.header = HEADER_GC_MESSENGER;
+	pack.size = sizeof(TPacketGCMessenger) + sizeof(info);
+	pack.subheader = MESSENGER_SUBHEADER_GC_CONNECTION_STATE;
+
+	ch->GetDesc()->BufferedPacket(&pack, sizeof(pack));
+	ch->GetDesc()->Packet(&info, sizeof(info));
+}
+
+void MessengerManager::__BroadcastConnectionState(const std::string& c_strCompanion, BYTE bConnectionState)
+{
+	if (m_InverseRelation.find(c_strCompanion) == m_InverseRelation.end())
+		return;
+
+	for (const std::string& it : m_InverseRelation[c_strCompanion])
+		__SendConnectionState(it, c_strCompanion, bConnectionState);
+}
+
+void MessengerManager::SetConnectionState(LPCHARACTER c_lpChar, BYTE bConnectionState)
+{
+	if (!c_lpChar)
+		return;
+
+	if (bConnectionState > MESSENGER_CONNECTION_STATE_SHOP_OPEN)
+		return;
+
+	c_lpChar->SetMessengerConnectionState(bConnectionState);
+	__BroadcastConnectionState(c_lpChar->GetName(), bConnectionState);
+}
+
+void MessengerManager::__SendMyStatusMessage(LPCHARACTER c_lpChar)
+{
+	if (!c_lpChar || !c_lpChar->GetDesc())
+		return;
+
+	TPacketGCMessengerMyStatusMessage MyStatusPacket = {};
+	strlcpy(MyStatusPacket.szStatusMessage, c_lpChar->GetStatusMessage(), sizeof(MyStatusPacket.szStatusMessage));
+
+	TPacketGCMessenger pack = {};
+	pack.header = HEADER_GC_MESSENGER;
+	pack.size = sizeof(TPacketGCMessenger) + sizeof(MyStatusPacket);
+	pack.subheader = MESSENGER_SUBHEADER_GC_MY_STATUS_MESSAGE;
+
+	c_lpChar->GetDesc()->BufferedPacket(&pack, sizeof(pack));
+	c_lpChar->GetDesc()->Packet(&MyStatusPacket, sizeof(MyStatusPacket));
+}
+
+void MessengerManager::__SendStatusMessage(const std::string& c_strAccount, const char* c_szCompanionName, const char* c_szMessage)
+{
+	LPCHARACTER ch = CHARACTER_MANAGER::instance().FindPC(c_strAccount.c_str());
+	if (!ch || !ch->GetDesc() || !c_szCompanionName)
+		return;
+
+	TPacketGCMessengerStatusMessage StatusPacket = {};
+	strlcpy(StatusPacket.szName, c_szCompanionName, sizeof(StatusPacket.szName));
+	strlcpy(StatusPacket.szStatusMessage, c_szMessage ? c_szMessage : "", sizeof(StatusPacket.szStatusMessage));
+
+	TPacketGCMessenger pack = {};
+	pack.header = HEADER_GC_MESSENGER;
+	pack.size = sizeof(TPacketGCMessenger) + sizeof(StatusPacket);
+	pack.subheader = MESSENGER_SUBHEADER_GC_STATUS_MESSAGE;
+
+	ch->GetDesc()->BufferedPacket(&pack, sizeof(pack));
+	ch->GetDesc()->Packet(&StatusPacket, sizeof(StatusPacket));
+}
+
+void MessengerManager::__BroadcastStatusMessage(const std::string& c_strCompanion, const char* c_szMessage)
+{
+	if (m_InverseRelation.find(c_strCompanion) == m_InverseRelation.end())
+		return;
+
+	for (const std::string& it : m_InverseRelation[c_strCompanion])
+		__SendStatusMessage(it, c_strCompanion.c_str(), c_szMessage);
+}
+
+void MessengerManager::__LoadMyStatusMessage(SQLMsg* pMsg)
+{
+	if (!pMsg || !pMsg->Get() || pMsg->Get()->uiNumRows == 0)
+		return;
+
+	MYSQL_ROW cRow = mysql_fetch_row(pMsg->Get()->pSQLResult);
+	if (!cRow || !cRow[1])
+		return;
+
+	const char* c_szStatusMessage = cRow[0] ? cRow[0] : "";
+	m_map_strStatusMessage[cRow[1]] = c_szStatusMessage;
+
+	LPCHARACTER ch = CHARACTER_MANAGER::instance().FindPC(cRow[1]);
+	if (ch)
+	{
+		ch->SetStatusMessage(c_szStatusMessage);
+		__SendMyStatusMessage(ch);
+	}
+}
+
+void MessengerManager::__SaveStatusMessageToDB(const char* c_szName, const char* c_szMessage)
+{
+	if (!c_szName)
+		return;
+
+	char szEscapedName[CHARACTER_NAME_MAX_LEN * 2 + 1] = {};
+	DBManager::instance().EscapeString(szEscapedName, sizeof(szEscapedName), c_szName, strlen(c_szName));
+
+	const char* c_szRawMsg = c_szMessage ? c_szMessage : "";
+	char szEscapedMessage[MESSENGER_STATUS_MESSAGE_MAX_LEN * 2 + 1] = {};
+	DBManager::instance().EscapeString(szEscapedMessage, sizeof(szEscapedMessage), c_szRawMsg, strlen(c_szRawMsg));
+
+	DBManager::instance().Query(
+		"UPDATE `player%s` SET `status_message`='%s' WHERE `name`='%s'",
+		get_table_postfix(), szEscapedMessage, szEscapedName);
+}
+
+const char* MessengerManager::__GetStatusMessage(const char* c_szName)
+{
+	if (!c_szName)
+		return "";
+
+	auto it = m_map_strStatusMessage.find(c_szName);
+	if (it != m_map_strStatusMessage.end())
+		return it->second.c_str();
+
+	return "";
+}
+
+void MessengerManager::SetStatusMessage(LPCHARACTER c_lpChar, const char* c_szMessage)
+{
+	if (!c_lpChar)
+		return;
+
+	if (!c_szMessage)
+		c_szMessage = "";
+
+	size_t len = strnlen(c_szMessage, MESSENGER_STATUS_MESSAGE_MAX_LEN + 1);
+	if (len > MESSENGER_STATUS_MESSAGE_MAX_LEN)
+		return;
+
+	c_lpChar->SetStatusMessage(c_szMessage);
+	m_map_strStatusMessage[c_lpChar->GetName()] = c_szMessage;
+	__SaveStatusMessageToDB(c_lpChar->GetName(), c_szMessage);
+	__SendMyStatusMessage(c_lpChar);
+	__BroadcastStatusMessage(c_lpChar->GetName(), c_szMessage);
+}
+
+void MessengerManager::DeleteStatusMessage(LPCHARACTER c_lpChar)
+{
+	if (!c_lpChar)
+		return;
+
+	SetStatusMessage(c_lpChar, "");
 }
 #endif

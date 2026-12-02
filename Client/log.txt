@@ -1,0 +1,537 @@
+0120 22:44:00004 :: 
+0120 22:44:00004 :: ## Network - OffLine Phase ##
+0120 22:44:00004 :: 
+0120 22:44:00848 :: SetDropSoundFile 0 : sound/ui/drop.wav
+0120 22:44:00848 :: SetDropSoundFile 4 : sound/ui/equip_ring_amulet.wav
+0120 22:44:00848 :: SetDropSoundFile 1 : sound/ui/equip_metal_armor.wav
+0120 22:44:00848 :: SetDropSoundFile 3 : sound/ui/equip_bow.wav
+0120 22:44:00849 :: SetDropSoundFile 2 : sound/ui/equip_metal_weapon.wav
+0120 22:44:02141 :: CRaceManager::CreateRace(dwRaceIndex=0)
+0120 22:44:02385 :: 
+0120 22:44:02385 :: ## Network - OffLine Phase ##
+0120 22:44:02386 :: 
+0120 22:44:02473 :: 
+0120 22:44:02473 :: ## Network - OffLine Phase ##
+0120 22:44:02474 :: 
+0120 22:44:02961 :: Succeed connecting.
+0120 22:44:03451 :: CRaceManager::CreateRace(dwRaceIndex=4)
+0120 22:44:03724 :: CRaceManager::CreateRace(dwRaceIndex=1)
+0120 22:44:04845 :: CRaceManager::CreateRace(dwRaceIndex=5)
+0120 22:44:05076 :: CRaceManager::CreateRace(dwRaceIndex=2)
+0120 22:44:06129 :: CRaceManager::CreateRace(dwRaceIndex=6)
+0120 22:44:06307 :: CRaceManager::CreateRace(dwRaceIndex=3)
+0120 22:44:07369 :: CRaceManager::CreateRace(dwRaceIndex=7)
+0120 22:44:07576 :: CRaceManager::CreateRace(dwRaceIndex=8)
+0120 22:44:09914 :: SetConnectInfo 192.168.1.183, 12101, 192.168.1.183, 111500120 22:44:09914 :: 
+0120 22:44:10787 :: HANDSHAKE RECV 1724340 0
+0120 22:44:10787 :: HANDSHAKE SEND 1724340
+0120 22:44:10870 :: HANDSHAKE RECV 1724421 40
+0120 22:44:10870 :: HANDSHAKE SEND 1724501
+0120 22:44:10952 :: HANDSHAKE RECV 1724499 39
+0120 22:44:10953 :: HANDSHAKE SEND 1724577
+0120 22:44:11033 :: KEY_AGREEMENT RECV 256
+0120 22:44:11116 :: KEY_AGREEMENT SEND 256
+0120 22:44:11151 :: KEY_AGREEMENT_COMPLETED RECV
+0120 22:44:11529 :: Succeed connecting.
+0120 22:44:11561 :: 
+0120 22:44:11561 :: ## Network - Hand Shake Phase ##
+0120 22:44:11562 :: 
+0120 22:44:11579 :: HANDSHAKE RECV 1718114 0
+0120 22:44:11579 :: HANDSHAKE SEND 1718114
+0120 22:44:11645 :: HANDSHAKE RECV 1718192 39
+0120 22:44:11645 :: HANDSHAKE SEND 1718270
+0120 22:44:11728 :: KEY_AGREEMENT RECV 256
+0120 22:44:11807 :: KEY_AGREEMENT SEND 256
+0120 22:44:11843 :: KEY_AGREEMENT_COMPLETED RECV
+0120 22:44:11892 :: 
+0120 22:44:11892 :: ## Network - Login Phase ##
+0120 22:44:11892 :: 
+0120 22:44:12419 :: 
+0120 22:44:12419 :: ## Network - Select Phase ##
+0120 22:44:12419 :: 
+0120 22:44:12836 :: SYSERR:        ë¹ˆì•½ë³‘(#50901) cannot find icon file. setting to default.
+0120 22:44:13368 :: CPythonNonPlayer::LoadNonPlayerData: locale/tr/mob_proto, sizeof(TMobTable)=288
+0120 22:44:13421 :: SYSERR: CResourceManager::GetResourcePointer: File not exist d:/ymir work/ui/skill/common/support/change_equipment.sub
+0120 22:44:21843 :: Succeed connecting.
+0120 22:44:21926 :: 
+0120 22:44:21926 :: ## Network - Hand Shake Phase ##
+0120 22:44:21927 :: 
+0120 22:44:21942 :: HANDSHAKE RECV 1728431 0
+0120 22:44:21942 :: HANDSHAKE SEND 1728431
+0120 22:44:22039 :: HANDSHAKE RECV 1728597 83
+0120 22:44:22039 :: HANDSHAKE SEND 1728763
+0120 22:44:22123 :: HANDSHAKE RECV 1728672 37
+0120 22:44:22123 :: HANDSHAKE SEND 1728746
+0120 22:44:22205 :: KEY_AGREEMENT RECV 256
+0120 22:44:22290 :: KEY_AGREEMENT SEND 256
+0120 22:44:22321 :: KEY_AGREEMENT_COMPLETED RECV
+0120 22:44:22371 :: 
+0120 22:44:22371 :: ## Network - Login Phase ##
+0120 22:44:22371 :: 
+0120 22:44:22816 :: 
+0120 22:44:22817 :: ## Network - Select Phase ##
+0120 22:44:22818 :: 
+0120 22:44:23360 :: 
+0120 22:44:23361 :: ## Network - Loading Phase ##
+0120 22:44:23361 :: 
+0120 22:44:24031 :: Property already registered, replace property/devils_dragon_island/thing/obj_mtthund_thorn01.prb to property/devils_dragon_island/mtthunder_thorn01.prb
+0120 22:44:25161 :: ShadowTextureSize changed 512 -> 2048
+0120 22:44:25641 :: LoadWaterMapFile metin2_map_c1\000000\water.wtr 0
+0120 22:44:25643 :: LoadRawHeightMapFile metin2_map_c1\000000\height.raw 0120 22:44:25648 :: LoadHeightMap::CalculateNormal 3 ms
+0120 22:44:25648 :: LoadAttrMapFile metin2_map_c1\000000\attr.atr 0120 22:44:25649 :: 1
+0120 22:44:25649 :: LoadSplatFile metin2_map_c1\000000\tile.raw 0120 22:44:25656 :: CTerrain::RAW_AllocateSplats 6
+0120 22:44:25656 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:25656 :: LoadShadowMap metin2_map_c1\000000\shadowmap.raw 0120 22:44:25657 :: 1 ms
+0120 22:44:25661 :: CTerrain::LoadMiniMapTexture 4 ms
+0120 22:44:25662 :: CMapOutdoor::LoadTerrain 21
+0120 22:44:25662 :: CMapOutdoor::LoadArea1 0
+0120 22:44:25882 :: CMapOutdoor::LoadArea2 219
+0120 22:44:25882 :: CMapOutdoor::LoadArea3 0
+0120 22:44:25883 :: LoadWaterMapFile metin2_map_c1\001000\water.wtr 0
+0120 22:44:25883 :: LoadRawHeightMapFile metin2_map_c1\001000\height.raw 0120 22:44:25890 :: LoadHeightMap::CalculateNormal 3 ms
+0120 22:44:25890 :: LoadAttrMapFile metin2_map_c1\001000\attr.atr 0120 22:44:25891 :: 1
+0120 22:44:25891 :: LoadSplatFile metin2_map_c1\001000\tile.raw 0120 22:44:25898 :: CTerrain::RAW_AllocateSplats 5
+0120 22:44:25898 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:25898 :: LoadShadowMap metin2_map_c1\001000\shadowmap.raw 0120 22:44:25898 :: 0 ms
+0120 22:44:25903 :: CTerrain::LoadMiniMapTexture 2 ms
+0120 22:44:25903 :: CMapOutdoor::LoadTerrain 21
+0120 22:44:25904 :: CMapOutdoor::LoadArea1 1
+0120 22:44:26069 :: CMapOutdoor::LoadArea2 165
+0120 22:44:26070 :: CMapOutdoor::LoadArea3 0
+0120 22:44:26070 :: LoadWaterMapFile metin2_map_c1\002000\water.wtr 0
+0120 22:44:26071 :: LoadRawHeightMapFile metin2_map_c1\002000\height.raw 0120 22:44:26077 :: LoadHeightMap::CalculateNormal 3 ms
+0120 22:44:26077 :: LoadAttrMapFile metin2_map_c1\002000\attr.atr 0120 22:44:26078 :: 1
+0120 22:44:26078 :: LoadSplatFile metin2_map_c1\002000\tile.raw 0120 22:44:26087 :: CTerrain::RAW_AllocateSplats 7
+0120 22:44:26087 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:26087 :: LoadShadowMap metin2_map_c1\002000\shadowmap.raw 0120 22:44:26088 :: 1 ms
+0120 22:44:26093 :: CTerrain::LoadMiniMapTexture 5 ms
+0120 22:44:26094 :: CMapOutdoor::LoadTerrain 24
+0120 22:44:26094 :: CMapOutdoor::LoadArea1 0
+0120 22:44:26191 :: CMapOutdoor::LoadArea2 96
+0120 22:44:26191 :: CMapOutdoor::LoadArea3 0
+0120 22:44:26191 :: LoadWaterMapFile metin2_map_c1\003000\water.wtr 0
+0120 22:44:26191 :: LoadRawHeightMapFile metin2_map_c1\003000\height.raw 0120 22:44:26195 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:26195 :: LoadAttrMapFile metin2_map_c1\003000\attr.atr 0120 22:44:26195 :: 0
+0120 22:44:26196 :: LoadSplatFile metin2_map_c1\003000\tile.raw 0120 22:44:26203 :: CTerrain::RAW_AllocateSplats 7
+0120 22:44:26203 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:26204 :: LoadShadowMap metin2_map_c1\003000\shadowmap.raw 0120 22:44:26204 :: 1 ms
+0120 22:44:26206 :: CTerrain::LoadMiniMapTexture 2 ms
+0120 22:44:26208 :: CMapOutdoor::LoadTerrain 17
+0120 22:44:26208 :: CMapOutdoor::LoadArea1 0
+0120 22:44:26209 :: CMapOutdoor::LoadArea2 1
+0120 22:44:26209 :: CMapOutdoor::LoadArea3 0
+0120 22:44:26209 :: LoadWaterMapFile metin2_map_c1\000001\water.wtr 0
+0120 22:44:26209 :: LoadRawHeightMapFile metin2_map_c1\000001\height.raw 0120 22:44:26215 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:26215 :: LoadAttrMapFile metin2_map_c1\000001\attr.atr 0120 22:44:26215 :: 0
+0120 22:44:26215 :: LoadSplatFile metin2_map_c1\000001\tile.raw 0120 22:44:26223 :: CTerrain::RAW_AllocateSplats 6
+0120 22:44:26223 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:26224 :: LoadShadowMap metin2_map_c1\000001\shadowmap.raw 0120 22:44:26224 :: 1 ms
+0120 22:44:26228 :: CTerrain::LoadMiniMapTexture 4 ms
+0120 22:44:26229 :: CMapOutdoor::LoadTerrain 20
+0120 22:44:26229 :: CMapOutdoor::LoadArea1 0
+0120 22:44:26368 :: CMapOutdoor::LoadArea2 139
+0120 22:44:26369 :: CMapOutdoor::LoadArea3 0
+0120 22:44:26369 :: LoadWaterMapFile metin2_map_c1\001001\water.wtr 0
+0120 22:44:26369 :: LoadRawHeightMapFile metin2_map_c1\001001\height.raw 0120 22:44:26375 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:26375 :: LoadAttrMapFile metin2_map_c1\001001\attr.atr 0120 22:44:26375 :: 0
+0120 22:44:26375 :: LoadSplatFile metin2_map_c1\001001\tile.raw 0120 22:44:26384 :: CTerrain::RAW_AllocateSplats 5
+0120 22:44:26385 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:26385 :: LoadShadowMap metin2_map_c1\001001\shadowmap.raw 0120 22:44:26385 :: 0 ms
+0120 22:44:26388 :: CTerrain::LoadMiniMapTexture 3 ms
+0120 22:44:26389 :: CMapOutdoor::LoadTerrain 20
+0120 22:44:26389 :: CMapOutdoor::LoadArea1 0
+0120 22:44:26636 :: CMapOutdoor::LoadArea2 246
+0120 22:44:26636 :: CMapOutdoor::LoadArea3 0
+0120 22:44:26637 :: LoadWaterMapFile metin2_map_c1\002001\water.wtr 0
+0120 22:44:26637 :: LoadRawHeightMapFile metin2_map_c1\002001\height.raw 0120 22:44:26644 :: LoadHeightMap::CalculateNormal 3 ms
+0120 22:44:26644 :: LoadAttrMapFile metin2_map_c1\002001\attr.atr 0120 22:44:26644 :: 0
+0120 22:44:26645 :: LoadSplatFile metin2_map_c1\002001\tile.raw 0120 22:44:26652 :: CTerrain::RAW_AllocateSplats 5
+0120 22:44:26653 :: CTerrain::LoadShadowTexture 1 ms
+0120 22:44:26653 :: LoadShadowMap metin2_map_c1\002001\shadowmap.raw 0120 22:44:26654 :: 1 ms
+0120 22:44:26658 :: CTerrain::LoadMiniMapTexture 4 ms
+0120 22:44:26660 :: CMapOutdoor::LoadTerrain 24
+0120 22:44:26660 :: CMapOutdoor::LoadArea1 0
+0120 22:44:26715 :: CMapOutdoor::LoadArea2 55
+0120 22:44:26715 :: CMapOutdoor::LoadArea3 0
+0120 22:44:26716 :: LoadWaterMapFile metin2_map_c1\003001\water.wtr 0
+0120 22:44:26716 :: LoadRawHeightMapFile metin2_map_c1\003001\height.raw 0120 22:44:26719 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:26719 :: LoadAttrMapFile metin2_map_c1\003001\attr.atr 0120 22:44:26720 :: 1
+0120 22:44:26720 :: LoadSplatFile metin2_map_c1\003001\tile.raw 0120 22:44:26728 :: CTerrain::RAW_AllocateSplats 7
+0120 22:44:26729 :: CTerrain::LoadShadowTexture 1 ms
+0120 22:44:26729 :: LoadShadowMap metin2_map_c1\003001\shadowmap.raw 0120 22:44:26729 :: 0 ms
+0120 22:44:26731 :: CTerrain::LoadMiniMapTexture 2 ms
+0120 22:44:26733 :: CMapOutdoor::LoadTerrain 18
+0120 22:44:26733 :: CMapOutdoor::LoadArea1 0
+0120 22:44:26764 :: CMapOutdoor::LoadArea2 31
+0120 22:44:26764 :: CMapOutdoor::LoadArea3 0
+0120 22:44:26765 :: LoadWaterMapFile metin2_map_c1\000002\water.wtr 0
+0120 22:44:26765 :: LoadRawHeightMapFile metin2_map_c1\000002\height.raw 0120 22:44:26771 :: LoadHeightMap::CalculateNormal 1 ms
+0120 22:44:26771 :: LoadAttrMapFile metin2_map_c1\000002\attr.atr 0120 22:44:26772 :: 1
+0120 22:44:26772 :: LoadSplatFile metin2_map_c1\000002\tile.raw 0120 22:44:26781 :: CTerrain::RAW_AllocateSplats 6
+0120 22:44:26781 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:26781 :: LoadShadowMap metin2_map_c1\000002\shadowmap.raw 0120 22:44:26783 :: 2 ms
+0120 22:44:26785 :: CTerrain::LoadMiniMapTexture 2 ms
+0120 22:44:26787 :: CMapOutdoor::LoadTerrain 23
+0120 22:44:26787 :: CMapOutdoor::LoadArea1 0
+0120 22:44:26831 :: CMapOutdoor::LoadArea2 44
+0120 22:44:26832 :: CMapOutdoor::LoadArea3 0
+0120 22:44:26833 :: LoadWaterMapFile metin2_map_c1\001002\water.wtr 0
+0120 22:44:26833 :: LoadRawHeightMapFile metin2_map_c1\001002\height.raw 0120 22:44:26837 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:26837 :: LoadAttrMapFile metin2_map_c1\001002\attr.atr 0120 22:44:26838 :: 1
+0120 22:44:26838 :: LoadSplatFile metin2_map_c1\001002\tile.raw 0120 22:44:26848 :: CTerrain::RAW_AllocateSplats 7
+0120 22:44:26849 :: CTerrain::LoadShadowTexture 1 ms
+0120 22:44:26849 :: LoadShadowMap metin2_map_c1\001002\shadowmap.raw 0120 22:44:26850 :: 1 ms
+0120 22:44:26854 :: CTerrain::LoadMiniMapTexture 4 ms
+0120 22:44:26855 :: CMapOutdoor::LoadTerrain 23
+0120 22:44:26855 :: CMapOutdoor::LoadArea1 0
+0120 22:44:27508 :: SYSERR: CResourceManager::GetResourcePointer: File not exist d:/ymir work/zone/°ø¿ë/hay_01.gr2
+0120 22:44:27508 :: CResource::Load file not exist d:\ymir work\zone\°ø¿ë\hay_01.gr2
+0120 22:44:27508 :: SYSERR: CArea::SetBuilding: There is no data: d:/ymir work/zone/°ø¿ë/hay_01.gr2
+0120 22:44:27509 :: SYSERR: CArea::SetBuilding: There is no data: d:/ymir work/zone/°ø¿ë/hay_01.gr2
+0120 22:44:27509 :: SYSERR: CArea::SetBuilding: There is no data: d:/ymir work/zone/°ø¿ë/hay_01.gr2
+0120 22:44:27509 :: SYSERR: CArea::SetBuilding: There is no data: d:/ymir work/zone/°ø¿ë/hay_01.gr2
+0120 22:44:27533 :: SYSERR: CResourceManager::GetResourcePointer: File not exist d:/ymir work/zone/b/obj/general_obj_pieceofstone01 .mdatr
+0120 22:44:27539 :: CMapOutdoor::LoadArea2 684
+0120 22:44:27540 :: CMapOutdoor::LoadArea3 0
+0120 22:44:27540 :: LoadWaterMapFile metin2_map_c1\002002\water.wtr 0
+0120 22:44:27540 :: LoadRawHeightMapFile metin2_map_c1\002002\height.raw 0120 22:44:27546 :: LoadHeightMap::CalculateNormal 3 ms
+0120 22:44:27546 :: LoadAttrMapFile metin2_map_c1\002002\attr.atr 0120 22:44:27546 :: 0
+0120 22:44:27547 :: LoadSplatFile metin2_map_c1\002002\tile.raw 0120 22:44:27556 :: CTerrain::RAW_AllocateSplats 7
+0120 22:44:27557 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:27557 :: LoadShadowMap metin2_map_c1\002002\shadowmap.raw 0120 22:44:27557 :: 0 ms
+0120 22:44:27561 :: CTerrain::LoadMiniMapTexture 4 ms
+0120 22:44:27562 :: CMapOutdoor::LoadTerrain 21
+0120 22:44:27562 :: CMapOutdoor::LoadArea1 0
+0120 22:44:27600 :: CMapOutdoor::LoadArea2 38
+0120 22:44:27600 :: CMapOutdoor::LoadArea3 0
+0120 22:44:27601 :: LoadWaterMapFile metin2_map_c1\003002\water.wtr 0
+0120 22:44:27601 :: LoadRawHeightMapFile metin2_map_c1\003002\height.raw 0120 22:44:27604 :: LoadHeightMap::CalculateNormal 1 ms
+0120 22:44:27604 :: LoadAttrMapFile metin2_map_c1\003002\attr.atr 0120 22:44:27604 :: 0
+0120 22:44:27604 :: LoadSplatFile metin2_map_c1\003002\tile.raw 0120 22:44:27612 :: CTerrain::RAW_AllocateSplats 6
+0120 22:44:27612 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:27612 :: LoadShadowMap metin2_map_c1\003002\shadowmap.raw 0120 22:44:27613 :: 1 ms
+0120 22:44:27614 :: CTerrain::LoadMiniMapTexture 1 ms
+0120 22:44:27617 :: CMapOutdoor::LoadTerrain 17
+0120 22:44:27617 :: CMapOutdoor::LoadArea1 0
+0120 22:44:27617 :: CMapOutdoor::LoadArea2 0
+0120 22:44:27617 :: CMapOutdoor::LoadArea3 0
+0120 22:44:27618 :: LoadWaterMapFile metin2_map_c1\000003\water.wtr 0
+0120 22:44:27618 :: LoadRawHeightMapFile metin2_map_c1\000003\height.raw 0120 22:44:27624 :: LoadHeightMap::CalculateNormal 3 ms
+0120 22:44:27624 :: LoadAttrMapFile metin2_map_c1\000003\attr.atr 0120 22:44:27624 :: 0
+0120 22:44:27624 :: LoadSplatFile metin2_map_c1\000003\tile.raw 0120 22:44:27633 :: CTerrain::RAW_AllocateSplats 6
+0120 22:44:27634 :: CTerrain::LoadShadowTexture 1 ms
+0120 22:44:27634 :: LoadShadowMap metin2_map_c1\000003\shadowmap.raw 0120 22:44:27635 :: 0 ms
+0120 22:44:27639 :: CTerrain::LoadMiniMapTexture 3 ms
+0120 22:44:27640 :: CMapOutdoor::LoadTerrain 23
+0120 22:44:27640 :: CMapOutdoor::LoadArea1 0
+0120 22:44:27664 :: CMapOutdoor::LoadArea2 24
+0120 22:44:27664 :: CMapOutdoor::LoadArea3 0
+0120 22:44:27665 :: LoadWaterMapFile metin2_map_c1\001003\water.wtr 1
+0120 22:44:27665 :: LoadRawHeightMapFile metin2_map_c1\001003\height.raw 0120 22:44:27670 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:27670 :: LoadAttrMapFile metin2_map_c1\001003\attr.atr 0120 22:44:27671 :: 1
+0120 22:44:27671 :: LoadSplatFile metin2_map_c1\001003\tile.raw 0120 22:44:27678 :: CTerrain::RAW_AllocateSplats 5
+0120 22:44:27679 :: CTerrain::LoadShadowTexture 1 ms
+0120 22:44:27679 :: LoadShadowMap metin2_map_c1\001003\shadowmap.raw 0120 22:44:27679 :: 0 ms
+0120 22:44:27684 :: CTerrain::LoadMiniMapTexture 5 ms
+0120 22:44:27685 :: CMapOutdoor::LoadTerrain 21
+0120 22:44:27685 :: CMapOutdoor::LoadArea1 0
+0120 22:44:27782 :: CMapOutdoor::LoadArea2 97
+0120 22:44:27782 :: CMapOutdoor::LoadArea3 0
+0120 22:44:27783 :: LoadWaterMapFile metin2_map_c1\002003\water.wtr 0
+0120 22:44:27783 :: LoadRawHeightMapFile metin2_map_c1\002003\height.raw 0120 22:44:27789 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:27789 :: LoadAttrMapFile metin2_map_c1\002003\attr.atr 0120 22:44:27789 :: 0
+0120 22:44:27789 :: LoadSplatFile metin2_map_c1\002003\tile.raw 0120 22:44:27797 :: CTerrain::RAW_AllocateSplats 6
+0120 22:44:27798 :: CTerrain::LoadShadowTexture 1 ms
+0120 22:44:27798 :: LoadShadowMap metin2_map_c1\002003\shadowmap.raw 0120 22:44:27799 :: 1 ms
+0120 22:44:27803 :: CTerrain::LoadMiniMapTexture 4 ms
+0120 22:44:27803 :: CMapOutdoor::LoadTerrain 21
+0120 22:44:27803 :: CMapOutdoor::LoadArea1 0
+0120 22:44:27828 :: CMapOutdoor::LoadArea2 25
+0120 22:44:27828 :: CMapOutdoor::LoadArea3 0
+0120 22:44:27829 :: LoadWaterMapFile metin2_map_c1\003003\water.wtr 0
+0120 22:44:27829 :: LoadRawHeightMapFile metin2_map_c1\003003\height.raw 0120 22:44:27832 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:27832 :: LoadAttrMapFile metin2_map_c1\003003\attr.atr 0120 22:44:27832 :: 0
+0120 22:44:27832 :: LoadSplatFile metin2_map_c1\003003\tile.raw 0120 22:44:27837 :: CTerrain::RAW_AllocateSplats 4
+0120 22:44:27838 :: CTerrain::LoadShadowTexture 1 ms
+0120 22:44:27838 :: LoadShadowMap metin2_map_c1\003003\shadowmap.raw 0120 22:44:27839 :: 1 ms
+0120 22:44:27840 :: CTerrain::LoadMiniMapTexture 1 ms
+0120 22:44:27843 :: CMapOutdoor::LoadTerrain 15
+0120 22:44:27843 :: CMapOutdoor::LoadArea1 0
+0120 22:44:27848 :: CMapOutdoor::LoadArea2 5
+0120 22:44:27848 :: CMapOutdoor::LoadArea3 0
+0120 22:44:27848 :: LoadWaterMapFile metin2_map_c1\000004\water.wtr 0
+0120 22:44:27848 :: LoadRawHeightMapFile metin2_map_c1\000004\height.raw 0120 22:44:27854 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:27854 :: LoadAttrMapFile metin2_map_c1\000004\attr.atr 0120 22:44:27854 :: 0
+0120 22:44:27855 :: LoadSplatFile metin2_map_c1\000004\tile.raw 0120 22:44:27861 :: CTerrain::RAW_AllocateSplats 6
+0120 22:44:27862 :: CTerrain::LoadShadowTexture 1 ms
+0120 22:44:27862 :: LoadShadowMap metin2_map_c1\000004\shadowmap.raw 0120 22:44:27863 :: 1 ms
+0120 22:44:27866 :: CTerrain::LoadMiniMapTexture 3 ms
+0120 22:44:27867 :: CMapOutdoor::LoadTerrain 19
+0120 22:44:27867 :: CMapOutdoor::LoadArea1 0
+0120 22:44:27966 :: CMapOutdoor::LoadArea2 98
+0120 22:44:27966 :: CMapOutdoor::LoadArea3 0
+0120 22:44:27967 :: LoadWaterMapFile metin2_map_c1\001004\water.wtr 1
+0120 22:44:27967 :: LoadRawHeightMapFile metin2_map_c1\001004\height.raw 0120 22:44:27973 :: LoadHeightMap::CalculateNormal 1 ms
+0120 22:44:27973 :: LoadAttrMapFile metin2_map_c1\001004\attr.atr 0120 22:44:27973 :: 0
+0120 22:44:27973 :: LoadSplatFile metin2_map_c1\001004\tile.raw 0120 22:44:27980 :: CTerrain::RAW_AllocateSplats 5
+0120 22:44:27981 :: CTerrain::LoadShadowTexture 1 ms
+0120 22:44:27981 :: LoadShadowMap metin2_map_c1\001004\shadowmap.raw 0120 22:44:27983 :: 2 ms
+0120 22:44:27986 :: CTerrain::LoadMiniMapTexture 3 ms
+0120 22:44:27988 :: CMapOutdoor::LoadTerrain 21
+0120 22:44:27988 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28034 :: CMapOutdoor::LoadArea2 46
+0120 22:44:28035 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28035 :: LoadWaterMapFile metin2_map_c1\002004\water.wtr 0
+0120 22:44:28035 :: LoadRawHeightMapFile metin2_map_c1\002004\height.raw 0120 22:44:28041 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:28041 :: LoadAttrMapFile metin2_map_c1\002004\attr.atr 0120 22:44:28041 :: 0
+0120 22:44:28041 :: LoadSplatFile metin2_map_c1\002004\tile.raw 0120 22:44:28050 :: CTerrain::RAW_AllocateSplats 6
+0120 22:44:28051 :: CTerrain::LoadShadowTexture 1 ms
+0120 22:44:28051 :: LoadShadowMap metin2_map_c1\002004\shadowmap.raw 0120 22:44:28051 :: 0 ms
+0120 22:44:28055 :: CTerrain::LoadMiniMapTexture 4 ms
+0120 22:44:28056 :: CMapOutdoor::LoadTerrain 21
+0120 22:44:28056 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28061 :: CMapOutdoor::LoadArea2 5
+0120 22:44:28061 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28063 :: LoadWaterMapFile metin2_map_c1\003004\water.wtr 0
+0120 22:44:28063 :: LoadRawHeightMapFile metin2_map_c1\003004\height.raw 0120 22:44:28065 :: LoadHeightMap::CalculateNormal 1 ms
+0120 22:44:28065 :: LoadAttrMapFile metin2_map_c1\003004\attr.atr 0120 22:44:28065 :: 0
+0120 22:44:28066 :: LoadSplatFile metin2_map_c1\003004\tile.raw 0120 22:44:28073 :: CTerrain::RAW_AllocateSplats 7
+0120 22:44:28073 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28074 :: LoadShadowMap metin2_map_c1\003004\shadowmap.raw 0120 22:44:28074 :: 0 ms
+0120 22:44:28075 :: CTerrain::LoadMiniMapTexture 1 ms
+0120 22:44:28077 :: CMapOutdoor::LoadTerrain 14
+0120 22:44:28077 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28078 :: CMapOutdoor::LoadArea2 0
+0120 22:44:28078 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28078 :: Update::Load spent 2437 ms
+
+0120 22:44:28121 :: ShadowTextureSize changed 512 -> 2048
+0120 22:44:28126 :: LoadWaterMapFile metin2_map_c1\000000\water.wtr 0
+0120 22:44:28126 :: LoadRawHeightMapFile metin2_map_c1\000000\height.raw 0120 22:44:28132 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:28132 :: LoadAttrMapFile metin2_map_c1\000000\attr.atr 0120 22:44:28132 :: 0
+0120 22:44:28132 :: LoadSplatFile metin2_map_c1\000000\tile.raw 0120 22:44:28139 :: CTerrain::RAW_AllocateSplats 6
+0120 22:44:28139 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28139 :: LoadShadowMap metin2_map_c1\000000\shadowmap.raw 0120 22:44:28140 :: 1 ms
+0120 22:44:28140 :: CTerrain::LoadMiniMapTexture 0 ms
+0120 22:44:28141 :: CMapOutdoor::LoadTerrain 15
+0120 22:44:28141 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28200 :: CMapOutdoor::LoadArea2 58
+0120 22:44:28200 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28201 :: LoadWaterMapFile metin2_map_c1\001000\water.wtr 0
+0120 22:44:28201 :: LoadRawHeightMapFile metin2_map_c1\001000\height.raw 0120 22:44:28207 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:28207 :: LoadAttrMapFile metin2_map_c1\001000\attr.atr 0120 22:44:28207 :: 0
+0120 22:44:28207 :: LoadSplatFile metin2_map_c1\001000\tile.raw 0120 22:44:28215 :: CTerrain::RAW_AllocateSplats 5
+0120 22:44:28215 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28215 :: LoadShadowMap metin2_map_c1\001000\shadowmap.raw 0120 22:44:28215 :: 0 ms
+0120 22:44:28217 :: CTerrain::LoadMiniMapTexture 0 ms
+0120 22:44:28217 :: CMapOutdoor::LoadTerrain 17
+0120 22:44:28218 :: CMapOutdoor::LoadArea1 1
+0120 22:44:28321 :: CMapOutdoor::LoadArea2 103
+0120 22:44:28322 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28322 :: LoadWaterMapFile metin2_map_c1\002000\water.wtr 0
+0120 22:44:28322 :: LoadRawHeightMapFile metin2_map_c1\002000\height.raw 0120 22:44:28327 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:28327 :: LoadAttrMapFile metin2_map_c1\002000\attr.atr 0120 22:44:28328 :: 1
+0120 22:44:28328 :: LoadSplatFile metin2_map_c1\002000\tile.raw 0120 22:44:28337 :: CTerrain::RAW_AllocateSplats 7
+0120 22:44:28337 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28337 :: LoadShadowMap metin2_map_c1\002000\shadowmap.raw 0120 22:44:28338 :: 1 ms
+0120 22:44:28338 :: CTerrain::LoadMiniMapTexture 0 ms
+0120 22:44:28339 :: CMapOutdoor::LoadTerrain 17
+0120 22:44:28339 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28344 :: CMapOutdoor::LoadArea2 5
+0120 22:44:28344 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28345 :: LoadWaterMapFile metin2_map_c1\003000\water.wtr 0
+0120 22:44:28345 :: LoadRawHeightMapFile metin2_map_c1\003000\height.raw 0120 22:44:28349 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:28349 :: LoadAttrMapFile metin2_map_c1\003000\attr.atr 0120 22:44:28349 :: 0
+0120 22:44:28349 :: LoadSplatFile metin2_map_c1\003000\tile.raw 0120 22:44:28356 :: CTerrain::RAW_AllocateSplats 6
+0120 22:44:28356 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28356 :: LoadShadowMap metin2_map_c1\003000\shadowmap.raw 0120 22:44:28357 :: 1 ms
+0120 22:44:28357 :: CTerrain::LoadMiniMapTexture 0 ms
+0120 22:44:28359 :: CMapOutdoor::LoadTerrain 15
+0120 22:44:28359 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28360 :: CMapOutdoor::LoadArea2 1
+0120 22:44:28360 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28360 :: LoadWaterMapFile metin2_map_c1\000001\water.wtr 0
+0120 22:44:28360 :: LoadRawHeightMapFile metin2_map_c1\000001\height.raw 0120 22:44:28366 :: LoadHeightMap::CalculateNormal 1 ms
+0120 22:44:28366 :: LoadAttrMapFile metin2_map_c1\000001\attr.atr 0120 22:44:28367 :: 1
+0120 22:44:28367 :: LoadSplatFile metin2_map_c1\000001\tile.raw 0120 22:44:28375 :: CTerrain::RAW_AllocateSplats 5
+0120 22:44:28375 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28375 :: LoadShadowMap metin2_map_c1\000001\shadowmap.raw 0120 22:44:28376 :: 1 ms
+0120 22:44:28376 :: CTerrain::LoadMiniMapTexture 0 ms
+0120 22:44:28377 :: CMapOutdoor::LoadTerrain 17
+0120 22:44:28377 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28385 :: CMapOutdoor::LoadArea2 8
+0120 22:44:28385 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28385 :: LoadWaterMapFile metin2_map_c1\001001\water.wtr 0
+0120 22:44:28385 :: LoadRawHeightMapFile metin2_map_c1\001001\height.raw 0120 22:44:28391 :: LoadHeightMap::CalculateNormal 1 ms
+0120 22:44:28391 :: LoadAttrMapFile metin2_map_c1\001001\attr.atr 0120 22:44:28392 :: 0
+0120 22:44:28392 :: LoadSplatFile metin2_map_c1\001001\tile.raw 0120 22:44:28400 :: CTerrain::RAW_AllocateSplats 4
+0120 22:44:28400 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28400 :: LoadShadowMap metin2_map_c1\001001\shadowmap.raw 0120 22:44:28400 :: 0 ms
+0120 22:44:28400 :: CTerrain::LoadMiniMapTexture 0 ms
+0120 22:44:28401 :: CMapOutdoor::LoadTerrain 16
+0120 22:44:28402 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28434 :: CMapOutdoor::LoadArea2 32
+0120 22:44:28434 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28435 :: LoadWaterMapFile metin2_map_c1\002001\water.wtr 0
+0120 22:44:28435 :: LoadRawHeightMapFile metin2_map_c1\002001\height.raw 0120 22:44:28441 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:28441 :: LoadAttrMapFile metin2_map_c1\002001\attr.atr 0120 22:44:28441 :: 0
+0120 22:44:28441 :: LoadSplatFile metin2_map_c1\002001\tile.raw 0120 22:44:28451 :: CTerrain::RAW_AllocateSplats 6
+0120 22:44:28451 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28451 :: LoadShadowMap metin2_map_c1\002001\shadowmap.raw 0120 22:44:28451 :: 0 ms
+0120 22:44:28452 :: CTerrain::LoadMiniMapTexture 0 ms
+0120 22:44:28453 :: CMapOutdoor::LoadTerrain 19
+0120 22:44:28453 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28473 :: CMapOutdoor::LoadArea2 20
+0120 22:44:28474 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28474 :: LoadWaterMapFile metin2_map_c1\003001\water.wtr 0
+0120 22:44:28475 :: LoadRawHeightMapFile metin2_map_c1\003001\height.raw 0120 22:44:28478 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:28479 :: LoadAttrMapFile metin2_map_c1\003001\attr.atr 0120 22:44:28479 :: 1
+0120 22:44:28479 :: LoadSplatFile metin2_map_c1\003001\tile.raw 0120 22:44:28487 :: CTerrain::RAW_AllocateSplats 7
+0120 22:44:28487 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28487 :: LoadShadowMap metin2_map_c1\003001\shadowmap.raw 0120 22:44:28488 :: 1 ms
+0120 22:44:28488 :: CTerrain::LoadMiniMapTexture 0 ms
+0120 22:44:28490 :: CMapOutdoor::LoadTerrain 15
+0120 22:44:28490 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28493 :: CMapOutdoor::LoadArea2 3
+0120 22:44:28493 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28494 :: LoadWaterMapFile metin2_map_c1\000002\water.wtr 0
+0120 22:44:28494 :: LoadRawHeightMapFile metin2_map_c1\000002\height.raw 0120 22:44:28500 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:28500 :: LoadAttrMapFile metin2_map_c1\000002\attr.atr 0120 22:44:28501 :: 1
+0120 22:44:28501 :: LoadSplatFile metin2_map_c1\000002\tile.raw 0120 22:44:28509 :: CTerrain::RAW_AllocateSplats 5
+0120 22:44:28509 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28510 :: LoadShadowMap metin2_map_c1\000002\shadowmap.raw 0120 22:44:28510 :: 0 ms
+0120 22:44:28511 :: CTerrain::LoadMiniMapTexture 0 ms
+0120 22:44:28512 :: CMapOutdoor::LoadTerrain 18
+0120 22:44:28512 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28534 :: CMapOutdoor::LoadArea2 22
+0120 22:44:28534 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28535 :: LoadWaterMapFile metin2_map_c1\001002\water.wtr 0
+0120 22:44:28535 :: LoadRawHeightMapFile metin2_map_c1\001002\height.raw 0120 22:44:28538 :: LoadHeightMap::CalculateNormal 1 ms
+0120 22:44:28538 :: LoadAttrMapFile metin2_map_c1\001002\attr.atr 0120 22:44:28540 :: 2
+0120 22:44:28540 :: LoadSplatFile metin2_map_c1\001002\tile.raw 0120 22:44:28549 :: CTerrain::RAW_AllocateSplats 7
+0120 22:44:28549 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28549 :: LoadShadowMap metin2_map_c1\001002\shadowmap.raw 0120 22:44:28550 :: 1 ms
+0120 22:44:28550 :: CTerrain::LoadMiniMapTexture 0 ms
+0120 22:44:28551 :: CMapOutdoor::LoadTerrain 17
+0120 22:44:28551 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28590 :: SYSERR: CArea::SetBuilding: There is no data: d:/ymir work/zone/°ø¿ë/hay_01.gr2
+0120 22:44:28592 :: SYSERR: CArea::SetBuilding: There is no data: d:/ymir work/zone/°ø¿ë/hay_01.gr2
+0120 22:44:28592 :: SYSERR: CArea::SetBuilding: There is no data: d:/ymir work/zone/°ø¿ë/hay_01.gr2
+0120 22:44:28592 :: SYSERR: CArea::SetBuilding: There is no data: d:/ymir work/zone/°ø¿ë/hay_01.gr2
+0120 22:44:28596 :: CMapOutdoor::LoadArea2 44
+0120 22:44:28596 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28596 :: LoadWaterMapFile metin2_map_c1\002002\water.wtr 0
+0120 22:44:28596 :: LoadRawHeightMapFile metin2_map_c1\002002\height.raw 0120 22:44:28601 :: LoadHeightMap::CalculateNormal 1 ms
+0120 22:44:28602 :: LoadAttrMapFile metin2_map_c1\002002\attr.atr 0120 22:44:28603 :: 2
+0120 22:44:28603 :: LoadSplatFile metin2_map_c1\002002\tile.raw 0120 22:44:28610 :: CTerrain::RAW_AllocateSplats 6
+0120 22:44:28611 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28611 :: LoadShadowMap metin2_map_c1\002002\shadowmap.raw 0120 22:44:28611 :: 0 ms
+0120 22:44:28611 :: CTerrain::LoadMiniMapTexture 0 ms
+0120 22:44:28613 :: CMapOutdoor::LoadTerrain 16
+0120 22:44:28613 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28620 :: CMapOutdoor::LoadArea2 7
+0120 22:44:28621 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28621 :: LoadWaterMapFile metin2_map_c1\003002\water.wtr 0
+0120 22:44:28621 :: LoadRawHeightMapFile metin2_map_c1\003002\height.raw 0120 22:44:28624 :: LoadHeightMap::CalculateNormal 1 ms
+0120 22:44:28624 :: LoadAttrMapFile metin2_map_c1\003002\attr.atr 0120 22:44:28625 :: 1
+0120 22:44:28625 :: LoadSplatFile metin2_map_c1\003002\tile.raw 0120 22:44:28631 :: CTerrain::RAW_AllocateSplats 6
+0120 22:44:28631 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28633 :: LoadShadowMap metin2_map_c1\003002\shadowmap.raw 0120 22:44:28633 :: 0 ms
+0120 22:44:28633 :: CTerrain::LoadMiniMapTexture 0 ms
+0120 22:44:28635 :: CMapOutdoor::LoadTerrain 13
+0120 22:44:28635 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28635 :: CMapOutdoor::LoadArea2 0
+0120 22:44:28636 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28636 :: LoadWaterMapFile metin2_map_c1\000003\water.wtr 0
+0120 22:44:28636 :: LoadRawHeightMapFile metin2_map_c1\000003\height.raw 0120 22:44:28642 :: LoadHeightMap::CalculateNormal 1 ms
+0120 22:44:28642 :: LoadAttrMapFile metin2_map_c1\000003\attr.atr 0120 22:44:28642 :: 0
+0120 22:44:28642 :: LoadSplatFile metin2_map_c1\000003\tile.raw 0120 22:44:28651 :: CTerrain::RAW_AllocateSplats 6
+0120 22:44:28651 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28651 :: LoadShadowMap metin2_map_c1\000003\shadowmap.raw 0120 22:44:28652 :: 1 ms
+0120 22:44:28652 :: CTerrain::LoadMiniMapTexture 0 ms
+0120 22:44:28652 :: CMapOutdoor::LoadTerrain 16
+0120 22:44:28654 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28675 :: CMapOutdoor::LoadArea2 21
+0120 22:44:28675 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28676 :: LoadWaterMapFile metin2_map_c1\001003\water.wtr 0
+0120 22:44:28676 :: LoadRawHeightMapFile metin2_map_c1\001003\height.raw 0120 22:44:28681 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:28681 :: LoadAttrMapFile metin2_map_c1\001003\attr.atr 0120 22:44:28682 :: 1
+0120 22:44:28682 :: LoadSplatFile metin2_map_c1\001003\tile.raw 0120 22:44:28690 :: CTerrain::RAW_AllocateSplats 7
+0120 22:44:28690 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28690 :: LoadShadowMap metin2_map_c1\001003\shadowmap.raw 0120 22:44:28691 :: 1 ms
+0120 22:44:28691 :: CTerrain::LoadMiniMapTexture 0 ms
+0120 22:44:28693 :: CMapOutdoor::LoadTerrain 18
+0120 22:44:28693 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28716 :: CMapOutdoor::LoadArea2 23
+0120 22:44:28716 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28717 :: LoadWaterMapFile metin2_map_c1\002003\water.wtr 0
+0120 22:44:28717 :: LoadRawHeightMapFile metin2_map_c1\002003\height.raw 0120 22:44:28722 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:28722 :: LoadAttrMapFile metin2_map_c1\002003\attr.atr 0120 22:44:28722 :: 0
+0120 22:44:28722 :: LoadSplatFile metin2_map_c1\002003\tile.raw 0120 22:44:28731 :: CTerrain::RAW_AllocateSplats 7
+0120 22:44:28731 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28731 :: LoadShadowMap metin2_map_c1\002003\shadowmap.raw 0120 22:44:28731 :: 0 ms
+0120 22:44:28731 :: CTerrain::LoadMiniMapTexture 0 ms
+0120 22:44:28732 :: CMapOutdoor::LoadTerrain 16
+0120 22:44:28733 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28754 :: CMapOutdoor::LoadArea2 21
+0120 22:44:28754 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28754 :: LoadWaterMapFile metin2_map_c1\003003\water.wtr 0
+0120 22:44:28756 :: LoadRawHeightMapFile metin2_map_c1\003003\height.raw 0120 22:44:28759 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:28759 :: LoadAttrMapFile metin2_map_c1\003003\attr.atr 0120 22:44:28759 :: 0
+0120 22:44:28760 :: LoadSplatFile metin2_map_c1\003003\tile.raw 0120 22:44:28765 :: CTerrain::RAW_AllocateSplats 5
+0120 22:44:28765 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28765 :: LoadShadowMap metin2_map_c1\003003\shadowmap.raw 0120 22:44:28765 :: 0 ms
+0120 22:44:28765 :: CTerrain::LoadMiniMapTexture 0 ms
+0120 22:44:28767 :: CMapOutdoor::LoadTerrain 13
+0120 22:44:28767 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28770 :: CMapOutdoor::LoadArea2 3
+0120 22:44:28770 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28770 :: LoadWaterMapFile metin2_map_c1\000004\water.wtr 0
+0120 22:44:28771 :: LoadRawHeightMapFile metin2_map_c1\000004\height.raw 0120 22:44:28776 :: LoadHeightMap::CalculateNormal 1 ms
+0120 22:44:28776 :: LoadAttrMapFile metin2_map_c1\000004\attr.atr 0120 22:44:28778 :: 2
+0120 22:44:28778 :: LoadSplatFile metin2_map_c1\000004\tile.raw 0120 22:44:28785 :: CTerrain::RAW_AllocateSplats 6
+0120 22:44:28785 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28785 :: LoadShadowMap metin2_map_c1\000004\shadowmap.raw 0120 22:44:28785 :: 0 ms
+0120 22:44:28785 :: CTerrain::LoadMiniMapTexture 0 ms
+0120 22:44:28787 :: CMapOutdoor::LoadTerrain 17
+0120 22:44:28787 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28794 :: CMapOutdoor::LoadArea2 7
+0120 22:44:28794 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28795 :: LoadWaterMapFile metin2_map_c1\001004\water.wtr 1
+0120 22:44:28795 :: LoadRawHeightMapFile metin2_map_c1\001004\height.raw 0120 22:44:28800 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:28800 :: LoadAttrMapFile metin2_map_c1\001004\attr.atr 0120 22:44:28801 :: 0
+0120 22:44:28801 :: LoadSplatFile metin2_map_c1\001004\tile.raw 0120 22:44:28809 :: CTerrain::RAW_AllocateSplats 6
+0120 22:44:28809 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28809 :: LoadShadowMap metin2_map_c1\001004\shadowmap.raw 0120 22:44:28810 :: 1 ms
+0120 22:44:28810 :: CTerrain::LoadMiniMapTexture 0 ms
+0120 22:44:28811 :: CMapOutdoor::LoadTerrain 17
+0120 22:44:28812 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28817 :: CMapOutdoor::LoadArea2 5
+0120 22:44:28817 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28818 :: LoadWaterMapFile metin2_map_c1\002004\water.wtr 0
+0120 22:44:28819 :: LoadRawHeightMapFile metin2_map_c1\002004\height.raw 0120 22:44:28824 :: LoadHeightMap::CalculateNormal 2 ms
+0120 22:44:28824 :: LoadAttrMapFile metin2_map_c1\002004\attr.atr 0120 22:44:28824 :: 0
+0120 22:44:28824 :: LoadSplatFile metin2_map_c1\002004\tile.raw 0120 22:44:28833 :: CTerrain::RAW_AllocateSplats 7
+0120 22:44:28833 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28833 :: LoadShadowMap metin2_map_c1\002004\shadowmap.raw 0120 22:44:28834 :: 1 ms
+0120 22:44:28834 :: CTerrain::LoadMiniMapTexture 0 ms
+0120 22:44:28835 :: CMapOutdoor::LoadTerrain 18
+0120 22:44:28835 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28840 :: CMapOutdoor::LoadArea2 5
+0120 22:44:28840 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28841 :: LoadWaterMapFile metin2_map_c1\003004\water.wtr 0
+0120 22:44:28841 :: LoadRawHeightMapFile metin2_map_c1\003004\height.raw 0120 22:44:28844 :: LoadHeightMap::CalculateNormal 1 ms
+0120 22:44:28844 :: LoadAttrMapFile metin2_map_c1\003004\attr.atr 0120 22:44:28844 :: 0
+0120 22:44:28844 :: LoadSplatFile metin2_map_c1\003004\tile.raw 0120 22:44:28851 :: CTerrain::RAW_AllocateSplats 7
+0120 22:44:28851 :: CTerrain::LoadShadowTexture 0 ms
+0120 22:44:28851 :: LoadShadowMap metin2_map_c1\003004\shadowmap.raw 0120 22:44:28852 :: 1 ms
+0120 22:44:28852 :: CTerrain::LoadMiniMapTexture 0 ms
+0120 22:44:28854 :: CMapOutdoor::LoadTerrain 14
+0120 22:44:28854 :: CMapOutdoor::LoadArea1 0
+0120 22:44:28855 :: CMapOutdoor::LoadArea2 0
+0120 22:44:28855 :: CMapOutdoor::LoadArea3 0
+0120 22:44:28855 :: Update::Load spent 729 ms
+
+0120 22:44:29342 :: SYSERR: CResourceManager::GetResourcePointer: File not exist d:/ymir work/ui/game/quest/slot_button_01.sub
+0120 22:44:29343 :: CResource::Load file not exist d:\ymir work\ui\game\quest\slot_button_01.sub
+0120 22:44:30494 :: SYSERR: keysave

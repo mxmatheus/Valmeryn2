@@ -40,6 +40,27 @@ extern int g_server_id;
 
 extern int g_nPortalLimitTime;
 
+#ifdef ENABLE_ANTI_EXP
+ACMD(do_anti_exp)
+{
+	if (!ch)
+		return;
+
+	if (ch->GetAffectAntiExp())
+	{
+		ch->ChatPacket(CHAT_TYPE_INFO, "Anti EXP kapatildi.");
+		ch->SetAffectAntiExp(false);
+		ch->RemoveAffect(AFFECT_ANTI_EXP);
+	}
+	else
+	{
+		ch->ChatPacket(CHAT_TYPE_INFO, "Anti EXP acildi.");
+		ch->SetAffectAntiExp(true);
+		ch->AddAffect(AFFECT_ANTI_EXP, POINT_NONE, 0, 0, INFINITE_AFFECT_DURATION, 0, false);
+	}
+}
+#endif
+
 ACMD(do_user_horse_ride)
 {
 	if (ch->IsObserverMode())
@@ -2852,12 +2873,13 @@ ACMD(do_autosell)
 
 	std::vector<std::string> vecArgs;
 	split_argument(argument, vecArgs);
-	if (vecArgs.size() < 3) { return; }
+	size_t idxBase = (!vecArgs.empty() && vecArgs[0].empty()) ? 1 : 0;
+	if (vecArgs.size() < idxBase + 2) { return; }
 
-	const bool check3Bonus = vecArgs[1] == "1" ? true : false;
+	const bool check3Bonus = vecArgs[idxBase] == "1" ? true : false;
 
 	std::vector<std::string> vecArgsEx;
-	split_argument(vecArgs[2].c_str(), vecArgsEx, "#");
+	split_argument(vecArgs[idxBase + 1].c_str(), vecArgsEx, "#");
 
 	long long totalmoney = 0;
 	std::map<DWORD, std::pair<long long, long>> m_mapRemovedItems;

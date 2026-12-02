@@ -552,10 +552,9 @@ bool DSManager::DoRefineGrade(LPCHARACTER ch, TItemPos(&aItemPoses)[DRAGON_SOUL_
 	if (NULL == aItemPoses)
 		return false;
 
-	if (!ch->DragonSoul_RefineWindow_CanRefine())
+	if (ch->DragonSoul_IsDeckActivated())
 	{
-		sys_err("%s do not activate DragonSoulRefineWindow. But how can he come here?", ch->GetName());
-		ch->ChatPacket(CHAT_TYPE_INFO, "[SYSTEM ERROR]You cannot upgrade dragon soul without refine window.");
+		ch->ChatPacket(CHAT_TYPE_INFO, "Simya aktifken simya yukseltme yapamazsiniz.");
 		return false;
 	}
 
@@ -706,10 +705,9 @@ bool DSManager::DoRefineStep(LPCHARACTER ch, TItemPos(&aItemPoses)[DRAGON_SOUL_R
 		return false;
 	}
 
-	if (!ch->DragonSoul_RefineWindow_CanRefine())
+	if (ch->DragonSoul_IsDeckActivated())
 	{
-		sys_err("%s do not activate DragonSoulRefineWindow. But how can he come here?", ch->GetName());
-		ch->ChatPacket(CHAT_TYPE_INFO, "[SYSTEM ERROR]You cannot use dragon soul refine window.");
+		ch->ChatPacket(CHAT_TYPE_INFO, "Simya aktifken simya yukseltme yapamazsiniz.");
 		return false;
 	}
 
@@ -864,10 +862,9 @@ bool DSManager::DoRefineStrength(LPCHARACTER ch, TItemPos(&aItemPoses)[DRAGON_SO
 		return false;
 	}
 
-	if (!ch->DragonSoul_RefineWindow_CanRefine())
+	if (ch->DragonSoul_IsDeckActivated())
 	{
-		sys_err("%s do not activate DragonSoulRefineWindow. But how can he come here?", ch->GetName());
-		ch->ChatPacket(CHAT_TYPE_INFO, "[SYSTEM ERROR]You cannot use dragon soul refine window.");
+		ch->ChatPacket(CHAT_TYPE_INFO, "Simya aktifken simya yukseltme yapamazsiniz.");
 		return false;
 	}
 

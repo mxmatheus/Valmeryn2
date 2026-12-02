@@ -125,6 +125,7 @@ class DragonSoulWindow(ui.ScriptWindow):
 			wndItem = self.GetChild("ItemSlot")
 			wndEquip = self.GetChild("EquipmentSlot")
 			self.activateButton = self.GetChild("activate")
+			self.arindirButton = self.GetChild("arindir")
 			self.deckTab = []
 			self.deckTab.append(self.GetChild("deck1"))
 			self.deckTab.append(self.GetChild("deck2"))
@@ -211,6 +212,8 @@ class DragonSoulWindow(ui.ScriptWindow):
 
 		self.activateButton.SetToggleDownEvent(ui.__mem_func__(self.ActivateButtonClick))
 		self.activateButton.SetToggleUpEvent(ui.__mem_func__(self.ActivateButtonClick))
+		self.arindirButton.SetToggleDownEvent(ui.__mem_func__(self.ArindirButtonClick))
+		self.arindirButton.SetToggleUpEvent(ui.__mem_func__(self.ArindirButtonUnClick))
 		self.wndPopupDialog = uiCommon.PopupDialog()
 
 		##
@@ -947,6 +950,18 @@ class DragonSoulWindow(ui.ScriptWindow):
 		self.isActivated = False
 		self.activateButton.SetUp()
 		self.RefreshEquipSlotWindow()
+
+	def ArindirButtonClick(self):
+		if False == player.IsObserverMode():
+			if app.ENABLE_DRAGON_SOUL_SYSTEM:
+				if False == self.wndDragonSoulRefine.IsShow():
+					self.wndDragonSoulRefine.Show()
+
+	def ArindirButtonUnClick(self):
+		if False == player.IsObserverMode():
+			if app.ENABLE_DRAGON_SOUL_SYSTEM:
+				if True == self.wndDragonSoulRefine.IsShow():
+					self.wndDragonSoulRefine.Close()
 
 	def ActivateButtonClick(self):
 		self.isActivated = self.isActivated ^ True

@@ -327,6 +327,20 @@ class AffectImage(ui.ExpandedImageBox):
 	def SetAffect(self, affect):
 		self.affect = affect
 
+	if app.ENABLE_TREASURE_HUNT:
+		def UpdateTreasureHuntRefineBuffDescription(self):
+			if not self.description:
+				return
+
+			toolTip = localeInfo.TREASURE_HUNT_EVENT_BUFF_TITLE
+			toolTip += "\n"
+			toolTip += self.description
+			if self.endTime > 0:
+				leftTime = localeInfo.SecondToDHM(self.endTime - app.GetGlobalTimeStamp())
+				toolTip += " (%s : %s)" % (localeInfo.LEFT_TIME, leftTime)
+
+			self.SetToolTipText(toolTip, 0, 40)
+
 	def GetAffect(self):
 		return self.affect
 
@@ -572,6 +586,11 @@ class AffectShower(ui.Window):
 	if app.ENABLE_PREMIUM_PRIVATE_SHOP:
 		AFFECT_DATA_DICT[chr.NEW_AFFECT_PREMIUM_PRIVATE_SHOP] = (localeInfo.TOOLTIP_AFFECT_PREMIUM_PRIVATE_SHOP, "d:/ymir work/ui/skill/common/affect/premium_private_shop.sub")
 
+	if app.ENABLE_TREASURE_HUNT:
+		TREASURE_HUNT_REFINE_BUFF_IMAGE = "d:/ymir work/ui/skill/common/affect/treasure_hunt_refine_buff.sub"
+		AFFECT_DATA_DICT[chr.AFFECT_INCREASE_REFINE_PCT] = (localeInfo.TOOLTIP_AFFECT_INCREASE_REFINE_PCT, TREASURE_HUNT_REFINE_BUFF_IMAGE)
+		AFFECT_DATA_DICT[chr.AFFECT_REFINE_FREE_MATERIAL] = (localeInfo.TOOLTIP_AFFECT_REFINE_FREE_MATERIAL, TREASURE_HUNT_REFINE_BUFF_IMAGE)
+
 	def __init__(self):
 		ui.Window.__init__(self)
 
@@ -639,6 +658,8 @@ class AffectShower(ui.Window):
 		if self.affectImageDict.has_key(affect):
 			if app.ENABLE_SET_ITEM and affect == chr.NEW_AFFECT_SET_ITEM:
 				self.affectImageDict[affect].UpdateSetItemDescription(affect)
+			if app.ENABLE_TREASURE_HUNT and affect in (chr.AFFECT_INCREASE_REFINE_PCT, chr.AFFECT_REFINE_FREE_MATERIAL):
+				self.affectImageDict[affect].UpdateTreasureHuntRefineBuffDescription()
 			return
 
 		if not self.AFFECT_DATA_DICT.has_key(affect):
@@ -687,6 +708,9 @@ class AffectShower(ui.Window):
 			elif affect == chr.AFFECT_RESEARCHER_ELIXIR:
 				image.SetClock(False)
 				image.UpdateDescription()
+			elif app.ENABLE_TREASURE_HUNT and affect in (chr.AFFECT_INCREASE_REFINE_PCT, chr.AFFECT_REFINE_FREE_MATERIAL):
+				image.SetClock(True)
+				image.UpdateTreasureHuntRefineBuffDescription()
 			else:
 				image.UpdateDescription()
 		
@@ -915,6 +939,11 @@ class AffectShower(ui.Window):
 
 					if app.ENABLE_SET_ITEM:
 						if image.GetAffect() == chr.NEW_AFFECT_SET_ITEM:
+							continue
+
+					if app.ENABLE_TREASURE_HUNT:
+						if image.GetAffect() in (chr.AFFECT_INCREASE_REFINE_PCT, chr.AFFECT_REFINE_FREE_MATERIAL):
+							image.UpdateTreasureHuntRefineBuffDescription()
 							continue
 
 					if not image.IsSkillAffect():

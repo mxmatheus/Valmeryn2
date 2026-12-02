@@ -1306,6 +1306,37 @@ PyObject* appUpdateEffects(PyObject* poSelf, PyObject* poArgs)
 }
 #endif
 
+#ifdef ENABLE_QUICKSLOT_IMPROVE
+PyObject* appAtomicWriteFile(PyObject* poSelf, PyObject* poArgs)
+{
+	char* szPath;
+	if (!PyTuple_GetString(poArgs, 0, &szPath))
+		return Py_BuildException();
+	char* szData;
+	int iLen = 0;
+	if (!PyArg_ParseTuple(poArgs, "ss#", &szPath, &szData, &iLen))
+		return Py_BuildException();
+
+	std::string strTmp = std::string(szPath) + ".tmp";
+	FILE* fp = nullptr;
+	if (fopen_s(&fp, strTmp.c_str(), "wb") != 0 || !fp)
+		return Py_BuildValue("i", 0);
+	size_t written = fwrite(szData, 1, iLen, fp);
+	fclose(fp);
+	if (written != (size_t)iLen)
+	{
+		DeleteFileA(strTmp.c_str());
+		return Py_BuildValue("i", 0);
+	}
+	if (!MoveFileExA(strTmp.c_str(), szPath, MOVEFILE_REPLACE_EXISTING))
+	{
+		DeleteFileA(strTmp.c_str());
+		return Py_BuildValue("i", 0);
+	}
+	return Py_BuildValue("i", 1);
+}
+#endif
+
 void initapp()
 {
 	static PyMethodDef s_methods[] =
@@ -1407,6 +1438,9 @@ void initapp()
 		{ "SetCameraSetting", appSetCameraSetting, METH_VARARGS },
 
 		{ "SetSightRange", appSetSightRange, METH_VARARGS },
+#ifdef ENABLE_QUICKSLOT_IMPROVE
+		{ "AtomicWriteFile", appAtomicWriteFile, METH_VARARGS },
+#endif
 
 		{ "IsFileExist", appIsFileExist, METH_VARARGS },
 		{ "OpenTextFile", appOpenTextFile, METH_VARARGS },
@@ -1651,10 +1685,48 @@ void initapp()
 	PyModule_AddIntConstant(poModule, "__AUTO_SELL__", 0);
 #endif
 
+#ifdef AUTO_SHOUT
+	PyModule_AddIntConstant(poModule, "AUTO_SHOUT", 1);
+#else
+	PyModule_AddIntConstant(poModule, "AUTO_SHOUT", 0);
+#endif
+
+#ifdef ENABLE_NEW_EXCHANGE_WINDOW
+	PyModule_AddIntConstant(poModule, "ENABLE_NEW_EXCHANGE_WINDOW", 1);
+#else
+	PyModule_AddIntConstant(poModule, "ENABLE_NEW_EXCHANGE_WINDOW", 0);
+#endif
+
+#ifdef ENABLE_QUICKSLOT_IMPROVE
+	PyModule_AddIntConstant(poModule, "ENABLE_QUICKSLOT_IMPROVE", 1);
+#else
+	PyModule_AddIntConstant(poModule, "ENABLE_QUICKSLOT_IMPROVE", 0);
+#endif
+
+#if defined(ENABLE_MESSENGER_RENEWAL)
+	PyModule_AddIntConstant(poModule, "ENABLE_MESSENGER_RENEWAL", 1);
+	PyModule_AddIntConstant(poModule, "ENABLE_COMMUNITY_GUILD_RENEWAL", 1);
+#else
+	PyModule_AddIntConstant(poModule, "ENABLE_MESSENGER_RENEWAL", 0);
+	PyModule_AddIntConstant(poModule, "ENABLE_COMMUNITY_GUILD_RENEWAL", 0);
+#endif
+
+#if defined(ENABLE_LEFT_SEAT)
+	PyModule_AddIntConstant(poModule, "ENABLE_LEFT_SEAT", 1);
+#else
+	PyModule_AddIntConstant(poModule, "ENABLE_LEFT_SEAT", 0);
+#endif
+
 #if defined(ENABLE_ENERGY_SYSTEM)
 	PyModule_AddIntConstant(poModule, "ENABLE_ENERGY_SYSTEM", true);
 #else
 	PyModule_AddIntConstant(poModule, "ENABLE_ENERGY_SYSTEM", false);
+#endif
+
+#if defined(__ENABLE_SKILL_SELECT__)
+	PyModule_AddIntConstant(poModule, "__ENABLE_SKILL_SELECT__", true);
+#else
+	PyModule_AddIntConstant(poModule, "__ENABLE_SKILL_SELECT__", false);
 #endif
 
 #if defined(ENABLE_DRAGON_SOUL_SYSTEM)
@@ -2436,6 +2508,18 @@ void initapp()
 	PyModule_AddIntConstant(poModule, "ENABLE_RIDING_EXTENDED", true);
 #else
 	PyModule_AddIntConstant(poModule, "ENABLE_RIDING_EXTENDED", false);
+#endif
+
+#if defined(ENABLE_EVENT_MANAGER)
+	PyModule_AddIntConstant(poModule, "ENABLE_EVENT_MANAGER", true);
+#else
+	PyModule_AddIntConstant(poModule, "ENABLE_EVENT_MANAGER", false);
+#endif
+
+#if defined(ENABLE_TREASURE_HUNT)
+	PyModule_AddIntConstant(poModule, "ENABLE_TREASURE_HUNT", 1);
+#else
+	PyModule_AddIntConstant(poModule, "ENABLE_TREASURE_HUNT", 0);
 #endif
 
 	PyModule_AddIntConstant(poModule, "PLAYER_PER_ACCOUNT", PLAYER_PER_ACCOUNT4);

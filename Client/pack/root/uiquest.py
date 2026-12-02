@@ -7,6 +7,7 @@ import localeInfo
 import wndMgr
 import ui
 import time
+import constInfo
 
 QUEST_BOARD_IMAGE_DIR = "d:/ymir work/ui/game/questboard/"
 
@@ -405,6 +406,9 @@ class QuestDialog(ui.ScriptWindow):
 		self.SetCenterPosition()
 		if self.SKIN_CINEMA == skin:
 			self.board.Hide()
+
+		if app.AUTO_SHOUT:
+			constInfo.CHAT_TELEPORT_NEW = 1
 
 	# QUEST_CANCEL
 	def OnCancel(self):

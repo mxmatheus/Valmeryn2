@@ -3289,6 +3289,8 @@ class ItemToolTip(ToolTip):
 
 	## 
 	def __IsHair(self, itemVnum):
+		if itemVnum in (45680, 45681):
+			return 0
 		item.SelectItem(itemVnum)
 		itemType = item.GetItemType()
 		if itemType != item.ITEM_TYPE_COSTUME:
@@ -3327,18 +3329,33 @@ class ItemToolTip(ToolTip):
 		itemImage.Show()
 
 		if self.__IsOldHair(itemVnum):
-			itemImage.LoadImage("d:/ymir work/item/quest/" + str(itemVnum) + ".tga")
+			imgPath = "d:/ymir work/item/quest/" + str(itemVnum) + ".tga"
 		elif self.__IsNewHair3(itemVnum):
-			itemImage.LoadImage("icon/hair/%d.sub" % (itemVnum))
+			imgPath = "icon/hair/%d.sub" % (itemVnum)
 		elif self.__IsNewHair(itemVnum):
 			if itemVnum > 74520 and itemVnum < 74751:
-				itemImage.LoadImage("icon/hair/%d.sub" % (itemVnum))
+				imgPath = "icon/hair/%d.sub" % (itemVnum)
 			else:
-				itemImage.LoadImage("d:/ymir work/item/quest/" + str(itemVnum-1000) + ".tga")
+				imgPath = "d:/ymir work/item/quest/" + str(itemVnum-1000) + ".tga"
 		elif self.__IsNewHair2(itemVnum):
-			itemImage.LoadImage("icon/hair/%d.sub" % (itemVnum))
+			imgPath = "icon/hair/%d.sub" % (itemVnum)
 		elif self.__IsCostumeHair(itemVnum):
-			itemImage.LoadImage("icon/hair/%d.sub" % (itemVnum - 100000))
+			imgPath = "icon/hair/%d.sub" % (itemVnum - 100000)
+		else:
+			imgPath = ""
+
+		try:
+			if imgPath:
+				itemImage.LoadImage(imgPath)
+			else:
+				item.SelectItem(itemVnum)
+				itemImage.LoadImage(item.GetIconImageFileName())
+		except:
+			try:
+				item.SelectItem(itemVnum)
+				itemImage.LoadImage(item.GetIconImageFileName())
+			except:
+				return
 
 		if app.ENABLE_PREMIUM_PRIVATE_SHOP:
 			if self.isPrivateSearchItem:

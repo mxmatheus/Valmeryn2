@@ -352,6 +352,10 @@ class WhisperDialog(ui.ScriptWindow):
 		
 			return False
 
+	def OnPressEscapeKey(self):
+		self.Close()
+		return True
+
 	def SendWhisper(self):
 		text = self.chatLine.GetText()
 		textLength = len(text)

@@ -189,6 +189,16 @@ public:
 		Set(HEADER_GC_HYBRIDCRYPT_SDB, CNetworkPacketHeaderMap::TPacketType(sizeof(TPacketGCHybridSDB), DYNAMIC_SIZE_PACKET));
 		Set(HEADER_GC_SPECIFIC_EFFECT, CNetworkPacketHeaderMap::TPacketType(sizeof(TPacketGCSpecificEffect), STATIC_SIZE_PACKET));
 		Set(HEADER_GC_DRAGON_SOUL_REFINE, CNetworkPacketHeaderMap::TPacketType(sizeof(TPacketGCDragonSoulRefine), STATIC_SIZE_PACKET));
+#if defined(__ENABLE_SKILL_SELECT__)
+		Set(HEADER_GC_SKILL_SELECT, CNetworkPacketHeaderMap::TPacketType(sizeof(TPacketOpenSkillSelect), STATIC_SIZE_PACKET));
+#endif
+#ifdef ENABLE_EVENT_MANAGER
+		Set(HEADER_GC_EVENT_INFO, CNetworkPacketHeaderMap::TPacketType(sizeof(TPacketGCEventInfo), DYNAMIC_SIZE_PACKET));
+		Set(HEADER_GC_EVENT_RELOAD, CNetworkPacketHeaderMap::TPacketType(sizeof(TPacketGCEventReload), STATIC_SIZE_PACKET));
+#endif
+#if defined(ENABLE_TREASURE_HUNT)
+		Set(HEADER_GC_TREASURE_HUNT, CNetworkPacketHeaderMap::TPacketType(sizeof(TPacketGCTreasureHuntUIInfo), DYNAMIC_SIZE_PACKET));
+#endif
 #ifdef ENABLE_SHOW_CHEST_DROP
 		Set(HEADER_GC_CHEST_DROP_INFO, CNetworkPacketHeaderMap::TPacketType(sizeof(TPacketGCChestDropInfo), LARGE_DYNAMIC_SIZE_PACKET));
 #endif
@@ -1037,6 +1047,9 @@ CPythonNetworkStream::CPythonNetworkStream()
 
 	m_bValidPIN = false;
 	m_bChangedHWID = false;
+#if defined(ENABLE_LEFT_SEAT)
+	m_bIsLeftSeatLogOutState = false;
+#endif
 
 	m_dwEmpireID = 0;
 	m_dwGuildID = 0;

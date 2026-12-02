@@ -100,7 +100,7 @@
 #define ENABLE_QUEST_RENEWAL // Quest Page Renewal
 #define ENABLE_CHATTING_WINDOW_RENEWAL // Chatting Window Renewal (Mini Version)
 #define ENABLE_CUBE_RENEWAL // Cube Renewal
-// #define ENABLE_RANKING_SYSTEM // Ranking System
+#define ENABLE_RANKING_SYSTEM // Ranking System
 #define ENABLE_ELEMENT_ADD // Monster Element
 #define ENABLE_SEND_TARGET_INFO // Monster Information & Drops
 // #define ENABLE_BALANCE_IMPROVING // PvP Balance Improving
@@ -129,6 +129,8 @@
 // #define ENABLE_SNOWFLAKE_STICK_EVENT // Snowflake Stick Event
 // #define ENABLE_EVENT_BANNER // Event Banner
 // #define ENABLE_EVENT_BANNER_REWARD_LIST_RENEWAL // Event Banner Reward List Renewal
+#define ENABLE_EVENT_MANAGER // Event Manager (Calendar & Auto Events)
+#define ENABLE_TREASURE_HUNT // Official Treasure Hunt Event
 
 /////////////////////////////////////////////////////////////////////////////////////////////////
 // Pet Related
@@ -244,6 +246,12 @@
 // Network Related
 #define ENABLE_MOVE_CHANNEL // Move Game Channel
 #define __AUTO_SELL__ // Auto Sell System (Dracarys v2)
+#define AUTO_SHOUT // Auto Shout System
+#define ENABLE_NEW_EXCHANGE_WINDOW // 24-Slot Exchange Window
+#define ENABLE_QUICKSLOT_IMPROVE // Official 4x QuickSlot System
+#define ENABLE_MESSENGER_RENEWAL // Official Community System
+#define ENABLE_LEFT_SEAT // Official Left Seat (AFK) System
+#define __ENABLE_SKILL_SELECT__ // Skill Select System
 
 #if !defined(_DEBUG)
 //#	define ENABLE_PATCH_CHECK // Check Patch Argument

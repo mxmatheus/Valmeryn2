@@ -1,4 +1,8 @@
 #include "stdafx.h"
+#if defined(__TREASURE_HUNT__)
+#include "treasure_hunt_manager.h"
+#include "../../common/treasure_hunt.h"
+#endif
 #include "config.h"
 #include "utils.h"
 #include "vector.h"
@@ -362,6 +366,21 @@ bool CHARACTER::IsAttackMob() const
 }
 
 // STATE_IDLE_REFACTORING
+void CHARACTER::SetNoMove()
+{
+	SET_BIT(m_pointsInstant.dwAIFlag, AIFLAG_NOMOVE);
+}
+
+void CHARACTER::RemoveNoMove()
+{
+	REMOVE_BIT(m_pointsInstant.dwAIFlag, AIFLAG_NOMOVE);
+}
+
+bool CHARACTER::IsNoMove() const
+{
+	return IS_SET(m_pointsInstant.dwAIFlag, AIFLAG_NOMOVE);
+}
+
 void CHARACTER::StateIdle()
 {
 	if (IsStone())
@@ -881,6 +900,10 @@ void CHARACTER::StateMove()
 
 	if (bMovementFinished)
 	{
+#if defined(__TREASURE_HUNT__)
+		if (!IsPC() && GetRaceNum() == TREASURE_HUNT_MOB_GOBLIN)
+			CTreasureHuntManager::instance().OnGoblinMoveEnd(this);
+#endif
 		if (IsPC())
 		{
 			sys_log(1, "%s %d %d", GetName(), x, y);

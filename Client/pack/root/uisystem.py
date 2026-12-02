@@ -172,6 +172,14 @@ class SystemDialog(ui.ScriptWindow):
 			self.gameOptionDlg.OnChangePKMode()
 		#self.optionDialog.OnChangePKMode()
 
+	if app.ENABLE_LEFT_SEAT:
+		def LoadLeftSeatWaitTimeIndexData(self):
+			if not self.gameOptionDlg:
+				self.gameOptionDlg = uiGameOption.OptionDialog()
+				if self.interface:
+					self.gameOptionDlg.BindInterface(self.interface)
+			self.gameOptionDlg.LoadLeftSeatWaitTimeIndexData()
+
 	def OnPressExitKey(self):
 		self.Close()
 		return True

@@ -26,6 +26,13 @@ Server Source/**/Debug/
 Server Source/**/.vs/
 Server Source/Source/game/game.exe
 Server Source/Source/db/db.exe
+Server Source/Source/game/game_d.exe
+Server Source/Source/db/db_d.exe
+
+# Local Client UserData & Config
+Client/UserData/
+Client/metin2.cfg
+Sistem/
 
 # Client Runtime, Packs (.data/.idx) & Logs
 Client/Metin2Release.exe

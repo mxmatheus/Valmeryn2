@@ -235,6 +235,10 @@ enum GD_HEADERS
 #endif
 	//HEADER_GD_EMPTY = 172,
 	//HEADER_GD_EMPTY = 173,
+#ifdef __EVENT_MANAGER__
+	HEADER_GD_UPDATE_EVENT_STATUS = 172,
+	HEADER_GD_EVENT_NOTIFICATION = 173,
+#endif
 	//HEADER_GD_EMPTY = 174,
 	//HEADER_GD_EMPTY = 175,
 	//HEADER_GD_EMPTY = 176,
@@ -549,6 +553,10 @@ enum DG_HEADERS
 #endif
 	//HEADER_DG_EMPTY = 194,
 	//HEADER_DG_EMPTY = 195,
+#ifdef __EVENT_MANAGER__
+	HEADER_DG_UPDATE_EVENT_STATUS = 194,
+	HEADER_DG_EVENT_NOTIFICATION = 195,
+#endif
 	//HEADER_DG_EMPTY = 196,
 	//HEADER_DG_EMPTY = 197,
 	//HEADER_DG_EMPTY = 198,
@@ -2469,6 +2477,19 @@ struct TSwitchbottAttributeTable
 	int apply_num;
 	long max_value;
 };
+#endif
+
+#ifdef __EVENT_MANAGER__
+typedef struct SEventTable
+{
+	DWORD	dwID;
+	char	szType[64];
+	long	startTime;
+	long	endTime;
+	int		iValue0;
+	int		iValue1;
+	bool	bCompleted;
+} TEventTable;
 #endif
 
 #pragma pack()

@@ -2309,6 +2309,8 @@ class Gauge(Window):
 
 	def __init__(self):
 		Window.__init__(self)
+		self.__oldValue = 0.0
+		self.__newValue = 0.0
 		self.width = 0
 	def __del__(self):
 		Window.__del__(self)
@@ -2379,9 +2381,17 @@ class Gauge(Window):
 		if m2Info.PAST_HEALTH_ON_TARGET:
 			self.lastCurValue = curValue
 			self.lastMaxValue = maxValue
+			if self.__oldValue == 0.0 and self.__newValue == 0.0:
+				self.__oldValue = percentage
+			else:
+				self.__oldValue = self.__newValue
+			self.__newValue = percentage
 
 		gaugeSize = -1.0 + float(self.width - self.GAUGE_TEMPORARY_PLACE*2) * percentage / self.GAUGE_WIDTH
 		self.imgGauge.SetRenderingRect(0.0, 0.0, gaugeSize, 0.0)
+
+		if m2Info.PAST_HEALTH_ON_TARGET:
+			self.SetPercentageBack(self.__oldValue, 1.0)
 
 	if app.WJ_SHOW_PARTY_ON_MINIMAP:
 		def GaugeImgBoxAddFlag(self, flag):
@@ -2402,6 +2412,11 @@ class Gauge(Window):
 
 			gaugeSize = -1.0 + float(self.width - self.GAUGE_TEMPORARY_PLACE*2) * percentage / self.GAUGE_WIDTH
 			self.imgGaugeBack.SetRenderingRect(0.0, 0.0, gaugeSize, 0.0)
+
+		def OnUpdate(self):
+			if self.IsShow() and self.__oldValue > self.__newValue:
+				self.__oldValue = max(self.__newValue, self.__oldValue - 0.005)
+				self.SetPercentageBack(self.__oldValue, 1.0)
 
 class Board(Window):
 	CORNER_WIDTH = 32
@@ -4802,6 +4817,13 @@ class PythonScriptLoader(object):
 				parent.Children[Index] = ThinBoardCircle()
 				parent.Children[Index].SetParent(parent)
 				self.LoadElementThinBoard(parent.Children[Index], ElementValue, parent)
+
+			elif Type == "outline_window":
+				parent.Children[Index] = OutlineWindow()
+				parent.Children[Index].SetParent(parent)
+				self.LoadDefaultData(parent.Children[Index], ElementValue, parent)
+				if True == ElementValue.has_key("width") and True == ElementValue.has_key("height"):
+					parent.Children[Index].MakeOutlineWindow(int(ElementValue["width"]), int(ElementValue["height"]))
 
 			elif Type == "box":
 				parent.Children[Index] = Box()

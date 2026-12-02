@@ -46,6 +46,12 @@ public:
 	void RemoveFromList(const std::string& account, const std::string& companion);
 	void RemoveAllList(const std::string& account);
 
+#if defined(__MESSENGER_RENEWAL__)
+	void SetConnectionState(LPCHARACTER c_lpChar, BYTE bConnectionState);
+	void SetStatusMessage(LPCHARACTER c_lpChar, const char* c_szMessage);
+	void DeleteStatusMessage(LPCHARACTER c_lpChar);
+#endif
+
 #if defined(__MESSENGER_BLOCK_SYSTEM__)
 	void __AddToBlockList(const std::string& account, const std::string& companion);
 	void AddToBlockList(const std::string& account, const std::string& companion);
@@ -62,6 +68,18 @@ private:
 	void SendList(const std::string& account);
 	void SendLogin(const std::string& account, const std::string& companion);
 	void SendLogout(const std::string& account, const std::string& companion);
+
+#if defined(__MESSENGER_RENEWAL__)
+	void __SendRenewalDetails(const std::string& c_strAccount, const std::string& c_strCompanion);
+	void __SendConnectionState(const std::string& c_strAccount, const std::string& c_strCompanion, BYTE bConnectionState);
+	void __BroadcastConnectionState(const std::string& c_strCompanion, BYTE bConnectionState);
+	void __SendMyStatusMessage(LPCHARACTER c_lpChar);
+	void __SendStatusMessage(const std::string& c_strAccount, const char* c_szCompanionName, const char* c_szMessage);
+	void __BroadcastStatusMessage(const std::string& c_strCompanion, const char* c_szMessage);
+	void __LoadMyStatusMessage(SQLMsg* pMsg);
+	void __SaveStatusMessageToDB(const char* c_szName, const char* c_szMessage);
+	const char* __GetStatusMessage(const char* c_szName);
+#endif
 
 	void LoadList(SQLMsg* pmsg);
 
@@ -97,6 +115,9 @@ private:
 	KeyBRelation m_BlockRelation;
 	KeyBRelation m_InverseBlockRelation;
 	std::set<DWORD> m_set_requestToBlockAdd;
+#endif
+#if defined(__MESSENGER_RENEWAL__)
+	std::map<std::string, std::string> m_map_strStatusMessage;
 #endif
 };
 

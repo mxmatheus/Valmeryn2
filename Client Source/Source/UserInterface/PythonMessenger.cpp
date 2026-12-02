@@ -1,9 +1,15 @@
 #include "stdafx.h"
 #include "PythonMessenger.h"
+#if defined(ENABLE_MESSENGER_RENEWAL)
+#	include "PythonCommunity.h"
+#endif
 
 void CPythonMessenger::RemoveFriend(const char* c_szName)
 {
 	m_FriendNameMap.erase(c_szName);
+#if defined(ENABLE_MESSENGER_RENEWAL)
+	CPythonCommunity::Instance().OnFriendRemove(c_szName);
+#endif
 }
 
 void CPythonMessenger::OnFriendLogin(const char* c_szName)
@@ -12,6 +18,9 @@ void CPythonMessenger::OnFriendLogin(const char* c_szName)
 
 	if (m_poMessengerHandler)
 		PyCallClassMemberFunc(m_poMessengerHandler, "OnLogin", Py_BuildValue("(is)", MESSENGER_GRUOP_INDEX_FRIEND, c_szName));
+#if defined(ENABLE_MESSENGER_RENEWAL)
+	CPythonCommunity::Instance().OnFriendOnline(c_szName);
+#endif
 }
 
 void CPythonMessenger::OnFriendLogout(const char* c_szName)
@@ -20,6 +29,9 @@ void CPythonMessenger::OnFriendLogout(const char* c_szName)
 
 	if (m_poMessengerHandler)
 		PyCallClassMemberFunc(m_poMessengerHandler, "OnLogout", Py_BuildValue("(is)", MESSENGER_GRUOP_INDEX_FRIEND, c_szName));
+#if defined(ENABLE_MESSENGER_RENEWAL)
+	CPythonCommunity::Instance().OnFriendOffline(c_szName);
+#endif
 }
 
 #if defined(ENABLE_MESSENGER_GM)
@@ -51,6 +63,9 @@ void CPythonMessenger::OnBlockLogin(const char* c_szName)
 
 	// NOTE : Blocked players should not be shown as an online status.
 	PyCallClassMemberFunc(m_poMessengerHandler, "OnLogout", Py_BuildValue("(is)", MESSENGER_GROUP_INDEX_BLOCK, c_szName));
+#if defined(ENABLE_MESSENGER_RENEWAL)
+	CPythonCommunity::Instance().OnBlockOnline(c_szName);
+#endif
 }
 
 void CPythonMessenger::OnBlockLogout(const char* c_szName)
@@ -59,6 +74,9 @@ void CPythonMessenger::OnBlockLogout(const char* c_szName)
 
 	if (m_poMessengerHandler)
 		PyCallClassMemberFunc(m_poMessengerHandler, "OnLogout", Py_BuildValue("(is)", MESSENGER_GROUP_INDEX_BLOCK, c_szName));
+#if defined(ENABLE_MESSENGER_RENEWAL)
+	CPythonCommunity::Instance().OnBlockOffline(c_szName);
+#endif
 }
 
 BOOL CPythonMessenger::IsBlockFriendByName(const char* c_szName)
@@ -70,6 +88,9 @@ void CPythonMessenger::RemoveBlock(const char* c_szName)
 {
 	m_BlockNameMap.erase(c_szName);
 	PyCallClassMemberFunc(m_poMessengerHandler, "OnRemoveList", Py_BuildValue("(is)", MESSENGER_GROUP_INDEX_BLOCK, c_szName));
+#if defined(ENABLE_MESSENGER_RENEWAL)
+	CPythonCommunity::Instance().OnBlockRemove(c_szName);
+#endif
 }
 #endif
 
@@ -131,6 +152,9 @@ void CPythonMessenger::Destroy()
 {
 	m_FriendNameMap.clear();
 	m_GuildMemberStateMap.clear();
+#if defined(ENABLE_MESSENGER_RENEWAL)
+	CPythonCommunity::Instance().Destroy();
+#endif
 }
 
 void CPythonMessenger::SetMessengerHandler(PyObject* poHandler)

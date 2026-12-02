@@ -584,6 +584,9 @@ bool RunMainScript(CPythonLauncher& pyLauncher, const char* lpCmdLine)
 	initquest();
 	initBackground();
 	initMessenger();
+#if defined(ENABLE_MESSENGER_RENEWAL)
+	initCommunity();
+#endif
 #if defined(ENABLE_ACCE_COSTUME_SYSTEM)
 	initAcce();
 #endif

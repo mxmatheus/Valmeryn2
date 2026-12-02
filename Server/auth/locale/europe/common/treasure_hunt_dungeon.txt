@@ -1,0 +1,132 @@
+# Treasure Hunt dungeon layout (map 419)
+# path_0=RIGHT  path_1=MID  path_2=LEFT
+# Koordinatlar pixel (/get_warp). mob_vnum 0 = mob_pool'dan rastgele.
+# Duzenleme sonrasi: /treasure_hunt_reload
+
+Group dungeon_layout
+{
+	goblin_x	380
+	goblin_y	378
+
+	mob_pool	3001 3002 3003 3004 3005 3101 3102 3103 3104 3105 3201 3202 3203 3204 3205 3301 3302 3303 3304 3305 3401 3402 3403 3404 3405 3501 3502 3503 3504 3505 3551 3552 3553 3554 3555 3601 3602 3603 3604 3605 3701 3702 3703 3704 3705 3801 3802 3803 3804 3805
+
+	Group path_0
+	{
+		chest_x	558785
+		chest_y	1223165
+		Group checkpoint_0
+		{
+			type	mob
+			x	555903
+			y	1235225
+			mob_vnum	0
+			count	6
+		}
+		Group checkpoint_1
+		{
+			type	turn
+			x	558152
+			y	1233310
+		}
+		Group checkpoint_2
+		{
+			type	mob
+			x	558352
+			y	1231819
+			mob_vnum	0
+			count	8
+		}
+		Group checkpoint_3
+		{
+			type	mob
+			x	558546
+			y	1227574
+			mob_vnum	0
+			count	10
+		}
+		Group arrival
+		{
+			type	chest
+			x	558794
+			y	1223860
+		}
+	}
+
+	Group path_1
+	{
+		chest_x	532575
+		chest_y	1233381
+		Group checkpoint_0
+		{
+			type	mob
+			x	544539
+			y	1235880
+			mob_vnum	0
+			count	6
+		}
+		Group checkpoint_1
+		{
+			type	mob
+			x	541168
+			y	1233473
+			mob_vnum	0
+			count	8
+		}
+		Group checkpoint_2
+		{
+			type	mob
+			x	536669
+			y	1233450
+			mob_vnum	0
+			count	10
+		}
+		Group arrival
+		{
+			type	chest
+			x	533130
+			y	1233318
+		}
+	}
+
+	Group path_2
+	{
+		chest_x	557171
+		chest_y	1260999
+		Group checkpoint_0
+		{
+			type	mob
+			x	551030
+			y	1248945
+			mob_vnum	0
+			count	6
+		}
+		Group checkpoint_1
+		{
+			type	turn
+			x	550948
+			y	1252456
+		}
+		Group checkpoint_2
+		{
+			type	mob
+			x	552359
+			y	1256590
+			mob_vnum	0
+			count	8
+		}
+		Group checkpoint_3
+		{
+			type	mob
+			x	553661
+			y	1258130
+			mob_vnum	0
+			count	10
+		}
+		Group arrival
+		{
+			type	chest
+			x	556946
+			y	1260797
+		}
+	}
+}

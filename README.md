@@ -62,9 +62,10 @@ UltraMega Valmeryn2/
 | Özellik | Define | Durum |
 | :--- | :--- | :---: |
 | **Zindanlar** | `ENABLE_12ZI`, `ENABLE_GUILD_DRAGONLAIR_SYSTEM`, `ENABLE_SHIP_DEFENSE` (Hidra), `__SNOW_DUNGEON__`, `__MT_THUNDER_DUNGEON__`, `__DAWNMIST_DUNGEON__` | ✅ Aktif |
-| **Mini Oyunlar** | `ENABLE_MINI_GAME_RUMI` (Okey), `ENABLE_MINI_GAME_YUTNORI` | ✅ Aktif |
+| **Mini Oyunlar** | `ENABLE_MINI_GAME_RUMI` (Okey), `ENABLE_MINI_GAME_YUTNORI`, `ENABLE_MINI_GAME_TREASURE_HUNT` (Hazine Avı) | ✅ Aktif |
 | **Ticaret & Pazar** | `ENABLE_PREMIUM_PRIVATE_SHOP`, `ENABLE_MYSHOP_DECO`, `ENABLE_CHEQUE_SYSTEM` (Won), `ENABLE_GEM_SYSTEM` (Gaya) | ✅ Aktif |
 | **Çoklu Dil Sistemi** | `ENABLE_MULTI_LANGUAGE_SYSTEM` (12 Dil) | ✅ Aktif |
+| **Özel Setler & Ekipman** | **Cadılar Bayramı 2026** Kostüm/Silah/Kanat Seti (`40200–40207`, `41940–41941`, `45680–45681`, `86071–86074`) • **Yakut Zırhı** Lv.120 (`21410–21459`, `APPLY_RANDOM` 35/36) | ✅ Aktif |
 
 ---
 
@@ -78,6 +79,7 @@ UltraMega Valmeryn2/
   .\PackMakerLite.exe --parallel --nolog -p root
   .\PackMakerLite.exe --parallel --nolog -p locale
   .\PackMakerLite.exe --parallel --nolog -p yw_ui
+  .\PackMakerLite.exe --parallel --nolog -p yw_patch
   ```
 - **Not:** `d:/ymir work/ui/` varlıkları `etc` yerine **`yw_ui`** paketinde tutulmaktadır.
 

@@ -37,6 +37,9 @@
 #include "GuildMarkUploader.h"
 
 #include "AccountConnector.h"
+#ifdef ENABLE_EVENT_MANAGER
+#include "PythonGameEventManager.h"
+#endif
 
 #include "ServerStateChecker.h"
 #include "AbstractApplication.h"
@@ -49,6 +52,10 @@
 
 #if defined(ENABLE_ACCE_COSTUME_SYSTEM)
 #	include "PythonAcce.h"
+#endif
+
+#if defined(ENABLE_MESSENGER_RENEWAL)
+#	include "PythonCommunity.h"
 #endif
 
 #if defined(ENABLE_CONFIG_MODULE)
@@ -402,6 +409,9 @@ protected:
 	CPythonResource m_pyRes;
 	CPythonQuest m_pyQuest;
 	CPythonMessenger m_pyManager;
+#if defined(ENABLE_MESSENGER_RENEWAL)
+	CPythonCommunity m_pyCommunity;
+#endif
 #if defined(ENABLE_ACCE_COSTUME_SYSTEM)
 	CPythonAcce m_pyAcce;
 #endif
@@ -423,6 +433,9 @@ protected:
 	CNetworkDevice m_netDevice;
 
 	CPythonSystem m_pySystem;
+#ifdef ENABLE_EVENT_MANAGER
+	InGameEventManager m_pyInGameEventMgr;
+#endif
 #if defined(RENDER_TARGET)
 	CRenderTargetManager m_kRenderTargetManager;
 #endif

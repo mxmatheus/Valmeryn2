@@ -1072,7 +1072,7 @@ public:
 	bool IsCostumeBody() const { return GetType() == ITEM_TYPE_COSTUME && GetSubType() == COSTUME_BODY; }
 	bool IsCostumeHair() const { return GetType() == ITEM_TYPE_COSTUME && GetSubType() == COSTUME_HAIR; }
 #if defined(ENABLE_MOUNT_COSTUME_SYSTEM)
-	bool IsCostumeMount() const { return GetType() == ITEM_TYPE_COSTUME && GetSubType() == COSTUME_MOUNT; }
+	bool IsCostumeMount() const { return GetType() == ITEM_TYPE_COSTUME && (GetSubType() == COSTUME_MOUNT || GetIndex() == 52202); }
 #endif
 #if defined(ENABLE_ACCE_COSTUME_SYSTEM)
 	bool IsCostumeAcce() const { return GetType() == ITEM_TYPE_COSTUME && GetSubType() == COSTUME_ACCE; }

@@ -298,6 +298,19 @@ ACMD(do_rewarp);
 ACMD(do_autosell);
 #endif
 
+#ifdef ENABLE_ANTI_EXP
+ACMD(do_anti_exp);
+#endif
+
+#if defined(__TREASURE_HUNT__)
+ACMD(do_treasure_hunt_event);
+ACMD(do_treasure_hunt_fail_goblin);
+ACMD(do_treasure_hunt_gold);
+ACMD(do_treasure_hunt_round);
+ACMD(do_treasure_hunt_reload);
+ACMD(do_treasure_hunt_reset);
+#endif
+
 struct command_info cmd_info[] =
 {
 	{ "!RESERVED!", NULL, 0, POS_DEAD, GM_IMPLEMENTOR },
@@ -646,6 +659,19 @@ struct command_info cmd_info[] =
 
 #ifdef __AUTO_SELL__
 	{ "autosell", do_autosell, 0, POS_DEAD, GM_PLAYER },
+#endif
+
+#ifdef ENABLE_ANTI_EXP
+	{ "anti_exp", do_anti_exp, 0, POS_DEAD, GM_PLAYER },
+#endif
+
+#if defined(__TREASURE_HUNT__)
+	{ "treasure_hunt_event", do_treasure_hunt_event, 0, POS_DEAD, GM_IMPLEMENTOR },
+	{ "treasure_hunt_fail_goblin", do_treasure_hunt_fail_goblin, 0, POS_DEAD, GM_IMPLEMENTOR },
+	{ "treasure_hunt_gold", do_treasure_hunt_gold, 0, POS_DEAD, GM_IMPLEMENTOR },
+	{ "treasure_hunt_round", do_treasure_hunt_round, 0, POS_DEAD, GM_IMPLEMENTOR },
+	{ "treasure_hunt_reload", do_treasure_hunt_reload, 0, POS_DEAD, GM_IMPLEMENTOR },
+	{ "treasure_hunt_reset", do_treasure_hunt_reset, 0, POS_DEAD, GM_IMPLEMENTOR },
 #endif
 
 	{ "\n", NULL, 0, POS_DEAD, GM_IMPLEMENTOR }

@@ -224,7 +224,11 @@ CExchange::CExchange(LPCHARACTER pOwner)
 	m_pOwner = pOwner;
 	pOwner->SetExchange(this);
 
+#ifdef __NEW_EXCHANGE_WINDOW__
+	m_pGrid = M2_NEW CGrid(6, 4);
+#else
 	m_pGrid = M2_NEW CGrid(4, 3);
+#endif
 }
 
 CExchange::~CExchange()

@@ -42,6 +42,9 @@ enum EMisc
 	SOCIAL_ID_MAX_LEN = 18,
 
 	GUILD_NAME_MAX_LEN = 12,
+#if defined(__EVENT_MANAGER__)
+	QUEST_NAME_MAX_NUM = 64,
+#endif
 
 	SHOP_HOST_ITEM_MAX_NUM = 40,
 	SHOP_GUEST_ITEM_MAX_NUM = 18,
@@ -138,6 +141,16 @@ enum EMisc
 	GIFT_BOX_INVENTORY_MAX_NUM = SPECIAL_INVENTORY_MAX_NUM,
 #endif
 };
+
+#if defined(__EVENT_MANAGER__)
+enum EEmpire
+{
+	ALL_EMPIRES,
+	SHINSOO_EMPIRE,
+	CHUNJO_EMPIRE,
+	JINNO_EMPIRE
+};
+#endif
 
 #if defined(__GEM_SYSTEM__)
 enum EGemSystem
@@ -1579,6 +1592,29 @@ enum ESetItemType
 	SET_ITEM_UNIQUE,
 	SET_ITEM_PET,
 };
+
+#if defined(__LEFT_SEAT__)
+enum ELeftSeatPulse
+{
+	LEFT_SEAT_PULSE = 5,
+};
+
+enum ELeftSeatTime
+{
+	LEFT_SEAT_TIME_10_MIN,
+	LEFT_SEAT_TIME_30_MIN,
+	LEFT_SEAT_TIME_90_MIN,
+};
+
+enum ELeftSeatLogoutTime
+{
+	LEFT_SEAT_LOGOUT_TIME_30_MIN,
+	LEFT_SEAT_LOGOUT_TIME_60_MIN,
+	LEFT_SEAT_LOGOUT_TIME_120_MIN,
+	LEFT_SEAT_LOGOUT_TIME_180_MIN,
+	LEFT_SEAT_LOGOUT_TIME_OFF,
+};
+#endif
 
 #pragma pack(pop)
 

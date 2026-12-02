@@ -1,6 +1,9 @@
 #include "stdafx.h"
 #include "constants.h"
 #include "pvp.h"
+#if defined(__TREASURE_HUNT__)
+#include "../../common/treasure_hunt.h"
+#endif
 #include "crc32.h"
 #include "packet.h"
 #include "desc.h"
@@ -345,6 +348,11 @@ bool CPVPManager::Dead(LPCHARACTER pkChr, DWORD dwKillerPID)
 
 bool CPVPManager::CanAttack(LPCHARACTER pkChr, LPCHARACTER pkVictim)
 {
+#if defined(__TREASURE_HUNT__)
+	if (pkChr->IsMonster() && pkVictim->GetRaceNum() == TREASURE_HUNT_MOB_GOBLIN
+		&& TreasureHuntIsTreasureHuntMap(pkChr->GetMapIndex()))
+		return true;
+#endif
 	switch (pkVictim->GetCharType())
 	{
 	case CHAR_TYPE_NPC:

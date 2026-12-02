@@ -42,7 +42,7 @@ enum CG_HEADERS
 	HEADER_CG_SCRIPT_ANSWER = 29,
 	HEADER_CG_QUEST_INPUT_STRING = 30,
 	HEADER_CG_QUEST_CONFIRM = 31,
-	//HEADER_CG_UNUSED = 33,
+	HEADER_CG_REQUEST_EVENT_QUEST = 33,
 	//HEADER_CG_UNUSED = 34,
 	//HEADER_CG_UNUSED = 35,
 	//HEADER_CG_UNUSED = 36,
@@ -52,7 +52,11 @@ enum CG_HEADERS
 	//HEADER_CG_UNUSED = 40,
 	//HEADER_CG_UNUSED = 41,
 	//HEADER_CG_UNUSED = 42,
+#if defined(__ENABLE_SKILL_SELECT__)
+	HEADER_CG_SKILL_SELECT = 43,
+#else
 	//HEADER_CG_UNUSED = 43,
+#endif
 	//HEADER_CG_UNUSED = 44,
 	//HEADER_CG_UNUSED = 45,
 	//HEADER_CG_UNUSED = 46,
@@ -153,9 +157,16 @@ enum CG_HEADERS
 	//HEADER_CG_UNUSED = 116,
 
 	//HEADER_CG_UNUSED = 118,
+#ifdef __EVENT_MANAGER__
+	HEADER_CG_REQUEST_EVENT_DATA = 118,
+#endif
 	//HEADER_CG_UNUSED = 119,
 	HEADER_CG_WHISPER_DETAILS = 120,
+#if defined(__LEFT_SEAT__)
+	HEADER_CG_LEFT_SEAT = 121,
+#else
 	//HEADER_CG_UNUSED = 121,
+#endif
 	//HEADER_CG_UNUSED = 122,
 	//HEADER_CG_UNUSED = 123,
 	//HEADER_CG_UNUSED = 124,
@@ -302,6 +313,9 @@ enum CG_HEADERS
 	HEADER_CG_CUBE_RENEWAL = 236,
 #endif
 	//HEADER_CG_UNUSED = 238,
+#if defined(__TREASURE_HUNT__)
+	HEADER_CG_TREASURE_HUNT = 238,
+#endif
 	//HEADER_CG_UNUSED = 239,
 	//HEADER_CG_UNUSED = 240,
 	HEADER_CG_CLIENT_VERSION2 = 0xf1, // 241
@@ -393,7 +407,11 @@ enum GC_HEADERS
 	//HEADER_GC_UNUSED = 51,
 	//HEADER_GC_UNUSED = 52,
 	//HEADER_GC_UNUSED = 53,
+#if defined(__ENABLE_SKILL_SELECT__)
+	HEADER_GC_SKILL_SELECT = 54,
+#else
 	//HEADER_GC_UNUSED = 54,
+#endif
 	//HEADER_GC_UNUSED = 55,
 	//HEADER_GC_UNUSED = 56,
 	//HEADER_GC_UNUSED = 57,
@@ -530,6 +548,10 @@ enum GC_HEADERS
 #endif
 	//HEADER_GC_UNUSED = 158,
 	//HEADER_GC_UNUSED = 159,
+#ifdef __EVENT_MANAGER__
+	HEADER_GC_EVENT_INFO = 158,
+	HEADER_GC_EVENT_RELOAD = 159,
+#endif
 	HEADER_GC_WHISPER_DETAILS = 160,
 #if defined(__GEM_SYSTEM__)
 	HEADER_GC_GEM_SHOP_OPEN = 161,
@@ -652,6 +674,9 @@ enum GC_HEADERS
 	//HEADER_GC_UNUSED = 245,
 	//HEADER_GC_UNUSED = 246,
 	//HEADER_GC_UNUSED = 247,
+#if defined(__TREASURE_HUNT__)
+	HEADER_GC_TREASURE_HUNT = 247,
+#endif
 	//HEADER_GC_UNUSED = 248,
 	//HEADER_GC_UNUSED = 249,
 #if defined(__IMPROVED_PACKET_ENCRYPTION__)
@@ -707,6 +732,13 @@ enum GG_HEADERS
 #endif
 #ifdef ENABLE_SWITCHBOT
 	HEADER_GG_SWITCHBOT = 36,
+#endif
+#ifdef __EVENT_MANAGER__
+	HEADER_GG_EVENT_RELOAD = 37,
+	HEADER_GG_EVENT = 38,
+#endif
+#if defined(__TREASURE_HUNT__)
+	HEADER_GG_TREASURE_HUNT = 39,
 #endif
 };
 
@@ -1445,6 +1477,9 @@ typedef struct packet_update_char
 #if defined(__REFINE_ELEMENT_SYSTEM__)
 	BYTE bRefineElementType;
 #endif
+#if defined(__LEFT_SEAT__)
+	bool bLeftSeat;
+#endif
 } TPacketGCCharacterUpdate;
 
 typedef struct packet_del_char
@@ -2111,7 +2146,62 @@ enum
 	MESSENGER_SUBHEADER_GC_LOGIN,
 	MESSENGER_SUBHEADER_GC_LOGOUT,
 	MESSENGER_SUBHEADER_GC_INVITE,
+#if defined(__MESSENGER_RENEWAL__)
+	MESSENGER_SUBHEADER_GC_CONNECTION_STATE,
+	MESSENGER_SUBHEADER_GC_MY_STATUS_MESSAGE,
+	MESSENGER_SUBHEADER_GC_STATUS_MESSAGE,
+	MESSENGER_SUBHEADER_GC_RENEWAL_DETAILS,
+#endif
 };
+
+#if defined(__MESSENGER_RENEWAL__)
+enum EMessengerConnectionState
+{
+	MESSENGER_CONNECTION_STATE_CONNECT = 0,
+	MESSENGER_CONNECTION_STATE_LEFT_SEAT = 1,
+	MESSENGER_CONNECTION_STATE_AUTO_HUNT = 2,
+	MESSENGER_CONNECTION_STATE_SHOP_OPEN = 3,
+	MESSENGER_CONNECTION_STATE_DISCONNECT = 4,
+};
+
+enum
+{
+	MESSENGER_STATUS_MESSAGE_MAX_LEN = 50,
+};
+
+typedef struct packet_messenger_renewal_info
+{
+	char szName[CHARACTER_NAME_MAX_LEN + 1];
+	BYTE bConnected;
+	BYTE bLevel;
+	BYTE bIsConqueror;
+	BYTE bChannel;
+	long lMapIndex;
+	BYTE bConnectionState;
+	char szStatusMessage[MESSENGER_STATUS_MESSAGE_MAX_LEN + 1];
+} TPacketGCMessengerRenewalInfo;
+
+typedef struct packet_messenger_my_status_message
+{
+	char szStatusMessage[MESSENGER_STATUS_MESSAGE_MAX_LEN + 1];
+} TPacketGCMessengerMyStatusMessage;
+
+typedef struct packet_messenger_status_message
+{
+	char szName[CHARACTER_NAME_MAX_LEN + 1];
+	char szStatusMessage[MESSENGER_STATUS_MESSAGE_MAX_LEN + 1];
+} TPacketGCMessengerStatusMessage;
+
+typedef struct command_messenger_set_connection_state
+{
+	BYTE bConnectionState;
+} TPacketCGMessengerSetConnectionState;
+
+typedef struct command_messenger_set_status_message
+{
+	char szStatusMessage[MESSENGER_STATUS_MESSAGE_MAX_LEN + 1];
+} TPacketCGMessengerSetStatusMessage;
+#endif
 
 typedef struct packet_messenger
 {
@@ -2190,6 +2280,11 @@ enum
 	MESSENGER_SUBHEADER_CG_ADD_BY_NAME,
 	MESSENGER_SUBHEADER_CG_REMOVE,
 	MESSENGER_SUBHEADER_CG_INVITE_ANSWER,
+#if defined(__MESSENGER_RENEWAL__)
+	MESSENGER_SUBHEADER_CG_SET_CONNECTION_STATE,
+	MESSENGER_SUBHEADER_CG_SET_STATUS_MESSAGE,
+	MESSENGER_SUBHEADER_CG_DELETE_STATUS_MESSAGE,
+#endif
 };
 
 typedef struct command_messenger
@@ -4108,6 +4203,192 @@ typedef struct SPacketGCChestDropInfo
 	DWORD dwChestVnum;
 	TItemPos pos;
 } TPacketGCChestDropInfo;
+#endif
+
+#if defined(__LEFT_SEAT__)
+enum ELeftSeatCGSubHeader
+{
+	LEFT_SEAT_SET_WAIT_TIME_INDEX,
+	LEFT_SEAT_SET_LOGOUT_TIME_INDEX,
+	LEFT_SEAT_DISABLE_LOGOUT_STATE,
+};
+
+typedef struct SPacketCGLeftSeat
+{
+	BYTE bHeader;
+	BYTE bSubHeader;
+	BYTE bIndex;
+} TPacketCGLeftSeat;
+#endif
+
+#ifdef __EVENT_MANAGER__
+typedef struct SPacketGGReloadEvent
+{
+	BYTE bHeader;
+} TPacketGGReloadEvent;
+
+typedef struct SPacketGGEvent
+{
+	BYTE			bHeader;
+	TEventTable		table;
+	bool			bState;
+} TPacketGGEvent;
+
+typedef struct SPacketCGRequestEventData
+{
+	BYTE bHeader;
+	BYTE bMonth;
+} TPacketCGRequestEventData;
+
+typedef struct SPacketGCEventInfo
+{
+	BYTE	bHeader;
+	int		iSize;
+} TPacketGCEventInfo;
+
+typedef struct SPacketGCEventReload
+{
+	BYTE	bHeader;
+} TPacketGCEventReload;
+
+typedef struct SPacketEventData
+{
+	DWORD	dwID;
+	BYTE	bType;
+	long	startTime;
+	long	endTime;
+	int		iValue0;
+	int		iValue1;
+	bool	bCompleted;
+} TPacketEventData;
+#endif
+
+typedef struct command_request_event_quest
+{
+	BYTE		bHeader;
+	char		szName[QUEST_NAME_MAX_NUM + 1];
+} TPacketCGRequestEventQuest;
+
+#if defined(__TREASURE_HUNT__)
+#include "../../common/treasure_hunt.h"
+
+typedef struct SPacketCGTreasureHunt
+{
+	BYTE bHeader;
+	BYTE bSubHeader;
+} TPacketCGTreasureHunt;
+
+typedef struct SPacketGCTreasureHuntMessage
+{
+	BYTE bHeader;
+	WORD wSize;
+	BYTE bSubHeader;
+	BYTE bChatType;
+	BYTE bMessageType;
+	DWORD dwData;
+} TPacketGCTreasureHuntMessage;
+
+typedef struct STreasureHuntUISlotEntry
+{
+	DWORD dwVnum;
+	WORD wCount;
+	BYTE bClaimed;
+	BYTE bEnabled;
+} TTreasureHuntUISlotEntry;
+
+typedef struct SPacketGCTreasureHuntUIInfo
+{
+	BYTE bHeader;
+	WORD wSize;
+	BYTE bSubHeader;
+	BYTE bIsEnable;
+	DWORD dwGold;
+	DWORD dwRound;
+	BYTE bVirtualKeyCount;
+	BYTE bClaimCount;
+	BYTE bRewardListType;
+	BYTE bIsRewardRevealed;
+	BYTE bCanGetReward;
+	BYTE bCanGetAccumulatedReward;
+	DWORD dwClaimedMask;
+	TTreasureHuntUISlotEntry slots[TREASURE_HUNT_REWARD_LIST_COUNT];
+} TPacketGCTreasureHuntUIInfo;
+
+typedef struct SPacketGCTreasureHuntDungeonState
+{
+	BYTE bHeader;
+	WORD wSize;
+	BYTE bSubHeader;
+	BYTE bIsEnable;
+	BYTE bInDungeon;
+	BYTE bDungeonPhase;
+	BYTE bCurrentPath;
+	BYTE bCorrectChestPath;
+	BYTE bGoblinBuffMask;
+	DWORD dwGold;
+	DWORD dwRound;
+	int iCheckpointCleared;
+	DWORD dwGoblinHP;
+	DWORD dwGoblinMaxHP;
+} TPacketGCTreasureHuntDungeonState;
+
+typedef struct SPacketGCTreasureHuntGetRewardSuccess
+{
+	BYTE bHeader;
+	WORD wSize;
+	BYTE bSubHeader;
+	BYTE bSlotIndex;
+	DWORD dwVnum;
+	WORD wCount;
+	BYTE bVirtualKeyCount;
+} TPacketGCTreasureHuntGetRewardSuccess;
+
+typedef struct STreasureHuntRoundRewardEntry
+{
+	DWORD dwVnum;
+	WORD wCount;
+	BYTE bGuaranteed;
+	BYTE bGlobalLimited;
+	int iRemaining;
+} TTreasureHuntRoundRewardEntry;
+
+typedef struct STreasureHuntRoundInfo
+{
+	BYTE bRewardCount;
+	BYTE bRandomPick;
+	TTreasureHuntRoundRewardEntry rewards[TREASURE_HUNT_ROUND_REWARD_MAX];
+} TTreasureHuntRoundInfo;
+
+typedef struct SPacketGCTreasureHuntAccumulatedList
+{
+	BYTE bHeader;
+	WORD wSize;
+	BYTE bSubHeader;
+	BYTE bCurrentRound;
+	BYTE bCanClaim;
+	TTreasureHuntRoundInfo rounds[TREASURE_HUNT_MAX_ROUND];
+} TPacketGCTreasureHuntAccumulatedList;
+#endif
+
+#if defined(__ENABLE_SKILL_SELECT__)
+typedef struct SPacketCGSkillSelect
+{
+	uint8_t bHeader;
+	uint8_t skill_group;
+} TPacketCGSkillSelect;
+
+enum class EPacketSkillSelectSkillGroup : uint8_t
+{
+	SKILL_GROUP_NONE,
+	SKILL_GROUP_1,
+	SKILL_GROUP_2
+};
+
+typedef struct SPacketOpenSkillSelect
+{
+	uint8_t bHeader;
+	uint8_t bJob;
+} TPacketOpenSkillSelect;
 #endif
 
 #pragma pack()

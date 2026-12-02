@@ -953,7 +953,14 @@ static bool __CheckTransmutationItem(const CItemData* c_pLeftItemData, const CIt
 			return false;
 
 		if (c_pRightItemData->GetSubType() != c_pLeftItemData->GetSubType())
+		{
+#if defined(ENABLE_MOUNT_COSTUME_SYSTEM)
+			if (!(c_pRightItemData->IsCostumeMount() && c_pLeftItemData->IsCostumeMount()))
+				return false;
+#else
 			return false;
+#endif
+		}
 		
 		if (c_pLeftItemData->IsArmor() || c_pLeftItemData->IsMainWeapon())
 			if (c_pRightItemData->GetAntiFlags() != c_pLeftItemData->GetAntiFlags())

@@ -167,6 +167,11 @@ public:
 		AFFECT_SOUL_MIX, // 54
 #endif
 
+#if defined(ENABLE_TREASURE_HUNT)
+		AFFECT_INCREASE_REFINE_PCT,
+		AFFECT_REFINE_FREE_MATERIAL,
+#endif
+
 		AFFECT_NUM = 64,
 
 		AFFECT_HWAYEOM = AFFECT_GEOMGYEONG,
@@ -278,6 +283,11 @@ public:
 
 #if defined(ENABLE_CONQUEROR_LEVEL)
 		NEW_AFFECT_SUNGMA_MAP_INFO = 800,
+#endif
+
+#if defined(ENABLE_TREASURE_HUNT)
+		NEW_AFFECT_INCREASE_REFINE_PCT = 668,
+		NEW_AFFECT_REFINE_FREE_MATERIAL = 669,
 #endif
 
 		NEW_AFFECT_QUEST_START_IDX = 1000,
@@ -412,6 +422,16 @@ public:
 		EFFECT_BODYARMOR_SPECIAL2, // 4-2-2
 		EFFECT_BODYARMOR_SPECIAL3, // 5-1
 		EFFECT_BODYARMOR_SPECIAL4, // 5 jin
+
+		EFFECT_H2026_BODY,
+		EFFECT_H2026_SWORD,
+		EFFECT_H2026_DAGGER,
+		EFFECT_H2026_BOW,
+		EFFECT_H2026_TWOHAND,
+		EFFECT_H2026_BELL,
+		EFFECT_H2026_FAN,
+		EFFECT_H2026_CLAW,
+		EFFECT_H2026_SURA_SWORD,
 
 		EFFECT_REFINED_NUM,
 	};
@@ -1056,8 +1076,8 @@ public:
 	//void SetParts(const WORD* c_pParts);
 	void Refresh(DWORD dwMotIndex, bool isLoop);
 
-	//void AttachEffectByID(DWORD dwParentPartIndex, const char* c_pszBoneName, DWORD dwEffectID, int dwLife = CActorInstance::EFFECT_LIFE_INFINITE); // ºˆ∏Ì¿∫ ms¥‹¿ß¿‘¥œ¥Ÿ.
-	//void AttachEffectByName(DWORD dwParentPartIndex, const char* c_pszBoneName, const char* c_pszEffectName, int dwLife = CActorInstance::EFFECT_LIFE_INFINITE); // ºˆ∏Ì¿∫ ms¥‹¿ß¿‘¥œ¥Ÿ.
+	//void AttachEffectByID(DWORD dwParentPartIndex, const char* c_pszBoneName, DWORD dwEffectID, int dwLife = CActorInstance::EFFECT_LIFE_INFINITE); // ÏàòÎ™ÖÏùÄ msÎã®ÏúÑÏûÖÎãàÎã§.
+	//void AttachEffectByName(DWORD dwParentPartIndex, const char* c_pszBoneName, const char* c_pszEffectName, int dwLife = CActorInstance::EFFECT_LIFE_INFINITE); // ÏàòÎ™ÖÏùÄ msÎã®ÏúÑÏûÖÎãàÎã§.
 
 	float GetDistance(CInstanceBase* pkTargetInst);
 	float GetDistance(const TPixelPosition& c_rPixelPosition);

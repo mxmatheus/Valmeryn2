@@ -78,7 +78,7 @@ window = {
 							"y" : 3,
 
 							"width" : 127,
-							"height" : 155,
+							"height" : 195,
 
 							"slot" : (
 								{ "index":COSTUME_START_INDEX+0, "x":62, "y":45, "width":32, "height":64 }, # Costume
@@ -114,8 +114,8 @@ window = {
 							"name" : "HairToolTipButton",
 							"type" : "toggle_button",
 
-							"x" : 32 + 30,
-							"y" : 9,
+							"x" : 56,
+							"y" : 6,
 							"tooltip_text" : uiScriptLocale.HIDE_COSTUME,
 
 							"default_image" : "d:/ymir work/ui/game/costume/eye_normal_01.tga",

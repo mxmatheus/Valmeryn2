@@ -1,0 +1,360 @@
+NEW_LOCALE_GAME_STRINGS	NEW_LOCALE_GAME_STRINGS
+SHOP_NOT_ENOUGH_ITEM	Vous n'avez pas assez d'articles.
+SHOP_NOT_ENOUGH_EXP	Vous n'avez pas assez d'expérience.
+PVP_LEVEL0_M	Chevalier
+PVP_LEVEL1_M	Noble
+PVP_LEVEL2_M	Bon
+PVP_LEVEL3_M	Amical
+PVP_LEVEL4_M	Neutre
+PVP_LEVEL5_M	Agressif
+PVP_LEVEL6_M	Meurtrier
+PVP_LEVEL7_M	Malicieux
+PVP_LEVEL8_M	Cruel
+PVP_LEVEL0_F	Chevalière
+PVP_LEVEL1_F	Noble
+PVP_LEVEL2_F	Bonne
+PVP_LEVEL3_F	Amicale
+PVP_LEVEL4_F	Neutre
+PVP_LEVEL5_F	Aggressive
+PVP_LEVEL6_F	Meurtrière
+PVP_LEVEL7_F	Malicieuse
+PVP_LEVEL8_F	Cruelle
+GUILD_LEADER_GRADE0	|cffFFD700[L]|r 
+GUILD_LEADER_GRADE1	General de 
+RESTART_CLIENT_DO_YOU_ACCEPT_1	Le client doit être redémarré pour que les modifications soient prises en compte.
+RESTART_CLIENT_DO_YOU_ACCEPT_2	Voulez-vous redémarrer le client maintenant ?
+TARGET_INFO_DAMAGE	Dommage d'attaque : %s - %s
+TARGET_INFO_DEFENSE	Défense : %s
+TARGET_INFO_EXP	Expérience : %s
+TARGET_INFO_CONQUEROR_EXP	Champion Expérience : %s
+TARGET_INFO_MAINRACE	Race : %s
+TARGET_INFO_MAX_HP	Max. PV : %s
+TARGET_INFO_NO_ITEM_TEXT	Aucun article ne peut être dropable.
+TARGET_INFO_NO_RACE	Aucun
+TARGET_INFO_RACE_METIN	Metin
+TARGET_INFO_RACE_ANIMAL	Animaux
+TARGET_INFO_RACE_DARK	Obscurité
+TARGET_INFO_RACE_DEVIL	Démon
+TARGET_INFO_RACE_EARTH	Terre
+TARGET_INFO_RACE_ELEC	Foudre 
+TARGET_INFO_RACE_FIRE	Feu
+TARGET_INFO_RACE_HUMAN	Demi-Humain
+TARGET_INFO_RACE_INSECT	Insècte
+TARGET_INFO_RACE_DESERT	Desert
+TARGET_INFO_RACE_TREE	Trees
+TARGET_INFO_RACE_ICE	Glace
+TARGET_INFO_RACE_MILGYO	Mystique
+TARGET_INFO_RACE_ORC	Orc
+TARGET_INFO_RACE_CZ	Zodiaque
+TARGET_INFO_RACE_UNDEAD	Mort-vivants
+TARGET_INFO_RACE_WIND	Vent
+TARGET_INFO_STONE_NAME	Pierre
+TARGET_INFO_RESISTS	Resistance:
+TARGET_INFO_RESISTS_LINE0	Poings: %d%% Épées: %d%% Deux mains: %d%% Gong: %d%%
+TARGET_INFO_RESISTS_LINE1	Dague: %d%% Éventails: %d%% Flèche: %d%%
+TARGET_INFO_RESISTS_LINE2	Dague: %d%% Éventails: %d%% Flèche: %d%% Griffe: %d%%
+TARGET_INFO_REGEN_INFO	Regénération %d%% chacun %d sec.
+TARGET_INFO_GOLD_MIN_MAX	Yang : %s ~ %s
+TARGET_INFO_SUBRACE	Sous-espèces : %s
+REFINE_AUTO	
+INFINITE_USE	Utilisation infinie
+BLEND_ITEM_TOOLTIP_APPLY	Effet activé
+BLEND_ITEM_TOOLTIP_UNAPPLIED	Effet désactivé
+BLEND_ITEM_TOOLTIP_NO_TIME	Pas de temps d'utilisation
+TOOLTIP_AFFECT_BLEND_POTION_1	Augmente vos chance de coup critique	SNA
+TOOLTIP_AFFECT_BLEND_POTION_2	Augmente vos chance de coup perçant	SNA
+TOOLTIP_AFFECT_BLEND_POTION_3	Vitesse d'attaque	SNA
+TOOLTIP_AFFECT_BLEND_POTION_4	Résistance à la magie	SNA
+TOOLTIP_AFFECT_BLEND_POTION_5	Valeur d'attaque	SNA
+TOOLTIP_AFFECT_BLEND_POTION_6	Défense	SNA
+TOOLTIP_AFFECT_ENERGY	Énergie	SNA
+TOOLTIP_AFFECT_DRAGON_GOD_1	Augmente votre HP maximum	SNA
+TOOLTIP_AFFECT_DRAGON_GOD_2	Augmente votre valeur d'attaque	SNA
+TOOLTIP_AFFECT_DRAGON_GOD_3	Augmente votre SP maximum	SNA
+TOOLTIP_AFFECT_DRAGON_GOD_4	Réduit les dommages que vous subissez pendant le combat	SNA
+TOOLTIP_AFFECT_CRITICAL	Augmente les chances de coup critique	SNA
+TOOLTIP_AFFECT_PENETRATE	Augmente les chances de coup perçant	SNA
+TOOLTIP_AFFECT_ATTACK_SPEED	Augmente votre vitesse d'attaque	SNA
+TOOLTIP_AFFECT_MOVE_SPEED	Augmente votre vitesse de déplacement	SNA
+TOOLTIP_ITEM_SUMMON	Invoquer
+TOOLTIP_ITEM_MOUNT	Équiper
+TOOLTIP_ITEM_SLOTS	Slots
+MAP_NONE	Inconnu
+MESSENGER_GM	Staff
+SHOW_COSTUME	Afficher le costume
+HIDE_COSTUME	Cacher le costume
+ACCE_DO_YOU_CLEAN	Voulez-vous supprimer tous les bonus actifs ?
+ACCE_FAILURE_CLEAN	Aucun bonus ne peut-être retiré.
+CHANGE_LOOK_DO_YOU_CLEAN	Voulez-vous vraiment retirer la transmutation ?
+CHANGE_LOOK_FAILURE_CLEAN	Il n'y a pas de transmutation à retirer !
+CHEST_DROP_INFO	|Ikey/ctrl|i + |Ikey/mouse_right|i - Aperçu du coffre
+CHEST_BASE_DROP_INFO	|Ikey/ctrl|i + |Ikey/shift|i + |Ikey/mouse_right|i - Drop
+PREMIUM_PRIVATE_SHOP_WITHDRAW_QUESTIONG	Voulez-vous retirer vos gains de votre magasin ?
+PREMIUM_PRIVATE_SHOP_MODIFY_STATE_OPEN_FAIL_TIME	Veuillez attendre un moment avant de modifier à nouveau l'état de votre Magasin Premium.
+PREMIUM_PRIVATE_SHOP_NOT_MODIFY_STATE	Vous ne pouvez pas le faire tant que votre Magasin Premium n'est pas gérée.
+PREMIUM_PRIVATE_SHOP_NO_BUNDLE_ITEM	Vous ne pouvez pas ouvrir un magasin personnel sans un Cachemire.
+PREMIUM_PRIVATE_SHOP_NO_PREMIUM_BUNDLE_ITEM	Vous ne pouvez pas décorer un Magasin Premium sans un paquet de Cachemire.
+PREMIUM_PRIVATE_SHOP_SHORT_TITLE	Veuillez choisir un nom plus long.
+PREMIUM_PRIVATE_SHOP_BUILD_RESTRICTED	Vous ne pouvez pas y construire votre Magasin Premium.
+PREMIUM_PRIVATE_SHOP_TIME_EXPIRED	Temps de premium expiré
+PREMIUM_PRIVATE_SHOP_INVALID_ITEM_CHECKIN_POSITION	Vous ne pouvez plus placer d'objets dans votre boutique personnelle.
+PREMIUM_PRIVATE_SHOP_TOTAL_WORTH	Valeur des ventes:
+PRIVATE_SHOP_SEARCH_SELECT_NONE	Séléctionner
+PREMIUM_PRIVATE_SHOP_HYPERLINK_HELP_TOOLTIP	CTRL+Clic gauche pour créer un lien vers le contenu de votre magasin privée.
+PREMIUM_PRIVATE_SHOP_WARP_HELP_TOOLTIP	Se téléporter sur son magasin.
+PRIVATE_SHOP_BUY_VNUM_ITEM_NOT_SELECTED	Sélectionnez un item à acheter.
+PRIVATE_SHOP_BUY_ITEM_SELECTED_OVERFLOW	Vous pouvez sélectionner jusqu'à un maximum de 10 éléments à la fois.
+PRIVATE_SHOP_BUY_ITEM_SELECTED_FAILURE	Vous ne pouvez pas sélectionner un article qui a été acheté ou qui n'est pas disponible.
+PRIVATE_SHOP_SEARCH_TITLE_CLASSIFIERS	Classificateurs
+PRIVATE_SHOP_SEARCH_TITLE_LIMITS	Limites
+PRIVATE_SHOP_SEARCH_TITLE_ATTRIBUTES	Attributs
+PRIVATE_SHOP_SEARCH_TITLE_ALCHEMY	Alchimie
+PRIVATE_SHOP_SEARCH_LIMIT_STACK	Stack
+PRIVATE_SHOP_SEARCH_LIMIT_REFINEMENT	Raffinement
+PRIVATE_SHOP_SEARCH_LIMIT_LEVEL	Niveau
+PRIVATE_SHOP_SEARCH_SELECT_JOB	Sélectionner une classe
+PRIVATE_SHOP_SEARCH_SELECT_GENDER	Sélectionner le sexe
+PRIVATE_SHOP_SEARCH_SELECT_ATTR	Sélectionner l'attribut : %d
+PRIVATE_SHOP_SEARCH_SELECT_ALCHEMY_LEVEL	Sélectionner le niveau
+PRIVATE_SHOP_SEARCH_SELECT_ALCHEMY_CLARITY	Sélectionner la clarté
+PRIVATE_SHOP_SEARCH_SELECT_SASH_ABSORPTION	Absorption de l'étole
+PRIVATE_SHOP_SEARCH_SELECT_NONE	Aucun
+PRIVATE_SHOP_SEARCH_GENDER_MALE	Homme
+PRIVATE_SHOP_SEARCH_GENDER_FEMALE	Femme
+PRIVATE_SHOP_SEARCH_MIN	Min.
+PRIVATE_SHOP_SEARCH_MAX	Max.
+PRIVATE_SHOP_SEARCH_PLAYER_NAME_NOT_SELECTED	Saisir le nom du joueur.
+PRIVATE_SHOP_SEARCH_APPLY_FILTER_QUESTION	Souhaitez-vous appliquer la configuration du filtre '%s' ?
+PRIVATE_SHOP_SEARCH_REMOVE_FILTER_QUESTION	Souhaitez-vous supprimer la configuration du filtre '%s' ?
+PRIVATE_SHOP_SEARCH_CATEGORY_NOT_SELECTED	Non sélectionné
+CATEGORY_SOUL_ITEM	Âme de rêve/céleste
+CATEGORY_JEWELRY_ITEM_BELT_RESSOURCE	Matériaux de ceinture
+CATEGORY_ACCESSORY_SOCKET	Raffinage
+PRIVATESHOPSEARCH_WATERSTONEPIECE	Morceau de pierre
+PRIVATESHOPSEARCH_WATERSTONE	Pierre d'eau
+PRIVATESHOPSEARCH_AURA	Rune d'aura
+PRIVATESHOPSEARCH_BUCKET	Bouteille d'eau
+PRIVATESHOPSEARCH_MATERIAL_DS_REFINE_NORMAL	Haricot-dragon vert
+PRIVATESHOPSEARCH_MATERIAL_DS_REFINE_BLESSED	Haricot-dragon bleu
+PRIVATESHOPSEARCH_MATERIAL_DS_REFINE_HOLLY	Haricot-dragon rose
+PRIVATESHOPSEARCH_MATERIAL_DS_CHANGE_ATTR	Flamme du dragon
+PRIVATESHOPSEARCH_MATERIAL_PASSIVE_WEAPON	Âme tranchante
+PRIVATESHOPSEARCH_MATERIAL_PASSIVE_ARMOR	Âme protectrice
+PRIVATESHOPSEARCH_MATERIAL_PASSIVE_ACCE	Âme ornementale
+PRIVATESHOPSEARCH_MATERIAL_PASSIVE_ELEMENT	Âme lumineuse
+PRIVATESHOPSEARCH_DS_HYSTE	Améthyste
+PRIVATESHOPSEARCH_IGNORE_REFINE_GRADE	Ignorer le niveau d'affinage
+PRIVATESHOPSEARCH_SOUL_RED	Âme de rêve
+PRIVATESHOPSEARCH_SOUL_BLUE	Âme céleste
+PRIVATESHOPSEARCH_ADD_ACCESSORY_SOCKET	Diamant
+PRIVATESHOPSEARCH_BELT_ROCK	Pierre à flammes rouges
+PRIVATESHOPSEARCH_INTO_ACCESSORY_SOCKET	Divers
+PRIVATESHOPSEARCH_PET_BAG	Sac de transport
+PRIVATESHOPSEARCH_PET_SKILL	Livre
+PRIVATESHOPSEARCH_PET_FEEDSTUFF	Fortifiant
+PRIVATESHOPSEARCH_PET_SKILL_DEL_BOOK	Familier Revertus
+PRIVATESHOPSEARCH_PET_NAME_CHANGE	P. des noms de familiers
+PRIVATESHOPSEARCH_PET_EXPFOOD	Friandise
+PRIVATESHOPSEARCH_PET_SKILL_ALL_DEL_BOOK	Familier Reverti
+PRIVATESHOPSEARCH_PET_EXPFOOD_PER	Friandise+
+PRIVATESHOPSEARCH_PET_ITEM_TYPE	Orbe d'identité familier
+PRIVATESHOPSEARCH_PET_ATTR_CHANGE	Enchantement de familier
+PRIVATESHOPSEARCH_PET_PREMIUM_FEEDSTUFF	Fortifiant divin
+DETAILS_CON	Vitalité
+DETAILS_DEX	Dextérité
+DETAILS_INT	Intelligence	
+DETAILS_STR	Force
+DETAILS_FAINT_RES	Faible résistance
+DETAILS_SLOW_RES	Ralentir la résistance
+CATEGORY_COSTUMES_ACCE	Étole
+CATEGORY_COSTUMES_AURA	Tenue d'aura
+TOOLTIP_VNUM_ITEM	[VNUM : %d]
+TOOLTIP_VNUM_SKILL	[SKILL_VNUM : %d]
+AURA_BOOST_DRAIN_PER	Absorption supplémentaire +%d%%
+AURA_DRAIN_BOOST_PER	Taux d'absorption %.1f%% (+%d%%)
+AURA_TOOLTIP_EVOLUTION_PER	Chance: %d%%
+AURA_NOT_OPEN_PRIVATE_SHOP	Fermer d'abord votre magasin.
+AURA_NOT_OPEN_REFINE	Fermer d'abord la fenêtre de raffinage.
+REFINE_ELEMENT_COST	Coût de la progression : %s Yangs
+REFINE_FAILURE_NO_GOLD_SOCKET0	Il n'y a pas d'emplacement libre pour la %s.
+OPTION_ESCAPE_BUTTON_COOLTIME	Veuillez réessayer plus tard.
+OPTION_ESCAPE_CANNOT_ESCAPE_STATE	Vous ne pouvez pas vous libérer pour le moment. Veuillez réessayer plus tard.
+OPTION_ESCAPE_FAR_DISTANCE	Vous ne pouvez pas vous libérer car vous vous êtes déplacé de plus de 10 mètres.
+OPTION_ESCAPE_QUESTION_ANSWER_NO	Vous ne vous êtes pas libéré.
+OPTION_ESCAPE_QUESTION_MESSAGE1	Vous serez téléporté soit dans un endroit vide, soit dans le village.
+OPTION_ESCAPE_QUESTION_MESSAGE2	Voulez-vous libérer votre personnage ?
+OPTION_ESCAPE_SYSTEM_BUTTON_TOOLTIP	Utilisez cette option si vous êtes bloqué.
+OPTION_ESCAPE_WAIT_MESSAGE	Vous serez libéré dans %d secondes.
+INVENTORY_DO_YOU_SORT	Voulez-vous vraiment organiser votre inventaire ?
+SPECIAL_INVENTORY_DO_YOU_SORT	Voulez-vous vraiment organiser votre inventaire spécial ?
+SPECIAL_INVENTORY_SKILL_BOOK	Manuels
+SPECIAL_INVENTORY_MATERIAL	Matériaux
+SPECIAL_INVENTORY_STONE	Pierres d'esprit
+SPECIAL_INVENTORY_CHEST	Coffres
+PARTY_EXP_DISTRIBUTION_MODE_EQUAL	Distribution totalité
+PARTY_EXP_DISTRIBUTION_MODE_EQUAL_TOOLTIP	Tous les membres du groupe reçoivent la totalité de l'EXP.
+TOOLTIP_OPEN_MULTIPLE	Ouverture multiple
+TOOLTIP_MODIFIE_PRICE	Modifier le prix
+TOOLTIP_REMOVE_ITEM	Retirer l'objet
+CHANNEL_GENERAL	CH-Général
+QUICKSLOT_SHRINK_BUTTON_TOOLTIP	Réduire : afficher une seule barre de raccourcis (1x8)
+QUICKSLOT_SWITCH_BUTTON_DESC_0	Change la barre de raccourcis sélectionnée (%s)
+QUICKSLOT_EXPAND_BUTTON_TOOLTIP	Agrandir : afficher toutes les compétences et objets (4x8)
+NEW_EXCHANGE_ABORT	%s %s abort the trade.
+NEW_EXCHANGE_ALERT1	You are giving things away for nothing in exchange,
+EXCHANGE_TITLE_LEVEL	Trade with %s (%d)
+NEW_EXCHANGE_LEVEL	Lv. %d
+NEW_EXCHANGE_YOU_READY	%s You are ready to trade.
+NEW_EXCHANGE_ADDED	%s added %s.
+NEW_EXCHANGE_YOU_ABORT	%s You abort the trade.
+NEW_EXCHANGE_YOU_ACCEPT	%s You accept the trade.
+NEW_EXCHANGE_ACCEPT	%s %s accept the trade.
+NEW_EXCHANGE_ALERT2	and won't be able to get the Yang or items back.
+COMMUNITY_ADD_BLOCK	%s engellendi.
+COMMUNITY_ADD_FRIEND	%s arkada? listesine eklendi.
+COMMUNITY_ALREADY_BLOCKED	Zaten engellendi.
+COMMUNITY_ALREADY_FRIEND	Zaten arkada?s?n?z.
+COMMUNITY_ALREADY_REQUESTED_BEFORE	Zaten bir arkada?l?k iste?i g?nderdin.
+COMMUNITY_BLOCKED_ALREADY	%s zaten engellendi.
+COMMUNITY_BLOCKED_EXCHANGE	Ticaret
+COMMUNITY_BLOCKED_FRIEND_REQUEST	Arkada?l?k iste?i
+COMMUNITY_BLOCKED_FUNCTION	Engellendi:
+COMMUNITY_BLOCKED_GUILD_INVITE	Lonca daveti
+COMMUNITY_BLOCKED_PARTY_INVITE	Grup iste?i
+COMMUNITY_BLOCKED_PARTY_JOIN	Grup daveti
+COMMUNITY_BLOCKED_PARTY_WHISPER	F?s?lt?
+COMMUNITY_CANT_ACTION_TIMER	L?tfen daha sonra tekrar dene.
+COMMUNITY_CANT_ADD_BLOCK_ANYMORE	Daha fazla oyuncu engelleyemezsin (maks. %d).
+COMMUNITY_CANT_ADD_FRIEND_ANYMORE	Daha fazla arkada??n olamaz (maks. %d).
+COMMUNITY_CANT_ADD_FRIEND_SELF	Kendini arkada? listene ekleyemezsin.
+COMMUNITY_CANT_ADD_GM	Bir GM'i arkada? olarak ekleyemezsin.
+COMMUNITY_CANT_BLOCK_FAMILY	E?ini engelleyemezsin.
+COMMUNITY_CANT_BLOCK_FRIEND	%s ?nce silinmeli.
+COMMUNITY_CANT_BLOCK_REQUEST_FRIEND	Arkada?l?k iste?i g?nderdi?in birini engelleyemezsin.
+COMMUNITY_CANT_BLOCK_SELF	Kendini engelleyemezsin.
+COMMUNITY_CANT_REGISTER_NOT_INSURT	Uygunsuz bir dil kullanamazs?n.
+COMMUNITY_CANT_REQUEST_BLOCKED_USER	?nce oyuncuyu engelleme listenden ??kar.
+COMMUNITY_CANT_REQUEST_DUPLICATE	%s ?u anda arkada? ekleyemedi?i i?in l?tfen tekrar dene.
+COMMUNITY_CANT_REQUEST_FRIEND_SELF	Kendini arkada? listene ekleyemezsin.
+COMMUNITY_CANT_REQUEST_SAME_ACCOUNT	Kendi hesab?ndan bir karakteri arkada? olarak ekleyemezsin.
+COMMUNITY_DELETE	Sil
+COMMUNITY_DELETE_BLOCK	%s engelleme listenden ??kar?ld?.
+COMMUNITY_DELETE_BLOCK_FIRST	?nce oyuncuyu engelleme listenden ??kar.
+COMMUNITY_DELETE_FRIEND	%s arkada? listenden ??kar?ld?.
+COMMUNITY_DELETE_FRIEND_FIRST	%s ?nce silinmeli.
+COMMUNITY_DELETE_REQUEST_LIST_FIRST	?nce oyuncuyu arkada?l?k isteklerinden ??kar.
+COMMUNITY_INVALID_NAME	Bu ad bulunamad? veya mevcut de?il.
+COMMUNITY_INVITE_PARTY	%s adresine bir grup iste?i g?nderdin.
+COMMUNITY_LOGIN_MEMBER	%s ?evrimi?i
+COMMUNITY_MEMBER_LEVEL	(Sv. %d)
+COMMUNITY_REGISTER_COMMENT	G?nder
+COMMUNITY_REGISTER_COMPLETE	Bir yay?n payla?t?n.
+COMMUNITY_REQUESTED_ALREADY	Bu oyuncu zaten istek listende.
+COMMUNITY_REQUEST_ALARM_AT_LOGIN	Bir arkada?l?k iste?i ald?n. Topluluk penceresini kontrol et.
+COMMUNITY_REQUEST_FRIEND	%s sana bir arkada?l?k iste?i g?nderdi.
+COMMUNITY_REQUEST_FRIEND_SUCCESS	%s ?simli oyuncuya bir arkada?l?k iste?i g?nderdin.
+COMMUNITY_REQUEST_LIST_OVER_MAX	Arkada? listen dolu oldu?undan %s isimli oyuncuya arkada?l?k iste?i g?nderemezsin.
+COMMUNITY_TARGET_BLOCKED_YOU	%s seni engelledi.
+COMMUNITY_TARGET_EXIST_REQUEST_LIST	Bu oyuncu zaten istek listende.
+COMMUNITY_TARGET_MAX_FRIEND_COUNT	%s kullan?c?s?n?n arkada?l?k listesi dolu. ?stek g?nderilemiyor.
+COMMUNITY_TARGET_REFUSE_REQUEST	%s arkada?l?k iste?ini reddetti.
+COMMUNITY_TARGET_REQUEST_FRIEND_BLOCK_MODE	Bu oyuncu arkada?l?k iste?ini engelledi.
+COMMUNITY_TARGET_RUNNING_QUEST	Bu oyuncu ?u anda arkada?l?k iste?ini kabul edemiyor.
+LEFT_SEAT_STATE_ON	You are now AFK.
+LEFT_SEAT_STATE_OFF	You are no longer AFK.
+LEFT_SEAT_RELEASE_ASK	You are currently AFK. Click OK to return.
+MESSENGER_ADD_BLOCK_FRIEND	Player Name:
+MESSENGER_ADD_FRIEND	Add Friend
+MESSENGER_DO_YOU_DELETE	Delete %s?
+MESSENGER_OFFLINE_TIME_TOOLTIP	Last seen: %s
+UI_NEXTPAGE	Next
+UI_PREVPAGE	Back
+TOOLTIP_EVENT_MONDAY	Monday
+TOOLTIP_EVENT_TUESDAY	Tuesday
+TOOLTIP_EVENT_WEDNESDAY	Wednesday
+TOOLTIP_EVENT_THURSDAY	Thursday
+TOOLTIP_EVENT_FRIDAY	Friday
+TOOLTIP_EVENT_SATURDAY	Saturday
+TOOLTIP_EVENT_SUNDAY	Sunday
+TOOLTIP_EVENT_TYPE_EXPERIENCE	Experience Event
+TOOLTIP_EVENT_TYPE_ITEM_DROP	Loot Event
+TOOLTIP_EVENT_TYPE_BOSS	Boss Hunt
+TOOLTIP_EVENT_TYPE_METIN	Metin Shower
+TOOLTIP_EVENT_TYPE_MINING	Mining Event
+TOOLTIP_EVENT_TYPE_GOLD_FROG	Gold Frog Event
+TOOLTIP_EVENT_TYPE_MOONLIGHT	Moonlight Treasure Event
+TOOLTIP_EVENT_TYPE_HEXEGONAL_CHEST	Hexagonal Chest Event
+TOOLTIP_EVENT_TYPE_FISHING	Fishing Event
+TOOLTIP_EVENT_TYPE_HIDE_AND_SEEK	Hide & Seek
+TOOLTIP_EVENT_TYPE_OX	OX Event
+TOOLTIP_EVENT_TYPE_TANAKA	Tanaka Event
+SOLO_RK_CATEGORY_TREASURE_HUNT	Treasure Hunt Ranking
+SOLO_RK_CATEGORY_TREASURE_HUNT_RECORD_0	Rounds
+TREASURE_HUNT_DUNGEON_CANNOT_GET_GOLD_IN_DUNGEON	You cannot obtain any more Doubloons. Spend some to view rewards.
+TREASURE_HUNT_DUNGEON_ESCORT_START_1	Safely escort the Treasure Goblin to the destination.
+TREASURE_HUNT_DUNGEON_ESCORT_START_2	If you or the Treasure Goblin dies, the mission fails.
+TREASURE_HUNT_DUNGEON_FIND_TREASURE_BOX	You successfully protected the Treasure Goblin!
+TREASURE_HUNT_DUNGEON_GET_GOLD_IN_DUNGEON_WHEN_MOB_KILL	You obtained 1 Doubloon.
+TREASURE_HUNT_DUNGEON_GIVEUP_1	Escort protection failed.
+TREASURE_HUNT_DUNGEON_GIVEUP_2	You will be teleported out shortly.
+TREASURE_HUNT_DUNGEON_GIVE_REWARD_GOLD	You obtained 100 Doubloons.
+TREASURE_HUNT_DUNGEON_GIVE_UP_BUTTON	Exit
+TREASURE_HUNT_DUNGEON_GIVE_UP_POPUP	Do you want to cancel the Treasure Hunt?
+TREASURE_HUNT_DUNGEON_GOBLIN_BUFF_TOOLTIP_TITLE	\nGoblin Blessing
+TREASURE_HUNT_DUNGEON_GOBLIN_IMMUNE_POISON_BUFF_TOOLTIP	Goblin Poison Immunity
+TREASURE_HUNT_DUNGEON_GOBLIN_INCREASE_DEF_BUFF_TOOLTIP	Goblin Defense
+TREASURE_HUNT_DUNGEON_GOBLIN_INCREASE_HP_BUFF_TOOLTIP	Goblin Vitality
+TREASURE_HUNT_DUNGEON_GOBLIN_INCREASE_SPEED_BUFF_TOOLTIP	Goblin Speed
+TREASURE_HUNT_DUNGEON_OVER_TIME	Time is up and you will be teleported out.
+TREASURE_HUNT_DUNGEON_REMAINING_TIME	Remaining Time: %s
+TREASURE_HUNT_DUNGEON_REPLAY_ESCORT	This is the wrong treasure chest. Escort the Treasure Goblin again!
+TREASURE_HUNT_EVENT_ACCUMULATE_COUNT_RANKING_BUTTON	Round Ranking
+TREASURE_HUNT_EVENT_ACCUMULATE_COUNT_TOOLTIP	Collect 9 rewards to complete 1 round.
+TREASURE_HUNT_EVENT_BUFF_TITLE	Refining Blessing
+TOOLTIP_AFFECT_INCREASE_REFINE_PCT	Increases the success chance of your next refine by 10%.
+TOOLTIP_AFFECT_REFINE_FREE_MATERIAL	No materials will be consumed on your next refine.
+TREASURE_HUNT_EVENT_CANNOT_ENTER_DUNGEON_LEVEL	You must be at least level 70 to enter.
+TREASURE_HUNT_EVENT_CANNOT_ENTER_DUNGEON_MAX_GOLD	You have %s Doubloons. Use them to participate again.
+TREASURE_HUNT_EVENT_CANNOT_ENTER_DUNGEON_PARTY	You cannot enter while in a party.
+TREASURE_HUNT_EVENT_CANNOT_ENTER_DUNGEON_TIME_OVER	You can no longer enter as the event has ended.
+TREASURE_HUNT_EVENT_CANNOT_INCREASE_ACCUMULATED_COUNT	You cannot reach any more rounds.
+TREASURE_HUNT_EVENT_CANNOT_RESET_REWARD_LIST	You can reset rewards after claiming at least one.
+TREASURE_HUNT_EVENT_CANNOT_REWARD_RESET	You must accept the round rewards before resetting.
+TREASURE_HUNT_EVENT_CANNOT_SHOW_ANCIENT_REWARD_TOOLTIP	Ancient: Unlocks after 5 rounds.
+TREASURE_HUNT_EVENT_CANNOT_SHOW_LEGENDARY_REWARD_TOOLTIP	Legendary: Unlocks after 10 rounds.
+TREASURE_HUNT_EVENT_CANNOT_SHOW_REAR_REWARD_TOOLTIP	Rare: Unlocks after 3 rounds.
+TREASURE_HUNT_EVENT_CANNOT_USE_DUNGEON_TICKET_PLACE	You cannot use this here.
+TREASURE_HUNT_EVENT_CANNOT_USE_MASTER_KEY_BOX	You cannot use this right now.
+TREASURE_HUNT_EVENT_CAN_TREASURE_HUNT	Rewards determined. Claim them from the Treasure Hunt menu.
+TREASURE_HUNT_EVENT_ENTER_DUNGEON_POPUP	Do you want to enter Treasure Island?
+TREASURE_HUNT_EVENT_GET_ACCUMULATED_REWARD_BUTTON_TOOLTIP	Collect round rewards to view new rewards.
+TREASURE_HUNT_EVENT_GOLD_COUNT	%d
+TREASURE_HUNT_EVENT_GOLD_ICON_TOOLTIP_1	Obtained on Treasure Island by protecting the Treasure Goblin.
+TREASURE_HUNT_EVENT_GOLD_ICON_TOOLTIP_2	Get Treasure Tickets from treasure chests. Max Doubloons: %d
+TREASURE_HUNT_EVENT_INCREASE_ACCUMULATED_COUNT	[Treasure Hunt] You reached a new round!
+TREASURE_HUNT_EVENT_INCREASE_REFINE_PCT_BUFF_TOOLTIP	Increases next refine success chance by 10%. (Usable once per event)
+TREASURE_HUNT_EVENT_LAST_ACCUMULATED_COUNT_REWARD_POPUP	From round %d onwards, you can only claim\nround %d rewards.
+TREASURE_HUNT_EVENT_NOTICE_CAN_GET_ACCUMULATED_REWARD	Claim your round reward in the Treasure Hunt window.
+TREASURE_HUNT_EVENT_NOTICE_EXHAUSTED_BUFF	No blessings left for round %d.
+TREASURE_HUNT_EVENT_NOTICE_REMAIN_BUFF	%d blessings available for treasure hunt #%d.
+TREASURE_HUNT_EVENT_NOT_ENOUGH_DRAGON_SOUL_INVENTORY_SPACE	Not enough space in Dragon Soul inventory.
+TREASURE_HUNT_EVENT_NOT_ENOUGH_GOLD	You need 30 Doubloons to view rewards.
+TREASURE_HUNT_EVENT_NOT_ENOUGH_INVENTORY_SPACE	Not enough inventory space.
+TREASURE_HUNT_EVENT_NOT_ENOUGH_LEVEL	Your level is too low to join this event.
+TREASURE_HUNT_EVENT_NOT_ENOUGH_MASTER_KEY	You do not have enough Goblin Keys.
+TREASURE_HUNT_EVENT_OFF	Treasure Hunt has ended.
+TREASURE_HUNT_EVENT_ON	Treasure Hunt has started.
+TREASURE_HUNT_EVENT_OPEN_ANCIENT_LIST_TYPE	Round 5 reached: Ancient rewards unlocked!
+TREASURE_HUNT_EVENT_OPEN_LEGENDARY_LIST_TYPE	Round 10 reached: Legendary rewards unlocked!
+TREASURE_HUNT_EVENT_OPEN_RARE_LIST_TYPE	Round 3 reached: Rare rewards unlocked!
+TREASURE_HUNT_EVENT_REFINE_FREE_MATERIAL_BUFF_TOOLTIP	No materials consumed on your next refine. (Usable once per event)
+TREASURE_HUNT_EVENT_REMAIN_BUFF_MAX_TOOLTIP	Only %d characters will receive the blessing.
+TREASURE_HUNT_EVENT_REMAIN_BUFF_REWARD_TOOLTIP	Remaining: %d
+TREASURE_HUNT_EVENT_RESET_BUTTON_TOOLTIP	Reset
+TREASURE_HUNT_EVENT_REWARD_BUTTON_TOOLTIP_1	Treasure Hunt
+TREASURE_HUNT_EVENT_REWARD_BUTTON_TOOLTIP_2	You cannot hunt for treasure before viewing rewards.
+TREASURE_HUNT_EVENT_REWARD_RESET_POPUP_1	Do you want to reset the rewards?
+TREASURE_HUNT_EVENT_REWARD_RESET_POPUP_2	All rewards will be reset.
+TREASURE_HUNT_EVENT_SET_REWARD_BUTTON_TOOLTIP_1	View Rewards
+TREASURE_HUNT_EVENT_SET_REWARD_BUTTON_TOOLTIP_2	View rewards for %d Doubloons.
+TREASURE_HUNT_EVENT_SHOW_ACCUMULATE_REWARD_BUTTON_TOOLTIP	Go to Round Rewards

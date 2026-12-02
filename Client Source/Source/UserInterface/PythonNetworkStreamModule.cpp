@@ -1181,6 +1181,83 @@ PyObject* netSendMessengerRemovePacket(PyObject* poSelf, PyObject* poArgs)
 	return Py_BuildNone();
 }
 
+#if defined(ENABLE_MESSENGER_RENEWAL)
+PyObject* netRequestMessengerRefresh(PyObject* poSelf, PyObject* poArgs)
+{
+	CPythonNetworkStream::Instance().RequestMessengerRefresh();
+	return Py_BuildNone();
+}
+
+PyObject* netSendMessengerSetConnectionStatePacket(PyObject* poSelf, PyObject* poArgs)
+{
+	int iState;
+	if (!PyTuple_GetInteger(poArgs, 0, &iState))
+		return Py_BuildException();
+
+	CPythonNetworkStream::Instance().SendMessengerSetConnectionStatePacket(static_cast<BYTE>(iState));
+	return Py_BuildNone();
+}
+
+PyObject* netSendMessengerSetStatusMessagePacket(PyObject* poSelf, PyObject* poArgs)
+{
+	char* szMessage;
+	if (!PyTuple_GetString(poArgs, 0, &szMessage))
+		return Py_BuildException();
+
+	CPythonNetworkStream::Instance().SendMessengerSetStatusMessagePacket(szMessage);
+	return Py_BuildNone();
+}
+
+PyObject* netSendMessengerDeleteStatusMessagePacket(PyObject* poSelf, PyObject* poArgs)
+{
+	CPythonNetworkStream::Instance().SendMessengerDeleteStatusMessagePacket();
+	return Py_BuildNone();
+}
+#endif
+
+#if defined(ENABLE_LEFT_SEAT)
+PyObject* netSendLeftSeatWaitTimeIndexPacket(PyObject* poSelf, PyObject* poArgs)
+{
+	int iIndex;
+	if (!PyTuple_GetInteger(poArgs, 0, &iIndex))
+		return Py_BuildException();
+
+	CPythonNetworkStream::Instance().SendLeftSeatWaitTimeIndexPacket(static_cast<BYTE>(iIndex));
+	return Py_BuildNone();
+}
+
+PyObject* netSendLeftSeatOffPacket(PyObject* poSelf, PyObject* poArgs)
+{
+	int iIndex;
+	if (!PyTuple_GetInteger(poArgs, 0, &iIndex))
+		return Py_BuildException();
+
+	CPythonNetworkStream::Instance().SendLeftSeatOffPacket(static_cast<BYTE>(iIndex));
+	return Py_BuildNone();
+}
+
+PyObject* netDisableLeftSeatLogOutState(PyObject* poSelf, PyObject* poArgs)
+{
+	CPythonNetworkStream::Instance().DisableLeftSeatLogOutState();
+	return Py_BuildNone();
+}
+
+PyObject* netSetLeftSeatLogOutState(PyObject* poSelf, PyObject* poArgs)
+{
+	int bState;
+	if (!PyTuple_GetInteger(poArgs, 0, &bState))
+		return Py_BuildException();
+
+	CPythonNetworkStream::Instance().SetLeftSeatLogOutState(bState != 0);
+	return Py_BuildNone();
+}
+
+PyObject* netIsLeftSeatLogOutState(PyObject* poSelf, PyObject* poArgs)
+{
+	return Py_BuildValue("i", CPythonNetworkStream::Instance().IsLeftSeatLogOutState() ? 1 : 0);
+}
+#endif
+
 PyObject* netSendPartyInvitePacket(PyObject* poSelf, PyObject* poArgs)
 {
 	int vid;
@@ -1492,6 +1569,18 @@ PyObject* netSendQuestConfirmPacket(PyObject* poSelf, PyObject* poArgs)
 
 	CPythonNetworkStream& rns = CPythonNetworkStream::Instance();
 	rns.SendQuestConfirmPacket(iAnswer, iPID);
+
+	return Py_BuildNone();
+}
+
+PyObject* netSendRequestEventQuest(PyObject* poSelf, PyObject* poArgs)
+{
+	char* szString;
+	if (!PyTuple_GetString(poArgs, 0, &szString))
+		return Py_BuildException();
+
+	CPythonNetworkStream& rns = CPythonNetworkStream::Instance();
+	rns.SendRequestEventQuest(szString);
 
 	return Py_BuildNone();
 }
@@ -1852,6 +1941,80 @@ PyObject* netRegisterErrorLog(PyObject* poSelf, PyObject* poArgs)
 
 	return Py_BuildNone();
 }
+
+#ifdef ENABLE_EVENT_MANAGER
+#include "PythonGameEventManager.h"
+PyObject* netSendRequestEventData(PyObject* poSelf, PyObject* poArgs)
+{
+	int iMonth;
+	if (!PyTuple_GetInteger(poArgs, 0, &iMonth))
+		return Py_BuildException();
+
+	if ((iMonth >= 0) && (iMonth <= InGameEventManager::MONTH_MAX_NUM))
+	{
+		CPythonNetworkStream& rns = CPythonNetworkStream::Instance();
+		rns.SendRequestEventData(iMonth);
+	}
+
+	return Py_BuildNone();
+}
+#endif
+
+#if defined(ENABLE_TREASURE_HUNT)
+PyObject* netSendTreasureHuntRequestInfo(PyObject* poSelf, PyObject* poArgs)
+{
+	CPythonNetworkStream::Instance().SendTreasureHuntRequestInfo();
+	return Py_BuildNone();
+}
+
+PyObject* netSendTreasureHuntLeaveDungeon(PyObject* poSelf, PyObject* poArgs)
+{
+	CPythonNetworkStream::Instance().SendTreasureHuntLeaveDungeon();
+	return Py_BuildNone();
+}
+
+PyObject* netSendTreasureHuntRewardSetting(PyObject* poSelf, PyObject* poArgs)
+{
+	CPythonNetworkStream::Instance().SendTreasureHuntRewardSetting();
+	return Py_BuildNone();
+}
+
+PyObject* netSendTreasureHuntRewardReset(PyObject* poSelf, PyObject* poArgs)
+{
+	CPythonNetworkStream::Instance().SendTreasureHuntRewardReset();
+	return Py_BuildNone();
+}
+
+PyObject* netSendTreasureHuntRequestAccumulatedInfo(PyObject* poSelf, PyObject* poArgs)
+{
+	CPythonNetworkStream::Instance().SendTreasureHuntRequestAccumulatedInfo();
+	return Py_BuildNone();
+}
+
+PyObject* netSendTreasureHuntGetAccumulatedReward(PyObject* poSelf, PyObject* poArgs)
+{
+	CPythonNetworkStream::Instance().SendTreasureHuntGetAccumulatedReward();
+	return Py_BuildNone();
+}
+
+PyObject* netSendTreasureHuntClaim(PyObject* poSelf, PyObject* poArgs)
+{
+	CPythonNetworkStream::Instance().SendTreasureHuntClaim();
+	return Py_BuildNone();
+}
+
+PyObject* netSendTreasureHuntGoblinArrived(PyObject* poSelf, PyObject* poArgs)
+{
+	CPythonNetworkStream::Instance().SendTreasureHuntGoblinArrived();
+	return Py_BuildNone();
+}
+
+PyObject* netSendTreasureHuntRequestRanking(PyObject* poSelf, PyObject* poArgs)
+{
+	CPythonNetworkStream::Instance().SendTreasureHuntRequestRanking();
+	return Py_BuildNone();
+}
+#endif
 
 #if defined(ENABLE_MOVE_COSTUME_ATTR)
 PyObject* netSendItemCombinationPacket(PyObject* poSelf, PyObject* poArgs)
@@ -3383,6 +3546,18 @@ PyObject* netSendChestDropInfo(PyObject* poSelf, PyObject* poArgs)
 }
 #endif
 
+#if defined(__ENABLE_SKILL_SELECT__)
+PyObject* netSendSkillSelect(PyObject* poSelf, PyObject* poArgs)
+{
+	int skill_group = 0;
+	if (!PyTuple_GetInteger(poArgs, 0, &skill_group))
+		return Py_BuildException();
+
+	CPythonNetworkStream::Instance().SendSkillSelect(static_cast<uint8_t>(skill_group));
+	return Py_BuildNone();
+}
+#endif
+
 void initnet()
 {
 	static PyMethodDef s_methods[] =
@@ -3502,6 +3677,19 @@ void initnet()
 		{ "SendMessengerBlockAddByNamePacket", netSendMessengerBlockAddByNamePacket, METH_VARARGS },
 		{ "SendMessengerBlockRemoveByVIDPacket", netSendMessengerBlockRemoveByVIDPacket, METH_VARARGS },
 #endif
+#if defined(ENABLE_MESSENGER_RENEWAL)
+		{ "RequestMessengerRefresh", netRequestMessengerRefresh, METH_VARARGS },
+		{ "SendMessengerSetConnectionStatePacket", netSendMessengerSetConnectionStatePacket, METH_VARARGS },
+		{ "SendMessengerSetStatusMessagePacket", netSendMessengerSetStatusMessagePacket, METH_VARARGS },
+		{ "SendMessengerDeleteStatusMessagePacket", netSendMessengerDeleteStatusMessagePacket, METH_VARARGS },
+#endif
+#if defined(ENABLE_LEFT_SEAT)
+		{ "SendLeftSeatWaitTimeIndexPacket", netSendLeftSeatWaitTimeIndexPacket, METH_VARARGS },
+		{ "SendLeftSeatOffPacket", netSendLeftSeatOffPacket, METH_VARARGS },
+		{ "DisableLeftSeatLogOutState", netDisableLeftSeatLogOutState, METH_VARARGS },
+		{ "SetLeftSeatLogOutState", netSetLeftSeatLogOutState, METH_VARARGS },
+		{ "IsLeftSeatLogOutState", netIsLeftSeatLogOutState, METH_VARARGS },
+#endif
 
 		// Party
 		{ "SendPartyInvitePacket", netSendPartyInvitePacket, METH_VARARGS },
@@ -3561,6 +3749,21 @@ void initnet()
 
 		// Log
 		{ "RegisterErrorLog", netRegisterErrorLog, METH_VARARGS },
+		{ "SendRequestEventQuest", netSendRequestEventQuest, METH_VARARGS },
+#ifdef ENABLE_EVENT_MANAGER
+		{ "SendRequestEventData", netSendRequestEventData, METH_VARARGS },
+#endif
+#if defined(ENABLE_TREASURE_HUNT)
+		{ "SendTreasureHuntRequestInfo", netSendTreasureHuntRequestInfo, METH_VARARGS },
+		{ "SendTreasureHuntLeaveDungeon", netSendTreasureHuntLeaveDungeon, METH_VARARGS },
+		{ "SendTreasureHuntRewardSetting", netSendTreasureHuntRewardSetting, METH_VARARGS },
+		{ "SendTreasureHuntRewardReset", netSendTreasureHuntRewardReset, METH_VARARGS },
+		{ "SendTreasureHuntClaim", netSendTreasureHuntClaim, METH_VARARGS },
+		{ "SendTreasureHuntRequestAccumulatedInfo", netSendTreasureHuntRequestAccumulatedInfo, METH_VARARGS },
+		{ "SendTreasureHuntGetAccumulatedReward", netSendTreasureHuntGetAccumulatedReward, METH_VARARGS },
+		{ "SendTreasureHuntGoblinArrived", netSendTreasureHuntGoblinArrived, METH_VARARGS },
+		{ "SendTreasureHuntRequestRanking", netSendTreasureHuntRequestRanking, METH_VARARGS },
+#endif
 #ifdef ENABLE_SHOW_CHEST_DROP
 		{ "SendChestDropInfo", netSendChestDropInfo, METH_VARARGS },
 #endif
@@ -3687,6 +3890,10 @@ void initnet()
 
 #if defined(ENABLE_MOVE_COSTUME_ATTR)
 		{ "SendItemCombinationPacket", netSendItemCombinationPacket, METH_VARARGS },
+#endif
+
+#if defined(__ENABLE_SKILL_SELECT__)
+		{ "SendSkillSelect", netSendSkillSelect, METH_VARARGS },
 #endif
 
 		{ NULL, NULL, NULL },

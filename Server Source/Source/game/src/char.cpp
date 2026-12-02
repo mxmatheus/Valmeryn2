@@ -1,4 +1,7 @@
 #include "stdafx.h"
+#if defined(__TREASURE_HUNT__)
+#include "treasure_hunt_manager.h"
+#endif
 
 #include "../../common/VnumHelper.h"
 
@@ -548,6 +551,21 @@ void CHARACTER::Initialize()
 
 	memset(&m_tvLastSyncTime, 0, sizeof(m_tvLastSyncTime));
 	m_iSyncHackCount = 0;
+#ifdef ENABLE_ANTI_EXP
+	m_bAntiExp = false;
+#endif
+#if defined(__MESSENGER_RENEWAL__)
+	m_bMessengerConnectionState = MESSENGER_CONNECTION_STATE_CONNECT;
+	m_strStatusMessage.clear();
+#endif
+#if defined(__LEFT_SEAT__)
+	m_pLeftSeatWaitTimerEvent = nullptr;
+	m_pLeftSeatLogoutTimerEvent = nullptr;
+	m_bLeftSeat = false;
+	m_dwLeftSeatWaitTime = 60 * 10;
+	m_dwLeftSeatLogoutTime = 60 * 30;
+	m_dwLastRequestTime = get_dword_time();
+#endif
 
 #if defined(__ACCE_COSTUME_SYSTEM__)
 	m_bAcceCombination = false;
@@ -780,6 +798,11 @@ void CHARACTER::Destroy()
 	// MINING
 	event_cancel(&m_pkMiningEvent);
 	// END_OF_MINING
+
+#if defined(__LEFT_SEAT__)
+	event_cancel(&m_pLeftSeatWaitTimerEvent);
+	event_cancel(&m_pLeftSeatLogoutTimerEvent);
+#endif
 
 	for (itertype(m_mapMobSkillEvent) it = m_mapMobSkillEvent.begin(); it != m_mapMobSkillEvent.end(); ++it)
 	{
@@ -1409,6 +1432,9 @@ void CHARACTER::UpdatePacket()
 		pack.bGuildLeaderGrade = 0;
 	}
 #endif
+#if defined(__LEFT_SEAT__)
+	pack.bLeftSeat = LeftSeat();
+#endif
 
 	pack2 = pack;
 	pack2.dwGuildID = 0;
@@ -1714,6 +1740,10 @@ void CHARACTER::Disconnect(const char* c_pszReason)
 
 	sys_log(0, "DISCONNECT: %s (%s)", GetName(), c_pszReason ? c_pszReason : "unset");
 
+#if defined(__TREASURE_HUNT__)
+	CTreasureHuntManager::instance().OnPlayerDisconnect(this);
+#endif
+
 	if (GetShop())
 	{
 		GetShop()->RemoveGuest(this);
@@ -1774,6 +1804,11 @@ void CHARACTER::Disconnect(const char* c_pszReason)
 		inet_ntoa(GetDesc()->GetAddr().sin_addr), GetGold(), g_bChannel, GetMapIndex(), GetAlignment());
 #endif
 	LogManager::instance().CharLog(this, 0, "LOGOUT", buf);
+
+#if defined(__LEFT_SEAT__)
+	event_cancel(&m_pLeftSeatWaitTimerEvent);
+	event_cancel(&m_pLeftSeatLogoutTimerEvent);
+#endif
 
 #if defined(__GUILD_DRAGONLAIR__)
 	if (MeleyLair::CMgr::instance().IsMeleyMap(GetMapIndex()))
@@ -3615,6 +3650,23 @@ float CHARACTER::GetMoveMotionSpeed() const
 
 	const CMotion* pkMotion = NULL;
 
+#if defined(__TREASURE_HUNT__)
+	const BYTE bMoveMotion = IsWalking() ? MOTION_WALK : MOTION_RUN;
+
+	if (!GetMountVnum())
+	{
+		pkMotion = CMotionManager::instance().GetMotion(GetRaceNum(), MAKE_MOTION_KEY(dwMode, bMoveMotion));
+		if (!pkMotion && !IsPC() && bMoveMotion == MOTION_RUN)
+			pkMotion = CMotionManager::instance().GetMotion(GetRaceNum(), MAKE_MOTION_KEY(dwMode, MOTION_WALK));
+	}
+	else
+	{
+		pkMotion = CMotionManager::instance().GetMotion(GetMountVnum(), MAKE_MOTION_KEY(MOTION_MODE_GENERAL, bMoveMotion));
+
+		if (!pkMotion)
+			pkMotion = CMotionManager::instance().GetMotion(GetRaceNum(), MAKE_MOTION_KEY(MOTION_MODE_HORSE, bMoveMotion));
+	}
+#else
 	if (!GetMountVnum())
 		pkMotion = CMotionManager::instance().GetMotion(GetRaceNum(), MAKE_MOTION_KEY(dwMode, (IsWalking() && IsPC()) ? MOTION_WALK : MOTION_RUN));
 	else
@@ -3624,6 +3676,7 @@ float CHARACTER::GetMoveMotionSpeed() const
 		if (!pkMotion)
 			pkMotion = CMotionManager::instance().GetMotion(GetRaceNum(), MAKE_MOTION_KEY(MOTION_MODE_HORSE, (IsWalking() && IsPC()) ? MOTION_WALK : MOTION_RUN));
 	}
+#endif
 
 	if (pkMotion)
 		return -pkMotion->GetAccumVector().y / pkMotion->GetDuration();
@@ -3664,6 +3717,18 @@ void CHARACTER::CalculateMoveDuration()
 // In Clara, interpolation is performed up to x and y changed from the previous position.
 // walking or running depends on m_bNowWalking of char
 // If warp is intended, use Show.
+void CHARACTER::ResyncMoveDuration(float fMotionSpeed)
+{
+	if (fMotionSpeed < 1.0f)
+		fMotionSpeed = GetMoveMotionSpeed();
+
+	const float fDist = DISTANCE_SQRT(
+		static_cast<float>(m_posStart.x - m_posDest.x),
+		static_cast<float>(m_posStart.y - m_posDest.y));
+
+	m_dwMoveDuration = static_cast<DWORD>(static_cast<int>((fDist / fMotionSpeed) * 1000.0f));
+}
+
 bool CHARACTER::Move(long x, long y)
 {
 	if (IsPC() && IsDead())
@@ -3899,6 +3964,10 @@ void CHARACTER::PointChange(WORD type, int64_t amount, bool bAmount, bool bBroad
 
 	case POINT_CONQUEROR_EXP:
 	{
+#ifdef ENABLE_ANTI_EXP
+		if (m_bAntiExp)
+			return;
+#endif
 		DWORD conqueror_exp = GetConquerorExp();
 		DWORD conqueror_next_exp = GetConquerorNextExp();
 
@@ -4093,6 +4162,22 @@ void CHARACTER::PointChange(WORD type, int64_t amount, bool bAmount, bool bBroad
 			SetConqueror(false);
 #endif
 
+#if defined(__ENABLE_SKILL_SELECT__)
+		if (GetLevel() == 5 && GetSkillGroup() == 0)
+		{
+#ifdef ENABLE_WOLFMAN_CHARACTER
+			if (GetJob() == JOB_WOLFMAN)
+			{
+				SelectSkillGroup(static_cast<uint8_t>(EPacketSkillSelectSkillGroup::SKILL_GROUP_1));
+			}
+			else
+#endif
+			{
+				OpenSkillSelect();
+			}
+		}
+#endif
+
 		PointChange(POINT_NEXT_EXP, GetNextExp(), false);
 
 		if (amount)
@@ -4119,6 +4204,10 @@ void CHARACTER::PointChange(WORD type, int64_t amount, bool bAmount, bool bBroad
 
 	case POINT_EXP:
 	{
+#ifdef ENABLE_ANTI_EXP
+		if (m_bAntiExp)
+			return;
+#endif
 		DWORD exp = GetExp();
 		DWORD next_exp = GetNextExp();
 
@@ -7082,6 +7171,14 @@ bool CHARACTER::WarpSet(long x, long y, long lPrivateMapIndex, long lCustomAddr,
 		lMapIndex = lPrivateMapIndex;
 	}
 
+#if defined(__TREASURE_HUNT__)
+	if (CTreasureHuntManager::instance().IsInTreasureHuntMap(this)
+		&& !TreasureHuntIsTreasureHuntMap(lMapIndex))
+	{
+		CTreasureHuntManager::instance().OnPlayerWarpOut(this);
+	}
+#endif
+
 #if defined(__SORT_INVENTORY_ITEMS__)
 	if (GetSortInventoryPulse() > get_global_time())
 	{
@@ -7169,6 +7266,13 @@ void CHARACTER::WarpEnd()
 
 	Show(m_lWarpMapIndex, m_posWarp.x, m_posWarp.y, 0);
 	Stop();
+
+#if defined(__TREASURE_HUNT__)
+	if (IsPC() && TreasureHuntIsTreasureHuntMap(GetMapIndex()))
+		CTreasureHuntManager::instance().OnPlayerWarpEnd(this);
+	else if (IsPC())
+		CTreasureHuntManager::instance().OnPlayerWarpLeftDungeonMap(this);
+#endif
 
 	m_lWarpMapIndex = 0;
 	m_posWarp.x = m_posWarp.y = m_posWarp.z = 0;
@@ -12160,5 +12264,192 @@ void CHARACTER::EnterPet()
 			continue;
 		SummonPetFromItem(item);
 	}
+}
+#endif
+
+#if defined(__LEFT_SEAT__)
+EVENTFUNC(left_seat_wait_timer_event)
+{
+	char_event_info* info = dynamic_cast<char_event_info*>(event->info);
+	if (info == NULL)
+	{
+		sys_err("left_seat_wait_timer_event> <Factor> Null pointer");
+		return 0;
+	}
+
+	LPCHARACTER ch = info->ch;
+	if (ch == NULL)
+		return 0;
+
+	if (ch->GetMyShop())
+		return PASSES_PER_SEC(LEFT_SEAT_PULSE);
+
+	quest::PC* pPC = quest::CQuestManager::instance().GetPCForce(ch->GetPlayerID());
+	if (pPC && pPC->IsRunning())
+		return PASSES_PER_SEC(LEFT_SEAT_PULSE);
+
+	if (get_dword_time() - ch->GetLastRequestTime() > 1000 * ch->GetLeftSeatWaitTime())
+	{
+		if (ch->LeftSeat() == false)
+		{
+			ch->SetLeftSeat(true);
+
+			if (ch->GetLeftSeatLogoutTime())
+				ch->RestartLeftSeatLogoutTimer();
+		}
+	}
+
+	return PASSES_PER_SEC(LEFT_SEAT_PULSE);
+}
+
+void CHARACTER::RestartLeftSeatWaitTimer()
+{
+	if (m_pLeftSeatWaitTimerEvent)
+		event_cancel(&m_pLeftSeatWaitTimerEvent);
+
+	char_event_info* info = AllocEventInfo<char_event_info>();
+	info->ch = this;
+	m_pLeftSeatWaitTimerEvent = event_create(left_seat_wait_timer_event, info, PASSES_PER_SEC(LEFT_SEAT_PULSE));
+}
+
+void CHARACTER::SetLeftSeatWaitTime(BYTE bIndex)
+{
+	DWORD dwTime = 0;
+	switch (bIndex)
+	{
+		case LEFT_SEAT_TIME_10_MIN:
+			dwTime = 60 * 10;
+			break;
+		case LEFT_SEAT_TIME_30_MIN:
+			dwTime = 60 * 30;
+			break;
+		case LEFT_SEAT_TIME_90_MIN:
+			dwTime = 60 * 90;
+			break;
+		default:
+			dwTime = 60 * 10;
+			break;
+	}
+
+	m_dwLeftSeatWaitTime = dwTime;
+	RestartLeftSeatWaitTimer();
+}
+
+EVENTFUNC(left_seat_logout_timer_event)
+{
+	char_event_info* info = dynamic_cast<char_event_info*>(event->info);
+	if (info == NULL)
+	{
+		sys_err("left_seat_logout_timer_event> <Factor> Null pointer");
+		return 0;
+	}
+
+	LPCHARACTER ch = info->ch;
+	if (ch == NULL)
+		return 0;
+
+	LPDESC d = ch->GetDesc();
+	if (ch->LeftSeat())
+	{
+		ch->Disconnect("LEFT_SEAT");
+		if (d)
+			d->SetPhase(PHASE_CLOSE);
+	}
+
+	return 0;
+}
+
+void CHARACTER::RestartLeftSeatLogoutTimer()
+{
+	if (m_pLeftSeatLogoutTimerEvent)
+		event_cancel(&m_pLeftSeatLogoutTimerEvent);
+
+	const DWORD dwTime = GetLeftSeatLogoutTime();
+	if (dwTime == 0)
+		return;
+
+	char_event_info* info = AllocEventInfo<char_event_info>();
+	info->ch = this;
+	m_pLeftSeatLogoutTimerEvent = event_create(left_seat_logout_timer_event, info, PASSES_PER_SEC(dwTime));
+}
+
+void CHARACTER::SetLeftSeatLogoutTime(BYTE bIndex)
+{
+	DWORD dwTime = 0;
+	switch (bIndex)
+	{
+		case LEFT_SEAT_LOGOUT_TIME_30_MIN:
+			dwTime = 60 * 30;
+			break;
+		case LEFT_SEAT_LOGOUT_TIME_60_MIN:
+			dwTime = 60 * 60;
+			break;
+		case LEFT_SEAT_LOGOUT_TIME_120_MIN:
+			dwTime = 60 * 120;
+			break;
+		case LEFT_SEAT_LOGOUT_TIME_180_MIN:
+			dwTime = 60 * 180;
+			break;
+		case LEFT_SEAT_LOGOUT_TIME_OFF:
+			dwTime = 0;
+			break;
+		default:
+			dwTime = 60 * 30;
+			break;
+	}
+
+	m_dwLeftSeatLogoutTime = dwTime;
+}
+
+void CHARACTER::DisableLeftSeatLogOutState(bool bClosePopup)
+{
+	if (bClosePopup)
+		ChatPacket(CHAT_TYPE_COMMAND, "CloseLeftSeatDialog");
+
+	if (m_pLeftSeatLogoutTimerEvent)
+		event_cancel(&m_pLeftSeatLogoutTimerEvent);
+
+	m_dwLastRequestTime = get_dword_time();
+
+	SetLeftSeat(false);
+	RestartLeftSeatWaitTimer();
+}
+
+void CHARACTER::SetLeftSeat(bool bLeftSeat)
+{
+#if defined(__MESSENGER_RENEWAL__)
+	if (bLeftSeat)
+	{
+		if (!m_bLeftSeat)
+			MessengerManager::instance().SetConnectionState(this, MESSENGER_CONNECTION_STATE_LEFT_SEAT);
+	}
+	else if (m_bLeftSeat && GetMessengerConnectionState() == MESSENGER_CONNECTION_STATE_LEFT_SEAT)
+	{
+		MessengerManager::instance().SetConnectionState(this, MESSENGER_CONNECTION_STATE_CONNECT);
+	}
+#endif
+
+	if (bLeftSeat)
+		ChatPacket(CHAT_TYPE_COMMAND, "OpenLeftSeatDialog");
+
+	m_bLeftSeat = bLeftSeat;
+	UpdatePacket();
+}
+#endif
+
+#if defined(__MESSENGER_RENEWAL__)
+void CHARACTER::SetStatusMessage(const char* c_szMessage)
+{
+	if (!c_szMessage)
+	{
+		m_strStatusMessage.clear();
+		return;
+	}
+
+	size_t len = strnlen(c_szMessage, MESSENGER_STATUS_MESSAGE_MAX_LEN + 1);
+	if (len > MESSENGER_STATUS_MESSAGE_MAX_LEN)
+		len = MESSENGER_STATUS_MESSAGE_MAX_LEN;
+
+	m_strStatusMessage.assign(c_szMessage, len);
 }
 #endif

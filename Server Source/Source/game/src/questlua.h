@@ -45,6 +45,9 @@ namespace quest
 #endif
 #if defined(__ATTR_6TH_7TH__)
 	extern void RegisterAttr67AddFunctionTable();
+#if defined(__TREASURE_HUNT__)
+	extern void RegisterTreasureHuntFunctionTable();
+#endif
 #endif
 
 	extern void combine_lua_string(lua_State* L, std::ostringstream& s);

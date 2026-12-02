@@ -7,6 +7,9 @@
 #include "AbstractPlayer.h"
 #include "AbstractApplication.h"
 #include "packet.h"
+#if defined(ENABLE_LEFT_SEAT) || defined(ENABLE_TREASURE_HUNT)
+#include "PythonNetworkStream.h"
+#endif
 
 #include "../EterLib/StateManager.h"
 #include "../GameLib/ItemManager.h"
@@ -1439,11 +1442,11 @@ void CInstanceBase::StateProcess()
 		TPixelPosition kPPosDir = kPPosDst - kPPosCur;
 		float fDirLen = (float)sqrt(kPPosDir.x * kPPosDir.x + kPPosDir.y * kPPosDir.y);
 
-		//Tracenf("°Å¸® %f", fDirLen);
+		//Tracenf("ê±°ë¦¬ %f", fDirLen);
 
 		if (!__CanProcessNetworkStatePacket())
 		{
-			Lognf(0, "vid=%d ¿òÁ÷ÀÏ ¼ö ¾ø´Â »óÅÂ¶ó ½ºÅµ IsDead=%d, IsKnockDown=%d", uVID, m_GraphicThingInstance.IsDead(), m_GraphicThingInstance.IsKnockDown());
+			Lognf(0, "vid=%d ì›€ì§ì¼ ìˆ˜ ì—†ëŠ” ìƒíƒœë¼ ìŠ¤í‚µ IsDead=%d, IsKnockDown=%d", uVID, m_GraphicThingInstance.IsDead(), m_GraphicThingInstance.IsKnockDown());
 			return;
 		}
 
@@ -1456,7 +1459,7 @@ void CInstanceBase::StateProcess()
 		{
 		case FUNC_WAIT:
 		{
-			//Tracenf("%s (%f, %f) -> (%f, %f) ³²Àº°Å¸® %f", GetNameString(), kPPosCur.x, kPPosCur.y, kPPosDst.x, kPPosDst.y, fDirLen);
+			//Tracenf("%s (%f, %f) -> (%f, %f) ë‚¨ì€ê±°ë¦¬ %f", GetNameString(), kPPosCur.x, kPPosCur.y, kPPosDst.x, kPPosDst.y, fDirLen);
 			if (fDirLen > 1.0f)
 			{
 				//NEW_GetSrcPixelPositionRef() = kPPosCur;
@@ -1474,11 +1477,11 @@ void CInstanceBase::StateProcess()
 				if (!IsWalking())
 					StartWalking();
 
-				//Tracen("¸ñÇ¥Á¤Áö");
+				//Tracen("ëª©í‘œì •ì§€");
 			}
 			else
 			{
-				//Tracen("ÇöÀç Á¤Áö");
+				//Tracen("í˜„ì¬ ì •ì§€");
 
 				m_isGoing = FALSE;
 
@@ -1507,12 +1510,12 @@ void CInstanceBase::StateProcess()
 
 			if (!IsWalking())
 			{
-				//Tracen("°È°í ÀÖÁö ¾Ê¾Æ °È±â ½ÃÀÛ");
+				//Tracen("ê±·ê³  ìˆì§€ ì•Šì•„ ê±·ê¸° ì‹œì‘");
 				StartWalking();
 			}
 			else
 			{
-				//Tracen("ÀÌ¹Ì °È´ÂÁß ");
+				//Tracen("ì´ë¯¸ ê±·ëŠ”ì¤‘ ");
 			}
 			break;
 		}
@@ -1535,7 +1538,7 @@ void CInstanceBase::StateProcess()
 			}
 			else
 			{
-				//Tracen("´ë±â °ø°İ Á¤Áö");
+				//Tracen("ëŒ€ê¸° ê³µê²© ì •ì§€");
 
 				m_isGoing = FALSE;
 
@@ -1566,11 +1569,11 @@ void CInstanceBase::StateProcess()
 				if (!IsWalking())
 					StartWalking();
 
-				//Tracen("³Ê¹« ¸Ö¾î¼­ ÀÌµ¿ ÈÄ °ø°İ");
+				//Tracen("ë„ˆë¬´ ë©€ì–´ì„œ ì´ë™ í›„ ê³µê²©");
 			}
 			else
 			{
-				//Tracen("³ë¸» °ø°İ Á¤Áö");
+				//Tracen("ë…¸ë§ ê³µê²© ì •ì§€");
 
 				m_isGoing = FALSE;
 
@@ -1582,7 +1585,7 @@ void CInstanceBase::StateProcess()
 
 				RunNormalAttack(fRotDst);
 
-				//Tracen("°¡±õ±â ¶§¹®¿¡ ¿öÇÁ °ø°İ");
+				//Tracen("ê°€ê¹ê¸° ë•Œë¬¸ì— ì›Œí”„ ê³µê²©");
 			}
 			break;
 		}
@@ -1666,11 +1669,11 @@ void CInstanceBase::StateProcess()
 					if (!IsWalking())
 						StartWalking();
 
-					//Tracen("³Ê¹« ¸Ö¾î¼­ ÀÌµ¿ ÈÄ °ø°İ");
+					//Tracen("ë„ˆë¬´ ë©€ì–´ì„œ ì´ë™ í›„ ê³µê²©");
 				}
 				else
 				{
-					//Tracen("½ºÅ³ Á¤Áö");
+					//Tracen("ìŠ¤í‚¬ ì •ì§€");
 
 					m_isGoing = FALSE;
 
@@ -1682,7 +1685,7 @@ void CInstanceBase::StateProcess()
 					SetRotation(fRotDst);
 
 					NEW_UseSkill(0, eFunc & 0x7f, uArg & 0x0f, (uArg >> 4) ? true : false);
-					//Tracen("°¡±õ±â ¶§¹®¿¡ ¿öÇÁ °ø°İ");
+					//Tracen("ê°€ê¹ê¸° ë•Œë¬¸ì— ì›Œí”„ ê³µê²©");
 				}
 			}
 			break;
@@ -1696,7 +1699,7 @@ void CInstanceBase::MovementProcess()
 	TPixelPosition kPPosCur;
 	NEW_GetPixelPosition(&kPPosCur);
 
-	// ·»´õ¸µ ÁÂÇ¥°èÀÌ¹Ç·Î y¸¦ -È­ÇØ¼­ ´õÇÑ´Ù.
+	// ë Œë”ë§ ì¢Œí‘œê³„ì´ë¯€ë¡œ yë¥¼ -í™”í•´ì„œ ë”í•œë‹¤.
 
 	TPixelPosition kPPosNext;
 	{
@@ -1737,7 +1740,7 @@ void CInstanceBase::MovementProcess()
 				if (IsWalking())
 					EndWalking();
 
-				//Tracen("¸ñÇ¥ µµ´Ş Á¤Áö");
+				//Tracen("ëª©í‘œ ë„ë‹¬ ì •ì§€");
 
 				m_isGoing = FALSE;
 
@@ -1762,33 +1765,33 @@ void CInstanceBase::MovementProcess()
 
 			SetAdvancingRotation(fDstRot);
 
-			// ¸¸¾à ·»ÅÏ½Ã°¡ ´Ê¾î ³Ê¹« ¸¹ÀÌ ÀÌµ¿Çß´Ù¸é..
+			// ë§Œì•½ ë Œí„´ì‹œê°€ ëŠ¦ì–´ ë„ˆë¬´ ë§ì´ ì´ë™í–ˆë‹¤ë©´..
 			if (fRestLen < -100.0f)
 			{
 				NEW_SetSrcPixelPosition(kPPosCur);
 
 				float fDstRot = NEW_GetAdvancingRotationFromPixelPosition(kPPosCur, NEW_GetDstPixelPositionRef());
 				SetAdvancingRotation(fDstRot);
-				//Tracenf("VID %d ¿À¹ö ¹æÇâ¼³Á¤ (%f, %f) %f rest %f", GetVirtualID(), kPPosCur.x, kPPosCur.y, fDstRot, fRestLen);
+				//Tracenf("VID %d ì˜¤ë²„ ë°©í–¥ì„¤ì • (%f, %f) %f rest %f", GetVirtualID(), kPPosCur.x, kPPosCur.y, fDstRot, fRestLen);
 
-				// ÀÌµ¿ÁßÀÌ¶ó¸é ´ÙÀ½¹ø¿¡ ¸ØÃß°Ô ÇÑ´Ù
+				// ì´ë™ì¤‘ì´ë¼ë©´ ë‹¤ìŒë²ˆì— ë©ˆì¶”ê²Œ í•œë‹¤
 				if (FUNC_MOVE == m_kMovAfterFunc.eFunc)
 				{
 					m_kMovAfterFunc.eFunc = FUNC_WAIT;
 				}
 			}
-			// µµÂøÇß´Ù¸é...
+			// ë„ì°©í–ˆë‹¤ë©´...
 			else if (fCurLen <= fTotalLen && fTotalLen <= fNextLen)
 			{
 				if (m_GraphicThingInstance.IsDead() || m_GraphicThingInstance.IsKnockDown())
 				{
 					__DisableSkipCollision();
 
-					//Tracen("»ç¸Á »óÅÂ¶ó µ¿ÀÛ ½ºÅµ");
+					//Tracen("ì‚¬ë§ ìƒíƒœë¼ ë™ì‘ ìŠ¤í‚µ");
 
 					m_isGoing = FALSE;
 
-					//Tracen("Çàµ¿ ºÒ´É »óÅÂ¶ó ÀÌÈÄ µ¿ÀÛ ½ºÅµ");
+					//Tracen("í–‰ë™ ë¶ˆëŠ¥ ìƒíƒœë¼ ì´í›„ ë™ì‘ ìŠ¤í‚µ");
 				}
 				else
 				{
@@ -1840,6 +1843,27 @@ void CInstanceBase::MovementProcess()
 
 					case FUNC_MOVE:
 					{
+#if defined(ENABLE_TREASURE_HUNT)
+						if (GetVirtualNumber() == 20856)
+						{
+							if (IsWalking())
+								EndWalking();
+
+							__DisableSkipCollision();
+							m_isGoing = FALSE;
+
+							BlockMovement();
+							SCRIPT_SetPixelPosition(NEW_GetDstPixelPositionRef().x, NEW_GetDstPixelPositionRef().y);
+							SetAdvancingRotation(m_fDstRot);
+							BlendRotation(m_fDstRot);
+
+							const char* pszMap = CPythonBackground::Instance().GetWarpMapName();
+							if (pszMap && 0 == strcmp(pszMap, "metin2_map_treasure_hunt"))
+								CPythonNetworkStream::Instance().SendTreasureHuntGoblinArrived();
+
+							m_kMovAfterFunc.eFunc = FUNC_WAIT;
+						}
+#endif
 						break;
 					}
 
@@ -1870,7 +1894,7 @@ void CInstanceBase::MovementProcess()
 						}
 						else
 						{
-							//Tracenf("VID %d ½ºÅ³ °ø°İ (%f, %f) rot %f", GetVirtualID(), NEW_GetDstPixelPositionRef().x, NEW_GetDstPixelPositionRef().y, m_fDstRot);
+							//Tracenf("VID %d ìŠ¤í‚¬ ê³µê²© (%f, %f) rot %f", GetVirtualID(), NEW_GetDstPixelPositionRef().x, NEW_GetDstPixelPositionRef().y, m_fDstRot);
 
 							__DisableSkipCollision();
 							m_isGoing = FALSE;
@@ -1884,7 +1908,7 @@ void CInstanceBase::MovementProcess()
 								EndWalking();
 							}
 
-							//Tracenf("VID %d Á¤Áö (%f, %f) rot %f IsWalking %d", GetVirtualID(), NEW_GetDstPixelPositionRef().x, NEW_GetDstPixelPositionRef().y, m_fDstRot, IsWalking());
+							//Tracenf("VID %d ì •ì§€ (%f, %f) rot %f IsWalking %d", GetVirtualID(), NEW_GetDstPixelPositionRef().x, NEW_GetDstPixelPositionRef().y, m_fDstRot, IsWalking());
 						}
 						break;
 					}
@@ -2171,7 +2195,7 @@ void CInstanceBase::Transform()
 
 void CInstanceBase::Deform()
 {
-	// 2004.07.17.levites.isShow¸¦ ViewFrustumCheck·Î º¯°æ
+	// 2004.07.17.levites.isShowë¥¼ ViewFrustumCheckë¡œ ë³€ê²½
 	if (!__CanRender())
 		return;
 
@@ -2192,7 +2216,7 @@ void CInstanceBase::RenderTrace()
 
 void CInstanceBase::Render()
 {
-	// 2004.07.17.levites.isShow¸¦ ViewFrustumCheck·Î º¯°æ
+	// 2004.07.17.levites.isShowë¥¼ ViewFrustumCheckë¡œ ë³€ê²½
 	if (!__CanRender())
 		return;
 
@@ -2520,13 +2544,13 @@ bool CInstanceBase::IsTargetableInstance(CInstanceBase& rkInstVictim)
 	return rkInstVictim.CanPickInstance();
 }
 
-// 2004. 07. 07. [levites] - ½ºÅ³ »ç¿ëÁß Å¸°ÙÀÌ ¹Ù²î´Â ¹®Á¦ ÇØ°áÀ» À§ÇÑ ÄÚµå
+// 2004. 07. 07. [levites] - ìŠ¤í‚¬ ì‚¬ìš©ì¤‘ íƒ€ê²Ÿì´ ë°”ë€ŒëŠ” ë¬¸ì œ í•´ê²°ì„ ìœ„í•œ ì½”ë“œ
 bool CInstanceBase::CanChangeTarget()
 {
 	return m_GraphicThingInstance.CanChangeTarget();
 }
 
-// 2004.07.17.levites.isShow¸¦ ViewFrustumCheck·Î º¯°æ
+// 2004.07.17.levites.isShowë¥¼ ViewFrustumCheckë¡œ ë³€ê²½
 bool CInstanceBase::CanPickInstance()
 {
 	if (!__IsInViewFrustum())
@@ -2696,9 +2720,9 @@ BOOL CInstanceBase::IsWoodenDoor()
 	if (m_GraphicThingInstance.IsDoor())
 	{
 		int vnum = GetVirtualNumber();
-		if (vnum == 13000) // ³ª¹«¹®
+		if (vnum == 13000) // ë‚˜ë¬´ë¬¸
 			return true;
-		else if (vnum >= 30111 && vnum <= 30119) // »ç±Í¹®
+		else if (vnum >= 30111 && vnum <= 30119) // ì‚¬ê·€ë¬¸
 			return true;
 		else
 			return false;
@@ -3071,6 +3095,12 @@ void CInstanceBase::SetArmor(DWORD dwArmor)
 	}
 
 	SetShape(dwArmor);
+
+	CItemData* pItemData;
+	if (CItemManager::Instance().GetItemDataPointer(dwArmor, &pItemData))
+		__GetRefinedEffect(pItemData);
+	else
+		__ClearArmorRefineEffect();
 }
 
 void CInstanceBase::SetShape(DWORD eShape, float fSpecular)
@@ -3160,10 +3190,51 @@ UINT CInstanceBase::__GetRefinedEffect(CItemData* pItem)
 	{
 	case CItemData::ITEM_TYPE_COSTUME:
 	{
+		DWORD vnum = pItem->GetIndex();
 		switch (pItem->GetSubType())
 		{
+		case CItemData::COSTUME_BODY:
+			__ClearArmorRefineEffect();
+			if (vnum == 41940 || vnum == 41941)
+			{
+				UINT eft = EFFECT_REFINED + EFFECT_H2026_BODY;
+				if (!ms_adwCRCAffectEffect[eft])
+					RegisterEffect(eft, "Bip01", "d:/ymir work/effect/halloween2026_06/costume_glow.mse", false);
+				m_armorRefineEffect = __AttachEffect(eft);
+				if (!m_armorRefineEffect)
+					TraceError("H2026_BODY __AttachEffect failed (crc=%u)", ms_adwCRCAffectEffect[eft]);
+			}
+			break;
 		case CItemData::COSTUME_WEAPON:
 			__ClearWeaponRefineEffect();
+			{
+				UINT eft = 0;
+				const char* eftPath = nullptr;
+				const char* bone = "PART_WEAPON";
+				switch (vnum)
+				{
+				case 40200: eft = EFFECT_REFINED + EFFECT_H2026_SWORD; eftPath = "d:/ymir work/effect/halloween2026_06/sword_glow.mse"; break;
+				case 40201: eft = EFFECT_REFINED + EFFECT_H2026_DAGGER; eftPath = "d:/ymir work/effect/halloween2026_06/dagger_glow.mse"; break;
+				case 40202: eft = EFFECT_REFINED + EFFECT_H2026_BOW; eftPath = "d:/ymir work/effect/halloween2026_06/bow_glow.mse"; bone = "PART_WEAPON_LEFT"; break;
+				case 40203: eft = EFFECT_REFINED + EFFECT_H2026_TWOHAND; eftPath = "d:/ymir work/effect/halloween2026_06/twohand_glow.mse"; break;
+				case 40204: eft = EFFECT_REFINED + EFFECT_H2026_BELL; eftPath = "d:/ymir work/effect/halloween2026_06/bell_glow.mse"; break;
+				case 40205: eft = EFFECT_REFINED + EFFECT_H2026_FAN; eftPath = "d:/ymir work/effect/halloween2026_06/fan_glow.mse"; break;
+				case 40206: eft = EFFECT_REFINED + EFFECT_H2026_CLAW; eftPath = "d:/ymir work/effect/halloween2026_06/claw_glow.mse"; break;
+				case 40207: eft = EFFECT_REFINED + EFFECT_H2026_SURA_SWORD; eftPath = "d:/ymir work/effect/halloween2026_06/sura_sword_glow.mse"; break;
+				}
+				if (eft && eftPath)
+				{
+					if (!ms_adwCRCAffectEffect[eft])
+						RegisterEffect(eft, bone, eftPath, false);
+					DWORD attached = __AttachEffect(eft);
+					if (vnum == 40202)
+						m_swordRefineEffectLeft = attached;
+					else
+						m_swordRefineEffectRight = attached;
+					if (!attached)
+						TraceError("H2026_WEAPON(%u) __AttachEffect failed (crc=%u)", vnum, ms_adwCRCAffectEffect[eft]);
+				}
+			}
 			break;
 		}
 		break;

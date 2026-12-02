@@ -1,0 +1,297 @@
+NEW_LOCALE_GAME_STRINGS	NEW_LOCALE_GAME_STRINGS
+SHOP_NOT_ENOUGH_ITEM	You don't have enough items.
+SHOP_NOT_ENOUGH_EXP	You don't have enough experience.
+PVP_LEVEL0_M	Chivalric
+PVP_LEVEL1_M	Noble
+PVP_LEVEL2_M	Good
+PVP_LEVEL3_M	Friendly
+PVP_LEVEL4_M	Neutral
+PVP_LEVEL5_M	Aggressive
+PVP_LEVEL6_M	Fraudulent
+PVP_LEVEL7_M	Malicious
+PVP_LEVEL8_M	Cruel
+PVP_LEVEL0_F	Chivalric
+PVP_LEVEL1_F	Noble
+PVP_LEVEL2_F	Good
+PVP_LEVEL3_F	Friendly
+PVP_LEVEL4_F	Neutral
+PVP_LEVEL5_F	Aggressive
+PVP_LEVEL6_F	Fraudulent
+PVP_LEVEL7_F	Malicious
+PVP_LEVEL8_F	Cruel
+GUILD_LEADER_GRADE0	|cffFFD700[L]|r 
+GUILD_LEADER_GRADE1	General of 
+RESTART_CLIENT_DO_YOU_ACCEPT_1	The client must be restarted for the changes to take effect.
+RESTART_CLIENT_DO_YOU_ACCEPT_2	Do you want to restart the client now?
+SKILL_COLOR_SELECT_FIRST	First choose a color.
+SKILL_COLOR_PICK_TOOLTIP	Choose the desired color. (HEX Code : %s)
+SKILL_COLOR_PRESET_TOOLTIP_TITLE	Color Preset
+SKILL_COLOR_PRESET_TOOLTIP_1	You can save a color chosen for your skill.
+SKILL_COLOR_PRESET_TOOLTIP_2	Save the chosen color and if you need the color again
+SKILL_COLOR_PRESET_TOOLTIP_3	just select the color code from the list.
+SKILL_COLOR_CUSTOM_HEX_CODE_TOOLTIP_TITLE	Color Code
+SKILL_COLOR_CUSTOM_HEX_CODE_TOOLTIP_1	You can enter a custom color HEX Code.
+SKILL_COLOR_CUSTOM_HEX_CODE_TOOLTIP_2	For example #FFFFFF (White)
+SKILL_COLOR_DO_YOU_RESET	Do you want to reset the color of your skill?
+SKILL_COLOR_DO_YOU_CHANGE	Do you want to change the color of your skill?
+SKILL_COLOR_SELECT_PRESET	Select a color
+SKILL_COLOR_SELECT_PRESET_NONE	No saved colors
+SKILL_COLOR_CANNOT_SAVE	You cannot save more colors.
+SKILL_COLOR_USE_EXTERNAL_TABLE	Use external color table.
+TARGET_INFO_DAMAGE	Attack Damage : %s - %s
+TARGET_INFO_DEFENSE	Defense Value : %s
+TARGET_INFO_EXP	Experience : %s
+TARGET_INFO_MAINRACE	Race : %s
+TARGET_INFO_MAX_HP	Max. HP : %s
+TARGET_INFO_NO_ITEM_TEXT	No item drop
+TARGET_INFO_NO_RACE	Unkown
+TARGET_INFO_RACE_METIN	Metin
+TARGET_INFO_RACE_ANIMAL	Animal
+TARGET_INFO_RACE_UNDEAD	Undead
+TARGET_INFO_RACE_DEVIL	Devil
+TARGET_INFO_RACE_HUMAN	Half Human
+TARGET_INFO_RACE_ORC	Orc
+TARGET_INFO_RACE_MILGYO	Mystic
+TARGET_INFO_RACE_INSECT	Insect
+TARGET_INFO_RACE_DESERT	Desert
+TARGET_INFO_RACE_TREE	Tree
+TARGET_INFO_RACE_ELEC	Lightning
+TARGET_INFO_RACE_FIRE	Fire
+TARGET_INFO_RACE_ICE	Ice
+TARGET_INFO_RACE_WIND	Wind
+TARGET_INFO_RACE_EARTH	Earth
+TARGET_INFO_RACE_DARK	Dark
+TARGET_INFO_RACE_CZ	Zodiac
+TARGET_INFO_STONE_NAME	Spirit Stone
+TARGET_INFO_RESISTS	Resistance:
+TARGET_INFO_RESISTS_LINE0	Swords: %d%% Two Hands: %d%% Bells: %d%%
+TARGET_INFO_RESISTS_LINE1	Daggers: %d%% Fans: %d%% Bows: %d%%
+TARGET_INFO_RESISTS_LINE2	Daggers: %d%% Fans: %d%% Bows: %d%% Claws: %d%%
+TARGET_INFO_REGEN_INFO	Regeneration %d%% each %d sec.
+TARGET_INFO_GOLD_MIN_MAX	Yang : %s ~ %s
+TARGET_INFO_SUBRACE	Subspecies : %s
+REFINE_AUTO	Keep the refining window open
+SPECIAL_INVENTORY_SKILL_BOOK	Books
+SPECIAL_INVENTORY_MATERIAL	Materials
+SPECIAL_INVENTORY_STONE	Spirit Stones
+SPECIAL_INVENTORY_CHEST	Chests
+INFINITE_USE	Infinite Use
+BLEND_ITEM_TOOLTIP_APPLY	Effect activated
+BLEND_ITEM_TOOLTIP_UNAPPLIED	Effect deactivated
+BLEND_ITEM_TOOLTIP_NO_TIME	No use time
+TOOLTIP_AFFECT_BLEND_POTION_1	Probability of Critical Hits	SNA
+TOOLTIP_AFFECT_BLEND_POTION_2	Probability of Piercing Hits	SNA
+TOOLTIP_AFFECT_BLEND_POTION_3	Attack Speed	SNA
+TOOLTIP_AFFECT_BLEND_POTION_4	Magic Resistance	SNA
+TOOLTIP_AFFECT_BLEND_POTION_5	Attack Value	SNA
+TOOLTIP_AFFECT_BLEND_POTION_6	Defense	SNA
+TOOLTIP_AFFECT_ENERGY	Energy	SNA
+TOOLTIP_AFFECT_DRAGON_GOD_1	Increases your maximum HP	SNA
+TOOLTIP_AFFECT_DRAGON_GOD_2	Increases your attack value	SNA
+TOOLTIP_AFFECT_DRAGON_GOD_3	Increases your maximum SP	SNA
+TOOLTIP_AFFECT_DRAGON_GOD_4	Lowers the damage you receive during combat	SNA
+TOOLTIP_AFFECT_CRITICAL	Increases the chance of landing a critical hit	SNA
+TOOLTIP_AFFECT_PENETRATE	Increases the chance of a piercing hit	SNA
+TOOLTIP_AFFECT_ATTACK_SPEED	Increases your attack speed	SNA
+TOOLTIP_AFFECT_MOVE_SPEED	Boosts your motion speed	SNA
+CAPTCHA	Captcha.
+CAPTCHA_TOOLTIP	You have %s seconds to insert the Captcha %s.
+CAPTCHA_WRONG	Wrong Captcha, you will be disconnected from the game!
+CAPTCHA_EMPTY	Insert the Captcha!
+CAPTCHA_TIMEOUT	You will be disconnected from the game!
+DUNGEON_INFO_TYPE0	Unkown
+DUNGEON_INFO_TYPE1	Private
+DUNGEON_INFO_TYPE2	Global
+DUNGEON_INFO_ORGANIZATION0	None
+DUNGEON_INFO_ORGANIZATION1	Party
+DUNGEON_INFO_ORGANIZATION2	Guild
+DUNGEON_INFO_NONE	None
+DUNGEON_INFO_DO_YOU_TELEPORT	Do you want to teleport to %s?
+DUNGEON_INFO_STATUS0	Accessible
+DUNGEON_INFO_STATUS1	In progress
+DUNGEON_INFO_STATUS2	Closed
+DUNGEON_LEVEL_LIMIT_MAX_PASS	Level too high!
+DUNGEON_LEVEL_LIMIT_MIN_PASS	Level too low!
+MINIMAP_SHOW_DUNGEON_INFO	Dungeon information
+TOOLTIP_ITEM_SUMMON	Summon
+TOOLTIP_ITEM_MOUNT	Mount
+TOOLTIP_ITEM_SLOTS	Slots
+MAP_NONE	Unkown
+MESSENGER_GM	Team
+INVENTORY_DO_YOU_SORT	Do you really want to organize your inventory?
+SPECIAL_INVENTORY_DO_YOU_SORT	Do you really want to organize your special inventory?
+SHOW_COSTUME	Show Costume
+HIDE_COSTUME	Hide Costume
+ACCE_DO_YOU_CLEAN	Do you really want to remove the bonuses from this Shoulder Sash?
+ACCE_FAILURE_CLEAN	There are no bonus to clean!
+CHANGE_LOOK_DO_YOU_CLEAN	Do you really want to reverse the transmutation?
+CHANGE_LOOK_FAILURE_CLEAN	There is no transmutation to reverse!
+INPUT_PIN_CODE_DIALOG_TITLE	Pin Code
+SELECT_WRONG_PIN_CODE	Wrong Pin Code!
+SELECT_NOT_MATCH_PIN_CODE	The two pin codes do not match.
+PIN_CODE_TOOLTIP_LINE1	Already changed your character's pin code?
+PIN_CODE_TOOLTIP_LINE2	If not, your password will be '0000'.
+PIN_CODE_TOOLTIP_LINE3	You can change your pin code in storage.
+PIN_CODE_TOOLTIP_LINE4	If you lost your character's code you will have to ask for
+PIN_CODE_TOOLTIP_LINE5	recovery through the official website.
+QUICKSLOT_SHRINK_BUTTON_TOOLTIP	Restrânge: vezi o singurã barã de acces rapid (1x8)
+QUICKSLOT_SWITCH_BUTTON_DESC_0	Schimbã bara de acces rapid selectatã (%s)
+QUICKSLOT_EXPAND_BUTTON_TOOLTIP	Extinde: vezi toate abilitã?ile ?i obiectele din sloturile rapide (4x8)
+NEW_EXCHANGE_ABORT	%s %s abort the trade.
+NEW_EXCHANGE_ALERT1	You are giving things away for nothing in exchange,
+EXCHANGE_TITLE_LEVEL	Trade with %s (%d)
+NEW_EXCHANGE_LEVEL	Lv. %d
+NEW_EXCHANGE_YOU_READY	%s You are ready to trade.
+NEW_EXCHANGE_ADDED	%s added %s.
+NEW_EXCHANGE_YOU_ABORT	%s You abort the trade.
+NEW_EXCHANGE_YOU_ACCEPT	%s You accept the trade.
+NEW_EXCHANGE_ACCEPT	%s %s accept the trade.
+NEW_EXCHANGE_ALERT2	and won't be able to get the Yang or items back.
+COMMUNITY_ADD_BLOCK	%s engellendi.
+COMMUNITY_ADD_FRIEND	%s arkada? listesine eklendi.
+COMMUNITY_ALREADY_BLOCKED	Zaten engellendi.
+COMMUNITY_ALREADY_FRIEND	Zaten arkada?s?n?z.
+COMMUNITY_ALREADY_REQUESTED_BEFORE	Zaten bir arkada?l?k iste?i g?nderdin.
+COMMUNITY_BLOCKED_ALREADY	%s zaten engellendi.
+COMMUNITY_BLOCKED_EXCHANGE	Ticaret
+COMMUNITY_BLOCKED_FRIEND_REQUEST	Arkada?l?k iste?i
+COMMUNITY_BLOCKED_FUNCTION	Engellendi:
+COMMUNITY_BLOCKED_GUILD_INVITE	Lonca daveti
+COMMUNITY_BLOCKED_PARTY_INVITE	Grup iste?i
+COMMUNITY_BLOCKED_PARTY_JOIN	Grup daveti
+COMMUNITY_BLOCKED_PARTY_WHISPER	F?s?lt?
+COMMUNITY_CANT_ACTION_TIMER	L?tfen daha sonra tekrar dene.
+COMMUNITY_CANT_ADD_BLOCK_ANYMORE	Daha fazla oyuncu engelleyemezsin (maks. %d).
+COMMUNITY_CANT_ADD_FRIEND_ANYMORE	Daha fazla arkada??n olamaz (maks. %d).
+COMMUNITY_CANT_ADD_FRIEND_SELF	Kendini arkada? listene ekleyemezsin.
+COMMUNITY_CANT_ADD_GM	Bir GM'i arkada? olarak ekleyemezsin.
+COMMUNITY_CANT_BLOCK_FAMILY	E?ini engelleyemezsin.
+COMMUNITY_CANT_BLOCK_FRIEND	%s ?nce silinmeli.
+COMMUNITY_CANT_BLOCK_REQUEST_FRIEND	Arkada?l?k iste?i g?nderdi?in birini engelleyemezsin.
+COMMUNITY_CANT_BLOCK_SELF	Kendini engelleyemezsin.
+COMMUNITY_CANT_REGISTER_NOT_INSURT	Uygunsuz bir dil kullanamazs?n.
+COMMUNITY_CANT_REQUEST_BLOCKED_USER	?nce oyuncuyu engelleme listenden ??kar.
+COMMUNITY_CANT_REQUEST_DUPLICATE	%s ?u anda arkada? ekleyemedi?i i?in l?tfen tekrar dene.
+COMMUNITY_CANT_REQUEST_FRIEND_SELF	Kendini arkada? listene ekleyemezsin.
+COMMUNITY_CANT_REQUEST_SAME_ACCOUNT	Kendi hesab?ndan bir karakteri arkada? olarak ekleyemezsin.
+COMMUNITY_DELETE	Sil
+COMMUNITY_DELETE_BLOCK	%s engelleme listenden ??kar?ld?.
+COMMUNITY_DELETE_BLOCK_FIRST	?nce oyuncuyu engelleme listenden ??kar.
+COMMUNITY_DELETE_FRIEND	%s arkada? listenden ??kar?ld?.
+COMMUNITY_DELETE_FRIEND_FIRST	%s ?nce silinmeli.
+COMMUNITY_DELETE_REQUEST_LIST_FIRST	?nce oyuncuyu arkada?l?k isteklerinden ??kar.
+COMMUNITY_INVALID_NAME	Bu ad bulunamad? veya mevcut de?il.
+COMMUNITY_INVITE_PARTY	%s adresine bir grup iste?i g?nderdin.
+COMMUNITY_LOGIN_MEMBER	%s ?evrimi?i
+COMMUNITY_MEMBER_LEVEL	(Sv. %d)
+COMMUNITY_REGISTER_COMMENT	G?nder
+COMMUNITY_REGISTER_COMPLETE	Bir yay?n payla?t?n.
+COMMUNITY_REQUESTED_ALREADY	Bu oyuncu zaten istek listende.
+COMMUNITY_REQUEST_ALARM_AT_LOGIN	Bir arkada?l?k iste?i ald?n. Topluluk penceresini kontrol et.
+COMMUNITY_REQUEST_FRIEND	%s sana bir arkada?l?k iste?i g?nderdi.
+COMMUNITY_REQUEST_FRIEND_SUCCESS	%s ?simli oyuncuya bir arkada?l?k iste?i g?nderdin.
+COMMUNITY_REQUEST_LIST_OVER_MAX	Arkada? listen dolu oldu?undan %s isimli oyuncuya arkada?l?k iste?i g?nderemezsin.
+COMMUNITY_TARGET_BLOCKED_YOU	%s seni engelledi.
+COMMUNITY_TARGET_EXIST_REQUEST_LIST	Bu oyuncu zaten istek listende.
+COMMUNITY_TARGET_MAX_FRIEND_COUNT	%s kullan?c?s?n?n arkada?l?k listesi dolu. ?stek g?nderilemiyor.
+COMMUNITY_TARGET_REFUSE_REQUEST	%s arkada?l?k iste?ini reddetti.
+COMMUNITY_TARGET_REQUEST_FRIEND_BLOCK_MODE	Bu oyuncu arkada?l?k iste?ini engelledi.
+COMMUNITY_TARGET_RUNNING_QUEST	Bu oyuncu ?u anda arkada?l?k iste?ini kabul edemiyor.
+LEFT_SEAT_STATE_ON	You are now AFK.
+LEFT_SEAT_STATE_OFF	You are no longer AFK.
+LEFT_SEAT_RELEASE_ASK	You are currently AFK. Click OK to return.
+MESSENGER_ADD_BLOCK_FRIEND	Player Name:
+MESSENGER_ADD_FRIEND	Add Friend
+MESSENGER_DO_YOU_DELETE	Delete %s?
+MESSENGER_OFFLINE_TIME_TOOLTIP	Last seen: %s
+UI_NEXTPAGE	Next
+UI_PREVPAGE	Back
+TOOLTIP_EVENT_MONDAY	Monday
+TOOLTIP_EVENT_TUESDAY	Tuesday
+TOOLTIP_EVENT_WEDNESDAY	Wednesday
+TOOLTIP_EVENT_THURSDAY	Thursday
+TOOLTIP_EVENT_FRIDAY	Friday
+TOOLTIP_EVENT_SATURDAY	Saturday
+TOOLTIP_EVENT_SUNDAY	Sunday
+TOOLTIP_EVENT_TYPE_EXPERIENCE	Experience Event
+TOOLTIP_EVENT_TYPE_ITEM_DROP	Loot Event
+TOOLTIP_EVENT_TYPE_BOSS	Boss Hunt
+TOOLTIP_EVENT_TYPE_METIN	Metin Shower
+TOOLTIP_EVENT_TYPE_MINING	Mining Event
+TOOLTIP_EVENT_TYPE_GOLD_FROG	Gold Frog Event
+TOOLTIP_EVENT_TYPE_MOONLIGHT	Moonlight Treasure Event
+TOOLTIP_EVENT_TYPE_HEXEGONAL_CHEST	Hexagonal Chest Event
+TOOLTIP_EVENT_TYPE_FISHING	Fishing Event
+TOOLTIP_EVENT_TYPE_HIDE_AND_SEEK	Hide & Seek
+TOOLTIP_EVENT_TYPE_OX	OX Event
+TOOLTIP_EVENT_TYPE_TANAKA	Tanaka Event
+SOLO_RK_CATEGORY_TREASURE_HUNT	Treasure Hunt Ranking
+SOLO_RK_CATEGORY_TREASURE_HUNT_RECORD_0	Rounds
+TREASURE_HUNT_DUNGEON_CANNOT_GET_GOLD_IN_DUNGEON	You cannot obtain any more Doubloons. Spend some to view rewards.
+TREASURE_HUNT_DUNGEON_ESCORT_START_1	Safely escort the Treasure Goblin to the destination.
+TREASURE_HUNT_DUNGEON_ESCORT_START_2	If you or the Treasure Goblin dies, the mission fails.
+TREASURE_HUNT_DUNGEON_FIND_TREASURE_BOX	You successfully protected the Treasure Goblin!
+TREASURE_HUNT_DUNGEON_GET_GOLD_IN_DUNGEON_WHEN_MOB_KILL	You obtained 1 Doubloon.
+TREASURE_HUNT_DUNGEON_GIVEUP_1	Escort protection failed.
+TREASURE_HUNT_DUNGEON_GIVEUP_2	You will be teleported out shortly.
+TREASURE_HUNT_DUNGEON_GIVE_REWARD_GOLD	You obtained 100 Doubloons.
+TREASURE_HUNT_DUNGEON_GIVE_UP_BUTTON	Exit
+TREASURE_HUNT_DUNGEON_GIVE_UP_POPUP	Do you want to cancel the Treasure Hunt?
+TREASURE_HUNT_DUNGEON_GOBLIN_BUFF_TOOLTIP_TITLE	\nGoblin Blessing
+TREASURE_HUNT_DUNGEON_GOBLIN_IMMUNE_POISON_BUFF_TOOLTIP	Goblin Poison Immunity
+TREASURE_HUNT_DUNGEON_GOBLIN_INCREASE_DEF_BUFF_TOOLTIP	Goblin Defense
+TREASURE_HUNT_DUNGEON_GOBLIN_INCREASE_HP_BUFF_TOOLTIP	Goblin Vitality
+TREASURE_HUNT_DUNGEON_GOBLIN_INCREASE_SPEED_BUFF_TOOLTIP	Goblin Speed
+TREASURE_HUNT_DUNGEON_OVER_TIME	Time is up and you will be teleported out.
+TREASURE_HUNT_DUNGEON_REMAINING_TIME	Remaining Time: %s
+TREASURE_HUNT_DUNGEON_REPLAY_ESCORT	This is the wrong treasure chest. Escort the Treasure Goblin again!
+TREASURE_HUNT_EVENT_ACCUMULATE_COUNT_RANKING_BUTTON	Round Ranking
+TREASURE_HUNT_EVENT_ACCUMULATE_COUNT_TOOLTIP	Collect 9 rewards to complete 1 round.
+TREASURE_HUNT_EVENT_BUFF_TITLE	Refining Blessing
+TOOLTIP_AFFECT_INCREASE_REFINE_PCT	Increases the success chance of your next refine by 10%.
+TOOLTIP_AFFECT_REFINE_FREE_MATERIAL	No materials will be consumed on your next refine.
+TREASURE_HUNT_EVENT_CANNOT_ENTER_DUNGEON_LEVEL	You must be at least level 70 to enter.
+TREASURE_HUNT_EVENT_CANNOT_ENTER_DUNGEON_MAX_GOLD	You have %s Doubloons. Use them to participate again.
+TREASURE_HUNT_EVENT_CANNOT_ENTER_DUNGEON_PARTY	You cannot enter while in a party.
+TREASURE_HUNT_EVENT_CANNOT_ENTER_DUNGEON_TIME_OVER	You can no longer enter as the event has ended.
+TREASURE_HUNT_EVENT_CANNOT_INCREASE_ACCUMULATED_COUNT	You cannot reach any more rounds.
+TREASURE_HUNT_EVENT_CANNOT_RESET_REWARD_LIST	You can reset rewards after claiming at least one.
+TREASURE_HUNT_EVENT_CANNOT_REWARD_RESET	You must accept the round rewards before resetting.
+TREASURE_HUNT_EVENT_CANNOT_SHOW_ANCIENT_REWARD_TOOLTIP	Ancient: Unlocks after 5 rounds.
+TREASURE_HUNT_EVENT_CANNOT_SHOW_LEGENDARY_REWARD_TOOLTIP	Legendary: Unlocks after 10 rounds.
+TREASURE_HUNT_EVENT_CANNOT_SHOW_REAR_REWARD_TOOLTIP	Rare: Unlocks after 3 rounds.
+TREASURE_HUNT_EVENT_CANNOT_USE_DUNGEON_TICKET_PLACE	You cannot use this here.
+TREASURE_HUNT_EVENT_CANNOT_USE_MASTER_KEY_BOX	You cannot use this right now.
+TREASURE_HUNT_EVENT_CAN_TREASURE_HUNT	Rewards determined. Claim them from the Treasure Hunt menu.
+TREASURE_HUNT_EVENT_ENTER_DUNGEON_POPUP	Do you want to enter Treasure Island?
+TREASURE_HUNT_EVENT_GET_ACCUMULATED_REWARD_BUTTON_TOOLTIP	Collect round rewards to view new rewards.
+TREASURE_HUNT_EVENT_GOLD_COUNT	%d
+TREASURE_HUNT_EVENT_GOLD_ICON_TOOLTIP_1	Obtained on Treasure Island by protecting the Treasure Goblin.
+TREASURE_HUNT_EVENT_GOLD_ICON_TOOLTIP_2	Get Treasure Tickets from treasure chests. Max Doubloons: %d
+TREASURE_HUNT_EVENT_INCREASE_ACCUMULATED_COUNT	[Treasure Hunt] You reached a new round!
+TREASURE_HUNT_EVENT_INCREASE_REFINE_PCT_BUFF_TOOLTIP	Increases next refine success chance by 10%. (Usable once per event)
+TREASURE_HUNT_EVENT_LAST_ACCUMULATED_COUNT_REWARD_POPUP	From round %d onwards, you can only claim\nround %d rewards.
+TREASURE_HUNT_EVENT_NOTICE_CAN_GET_ACCUMULATED_REWARD	Claim your round reward in the Treasure Hunt window.
+TREASURE_HUNT_EVENT_NOTICE_EXHAUSTED_BUFF	No blessings left for round %d.
+TREASURE_HUNT_EVENT_NOTICE_REMAIN_BUFF	%d blessings available for treasure hunt #%d.
+TREASURE_HUNT_EVENT_NOT_ENOUGH_DRAGON_SOUL_INVENTORY_SPACE	Not enough space in Dragon Soul inventory.
+TREASURE_HUNT_EVENT_NOT_ENOUGH_GOLD	You need 30 Doubloons to view rewards.
+TREASURE_HUNT_EVENT_NOT_ENOUGH_INVENTORY_SPACE	Not enough inventory space.
+TREASURE_HUNT_EVENT_NOT_ENOUGH_LEVEL	Your level is too low to join this event.
+TREASURE_HUNT_EVENT_NOT_ENOUGH_MASTER_KEY	You do not have enough Goblin Keys.
+TREASURE_HUNT_EVENT_OFF	Treasure Hunt has ended.
+TREASURE_HUNT_EVENT_ON	Treasure Hunt has started.
+TREASURE_HUNT_EVENT_OPEN_ANCIENT_LIST_TYPE	Round 5 reached: Ancient rewards unlocked!
+TREASURE_HUNT_EVENT_OPEN_LEGENDARY_LIST_TYPE	Round 10 reached: Legendary rewards unlocked!
+TREASURE_HUNT_EVENT_OPEN_RARE_LIST_TYPE	Round 3 reached: Rare rewards unlocked!
+TREASURE_HUNT_EVENT_REFINE_FREE_MATERIAL_BUFF_TOOLTIP	No materials consumed on your next refine. (Usable once per event)
+TREASURE_HUNT_EVENT_REMAIN_BUFF_MAX_TOOLTIP	Only %d characters will receive the blessing.
+TREASURE_HUNT_EVENT_REMAIN_BUFF_REWARD_TOOLTIP	Remaining: %d
+TREASURE_HUNT_EVENT_RESET_BUTTON_TOOLTIP	Reset
+TREASURE_HUNT_EVENT_REWARD_BUTTON_TOOLTIP_1	Treasure Hunt
+TREASURE_HUNT_EVENT_REWARD_BUTTON_TOOLTIP_2	You cannot hunt for treasure before viewing rewards.
+TREASURE_HUNT_EVENT_REWARD_RESET_POPUP_1	Do you want to reset the rewards?
+TREASURE_HUNT_EVENT_REWARD_RESET_POPUP_2	All rewards will be reset.
+TREASURE_HUNT_EVENT_SET_REWARD_BUTTON_TOOLTIP_1	View Rewards
+TREASURE_HUNT_EVENT_SET_REWARD_BUTTON_TOOLTIP_2	View rewards for %d Doubloons.
+TREASURE_HUNT_EVENT_SHOW_ACCUMULATE_REWARD_BUTTON_TOOLTIP	Go to Round Rewards

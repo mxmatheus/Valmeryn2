@@ -1548,6 +1548,55 @@ PyObject* playerRemoveQuickSlotByValue(PyObject* poSelf, PyObject* poArgs)
 	return Py_BuildNone();
 }
 
+#ifdef ENABLE_QUICKSLOT_IMPROVE
+PyObject* playerIsQuickSlotExpanded(PyObject* poSelf, PyObject* poArgs)
+{
+	return Py_BuildValue("i", CPythonPlayer::Instance().IsQuickSlotExpanded());
+}
+
+PyObject* playerSetQuickSlotExpanded(PyObject* poSelf, PyObject* poArgs)
+{
+	int isExpanded;
+	if (!PyTuple_GetInteger(poArgs, 0, &isExpanded))
+		return Py_BuildException();
+
+	CPythonPlayer::Instance().SetQuickSlotExpanded(isExpanded != 0);
+	return Py_BuildNone();
+}
+
+PyObject* playerRequestAddGlobalQuickSlot(PyObject* poSelf, PyObject* poArgs)
+{
+	int nSlotIndex, nWndType, nWndItemPos;
+	if (!PyTuple_GetInteger(poArgs, 0, &nSlotIndex) ||
+		!PyTuple_GetInteger(poArgs, 1, &nWndType) ||
+		!PyTuple_GetInteger(poArgs, 2, &nWndItemPos))
+		return Py_BuildException();
+
+	CPythonPlayer::Instance().RequestAddGlobalQuickSlot(nSlotIndex, nWndType, nWndItemPos);
+	return Py_BuildNone();
+}
+
+PyObject* playerRequestMoveGlobalQuickSlot(PyObject* poSelf, PyObject* poArgs)
+{
+	int nSource, nTarget;
+	if (!PyTuple_GetInteger(poArgs, 0, &nSource) || !PyTuple_GetInteger(poArgs, 1, &nTarget))
+		return Py_BuildException();
+
+	CPythonPlayer::Instance().RequestMoveGlobalQuickSlot(nSource, nTarget);
+	return Py_BuildNone();
+}
+
+PyObject* playerRequestUseGlobalQuickSlot(PyObject* poSelf, PyObject* poArgs)
+{
+	int iGlobalPosition;
+	if (!PyTuple_GetInteger(poArgs, 0, &iGlobalPosition))
+		return Py_BuildException();
+
+	CPythonPlayer::Instance().RequestUseGlobalQuickSlot(iGlobalPosition);
+	return Py_BuildNone();
+}
+#endif
+
 PyObject* playerisItem(PyObject* poSelf, PyObject* poArgs)
 {
 	int iSlotIndex;
@@ -3923,6 +3972,23 @@ PyObject* playerCanAttachToCombItemSlot(PyObject* poSelf, PyObject* poArgs)
 }
 #endif
 
+#if defined(ENABLE_TREASURE_HUNT)
+PyObject* playerSetTreasureHuntEnable(PyObject* poSelf, PyObject* poArgs)
+{
+	bool bEnable;
+	if (!PyTuple_GetBoolean(poArgs, 0, &bEnable))
+		return Py_BuildException();
+
+	CPythonPlayer::Instance().SetTreasureHuntEnable(bEnable ? 1 : 0);
+	return Py_BuildNone();
+}
+
+PyObject* playerGetTreasureHuntEnable(PyObject* poSelf, PyObject* poArgs)
+{
+	return Py_BuildValue("i", CPythonPlayer::Instance().GetTreasureHuntEnable());
+}
+#endif
+
 void initPlayer()
 {
 	static PyMethodDef s_methods[] =
@@ -4081,6 +4147,13 @@ void initPlayer()
 		{ "GetLocalQuickSlot", playerGetLocalQuickSlot, METH_VARARGS },
 		{ "GetGlobalQuickSlot", playerGetGlobalQuickSlot, METH_VARARGS },
 		{ "RemoveQuickSlotByValue", playerRemoveQuickSlotByValue, METH_VARARGS },
+#ifdef ENABLE_QUICKSLOT_IMPROVE
+		{ "IsQuickSlotExpanded", playerIsQuickSlotExpanded, METH_VARARGS },
+		{ "SetQuickSlotExpanded", playerSetQuickSlotExpanded, METH_VARARGS },
+		{ "RequestAddGlobalQuickSlot", playerRequestAddGlobalQuickSlot, METH_VARARGS },
+		{ "RequestMoveGlobalQuickSlot", playerRequestMoveGlobalQuickSlot, METH_VARARGS },
+		{ "RequestUseGlobalQuickSlot", playerRequestUseGlobalQuickSlot, METH_VARARGS },
+#endif
 
 		{ "isItem", playerisItem, METH_VARARGS },
 		{ "IsEquipmentSlot", playerIsEquipmentSlot, METH_VARARGS },
@@ -4271,6 +4344,10 @@ void initPlayer()
 		{ "GetConbWindowSlotByAttachedInvenSlot", playerGetConbWindowSlotByAttachedInvenSlot, METH_VARARGS },
 		{ "CanAttachToCombMediumSlot", playerCanAttachToCombMediumSlot, METH_VARARGS },
 		{ "CanAttachToCombItemSlot", playerCanAttachToCombItemSlot, METH_VARARGS },
+#endif
+#if defined(ENABLE_TREASURE_HUNT)
+		{ "SetTreasureHuntEnable", playerSetTreasureHuntEnable, METH_VARARGS },
+		{ "GetTreasureHuntEnable", playerGetTreasureHuntEnable, METH_VARARGS },
 #endif
 
 		{ NULL, NULL, NULL },
@@ -4846,5 +4923,11 @@ void initPlayer()
 	PyModule_AddIntConstant(poModule, "COMB_WND_SLOT_MATERIAL", COMB_WND_SLOT_MATERIAL);
 	PyModule_AddIntConstant(poModule, "COMB_WND_SLOT_RESULT", COMB_WND_SLOT_RESULT);
 	PyModule_AddIntConstant(poModule, "COMB_WND_SLOT_MAX", COMB_WND_SLOT_MAX);
+#endif
+
+#if defined(__ENABLE_SKILL_SELECT__)
+	PyModule_AddIntConstant(poModule, "SKILL_GROUP_NONE", static_cast<uint8_t>(EPacketSkillSelectSkillGroup::SKILL_GROUP_NONE));
+	PyModule_AddIntConstant(poModule, "SKILL_GROUP_1", static_cast<uint8_t>(EPacketSkillSelectSkillGroup::SKILL_GROUP_1));
+	PyModule_AddIntConstant(poModule, "SKILL_GROUP_2", static_cast<uint8_t>(EPacketSkillSelectSkillGroup::SKILL_GROUP_2));
 #endif
 }

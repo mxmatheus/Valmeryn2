@@ -146,6 +146,7 @@ protected:
 
 	void QuestInputString(LPCHARACTER ch, const void* pvData);
 	void QuestConfirm(LPCHARACTER ch, const void* pvData);
+	void RequestEventQuest(LPCHARACTER ch, const void* pvData);
 	void Target(LPCHARACTER ch, const char* pcData);
 	void Warp(LPCHARACTER ch, const char* pcData);
 #if defined(__LUCKY_BOX__)
@@ -155,6 +156,9 @@ protected:
 	void SafeboxCheckout(LPCHARACTER ch, const char* c_pData, bool bMall);
 	void SafeboxItemMove(LPCHARACTER ch, const char* data);
 	int Messenger(LPCHARACTER ch, const char* c_pData, size_t uiBytes);
+#if defined(__LEFT_SEAT__)
+	void LeftSeat(LPCHARACTER pChar, const char* c_pszData);
+#endif
 
 	void PartyInvite(LPCHARACTER ch, const char* c_pData);
 	void PartyInviteAnswer(LPCHARACTER ch, const char* c_pData);
@@ -180,6 +184,12 @@ protected:
 #endif
 
 	void Roulette(LPCHARACTER ch, const char* c_pData);
+#if defined(__ENABLE_SKILL_SELECT__)
+	void SkillSelect(LPCHARACTER ch, const char* c_pData);
+#endif
+#ifdef __EVENT_MANAGER__
+	void RequestEventData(LPCHARACTER ch, const char* c_pData);
+#endif
 #ifdef ENABLE_SWITCHBOT
 	int Switchbot(LPCHARACTER ch, const char* data, size_t uiBytes);
 #endif
@@ -410,6 +420,9 @@ protected:
 	void ItemAwardInformer(TPacketItemAwardInfromer* data);
 
 	void RespondChannelStatus(LPDESC desc, const char* pcData);
+#ifdef __EVENT_MANAGER__
+	void EventNotification(const char* c_pData);
+#endif
 
 #if defined(__GUILD_DRAGONLAIR__)
 	void GuildDungeon(const char* c_pData);
@@ -493,6 +506,9 @@ public:
 	void BlockChat(const char* c_pData);
 	void PCBangUpdate(const char* c_pData);
 	void IamAwake(LPDESC d, const char* c_pData);
+#ifdef __EVENT_MANAGER__
+	void Event(const char* c_pData);
+#endif
 #ifdef ENABLE_SWITCHBOT
 	void Switchbot(LPDESC d, const char* c_pData);
 #endif

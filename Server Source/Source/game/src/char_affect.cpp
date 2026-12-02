@@ -16,6 +16,9 @@
 #include "horsename_manager.h"
 #include "item.h"
 #include "DragonSoul.h"
+#if defined(__MESSENGER_RENEWAL__)
+#	include "messenger_manager.h"
+#endif
 
 #define IS_NO_SAVE_AFFECT(type) ((type) == AFFECT_WAR_FLAG || (type) == AFFECT_REVIVE_INVISIBLE || ((type) >= AFFECT_PREMIUM_START && (type) <= AFFECT_PREMIUM_END) || (type) == AFFECT_MOUNT_BONUS)
 #define IS_NO_CLEAR_ON_DEATH_AFFECT(type) ((type) == AFFECT_BLOCK_CHAT || ((type) >= 500 && (type) < 600))
@@ -532,6 +535,11 @@ void CHARACTER::LoadAffect(DWORD dwCount, TPacketAffectElement* pElements)
 				item->Lock(true);
 			}
 		}
+#endif
+
+#ifdef ENABLE_ANTI_EXP
+		if (pElements->dwType == AFFECT_ANTI_EXP)
+			SetAffectAntiExp(true);
 #endif
 
 		if (pElements->wApplyOn >= POINT_MAX_NUM)

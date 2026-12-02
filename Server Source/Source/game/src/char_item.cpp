@@ -1,4 +1,7 @@
 #include "stdafx.h"
+#if defined(__TREASURE_HUNT__)
+#include "treasure_hunt_manager.h"
+#endif
 
 #include <stack>
 
@@ -1752,6 +1755,37 @@ void CHARACTER::SetRefineNPC(LPCHARACTER ch)
 	}
 }
 
+#if defined(__TREASURE_HUNT__)
+static int GetTreasureHuntRefineProbBonus(LPCHARACTER ch)
+{
+	if (!ch)
+		return 0;
+
+	const CAffect* pkAff = ch->FindAffect(AFFECT_INCREASE_REFINE_PCT);
+	if (!pkAff)
+		return 0;
+
+	return pkAff->lApplyValue;
+}
+
+static bool HasTreasureHuntRefineFreeMaterial(LPCHARACTER ch)
+{
+	return ch && ch->FindAffect(AFFECT_REFINE_FREE_MATERIAL);
+}
+
+static void ConsumeTreasureHuntRefineAffects(LPCHARACTER ch, bool bUsedProbBonus, bool bUsedFreeMaterial)
+{
+	if (!ch)
+		return;
+
+	if (bUsedProbBonus)
+		ch->RemoveAffect(AFFECT_INCREASE_REFINE_PCT);
+
+	if (bUsedFreeMaterial)
+		ch->RemoveAffect(AFFECT_REFINE_FREE_MATERIAL);
+}
+#endif
+
 bool CHARACTER::DoRefine(LPITEM item, bool bMoneyOnly)
 {
 	if (!CanHandleItem(true))
@@ -1840,32 +1874,60 @@ bool CHARACTER::DoRefine(LPITEM item, bool bMoneyOnly)
 
 	if (!bMoneyOnly && !RefineChance)
 	{
-		for (int i = 0; i < prt->material_count; ++i)
+#if defined(__TREASURE_HUNT__)
+		const bool bTreasureHuntFreeMaterial = HasTreasureHuntRefineFreeMaterial(this);
+#else
+		const bool bTreasureHuntFreeMaterial = false;
+#endif
+		if (!bTreasureHuntFreeMaterial)
 		{
-			if (CountSpecifyItem(prt->materials[i].vnum, item->GetCell()) < prt->materials[i].count)
+			for (int i = 0; i < prt->material_count; ++i)
 			{
-				if (test_server)
+				if (CountSpecifyItem(prt->materials[i].vnum, item->GetCell()) < prt->materials[i].count)
 				{
-					ChatPacket(CHAT_TYPE_INFO, "Find %d, count %d, require %d", prt->materials[i].vnum, CountSpecifyItem(prt->materials[i].vnum), prt->materials[i].count);
+					if (test_server)
+					{
+						ChatPacket(CHAT_TYPE_INFO, "Find %d, count %d, require %d", prt->materials[i].vnum, CountSpecifyItem(prt->materials[i].vnum), prt->materials[i].count);
+					}
+
+					ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Not the right material for an upgrade."));
+					return false;
 				}
-
-				ChatPacket(CHAT_TYPE_INFO, LC_TEXT("Not the right material for an upgrade."));
-				return false;
 			}
-		}
 
-		for (int i = 0; i < prt->material_count; ++i)
-			RemoveSpecifyItem(prt->materials[i].vnum, prt->materials[i].count, item->GetCell());
+			for (int i = 0; i < prt->material_count; ++i)
+				RemoveSpecifyItem(prt->materials[i].vnum, prt->materials[i].count, item->GetCell());
+		}
 	}
 
+#if defined(__TREASURE_HUNT__)
+	const bool bUsedTreasureHuntFreeMaterial = HasTreasureHuntRefineFreeMaterial(this);
+	const int iTreasureHuntProbBonus = GetTreasureHuntRefineProbBonus(this);
+	const bool bUsedTreasureHuntProbBonus = (iTreasureHuntProbBonus > 0);
+#else
+	const bool bUsedTreasureHuntFreeMaterial = false;
+	const int iTreasureHuntProbBonus = 0;
+	const bool bUsedTreasureHuntProbBonus = false;
+#endif
+
 	int prob = number(1, 100);
+	int iSuccessProb = prt->prob;
+
+#if defined(__TREASURE_HUNT__)
+	if (iTreasureHuntProbBonus > 0)
+	{
+		iSuccessProb += iTreasureHuntProbBonus;
+		if (iSuccessProb > 100)
+			iSuccessProb = 100;
+	}
+#endif
 
 	if (IsRefineThroughGuild() || bMoneyOnly)
 		prob -= 10;
 
 	// END_OF_REFINE_COST
 
-	if (prob <= prt->prob)
+	if (prob <= iSuccessProb)
 	{
 		LPITEM pkNewItem = ITEM_MANAGER::instance().CreateItem(result_vnum, 1, 0, false);
 
@@ -1918,6 +1980,11 @@ bool CHARACTER::DoRefine(LPITEM item, bool bMoneyOnly)
 		//PointChange(POINT_GOLD, -cost);
 		PayRefineFee(cost);
 	}
+
+#if defined(__TREASURE_HUNT__)
+	if (bUsedTreasureHuntProbBonus || bUsedTreasureHuntFreeMaterial)
+		ConsumeTreasureHuntRefineAffects(this, bUsedTreasureHuntProbBonus, bUsedTreasureHuntFreeMaterial);
+#endif
 
 	return true;
 }
@@ -2145,6 +2212,10 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 
 	for (int i = 0; i < prt->material_count; ++i)
 	{
+#if defined(__TREASURE_HUNT__)
+		if (HasTreasureHuntRefineFreeMaterial(this))
+			break;
+#endif
 		if (CountSpecifyItem(prt->materials[i].vnum, item->GetCell()) < prt->materials[i].count)
 		{
 			if (test_server)
@@ -2157,11 +2228,32 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 		}
 	}
 
+#if defined(__TREASURE_HUNT__)
+	const bool bUsedTreasureHuntFreeMaterialScroll = HasTreasureHuntRefineFreeMaterial(this);
+	if (!bUsedTreasureHuntFreeMaterialScroll)
+#endif
 	for (int i = 0; i < prt->material_count; ++i)
 		RemoveSpecifyItem(prt->materials[i].vnum, prt->materials[i].count, item->GetCell());
 
+#if defined(__TREASURE_HUNT__)
+	const int iTreasureHuntProbBonusScroll = GetTreasureHuntRefineProbBonus(this);
+	const bool bUsedTreasureHuntProbBonusScroll = (iTreasureHuntProbBonusScroll > 0);
+#else
+	const int iTreasureHuntProbBonusScroll = 0;
+	const bool bUsedTreasureHuntProbBonusScroll = false;
+#endif
+
 	int prob = number(1, 100);
 	int success_prob = prt->prob;
+
+#if defined(__TREASURE_HUNT__)
+	if (iTreasureHuntProbBonusScroll > 0)
+	{
+		success_prob += iTreasureHuntProbBonusScroll;
+		if (success_prob > 100)
+			success_prob = 100;
+	}
+#endif
 	bool bDestroyWhenFail = false;
 
 	const char* szRefineType = "SCROLL";
@@ -2337,6 +2429,11 @@ bool CHARACTER::DoRefineWithScroll(LPITEM item)
 		PayRefineFee(prt->cost);
 	}
 
+#if defined(__TREASURE_HUNT__)
+	if (bUsedTreasureHuntProbBonusScroll || bUsedTreasureHuntFreeMaterialScroll)
+		ConsumeTreasureHuntRefineAffects(this, bUsedTreasureHuntProbBonusScroll, bUsedTreasureHuntFreeMaterialScroll);
+#endif
+
 	return true;
 }
 
@@ -2447,11 +2544,30 @@ bool CHARACTER::RefineInformation(BYTE bCell, BYTE bType, int iAdditionalCell)
 
 	p.prob = prt->prob;
 
+#if defined(__TREASURE_HUNT__)
+	{
+		const int iTreasureHuntProbBonus = GetTreasureHuntRefineProbBonus(this);
+		if (iTreasureHuntProbBonus > 0)
+		{
+			p.prob += iTreasureHuntProbBonus;
+			if (p.prob > 100)
+				p.prob = 100;
+		}
+	}
+#endif
+
 	if (bType == REFINE_TYPE_MONEY_ONLY)
 	{
 		p.material_count = 0;
 		memset(p.materials, 0, sizeof(p.materials));
 	}
+#if defined(__TREASURE_HUNT__)
+	else if (HasTreasureHuntRefineFreeMaterial(this))
+	{
+		p.material_count = 0;
+		memset(p.materials, 0, sizeof(p.materials));
+	}
+#endif
 	else
 	{
 		p.material_count = prt->material_count;
@@ -3355,6 +3471,15 @@ bool CHARACTER::UseItemEx(LPITEM item, TItemPos DestCell)
 				if (CleanAcceAttr(item, item2))
 					return true;
 			}
+		}
+#endif
+
+#if defined(__TREASURE_HUNT__)
+		if (item->GetVnum() == TREASURE_HUNT_ITEM_TICKET)
+		{
+			if (CTreasureHuntManager::instance().TryEnterDungeon(this, item))
+				return true;
+			return false;
 		}
 #endif
 

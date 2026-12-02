@@ -2,11 +2,17 @@ import net
 import chrmgr
 import player
 import app
+if app.AUTO_SHOUT:
+	auto_shout_status = 0
+	auto_shout_text = ""
+	CHAT_TELEPORT_NEW = 0
 import item
 import systemSetting
 
 if app.ENABLE_CHEST_INFO_SYSTEM:
 	CHEST_DROP_INFO_DATA = {}
+
+IS_ENABLE_TREASURE_HUNT_EVENT = False
 
 # option
 IN_GAME_SHOP_ENABLE = 1
@@ -214,3 +220,5 @@ def IS_AUTO_POTION_HP(itemVnum):
 
 def IS_AUTO_POTION_SP(itemVnum):
 	return 72727 <= itemVnum <= 72730 or 76004 <= itemVnum <= 76005 or itemVnum == 79013
+
+ENABLE_ANTI_EXP = True

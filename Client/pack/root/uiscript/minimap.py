@@ -234,4 +234,22 @@ window["children"][0]["children"] = window["children"][0]["children"] + [
 			"over_image" : "d:/ymir work/ui/minimap/E_open_over.tga",
 			"down_image" : "d:/ymir work/ui/minimap/E_open_down.tga",
 		},
+		{
+			"name" : "Vectors1",
+			"type" : "text",
+			"text_horizontal_align" : "center",
+			"outline" : 1,
+			"x" : 85,
+			"y" : 172,
+			"text" : "",
+		},
+		{
+			"name" : "Vectors2",
+			"type" : "text",
+			"text_horizontal_align" : "center",
+			"outline" : 1,
+			"x" : 85,
+			"y" : 187,
+			"text" : "",
+		},
 	]

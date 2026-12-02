@@ -6,6 +6,9 @@
 #if defined(USE_PET_SEAL_ON_LOGIN)
 #	include <unordered_set>
 #endif
+#if defined(__ENABLE_SKILL_SELECT__)
+#	include <initializer_list>
+#endif
 
 #include "../../common/stl.h"
 #include "entity.h"
@@ -1234,6 +1237,10 @@ public:
 	void OnMove(bool bIsAttack = false);
 	DWORD GetMotionMode() const;
 	float GetMoveMotionSpeed() const;
+	void ResyncMoveDuration(float fMotionSpeed = 0.0f);
+	void SetNoMove();
+	void RemoveNoMove();
+	bool IsNoMove() const;
 	float GetMoveSpeed() const;
 	void CalculateMoveDuration();
 	void SendMovePacket(BYTE bFunc, BYTE bArg, DWORD x, DWORD y, DWORD dwDuration, DWORD dwTime = 0, int iRot = -1);
@@ -3048,6 +3055,62 @@ public:
 protected:
 	uint32_t m_mount_up_grade_exp;
 	uint8_t m_mount_up_grade_fail;
+#endif
+#ifdef ENABLE_ANTI_EXP
+	private:
+		bool m_bAntiExp;
+	public:
+		bool GetAffectAntiExp() const { return m_bAntiExp; }
+		bool SetAffectAntiExp(bool flag) { return m_bAntiExp = flag; }
+#endif
+#if defined(__MESSENGER_RENEWAL__)
+	public:
+		void SetMessengerConnectionState(BYTE bState) { m_bMessengerConnectionState = bState; }
+		BYTE GetMessengerConnectionState() const { return m_bMessengerConnectionState; }
+
+		void SetStatusMessage(const char* c_szMessage);
+		const char* GetStatusMessage() const { return m_strStatusMessage.c_str(); }
+
+	protected:
+		BYTE m_bMessengerConnectionState;
+		std::string m_strStatusMessage;
+#endif
+#if defined(__LEFT_SEAT__)
+	public:
+		void SetLeftSeat(bool bLeftSeat);
+		bool LeftSeat() const { return m_bLeftSeat; }
+
+		void SetLeftSeatWaitTime(BYTE bIndex);
+		DWORD GetLeftSeatWaitTime() const { return m_dwLeftSeatWaitTime; }
+
+		void SetLeftSeatLogoutTime(BYTE bIndex);
+		DWORD GetLeftSeatLogoutTime() const { return m_dwLeftSeatLogoutTime; }
+
+		void DisableLeftSeatLogOutState(bool bClosePopup = false);
+
+		void RestartLeftSeatWaitTimer();
+		void RestartLeftSeatLogoutTimer();
+
+		void SetLastRequestTime(DWORD dwRequestTime) { m_dwLastRequestTime = dwRequestTime; }
+		DWORD GetLastRequestTime() const { return m_dwLastRequestTime; }
+
+	public:
+		LPEVENT m_pLeftSeatWaitTimerEvent;
+		LPEVENT m_pLeftSeatLogoutTimerEvent;
+
+	private:
+		BOOL m_bLeftSeat;
+		DWORD m_dwLeftSeatWaitTime;
+		DWORD m_dwLeftSeatLogoutTime;
+		DWORD m_dwLastRequestTime;
+#endif
+#if defined(__ENABLE_SKILL_SELECT__)
+public:
+	void SelectSkill_ForJob(std::initializer_list<uint8_t> skillList);
+	void SelectSkill_JobSkillIndex(uint8_t skill_group);
+
+	void SelectSkillGroup(uint8_t skill_group);
+	void OpenSkillSelect();
 #endif
 };
 

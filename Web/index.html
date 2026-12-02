@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#100b08">
+  <title>Valmeryn2 — 1-120 Official Emek MMORPG | Tanıtım, Efsunlar &amp; Sıralama</title>
+  <meta name="description" content="Valmeryn2 1-120 Official Emek Sunucusu: 5 Karakter, 1-5 ve 6-7 İtem Efsunları, Oyuncu ve Lonca Sıralaması, Mitsi Simya, Zindanlar ve Özel Sistemler.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Montserrat:wght@400;500;600;700&family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <!-- Primary Site Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="#hero" aria-label="Valmeryn2 Ana Sayfa">
+        <span class="logo-emblem" aria-hidden="true">V2</span>
+        <span class="logo-text">VALMERYN2</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Ana Menü">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <span>Menü</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#tanitim" aria-current="page">Tanıtım</a></li>
+          <li><a href="#siniflar">Karakterler</a></li>
+          <li><a href="#efsunlar">Efsunlar</a></li>
+          <li><a href="#siralama">Sıralama</a></li>
+          <li><a href="#sistemler">Sistemler</a></li>
+          <li><a href="#zindanlar">Zindanlar</a></li>
+          <li><a href="#sss">SSS</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-outline-gold btn-sm" command="show-modal" commandfor="download-dialog">İndir</button>
+        <button type="button" class="btn-crimson btn-sm" command="show-modal" commandfor="register-dialog">Kayıt Ol</button>
+      </div>
+    </div>
+
+    <!-- Sticky Sub-Nav & Searchable TOC -->
+    <div class="subnav-bar">
+      <div class="subnav-inner">
+        <button
+          type="button"
+          class="toc-toggle"
+          aria-expanded="false"
+          aria-controls="toc-drawer"
+          id="toc-toggle"
+        >
+          <span class="toc-prefix">SİSTEMLER</span>
+          <span class="toc-sep" aria-hidden="true">|</span>
+          <span class="toc-current" id="toc-current-label">Genel Bakış</span>
+          <svg class="toc-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+        <div class="server-pill" aria-label="Sunucu Durumu">
+          <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+          <span id="live-status-text">Sunucu Bağlanıyor...</span>
+        </div>
+      </div>
+
+      <div id="toc-drawer" class="toc-drawer" hidden>
+        <div class="toc-drawer-inner">
+          <label class="sr-only" for="toc-search">Bölüm veya sistem ara</label>
+          <input type="search" id="toc-search" class="toc-search" placeholder="Sistem veya bölüm ara...">
+          <ol class="toc-list" id="toc-list"></ol>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="ko-label" lang="ko">발메린2 · 공식 엠펙 서버</p>
+        <div class="hero-crest" aria-hidden="true">
+          <span>V2</span>
+        </div>
+        <h1 id="hero-title" class="hero-title">VALMERYN2</h1>
+        <p class="hero-subtitle">1–120 Official Emek • Yohara &amp; Mitsi Simya • 6. &amp; 7. Efsun</p>
+
+        <!-- Signature Split Angled CTA Bar -->
+        <div class="split-cta" role="group" aria-label="Hızlı Başlangıç">
+          <button type="button" class="cta-left" command="show-modal" commandfor="download-dialog">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <span>HEMEN İNDİR</span>
+          </button>
+          <button type="button" class="cta-right" command="show-modal" commandfor="register-dialog">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+            <span>HESAP OLUŞTUR</span>
+          </button>
+        </div>
+
+        <!-- 2x2 KPI Bento Strip -->
+        <dl class="kpi-strip">
+          <div class="kpi-item">
+            <dt><span class="ko-mini" lang="ko">레벨</span> SEVİYE ARALIĞI</dt>
+            <dd>1–120 + Şampiyon (Yohara)</dd>
+          </div>
+          <div class="kpi-item">
+            <dt><span class="ko-mini" lang="ko">언어</span> DİL DESTEĞİ</dt>
+            <dd>12 Dil Tam Yerelleştirme</dd>
+          </div>
+          <div class="kpi-item">
+            <dt><span class="ko-mini" lang="ko">보너스</span> EFSUN &amp; SİMYA</dt>
+            <dd>6. &amp; 7. Efsun + Ametist Simya</dd>
+          </div>
+          <div class="kpi-item">
+            <dt><span class="ko-mini" lang="ko">인프라</span> ALTYAPI</dt>
+            <dd>C++20 / VS2026 &amp; Anti-Cheat</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="diamond-divider" aria-hidden="true"><span>✦</span></div>
+
+    <!-- 01. Tanıtım & Hikaye -->
+    <section id="tanitim" class="section" data-toc-num="01" data-toc-title="Sunucu Tanıtımı">
+      <div class="container">
+        <header class="section-header">
+          <p class="ko-label" lang="ko">소개</p>
+          <h2>SUNUCU TANITIMI</h2>
+          <p class="section-lead">Modernleştirilmiş C++20 altyapısı, dengeli oyun sonu ekonomisi ve sıfır Pay-to-Win mantığıyla gerçek 1–120 emek deneyimi.</p>
+        </header>
+
+        <div class="intro-grid">
+          <article class="obsidian-card">
+            <h3>Uzun Ömürlü Ekonomi</h3>
+            <p>Won (Cheque) ve Gaya sistemleri, gelişmiş Çevrimdışı Pazar dekorasyonu ve dengelenmiş boss/metin droplarıyla emeğinizin karşılığı her zaman korunur.</p>
+          </article>
+          <article class="obsidian-card">
+            <h3>Oyun İçi Yaşam Kalitesi</h3>
+            <p><strong>F5</strong> ile açılan K Envanteri destekli Efsun Botu, <strong>F7</strong> Auto Sell v2 (3+ efsun korumalı), <strong>Alt+Sağ Tık</strong> Sandık Aynası ve Mob Drop Info v2.</p>
+          </article>
+          <article class="obsidian-card">
+            <h3>Çoklu Dil &amp; Global Rekabet</h3>
+            <p>Türkçe dahil 12 dilde tam yerelleştirme, Windows koyu/açık tema uyumu ve adil PvP/Lonca turnuvaları.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="diamond-divider" aria-hidden="true"><span>✦</span></div>
+
+    <!-- 02. Karakter Sınıfları -->
+    <section id="siniflar" class="section" data-toc-num="02" data-toc-title="Karakter Sınıfları">
+      <div class="container">
+        <header class="section-header">
+          <p class="ko-label" lang="ko">캐릭터</p>
+          <h2>KARAKTER SINIFLARI</h2>
+          <p class="section-lead">Lycan dahil 5 oynanabilir sınıf ve 6./7./8. yeteneklerle stratejini belirle.</p>
+        </header>
+
+        <figure class="showcase-banner">
+          <img src="assets/classes-art.jpg" alt="Valmeryn2 Karanlık Çelik Zırh ve Rünlü Kılıç" loading="lazy">
+        </figure>
+
+        <div class="tabs-shell" data-tabs="classes">
+          <div class="tablist" role="tablist" aria-label="Karakter Sınıfları" id="class-tablist"></div>
+          <div class="tab-panels" id="class-panels"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="diamond-divider" aria-hidden="true"><span>✦</span></div>
+
+    <!-- 03. İtem Efsunları (Bonus Matrix) -->
+    <section id="efsunlar" class="section" data-toc-num="03" data-toc-title="İtem Efsunları">
+      <div class="container">
+        <header class="section-header">
+          <p class="ko-label" lang="ko">아이템 보너스</p>
+          <h2>İTEM EFSUNLARI &amp; ORANLAR</h2>
+          <p class="section-lead">Valmeryn2 sunucu veritabanından (`item_attr` &amp; `item_attr_rare`) birebir alınmış 1–5. ve 6–7. efsun oranları.</p>
+        </header>
+
+        <div class="bonus-toolbar">
+          <div class="segmented" role="group" aria-label="Efsun Türü">
+            <button type="button" class="seg-btn is-active" data-bonus-tier="normal" aria-pressed="true">1–5. Efsunlar</button>
+            <button type="button" class="seg-btn" data-bonus-tier="rare" aria-pressed="false">6–7. Efsunlar (Nadir)</button>
+          </div>
+          <div class="search-box">
+            <label class="sr-only" for="bonus-search">Efsun ara</label>
+            <input type="search" id="bonus-search" placeholder="Efsun adı ara (örn: Kritik, Yarı İnsan, HP)...">
+          </div>
+        </div>
+
+        <div class="tabs-shell" data-tabs="equip">
+          <div class="tablist scroller" role="tablist" aria-label="Ekipman Türleri" id="equip-tablist"></div>
+          <div class="bonus-panel" id="bonus-panel" role="region" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="diamond-divider" aria-hidden="true"><span>✦</span></div>
+
+    <!-- 04. Oyuncu & Lonca Sıralaması -->
+    <section id="siralama" class="section" data-toc-num="04" data-toc-title="Oyuncu & Lonca Sıralaması">
+      <div class="container">
+        <header class="section-header">
+          <p class="ko-label" lang="ko">전투 &amp; 길드 순위</p>
+          <h2>OYUNCU &amp; LONCA SIRALAMASI</h2>
+          <p class="section-lead">Sütun başlıklarına tıklayarak sıralayabilir, krallık veya isimle anlık filtreleme yapabilirsiniz. <span class="badge-pill" id="ranking-source-badge">Yükleniyor...</span></p>
+        </header>
+
+        <div class="ranking-controls">
+          <div class="segmented" role="group" aria-label="Sıralama Türü">
+            <button type="button" class="seg-btn is-active" data-rank-tab="players" aria-pressed="true">Oyuncu Sıralaması</button>
+            <button type="button" class="seg-btn" data-rank-tab="guilds" aria-pressed="false">Lonca Sıralaması</button>
+          </div>
+
+          <div class="ranking-filters">
+            <label class="sr-only" for="rank-empire">Krallık Filtresi</label>
+            <select id="rank-empire">
+              <option value="all">Tüm Krallıklar</option>
+              <option value="Shinsoo">Shinsoo (Kırmızı)</option>
+              <option value="Chunjo">Chunjo (Sarı)</option>
+              <option value="Jinno">Jinno (Mavi)</option>
+            </select>
+
+            <label class="sr-only" for="rank-search">İsim Ara</label>
+            <input type="search" id="rank-search" placeholder="Oyuncu veya lonca ara...">
+          </div>
+        </div>
+
+        <p class="sr-only" role="status" id="sort-status"></p>
+
+        <!-- Players Table -->
+        <div id="players-panel" class="ranking-panel">
+          <div tabindex="0" role="region" aria-labelledby="players-caption" class="table-wrapper">
+            <table id="players-table" class="data-table">
+              <caption id="players-caption" class="sr-only">Valmeryn2 Oyuncu Sıralaması</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-type="number" aria-sort="ascending">
+                    <button type="button" commandfor="players-table" command="--sort" aria-description="Sıralanabilir">Sıra</button>
+                  </th>
+                  <th scope="col" data-type="text">
+                    <button type="button" commandfor="players-table" command="--sort" aria-description="Sıralanabilir">Karakter</button>
+                  </th>
+                  <th scope="col" data-type="text">Sınıf</th>
+                  <th scope="col" data-type="text">Krallık</th>
+                  <th scope="col" data-type="number">
+                    <button type="button" commandfor="players-table" command="--sort" aria-description="Sıralanabilir">Seviye</button>
+                  </th>
+                  <th scope="col" data-type="number">
+                    <button type="button" commandfor="players-table" command="--sort" aria-description="Sıralanabilir">Şampiyon</button>
+                  </th>
+                  <th scope="col" data-type="text">Lonca</th>
+                  <th scope="col" data-type="number">
+                    <button type="button" commandfor="players-table" command="--sort" aria-description="Sıralanabilir">Süre (Saat)</button>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="players-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Guilds Table -->
+        <div id="guilds-panel" class="ranking-panel" hidden>
+          <div tabindex="0" role="region" aria-labelledby="guilds-caption" class="table-wrapper">
+            <table id="guilds-table" class="data-table">
+              <caption id="guilds-caption" class="sr-only">Valmeryn2 Lonca Sıralaması</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-type="number" aria-sort="ascending">
+                    <button type="button" commandfor="guilds-table" command="--sort" aria-description="Sıralanabilir">Sıra</button>
+                  </th>
+                  <th scope="col" data-type="text">
+                    <button type="button" commandfor="guilds-table" command="--sort" aria-description="Sıralanabilir">Lonca Adı</button>
+                  </th>
+                  <th scope="col" data-type="text">Lider</th>
+                  <th scope="col" data-type="text">Krallık</th>
+                  <th scope="col" data-type="number">
+                    <button type="button" commandfor="guilds-table" command="--sort" aria-description="Sıralanabilir">Seviye</button>
+                  </th>
+                  <th scope="col" data-type="number">
+                    <button type="button" commandfor="guilds-table" command="--sort" aria-description="Sıralanabilir">Galibiyet</button>
+                  </th>
+                  <th scope="col" data-type="number">
+                    <button type="button" commandfor="guilds-table" command="--sort" aria-description="Sıralanabilir">Puan</button>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="guilds-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="diamond-divider" aria-hidden="true"><span>✦</span></div>
+
+    <!-- 05. Sistemler & Element Tılsımları -->
+    <section id="sistemler" class="section" data-toc-num="05" data-toc-title="Oyun Sistemleri & Tılsımlar">
+      <div class="container">
+        <header class="section-header">
+          <p class="ko-label" lang="ko">게임 시스템 &amp; 부적</p>
+          <h2>OYUN SİSTEMLERİ &amp; TILSIMLAR</h2>
+          <p class="section-lead">Valmeryn2'de aktif olan özel sistemler ve element tılsımlarının kademeli güç artışı.</p>
+        </header>
+
+        <div class="systems-grid" id="systems-grid"></div>
+
+        <!-- Interactive Talismans -->
+        <div class="talisman-box">
+          <div class="talisman-header">
+            <h3>ELEMENT TILSIMLARI (+25 — +200)</h3>
+            <p>Bir element tılsımı seçerek kademe bonuslarını inceleyin.</p>
+          </div>
+          <div class="talisman-selector" role="tablist" aria-label="Element Tılsımları" id="talisman-tablist"></div>
+          <div class="talisman-table-wrap" id="talisman-details" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="diamond-divider" aria-hidden="true"><span>✦</span></div>
+
+    <!-- 06. Zindanlar -->
+    <section id="zindanlar" class="section" data-toc-num="06" data-toc-title="Zindanlar">
+      <div class="container">
+        <header class="section-header">
+          <p class="ko-label" lang="ko">던전 목록</p>
+          <h2>ZİNDANLAR</h2>
+          <p class="section-lead">Eski Kıta'dan Yohara derinliklerine kadar tüm bireysel ve grup zindanları.</p>
+        </header>
+
+        <figure class="showcase-banner">
+          <img src="assets/dungeon-art.jpg" alt="Valmeryn2 Antik Ejderha Tapınağı Kapısı" loading="lazy">
+        </figure>
+
+        <div class="dungeons-grid" id="dungeons-grid"></div>
+      </div>
+    </section>
+
+    <div class="diamond-divider" aria-hidden="true"><span>✦</span></div>
+
+    <!-- 07. Sıkça Sorulan Sorular -->
+    <section id="sss" class="section" data-toc-num="07" data-toc-title="Sıkça Sorulan Sorular">
+      <div class="container">
+        <header class="section-header">
+          <p class="ko-label" lang="ko">자주 묻는 질문</p>
+          <h2>SIKÇA SORULAN SORULAR</h2>
+        </header>
+
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rich Multi-Column Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="logo-emblem" aria-hidden="true">V2</span>
+          <span>VALMERYN2</span>
+        </div>
+        <p>Modern C++20 altyapılı 1–120 Official Emek MMORPG deneyimi. Adil rekabet, güçlü ekonomi ve kesintisiz eğlence.</p>
+        <div class="trust-badges">
+          <span class="badge-pill">256-Bit SSL</span>
+          <span class="badge-pill">Anti-Cheat</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Hızlı Bağlantılar</h3>
+        <ul>
+          <li><button type="button" class="link-btn" command="show-modal" commandfor="register-dialog">Kayıt Ol <span class="pill-gold">ÜCRETSİZ</span></button></li>
+          <li><button type="button" class="link-btn" command="show-modal" commandfor="download-dialog">İndir (Client)</button></li>
+          <li><a href="#siralama">Oyuncu &amp; Lonca Sıralaması</a></li>
+          <li><a href="#efsunlar">Efsun Oranları</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Rehber &amp; Topluluk</h3>
+        <ul>
+          <li><a href="#siniflar">Karakter Sınıfları</a></li>
+          <li><a href="#sistemler">Aktif Sistemler</a></li>
+          <li><a href="#zindanlar">Zindan Rehberi</a></li>
+          <li><a href="#sss">Sıkça Sorulan Sorular</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Valmeryn2 • Tüm hakları saklıdır.</p>
+      <a href="#hero" class="back-to-top">^ YUKARI</a>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Ticker -->
+  <div class="bottom-ticker" role="region" aria-label="Duyuru">
+    <p>⚔️ VALMERYN2 1–120 OFFICIAL EMEK • F5 EFSUN BOTU • MİTSİ SİMYA &amp; 7. SLOT AMETİST • YOHARA AKTİF!</p>
+  </div>
+
+  <!-- Download Modal -->
+  <dialog id="download-dialog" class="modal" aria-labelledby="download-title" closedby="any">
+    <div class="modal-head">
+      <h1 id="download-title">Valmeryn2 İndir</h1>
+      <button type="button" class="modal-close" command="close" commandfor="download-dialog" aria-label="Kapat">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Windows (Win32 / Win64) tam istemci kurulumunu indirin. Otomatik güncelleyici dahildir.</p>
+      <dl class="spec-list">
+        <div><dt>Sürüm</dt><dd>v2.6 Release (VS2026)</dd></div>
+        <div><dt>Boyut</dt><dd>3.4 GB (Sıkıştırılmış)</dd></div>
+        <div><dt>Sistem</dt><dd>Windows 10 / 11 • DirectX 9+</dd></div>
+      </dl>
+      <div class="modal-actions">
+        <a href="#download-mirror-1" class="btn-crimson" autofocus>Ana Sunucu (Doğrudan İndir)</a>
+        <a href="#download-mirror-2" class="btn-outline-gold">Alternatif Ayna (Google Drive)</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Register Modal -->
+  <dialog id="register-dialog" class="modal" aria-labelledby="register-title" closedby="any">
+    <div class="modal-head">
+      <h1 id="register-title">Hesap Oluştur</h1>
+      <button type="button" class="modal-close" command="close" commandfor="register-dialog" aria-label="Kapat">✕</button>
+    </div>
+    <form class="modal-body" id="register-form" novalidate>
+      <p>Valmeryn2 dünyasına katılmak için ücretsiz hesabınızı oluşturun.</p>
+      <div class="field">
+        <label for="reg-user">Kullanıcı Adı</label>
+        <input id="reg-user" name="username" type="text" required minlength="4" maxlength="16" autocomplete="username" placeholder="En az 4 karakter" autofocus>
+      </div>
+      <div class="field">
+        <label for="reg-email">E-posta Adresi</label>
+        <input id="reg-email" name="email" type="email" required autocomplete="email" placeholder="ornek@valmeryn2.com">
+      </div>
+      <div class="field">
+        <label for="reg-pass">Şifre</label>
+        <input id="reg-pass" name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="En az 6 karakter">
+      </div>
+      <div class="field">
+        <label for="reg-del">Karakter Silme Kodu (7 Hane)</label>
+        <input id="reg-del" name="deleteCode" type="text" required pattern="\d{7}" maxlength="7" inputmode="numeric" placeholder="Örn: 1234567">
+      </div>
+      <p class="form-msg" id="register-msg" role="status" aria-live="polite"></p>
+      <div class="modal-actions">
+        <button type="submit" class="btn-crimson">Ücretsiz Kayıt Ol</button>
+        <button type="button" class="btn-outline-gold" command="close" commandfor="register-dialog">İptal</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

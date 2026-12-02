@@ -105,6 +105,14 @@ bool CClientManager::InitializeTables()
 		return false;
 	}
 
+#ifdef __EVENT_MANAGER__
+	if (!InitializeEventTable())
+	{
+		sys_err("InitializeEventTable FAILED");
+		return false;
+	}
+#endif
+
 #if defined(__MAILBOX__)
 	if (!InitializeMailBoxTable())
 	{
@@ -1594,6 +1602,52 @@ bool CClientManager::InitializeSungmaTable()
 			sys_log(0, "SUNGMA: mapidx %d str %d hp %d move %d immune %d hit_pct %d", t.lMapIdx, t.bSungmaStr, t.bSungmaHp, t.bSungmaMove, t.bSungmaImmune, t.bHitPct);
 
 			m_vec_sungmaTable.emplace_back(t);
+		}
+	}
+
+	return true;
+}
+#endif
+
+#ifdef __EVENT_MANAGER__
+bool CClientManager::InitializeEventTable()
+{
+	char query[4096];
+	snprintf(query, sizeof(query), "SELECT id, type, UNIX_TIMESTAMP(start), UNIX_TIMESTAMP(end), value0, value1, completed FROM event%s ORDER BY start", GetTablePostfix());
+
+	std::unique_ptr<SQLMsg> pkMsg(CDBManager::instance().DirectQuery(query));
+	SQLResult* pRes = pkMsg->Get();
+
+	if (!m_vec_eventTable.empty())
+	{
+		sys_log(0, "RELOAD: event");
+		m_vec_eventTable.clear();
+	}
+
+	m_vec_eventTable.reserve(pRes->uiNumRows);
+
+	MYSQL_ROW data;
+
+	if (pRes->uiNumRows > 0)
+	{
+		while ((data = mysql_fetch_row(pRes->pSQLResult)))
+		{
+			TEventTable t;
+			memset(&t, 0, sizeof(t));
+
+			int col = 0;
+
+			str_to_number(t.dwID, data[col++]);
+			strlcpy(t.szType, data[col++], sizeof(t.szType));
+			str_to_number(t.startTime, data[col++]);
+			str_to_number(t.endTime, data[col++]);
+			str_to_number(t.iValue0, data[col++]);
+			str_to_number(t.iValue1, data[col++]);
+			str_to_number(t.bCompleted, data[col++]);
+
+			sys_log(0, "EVENT: %s start %lu end %lu", t.szType, t.startTime, t.endTime);
+
+			m_vec_eventTable.push_back(t);
 		}
 	}
 

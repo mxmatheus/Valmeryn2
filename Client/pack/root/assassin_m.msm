@@ -7,7 +7,7 @@ Group HairData
 {
 	PathName	"d:/ymir Work/pc2/assassin/"
 
-	HairDataCount	171
+	HairDataCount	172
 
 	Group HairData00
 	{
@@ -1375,13 +1375,22 @@ Group HairData
 		SourceSkin			"hair/hair_92_1.dds"
 		TargetSkin			"hair/hair_92_2.dds"
 	}
+	Group HairData171
+	{
+		HairIndex			45680
+		SpecialPath			"d:/ymir work/pc/plechito/halloween2026_06/hair/"
+		Model				"assassin_m.gr2"
+		SourceSkin			"plechito_tex_m.dds"
+		TargetSkin			"plechito_tex_m.dds"
+	}
+
 }
 
 Group ShapeData
 {
 	PathName	"d:/ymir Work/pc2/assassin/"
 
-	ShapeDataCount	266
+	ShapeDataCount	268
 
 	Group ShapeData00
 	{
@@ -3511,6 +3520,21 @@ Group ShapeData
 		SourceSkin			"assassin_summer_2024_1.dds"
 		TargetSkin			"assassin_summer_2024_2.dds"
 	}
+	Group ShapeData266
+	{
+		ShapeIndex			41940
+		SpecialPath			"d:/ymir work/pc/plechito/halloween2026_06/"
+		Model				"assassin_m.gr2"
+	}
+	Group ShapeData267
+	{
+		ShapeIndex			220
+		SpecialPath			"d:/ymir Work/pc2/assassin/"
+		Model				"assassin_7_1.gr2"
+		SourceSkin			"assassin_7_1.dds"
+		TargetSkin			"assassin_7_2_red.dds"
+	}
+
 }
 
 Group AttachingData

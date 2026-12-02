@@ -23,6 +23,12 @@
 #include "exchange.h"
 #include "questmanager.h"
 #include "profiler.h"
+#if defined(__TREASURE_HUNT__)
+#include "treasure_hunt_manager.h"
+#endif
+#ifdef __EVENT_MANAGER__
+#include "event_manager.h"
+#endif
 #include "messenger_manager.h"
 #include "party.h"
 #include "p2p.h"
@@ -802,7 +808,15 @@ int CInputMain::Chat(LPCHARACTER ch, const char* data, size_t uiBytes)
 	}
 
 	char chatbuf[CHAT_MAX_LEN + 1];
+#ifdef AUTO_SHOUT
+	int len;
+	if (CHAT_TYPE_SHOUT == pinfo->type)
+		len = snprintf(chatbuf, sizeof(chatbuf), "|cFF98FF33|h[Lv %d] |Hchattanpmyolla:%s|h%s|h|r : %s", ch->GetLevel(), ch->GetName(), ch->GetName(), buf);
+	else
+		len = snprintf(chatbuf, sizeof(chatbuf), "%s : %s", ch->GetName(), buf);
+#else
 	int len = snprintf(chatbuf, sizeof(chatbuf), "%s : %s", ch->GetName(), buf);
+#endif
 
 	if (CHAT_TYPE_SHOUT == pinfo->type)
 	{
@@ -1297,6 +1311,36 @@ int CInputMain::Messenger(LPCHARACTER ch, const char* c_pData, size_t uiBytes)
 		MessengerManager::instance().RemoveFromBlockList(ch->GetName(), char_name);
 	}
 	return CHARACTER_NAME_MAX_LEN;
+#endif
+
+#if defined(__MESSENGER_RENEWAL__)
+	case MESSENGER_SUBHEADER_CG_SET_CONNECTION_STATE:
+	{
+		if (uiBytes < sizeof(TPacketCGMessengerSetConnectionState))
+			return -1;
+
+		const TPacketCGMessengerSetConnectionState* c_pStatePacket =
+			reinterpret_cast<const TPacketCGMessengerSetConnectionState*>(c_pData);
+
+		MessengerManager::instance().SetConnectionState(ch, c_pStatePacket->bConnectionState);
+	}
+	return sizeof(TPacketCGMessengerSetConnectionState);
+
+	case MESSENGER_SUBHEADER_CG_SET_STATUS_MESSAGE:
+	{
+		if (uiBytes < sizeof(TPacketCGMessengerSetStatusMessage))
+			return -1;
+
+		const TPacketCGMessengerSetStatusMessage* c_pStatusPacket =
+			reinterpret_cast<const TPacketCGMessengerSetStatusMessage*>(c_pData);
+
+		MessengerManager::instance().SetStatusMessage(ch, c_pStatusPacket->szStatusMessage);
+	}
+	return sizeof(TPacketCGMessengerSetStatusMessage);
+
+	case MESSENGER_SUBHEADER_CG_DELETE_STATUS_MESSAGE:
+		MessengerManager::instance().DeleteStatusMessage(ch);
+		return 0;
 #endif
 
 	default:
@@ -2281,6 +2325,25 @@ void CInputMain::QuestConfirm(LPCHARACTER ch, const void* c_pData)
 		quest::CQuestManager::Instance().Confirm(ch_wait->GetPlayerID(), (quest::EQuestConfirmType) p->answer, ch->GetPlayerID());
 	}
 }
+
+void CInputMain::RequestEventQuest(LPCHARACTER ch, const void* c_pData)
+{
+	TPacketCGRequestEventQuest* p = (TPacketCGRequestEventQuest*)c_pData;
+
+	if (ch && ch->GetDesc())
+		quest::CQuestManager::instance().RequestEventQuest(p->szName, ch->GetPlayerID());
+}
+
+#ifdef __EVENT_MANAGER__
+void CInputMain::RequestEventData(LPCHARACTER ch, const char* c_pData)
+{
+	if (ch && ch->GetDesc())
+	{
+		const TPacketCGRequestEventData* p = reinterpret_cast<const TPacketCGRequestEventData*>(c_pData);
+		CEventManager::Instance().SendEventInfo(ch, p->bMonth);
+	}
+}
+#endif
 
 void CInputMain::Target(LPCHARACTER ch, const char* pcData)
 {
@@ -5588,6 +5651,34 @@ void CInputMain::ChestDropInfo(LPCHARACTER ch, const char* c_pData)
 }
 #endif
 
+#if defined(__LEFT_SEAT__)
+void CInputMain::LeftSeat(LPCHARACTER pChar, const char* c_pszData)
+{
+	const TPacketCGLeftSeat* c_pPacket = reinterpret_cast<const TPacketCGLeftSeat*>(c_pszData);
+	if (c_pPacket == nullptr)
+		return;
+
+	switch (c_pPacket->bSubHeader)
+	{
+		case LEFT_SEAT_SET_WAIT_TIME_INDEX:
+			pChar->SetLeftSeatWaitTime(c_pPacket->bIndex);
+			break;
+
+		case LEFT_SEAT_SET_LOGOUT_TIME_INDEX:
+			pChar->SetLeftSeatLogoutTime(c_pPacket->bIndex);
+			break;
+
+		case LEFT_SEAT_DISABLE_LOGOUT_STATE:
+			pChar->DisableLeftSeatLogOutState(false);
+			break;
+
+		default:
+			sys_err("CInputMain::LeftSeat: %s received unknown sub header.", pChar->GetName());
+			break;
+	}
+}
+#endif
+
 int CInputMain::Analyze(LPDESC d, BYTE bHeader, const char* c_pData)
 {
 	LPCHARACTER ch;
@@ -5603,6 +5694,16 @@ int CInputMain::Analyze(LPDESC d, BYTE bHeader, const char* c_pData)
 
 	if (test_server && bHeader != HEADER_CG_MOVE)
 		sys_log(0, "CInputMain::Analyze() ==> Header [%d] ", bHeader);
+
+#if defined(__LEFT_SEAT__)
+	if (bHeader != HEADER_CG_LEFT_SEAT && bHeader != HEADER_CG_TIME_SYNC && bHeader != HEADER_CG_PONG)
+	{
+		if (ch->LeftSeat())
+			ch->DisableLeftSeatLogOutState(true);
+
+		ch->SetLastRequestTime(get_dword_time());
+	}
+#endif
 
 	switch (bHeader)
 	{
@@ -5765,6 +5866,10 @@ int CInputMain::Analyze(LPDESC d, BYTE bHeader, const char* c_pData)
 		QuestConfirm(ch, c_pData);
 		break;
 
+	case HEADER_CG_REQUEST_EVENT_QUEST:
+		RequestEventQuest(ch, c_pData);
+		break;
+
 	case HEADER_CG_TARGET:
 		Target(ch, c_pData);
 		break;
@@ -5841,6 +5946,12 @@ int CInputMain::Analyze(LPDESC d, BYTE bHeader, const char* c_pData)
 			return -1;
 		break;
 
+#if defined(__ENABLE_SKILL_SELECT__)
+	case HEADER_CG_SKILL_SELECT:
+		SkillSelect(ch, c_pData);
+		break;
+#endif
+
 #if defined(__MYSHOP_DECO__)
 	case HEADER_CG_MYSHOP_DECO:
 		MyShopDeco(ch, c_pData);
@@ -5892,6 +6003,19 @@ int CInputMain::Analyze(LPDESC d, BYTE bHeader, const char* c_pData)
 		}
 	}
 	break;
+
+#ifdef __EVENT_MANAGER__
+	case HEADER_CG_REQUEST_EVENT_DATA:
+		RequestEventData(ch, c_pData);
+		break;
+#endif
+
+#if defined(__TREASURE_HUNT__)
+	case HEADER_CG_TREASURE_HUNT:
+		if ((iExtraLen = CTreasureHuntManager::instance().ProcessPacket(ch, c_pData, m_iBufferLeft)) < 0)
+			return -1;
+		break;
+#endif
 
 #ifdef ENABLE_SWITCHBOT
 	case HEADER_CG_SWITCHBOT:
@@ -5972,6 +6096,12 @@ int CInputMain::Analyze(LPDESC d, BYTE bHeader, const char* c_pData)
 #if defined(__LOOT_FILTER_SYSTEM__)
 	case HEADER_CG_LOOT_FILTER:
 		LootFilter(ch, c_pData);
+		break;
+#endif
+
+#if defined(__LEFT_SEAT__)
+	case HEADER_CG_LEFT_SEAT:
+		LeftSeat(ch, c_pData);
 		break;
 #endif
 
@@ -6270,5 +6400,28 @@ int CInputMain::Switchbot(LPCHARACTER ch, const char* data, size_t uiBytes)
 	}
 
 	return 0;
+}
+#endif
+
+#if defined(__ENABLE_SKILL_SELECT__)
+void CInputMain::SkillSelect(LPCHARACTER ch, const char* c_pData)
+{
+	if (ch == nullptr)
+		return;
+
+	if (ch->IsDead())
+		return;
+
+	const TPacketCGSkillSelect* p = reinterpret_cast<const TPacketCGSkillSelect*>(c_pData);
+	if (p == nullptr)
+		return;
+
+	if (p->skill_group == static_cast<uint8_t>(EPacketSkillSelectSkillGroup::SKILL_GROUP_NONE) || p->skill_group > static_cast<uint8_t>(EPacketSkillSelectSkillGroup::SKILL_GROUP_2))
+	{
+		sys_err("CInputMain::SkillSelect: skill_group contains an invalid value. (skill_group: %d)", p->skill_group);
+		return;
+	}
+
+	ch->SelectSkillGroup(p->skill_group);
 }
 #endif

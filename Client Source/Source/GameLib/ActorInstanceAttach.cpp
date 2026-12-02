@@ -1,5 +1,6 @@
 #include "StdAfx.h"
 #include "../EffectLib/EffectManager.h"
+#include "../EterLib/ResourceManager.h"
 
 #include "ActorInstance.h"
 #include "ItemData.h"
@@ -658,6 +659,33 @@ void CActorInstance::AttachAcce(CItemData* pItemData, float fSpecular)
 	RegisterModelThing(CRaceData::PART_ACCE, pItemData->GetModelThing());
 	SetModelInstance(CRaceData::PART_ACCE, CRaceData::PART_ACCE, 0);
 	AttachModelInstance(CRaceData::PART_MAIN, "Bip01 Spine2", CRaceData::PART_ACCE);
+
+	if (CRaceData::PART_ACCE < m_LODControllerVector.size() && m_LODControllerVector[CRaceData::PART_ACCE])
+	{
+		CGraphicThing* pAcceThing = pItemData->GetModelThing();
+		CGraphicThing* pMotionThing = nullptr;
+		if (pAcceThing && pAcceThing->GetMotionCount() > 0)
+		{
+			pMotionThing = pAcceThing;
+		}
+		else if (pAcceThing && pAcceThing->GetFileNameString().size() > 4)
+		{
+			std::string strAnim = pAcceThing->GetFileNameString();
+			size_t dotPos = strAnim.rfind('.');
+			if (dotPos != std::string::npos)
+			{
+				strAnim.insert(dotPos, "_a");
+				if (CResourceManager::Instance().IsFileExist(strAnim.c_str()))
+				{
+					CGraphicThing* pCand = (CGraphicThing*)CResourceManager::Instance().GetResourcePointer(strAnim.c_str());
+					if (pCand && pCand->GetMotionCount() > 0)
+						pMotionThing = pCand;
+				}
+			}
+		}
+		if (pMotionThing)
+			m_LODControllerVector[CRaceData::PART_ACCE]->SetMotionPointer(pMotionThing->GetMotionPointer(0), 0.0f, 0, 1.0f);
+	}
 
 	if (fSpecular > 0.0f)
 	{

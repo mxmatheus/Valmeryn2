@@ -61,12 +61,20 @@ public:
 
 	void SetMessengerHandler(PyObject* poHandler);
 
-#if defined(ENABLE_MAILBOX)
+#if defined(ENABLE_MESSENGER_RENEWAL)
+	friend class CPythonCommunity;
+	TFriendNameMap m_FriendNameMap;
+#if defined(ENABLE_MESSENGER_BLOCK)
+	const TBlockNameMap& GetBlockNameMap() const { return m_BlockNameMap; }
+#endif
+#endif
+
+#if defined(ENABLE_MAILBOX) && !defined(ENABLE_MESSENGER_RENEWAL)
 	TFriendNameMap m_FriendNameMap;
 #endif
 
 protected:
-#if !defined(ENABLE_MAILBOX)
+#if !defined(ENABLE_MAILBOX) && !defined(ENABLE_MESSENGER_RENEWAL)
 	TFriendNameMap m_FriendNameMap;
 #endif
 #if defined(ENABLE_MESSENGER_GM)

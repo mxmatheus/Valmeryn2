@@ -21,6 +21,12 @@
 #include "pcbang.h"
 #include "skill.h"
 #include "threeway_war.h"
+#if defined(__TREASURE_HUNT__)
+#include "treasure_hunt_manager.h"
+#endif
+#ifdef __EVENT_MANAGER__
+#include "event_manager.h"
+#endif
 
 #if defined(__PREMIUM_PRIVATE_SHOP__)
 #	include "private_shop_manager.h"
@@ -552,6 +558,14 @@ void CInputP2P::IamAwake(LPDESC d, const char* c_pData)
 	sys_log(0, "P2P Awakeness check from %s. My P2P connection number is %d. and details...\n%s", d->GetHostName(), P2P_MANAGER::instance().GetDescCount(), hostNames.c_str());
 }
 
+#ifdef __EVENT_MANAGER__
+void CInputP2P::Event(const char* c_pData)
+{
+	TPacketGGEvent* p = (TPacketGGEvent*)c_pData;
+	CEventManager::Instance().SetEventState(&p->table, p->bState);
+}
+#endif
+
 #if defined(__PREMIUM_PRIVATE_SHOP__)
 void CInputP2P::PrivateShopItemSearch(const char* c_pData)
 {
@@ -767,6 +781,21 @@ int CInputP2P::Analyze(LPDESC d, BYTE bHeader, const char* c_pData)
 	case HEADER_GG_CHECK_AWAKENESS:
 		IamAwake(d, c_pData);
 		break;
+
+#ifdef __EVENT_MANAGER__
+	case HEADER_GG_EVENT_RELOAD:
+		BroadcastEventReload();
+		break;
+	case HEADER_GG_EVENT:
+		Event(c_pData);
+		break;
+#endif
+
+#if defined(__TREASURE_HUNT__)
+	case HEADER_GG_TREASURE_HUNT:
+		CTreasureHuntManager::instance().ProcessP2PPacket(reinterpret_cast<const TPacketGGTreasureHunt*>(c_pData));
+		break;
+#endif
 
 #ifdef ENABLE_SWITCHBOT
 	case HEADER_GG_SWITCHBOT:

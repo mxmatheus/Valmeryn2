@@ -73,6 +73,13 @@ extern void BroadcastBigNotice(const char* c_pszBuf);
 
 extern void SendNoticeMap(const char* c_szBuf, int iMapIndex, bool bBigFont, ...);
 extern void SendMonarchNotice(BYTE bEmpire, const char* c_pszBuf);
+#ifdef __EVENT_MANAGER__
+extern void SendEventBeginNotification();
+extern void SendEventEndNotification();
+
+extern void BroadcastEventReload();
+extern void ReloadEvent();
+#endif
 
 // LUA_ADD_BGM_INFO
 void CHARACTER_SetBGMVolumeEnable();

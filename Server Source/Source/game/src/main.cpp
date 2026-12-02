@@ -23,6 +23,12 @@
 #include "messenger_manager.h"
 #include "db.h"
 #include "log.h"
+#if defined(__TREASURE_HUNT__)
+#include "treasure_hunt_manager.h"
+#endif
+#ifdef __EVENT_MANAGER__
+#include "event_manager.h"
+#endif
 #include "p2p.h"
 #include "guild_manager.h"
 #include "dungeon.h"
@@ -306,6 +312,10 @@ void heartbeat(LPHEART & ht, int pulse)
 	if (!(pulse % (passes_per_sec + 4)))
 		CHARACTER_MANAGER::instance().ProcessDelayedSave();
 
+#if defined(__TREASURE_HUNT__)
+	CTreasureHuntManager::instance().Process();
+#endif
+
 	// 4
 #if defined (__FreeBSD__) && defined(__FILEMONITOR__)
 	if (!(pulse % (passes_per_sec * 5)))
@@ -536,6 +546,12 @@ int main(int argc, char** argv)
 
 	CSpeedServerManager SSManager;
 	DSManager dsManager;
+#ifdef __EVENT_MANAGER__
+	CEventManager event_manager;
+#endif
+#if defined(__TREASURE_HUNT__)
+	CTreasureHuntManager TreasureHuntManager;
+#endif
 #ifdef ENABLE_SWITCHBOT
 	CSwitchbotManager switchbot;
 #endif
@@ -581,6 +597,9 @@ int main(int argc, char** argv)
 	Cube_init();
 #else
 	CCubeManager::Instance().Cube_init();
+#endif
+#if defined(__TREASURE_HUNT__)
+	TreasureHuntManager.Initialize();
 #endif
 	Blend_Item_init();
 	ani_init();

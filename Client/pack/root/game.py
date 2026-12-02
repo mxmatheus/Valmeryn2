@@ -21,6 +21,8 @@ import constInfo
 import m2Info
 import exchange
 import event
+if app.AUTO_SHOUT:
+	import uishout
 
 import ui
 import uiCommon
@@ -39,6 +41,8 @@ import consoleModule
 import localeInfo
 
 import interfaceModule
+if app.ENABLE_QUICKSLOT_IMPROVE:
+	import quickslotState
 
 import musicInfo
 import debugInfo
@@ -88,6 +92,8 @@ class GameWindow(ui.ScriptWindow):
 		self.SetWindowName("game")
 		net.SetPhaseWindow(net.PHASE_WINDOW_GAME, self)
 		player.SetGameWindow(self)
+		if app.ENABLE_QUICKSLOT_IMPROVE:
+			quickslotState.Activate(0)
 
 		self.quickSlotPageIndex = 0
 		self.lastPKModeSendedTime = 0
@@ -100,6 +106,8 @@ class GameWindow(ui.ScriptWindow):
 		self.mapNameShower = None
 		self.affectShower = None
 		self.playerGauge = None
+		if app.AUTO_SHOUT:
+			self.shouttime = 0
 		if app.ENABLE_KEYCHANGE_SYSTEM:
 			self.wndKeyChange = None
 		if app.ENABLE_SHIP_DEFENSE:
@@ -165,7 +173,15 @@ class GameWindow(ui.ScriptWindow):
 
 		self.SetSize(wndMgr.GetScreenWidth(), wndMgr.GetScreenHeight())
 
-		self.quickSlotPageIndex = 0
+		if app.ENABLE_QUICKSLOT_IMPROVE:
+			characterSlot = self.stream.GetCharacterSlot()
+			characterID = net.GetAccountCharacterSlotDataInteger(characterSlot, net.ACCOUNT_CHARACTER_SLOT_ID)
+			quickslotState.Activate(characterID)
+			self.quickSlotPageIndex = quickslotState.GetPage()
+			self.interface.SetQuickPageEvent(ui.__mem_func__(self.__SelectQuickPage))
+			self.interface.ApplyQuickSlotState()
+		else:
+			self.quickSlotPageIndex = 0
 		self.PickingCharacterIndex = -1
 		self.PickingItemIndex = -1
 		self.consoleEnable = False
@@ -388,6 +404,8 @@ class GameWindow(ui.ScriptWindow):
 		onPressKeyDict[app.DIK_F4] = lambda : self.__PressQuickSlot(7)
 		if app.ENABLE_SWITCHBOT:
 			onPressKeyDict[app.DIK_F5] = lambda : self.interface.ToggleSwitchbotWindow()
+		if app.AUTO_SHOUT:
+			onPressKeyDict[app.DIK_F12] = lambda : self.interface.OpenShoutWindow()
 
 		onPressKeyDict[app.DIK_LALT] = lambda : self.ShowName()
 		onPressKeyDict[app.DIK_LCONTROL] = lambda : self.ShowMouseImage()
@@ -660,6 +678,9 @@ class GameWindow(ui.ScriptWindow):
 	def __SelectQuickPage(self, pageIndex):
 		self.quickSlotPageIndex = pageIndex
 		player.SetQuickPage(pageIndex)
+		if app.ENABLE_QUICKSLOT_IMPROVE:
+			self.quickSlotPageIndex = player.GetQuickPage()
+			quickslotState.SetPage(self.quickSlotPageIndex)
 
 	def ToggleDebugInfo(self):
 		self.isShowDebugInfo = not self.isShowDebugInfo
@@ -782,6 +803,9 @@ class GameWindow(ui.ScriptWindow):
 		self.RefreshSkill()
 		if app.__AUTO_SELL__:
 			self.RefreshAutoSell(-1)
+		if app.ENABLE_LEFT_SEAT:
+			self.left_seat_dialog = None
+			self.LoadLeftSeatWaitTimeIndexData()
 
 	if app.__AUTO_SELL__:
 		def RefreshAutoSell(self, idx):
@@ -1336,7 +1360,13 @@ class GameWindow(ui.ScriptWindow):
 		self.interface.ChangePartyParameter(distributionMode)
 
 	## Messenger
-	def OnMessengerAddFriendQuestion(self, name):
+	def OnMessengerAddFriendQuestion(self, name, level=0, channel=0, mapIndex=0):
+		if app.ENABLE_MESSENGER_RENEWAL:
+			if self.interface:
+				wndCommunity = self.interface.GetCommunityWindow()
+				if wndCommunity:
+					wndCommunity.AddFriendRequest(name, level, channel, mapIndex)
+			return
 		messengerAddFriendQuestion = uiCommon.QuestionDialog2()
 		messengerAddFriendQuestion.SetText1(localeInfo.MESSENGER_DO_YOU_ACCEPT_ADD_FRIEND_1 % (name))
 		messengerAddFriendQuestion.SetText2(localeInfo.MESSENGER_DO_YOU_ACCEPT_ADD_FRIEND_2)
@@ -1559,6 +1589,9 @@ class GameWindow(ui.ScriptWindow):
 						return True
 					if app.__AUTO_SELL__ and (key == app.DIK_F10 or key == app.DIK_F7):
 						self.interface.OpenAutoSell()
+						return True
+					if app.AUTO_SHOUT and key == app.DIK_F12:
+						self.interface.OpenShoutWindow()
 						return True
 					player.OnKeyDown(key)
 			else:
@@ -1909,6 +1942,22 @@ class GameWindow(ui.ScriptWindow):
 
 		if self.isShowDebugInfo:
 			self.UpdateDebugInfo()
+
+		if app.AUTO_SHOUT:
+			if constInfo.auto_shout_status == 1 and len(constInfo.auto_shout_text) > 0:
+				if constInfo.CHAT_TELEPORT_NEW == 1:
+					self.shouttime = app.GetGlobalTimeStamp() + 15
+					constInfo.CHAT_TELEPORT_NEW = 0
+					return
+
+				if (app.GetGlobalTimeStamp() > self.shouttime):
+					if len(constInfo.auto_shout_text) > 1:
+						text = constInfo.auto_shout_text
+
+						if constInfo.CHAT_TELEPORT_NEW == 0:
+							net.SendChatPacket(text, chat.CHAT_TYPE_SHOUT)
+
+						self.shouttime = app.GetGlobalTimeStamp() + 7
 
 		if self.enableXMasBoom:
 			self.__XMasBoom_Update()
@@ -2393,6 +2442,9 @@ class GameWindow(ui.ScriptWindow):
 	def __ServerCommand_Build(self):
 		serverCommandList = {
 			"ConsoleEnable" : self.__Console_Enable,
+			"treasure_hunt_event" : self.__TreasureHuntEvent,
+			"ex_enable_treasure_hunt_event" : self.__TreasureHuntEvent,
+			"open_treasure_hunt" : self.OpenTreasureHunt,
 			"DayMode" : self.__DayMode_Update,
 			"PRESERVE_DayMode" : self.__PRESERVE_DayMode_Update,
 			"CloseRestartWindow" : self.__RestartDialog_Close,
@@ -2504,6 +2556,10 @@ class GameWindow(ui.ScriptWindow):
 		if app.ENABLE_CONQUEROR_LEVEL:
 			serverCommandList["BINARY_SungMaAttr"] = self.BINARY_SungMaAttr
 
+		if app.ENABLE_LEFT_SEAT:
+			serverCommandList["OpenLeftSeatDialog"] = self.OpenLeftSeatDialog
+			serverCommandList["CloseLeftSeatDialog"] = self.CloseLeftSeatDialog
+
 		self.serverCommander = stringCommander.Analyzer()
 		if app.ENABLE_EXTEND_INVEN_SYSTEM:
 			self.serverCommander.SAFE_RegisterCallBack("ExInvenItemUseMsg", self.ExInvenItemUseMsg)	
@@ -2511,6 +2567,41 @@ class GameWindow(ui.ScriptWindow):
 			self.serverCommander.SAFE_RegisterCallBack(
 				serverCommandItem[0], serverCommandItem[1]
 			)
+
+	if app.ENABLE_LEFT_SEAT:
+		def LoadLeftSeatWaitTimeIndexData(self):
+			if self.interface:
+				self.interface.LoadLeftSeatWaitTimeIndexData()
+
+		def OpenLeftSeatDialog(self):
+			chat.AppendChat(chat.CHAT_TYPE_INFO, localeInfo.LEFT_SEAT_STATE_ON)
+
+			self.left_seat_dialog = uiCommon.PopupDialog()
+			self.left_seat_dialog.SetText(localeInfo.LEFT_SEAT_RELEASE_ASK)
+			self.left_seat_dialog.SetAcceptEvent(ui.__mem_func__(self.__ReleaseLeftSeat))
+
+			w, h = self.left_seat_dialog.GetTextSize()
+			self.left_seat_dialog.SetWidth(w + 60)
+
+			self.left_seat_dialog.Open()
+
+			if app.ENABLE_MESSENGER_RENEWAL and self.interface:
+				self.interface.SyncCommunityAutoAfkState(True)
+
+		def CloseLeftSeatDialog(self):
+			if self.left_seat_dialog:
+				self.left_seat_dialog.Close()
+
+			if app.ENABLE_MESSENGER_RENEWAL and self.interface:
+				self.interface.SyncCommunityAutoAfkState(False)
+
+		def __ReleaseLeftSeat(self):
+			chat.AppendChat(chat.CHAT_TYPE_INFO, localeInfo.LEFT_SEAT_STATE_OFF)
+
+			if app.ENABLE_MESSENGER_RENEWAL and self.interface:
+				self.interface.SyncCommunityAutoAfkState(False)
+
+			net.DisableLeftSeatLogOutState()
 
 	if app.ENABLE_CHANGE_LOOK_SYSTEM:
 		def __ChangeWindowOpen(self, type):
@@ -3137,3 +3228,29 @@ class GameWindow(ui.ScriptWindow):
 		def BINARY_RefreshChestDropInfo(self, chestVnum):
 			if self.interface:
 				self.interface.RefreshChestDropInfo(chestVnum)
+
+	def BINARY_OpenInGameEvent(self):
+		self.interface.OpenInGameEvent()
+
+	def BINARY_CloseInGameEvent(self):
+		self.interface.CloseInGameEvent()
+
+	if app.ENABLE_TREASURE_HUNT:
+		def __TreasureHuntEvent(self, end_time):
+			import constInfo
+			constInfo.IS_ENABLE_TREASURE_HUNT_EVENT = (int(end_time) > 0)
+			if hasattr(player, "SetTreasureHuntEnable"):
+				player.SetTreasureHuntEnable(int(end_time) > 0)
+
+		def OpenTreasureHunt(self):
+			if self.interface:
+				self.interface.OpenTreasureHunt()
+
+		def TreasureHuntProcess(self, packetType, data=None):
+			if self.interface:
+				self.interface.TreasureHuntProcess(packetType, data)
+
+	if app.__ENABLE_SKILL_SELECT__:
+		def OpenSkillSelect(self, bJob):
+			if self.interface:
+				self.interface.OpenSkillSelectWindow(bJob)

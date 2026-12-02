@@ -27,6 +27,9 @@
 #include "block_country.h"
 #include "dev_log.h"
 #include "log.h"
+#if defined(__TREASURE_HUNT__)
+#include "treasure_hunt_manager.h"
+#endif
 #include "horsename_manager.h"
 #include "MarkManager.h"
 #ifdef ENABLE_SWITCHBOT
@@ -808,6 +811,10 @@ void CInputLogin::Entergame(LPDESC d, const char* data)
 		if (remainSungma > 0)
 			ch->ComputePoints();
 	}
+#endif
+
+#if defined(__TREASURE_HUNT__)
+	CTreasureHuntManager::instance().SendInfo(ch);
 #endif
 
 	if (g_bCheckClientVersion)

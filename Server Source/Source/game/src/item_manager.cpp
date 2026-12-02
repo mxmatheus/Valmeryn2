@@ -2162,6 +2162,30 @@ void ITEM_MANAGER::CreateQuestDropItem(LPCHARACTER pkChr, LPCHARACTER pkKiller, 
 				vec_item.push_back(item);
 		}
 	}
+
+#ifdef __EVENT_MANAGER__
+	if (quest::CQuestManager::instance().GetEventFlag("moon_drop"))
+	{
+		const DWORD dwVnum = 50011;
+		int iPercent = 5;
+		if (iPercent >= number(1, 100))
+		{
+			if ((item = CreateItem(dwVnum, 1, 0, true)))
+				vec_item.push_back(item);
+		}
+	}
+
+	if (quest::CQuestManager::instance().GetEventFlag("hexegonal_drop"))
+	{
+		const DWORD dwVnum = 50037;
+		int iPercent = 5;
+		if (iPercent >= number(1, 100))
+		{
+			if ((item = CreateItem(dwVnum, 1, 0, true)))
+				vec_item.push_back(item);
+		}
+	}
+#endif
 }
 
 DWORD ITEM_MANAGER::GetRefineFromVnum(DWORD dwVnum)

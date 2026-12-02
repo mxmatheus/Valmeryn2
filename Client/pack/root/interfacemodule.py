@@ -5,6 +5,7 @@ import constInfo
 import m2Info
 import systemSetting
 import wndMgr
+import net
 import chat
 import app
 import player
@@ -28,6 +29,12 @@ import uiToolTip
 import uiMiniMap
 import uiParty
 import uiSafebox
+if app.AUTO_SHOUT:
+	import uishout
+if app.ENABLE_MESSENGER_RENEWAL:
+	import uiCommunity
+if app.__ENABLE_SKILL_SELECT__:
+	import uiSkillSelect
 import uiautosell as uiAutoSell
 import uiGuild
 import uiQuest
@@ -58,6 +65,12 @@ if app.ENABLE_SWITCHBOT:
 	import uiSwitchbot
 
 if app.ENABLE_CHEST_INFO_SYSTEM:
+	import uichestdrop
+if app.ENABLE_EVENT_MANAGER:
+	import uievent
+if app.ENABLE_TREASURE_HUNT:
+	import uitreasurehuntdungeon
+	import uitreasurehunt
 	import uichestdrop
 
 if app.ENABLE_ACCE_COSTUME_SYSTEM:
@@ -158,9 +171,16 @@ class Interface(object):
 		self.wndDragonSoulRefine = None
 		self.wndChat = None
 		self.wndMessenger = None
+		if app.ENABLE_MESSENGER_RENEWAL:
+			self.wndCommunity = None
 		self.wndMiniMap = None
 		self.wndGuild = None
 		self.wndGuildBuilding = None
+		if app.ENABLE_EVENT_MANAGER:
+			self.wndEventOverview = None
+		if app.ENABLE_TREASURE_HUNT:
+			self.wndTreasureIsland = None
+			self.wndTreasureHunt = None
 		if app.ENABLE_SWITCHBOT:
 			self.wndSwitchbot = None
 		if app.ENABLE_CHEST_INFO_SYSTEM:
@@ -184,6 +204,9 @@ class Interface(object):
 		self.privateShopAdvertisementBoardDict = {}
 		self.guildScoreBoardDict = {}
 		self.equipmentDialogDict = {}
+
+		if app.__ENABLE_SKILL_SELECT__:
+			self.wndSkillSelect = None
 
 		if app.ENABLE_RIDING_EXTENDED:
 			self.wndMountUpGrade = None
@@ -252,13 +275,29 @@ class Interface(object):
 		self.wndUICurtain = wndUICurtain
 
 	def __MakeMessengerWindow(self):
-		self.wndMessenger = uiMessenger.MessengerWindow()
-		if app.ENABLE_CHATTING_WINDOW_RENEWAL:
-			self.wndMessenger.BindInterface(self)
-
 		from _weakref import proxy
-		self.wndMessenger.SetWhisperButtonEvent(lambda n,i=proxy(self):i.OpenWhisperDialog(n))
-		self.wndMessenger.SetGuildButtonEvent(ui.__mem_func__(self.ToggleGuildWindow))
+		if app.ENABLE_MESSENGER_RENEWAL:
+			self.wndCommunity = uiCommunity.CommunityWindow()
+			if app.ENABLE_CHATTING_WINDOW_RENEWAL:
+				self.wndCommunity.BindInterface(self)
+			self.wndCommunity.SetWhisperButtonEvent(lambda n, i=proxy(self): i.OpenWhisperDialog(n))
+			self.wndCommunity.SetGuildButtonEvent(ui.__mem_func__(self.ToggleGuildWindow))
+		else:
+			self.wndMessenger = uiMessenger.MessengerWindow()
+			if app.ENABLE_CHATTING_WINDOW_RENEWAL:
+				self.wndMessenger.BindInterface(self)
+			self.wndMessenger.SetWhisperButtonEvent(lambda n,i=proxy(self):i.OpenWhisperDialog(n))
+			self.wndMessenger.SetGuildButtonEvent(ui.__mem_func__(self.ToggleGuildWindow))
+
+	def GetMessengerHandler(self):
+		if app.ENABLE_MESSENGER_RENEWAL and self.wndCommunity:
+			return self.wndCommunity
+		return self.wndMessenger
+
+	def GetCommunityWindow(self):
+		if app.ENABLE_MESSENGER_RENEWAL:
+			return self.wndCommunity
+		return None
 
 	def __MakeGuildWindow(self):
 		self.wndGuild = uiGuild.GuildWindow()
@@ -277,6 +316,12 @@ class Interface(object):
 		self.wndChat.SetSendWhisperEvent(ui.__mem_func__(self.OpenWhisperDialogWithoutTarget))
 		self.wndChat.SetOpenChatLogEvent(ui.__mem_func__(self.ToggleChatLogWindow))
 
+	if app.AUTO_SHOUT:
+		def __MakeShoutWindow(self):
+			self.wndShout = uishout.ShoutManager()
+			self.wndShout.LoadWindow()
+			self.wndShout.Hide()
+
 	def __MakeTaskBar(self):
 		wndTaskBar = uiTaskBar.TaskBar()
 		wndTaskBar.LoadWindow()
@@ -285,11 +330,15 @@ class Interface(object):
 		self.wndTaskBar.SetToggleButtonEvent(uiTaskBar.TaskBar.BUTTON_INVENTORY, ui.__mem_func__(self.ToggleInventoryWindow))
 		self.wndTaskBar.SetToggleButtonEvent(uiTaskBar.TaskBar.BUTTON_MESSENGER, ui.__mem_func__(self.ToggleMessenger))
 		self.wndTaskBar.SetToggleButtonEvent(uiTaskBar.TaskBar.BUTTON_SYSTEM, ui.__mem_func__(self.ToggleSystemDialog))
+		if constInfo.ENABLE_ANTI_EXP:
+			self.wndTaskBar.SetToggleButtonEvent(uiTaskBar.TaskBar.BUTTON_ANTI_EXP, ui.__mem_func__(self.ToggleAntiExpDialog))
 		if uiTaskBar.TaskBar.IS_EXPANDED:
 			self.wndTaskBar.SetToggleButtonEvent(uiTaskBar.TaskBar.BUTTON_EXPAND, ui.__mem_func__(self.ToggleExpandedButton))
 			self.wndExpandedTaskBar = uiTaskBar.ExpandedTaskBar()
 			self.wndExpandedTaskBar.LoadWindow()
 			self.wndExpandedTaskBar.SetToggleButtonEvent(uiTaskBar.ExpandedTaskBar.BUTTON_DRAGON_SOUL, ui.__mem_func__(self.ToggleDragonSoulWindow))
+			if app.ENABLE_QUICKSLOT_IMPROVE:
+				self.wndTaskBar.SetExpandedQuickSlotToggleEvent(ui.__mem_func__(self.wndExpandedTaskBar.AdjustPositionByExpansion))
 			if app.ENABLE_GROWTH_PET_SYSTEM:
 				self.PetInformationActivate()
 				self.wndExpandedTaskBar.SetToggleButtonEvent(uiTaskBar.ExpandedTaskBar.BUTTON_PET_INFO, ui.__mem_func__(self.TogglePetInformationWindow))
@@ -378,6 +427,9 @@ class Interface(object):
 		wndChatLog.BindInterface(self)
 		self.wndChatLog = wndChatLog
 
+		if app.__ENABLE_SKILL_SELECT__:
+			self.wndSkillSelect = uiSkillSelect.SkillSelectWindow()
+
 		if app.ENABLE_LOADING_PERFORMANCE:
 			self.wndWarpShower = uiWarpShower.WarpShowerWindow()
 
@@ -410,6 +462,11 @@ class Interface(object):
 			self.dlgChestDrop = uichestdrop.ChestDropWindow()
 		else:
 			self.dlgChestDrop = None
+		if app.ENABLE_EVENT_MANAGER:
+			self.wndEventOverview = uievent.EventOverview()
+			self.wndEventOverview.BindInterface(self)
+		if app.ENABLE_TREASURE_HUNT:
+			self.__MakeTreasureIslandWindow()
 
 		if app.ENABLE_RIDING_EXTENDED:
 			self.wndMountUpGrade = uiMountUpGrade.MountUpGradeWindow()
@@ -632,6 +689,8 @@ class Interface(object):
 		self.__MakeMessengerWindow()
 		self.__MakeGuildWindow()
 		self.__MakeChatWindow()
+		if app.AUTO_SHOUT:
+			self.__MakeShoutWindow()
 		self.__MakeParty()
 		self.__MakeWindows()
 		self.__MakeDialogs()
@@ -765,6 +824,8 @@ class Interface(object):
 			type = tokens[0]
 			if "item" == type:
 				self.hyperlinkItemTooltip.SetHyperlinkItem(tokens)
+			elif "chattanpmyolla" == type:
+				self.OpenWhisperDialog(str(tokens[1]))
 
 	## Make Windows & Dialogs
 	################################
@@ -922,6 +983,8 @@ class Interface(object):
 
 		if self.wndMessenger:
 			self.wndMessenger.Destroy()
+		if app.ENABLE_MESSENGER_RENEWAL and self.wndCommunity:
+			self.wndCommunity.Destroy()
 
 		if self.wndGuild:
 			self.wndGuild.Destroy()
@@ -950,6 +1013,16 @@ class Interface(object):
 
 		if self.wndGameButton:
 			self.wndGameButton.Destroy()
+
+		if app.ENABLE_EVENT_MANAGER:
+			if self.wndEventOverview:
+				self.wndEventOverview.Hide()
+				self.wndEventOverview.Destroy()
+		if app.ENABLE_TREASURE_HUNT:
+			if self.wndTreasureHunt:
+				self.wndTreasureHunt.Destroy()
+			if self.wndTreasureIsland:
+				self.wndTreasureIsland.Destroy()
 
 		# ITEM_MALL
 		if self.mallPageDlg:
@@ -1021,6 +1094,11 @@ class Interface(object):
 			if self.wndSwitchbot:
 				self.wndSwitchbot.Destroy()
 
+		if app.__ENABLE_SKILL_SELECT__:
+			if self.wndSkillSelect:
+				self.wndSkillSelect.Close()
+				del self.wndSkillSelect
+
 		self.wndChatLog.Destroy()
 		for btn in self.questButtonList:
 			btn.SetEvent(0)
@@ -1038,7 +1116,14 @@ class Interface(object):
 		# END_OF_ITEM_MALL
 
 		del self.wndGuild
+		if app.AUTO_SHOUT:
+			if self.wndShout:
+				self.wndShout.Hide()
+				self.wndShout.Destroy()
+				del self.wndShout
 		del self.wndMessenger
+		if app.ENABLE_MESSENGER_RENEWAL:
+			del self.wndCommunity
 		del self.wndUICurtain
 		del self.wndChat
 		del self.wndTaskBar
@@ -1110,6 +1195,11 @@ class Interface(object):
 		del self.tipBoard
 		del self.bigBoard
 		del self.wndItemSelect
+		if app.ENABLE_EVENT_MANAGER:
+			del self.wndEventOverview
+		if app.ENABLE_TREASURE_HUNT:
+			del self.wndTreasureHunt
+			del self.wndTreasureIsland
 		if app.ENABLE_SWITCHBOT:
 			del self.wndSwitchbot
 		if app.ENABLE_GEM_SYSTEM:
@@ -1143,6 +1233,9 @@ class Interface(object):
 		self.guildScoreBoardDict = {}
 		self.equipmentDialogDict = {}
 
+		if app.__ENABLE_SKILL_SELECT__:
+			self.wndSkillSelect = None
+
 		uiChat.DestroyChatInputSetWindow()
 
 	## Skill
@@ -1173,6 +1266,8 @@ class Interface(object):
 	## Refresh
 	def RefreshAlignment(self):
 		self.wndCharacter.RefreshAlignment()
+		if app.ENABLE_MESSENGER_RENEWAL and self.wndCommunity:
+			self.wndCommunity.RefreshAlignment()
 
 	def RefreshStatus(self):
 		self.wndTaskBar.RefreshStatus()
@@ -1218,6 +1313,13 @@ class Interface(object):
 		if app.ENABLE_SPECIAL_INVENTORY_SYSTEM:
 			self.wndSpecialInventory.RefreshItemSlot()
 
+	if app.ENABLE_QUICKSLOT_IMPROVE:
+		def SetQuickPageEvent(self, event):
+			self.wndTaskBar.SetQuickPageEvent(event)
+
+		def ApplyQuickSlotState(self):
+			self.wndTaskBar.ApplyQuickSlotState()
+
 	def RefreshCharacter(self):
 		self.wndCharacter.RefreshCharacter()
 		self.wndTaskBar.RefreshQuickSlot()
@@ -1247,7 +1349,10 @@ class Interface(object):
 					dlg.RefreshMessengerButtons()
 
 	def RefreshMessenger(self):
-		self.wndMessenger.RefreshMessenger()
+		if app.ENABLE_MESSENGER_RENEWAL and self.wndCommunity:
+			self.wndCommunity.RefreshMessenger()
+		elif self.wndMessenger:
+			self.wndMessenger.RefreshMessenger()
 
 	def RefreshGuildInfoPage(self):
 		self.wndGuild.RefreshGuildInfoPage()
@@ -1268,7 +1373,10 @@ class Interface(object):
 		self.wndGuild.RefreshGuildGradePage()
 
 	def DeleteGuild(self):
-		self.wndMessenger.ClearGuildMember()
+		if app.ENABLE_MESSENGER_RENEWAL and self.wndCommunity:
+			self.wndCommunity.ClearGuildMember()
+		elif self.wndMessenger:
+			self.wndMessenger.ClearGuildMember()
 		self.wndGuild.DeleteGuild()
 
 	def OnBlockMode(self, mode):
@@ -1650,6 +1758,8 @@ class Interface(object):
 
 		if self.wndMessenger:
 			self.wndMessenger.Hide()
+		if app.ENABLE_MESSENGER_RENEWAL and self.wndCommunity:
+			self.wndCommunity.Hide()
 
 		if self.wndGuild:
 			self.wndGuild.Hide()
@@ -1730,7 +1840,23 @@ class Interface(object):
 		self.dlgSystem.OpenDialog()
 		self.dlgSystem.SetTop()
 
+	if constInfo.ENABLE_ANTI_EXP:
+		def ToggleAntiExpDialog(self):
+			net.SendChatPacket("/anti_exp")
+
+	def ToggleCommunity(self):
+		if not self.wndCommunity:
+			return
+		if self.wndCommunity.IsShow():
+			self.wndCommunity.Hide()
+		else:
+			self.wndCommunity.SetTop()
+			self.wndCommunity.Show()
+
 	def ToggleMessenger(self):
+		if app.ENABLE_MESSENGER_RENEWAL:
+			self.ToggleCommunity()
+			return
 		if self.wndMessenger.IsShow():
 			self.wndMessenger.Hide()
 		else:
@@ -2156,10 +2282,15 @@ class Interface(object):
 						self.wndInventory,\
 						self.wndMiniMap,\
 						self.wndGuild,\
-						self.wndMessenger,\
 						self.wndChat,\
 						self.wndParty,\
 						self.wndGameButton,
+
+		if app.ENABLE_MESSENGER_RENEWAL:
+			if self.wndCommunity:
+				hideWindows += self.wndCommunity,
+		elif self.wndMessenger:
+			hideWindows += self.wndMessenger,
 
 		if self.dlgSystem:
 			hideWindows += self.dlgSystem,
@@ -2883,6 +3014,13 @@ class Interface(object):
 		self.wndGuildBuilding.wnds = self.__HideWindows()
 		self.wndGuildBuilding.SetCloseEvent(ui.__mem_func__(self.BUILD_CloseWindow))
 
+	if app.AUTO_SHOUT:
+		def OpenShoutWindow(self):
+			if self.wndShout.IsShow():
+				self.wndShout.Hide()
+			else:
+				self.wndShout.Open()
+
 	def BUILD_CloseWindow(self):
 		self.__ShowWindows(self.wndGuildBuilding.wnds)
 		self.wndGuildBuilding = None
@@ -2986,6 +3124,11 @@ class Interface(object):
 
 	def EmptyFunction(self):
 		pass
+
+	if app.__ENABLE_SKILL_SELECT__:
+		def OpenSkillSelectWindow(self, bJob):
+			if self.wndSkillSelect:
+				self.wndSkillSelect.Open(bJob)
 
 	if app.ENABLE_CHEST_INFO_SYSTEM:
 		def AddChestDropInfo(self, chestVnum, pos_window, pos_cell, pageIndex, slotIndex, itemVnum, itemCount):
@@ -3325,3 +3468,113 @@ class Interface(object):
 					self.wndMountUpGrade.Open()
 				else:
 					self.wndMountUpGrade.Close()
+
+	if app.ENABLE_LEFT_SEAT:
+		def LoadLeftSeatWaitTimeIndexData(self):
+			if self.dlgSystem:
+				self.dlgSystem.LoadLeftSeatWaitTimeIndexData()
+
+	if app.ENABLE_MESSENGER_RENEWAL:
+		def __ApplyCommunityConnectionState(self, connectionState, syncServer=False):
+			import community
+			if syncServer and hasattr(community, "ForceSendChangeConnectionState"):
+				community.ForceSendChangeConnectionState(connectionState)
+			elif hasattr(community, "SetMainCharacterConnectionState"):
+				community.SetMainCharacterConnectionState(connectionState)
+			if self.wndCommunity:
+				self.wndCommunity.ChangeMyConnectionState(connectionState, True)
+
+		def __GetCommunityRestoreConnectionState(self):
+			import community
+			if app.ENABLE_LEFT_SEAT and getattr(self, "_communityAfkActive", False):
+				return community.LEFT_SEAT
+			return community.CONNECT
+
+		if app.ENABLE_LEFT_SEAT:
+			def SyncCommunityAutoAfkState(self, isAfk):
+				import community
+				self._communityAfkActive = bool(isAfk)
+				if isAfk:
+					self.__ApplyCommunityConnectionState(community.LEFT_SEAT)
+				else:
+					self.__ApplyCommunityConnectionState(self.__GetCommunityRestoreConnectionState())
+
+	if app.ENABLE_EVENT_MANAGER:
+		def ToggleInGameEvent(self):
+			if False == player.IsObserverMode():
+				if False == self.wndEventOverview.IsShow():
+					self.wndEventOverview.Open()
+				else:
+					self.wndEventOverview.Close()
+
+		def OpenInGameEvent(self):
+			if self.wndEventOverview:
+				if not self.wndEventOverview.IsShow():
+					self.wndEventOverview.Open()
+
+		def CloseInGameEvent(self):
+			if self.wndEventOverview:
+				if self.wndEventOverview.IsShow():
+					self.wndEventOverview.Close()
+
+	if app.ENABLE_TREASURE_HUNT:
+		def __MakeTreasureIslandWindow(self):
+			self.wndTreasureIsland = uitreasurehuntdungeon.TreasureIsland()
+			self.wndTreasureIsland.BindInterface(self)
+			self.wndTreasureIsland.Hide()
+
+		def __MakeTreasureHuntWindow(self):
+			self.wndTreasureHunt = uitreasurehunt.TreasureHuntEvent()
+			self.wndTreasureHunt.BindInterface(self)
+			if self.tooltipItem:
+				self.wndTreasureHunt.BindTooltip(self.tooltipItem)
+
+		def OpenTreasureHunt(self):
+			if not self.wndTreasureHunt:
+				self.__MakeTreasureHuntWindow()
+			self.wndTreasureHunt.Open()
+
+		def TreasureHuntProcess(self, packetType, data=None):
+			if not self.wndTreasureIsland:
+				self.__MakeTreasureIslandWindow()
+
+			if packetType == uitreasurehunt.GC_MESSAGE and data:
+				uitreasurehunt.TreasureHuntUtil.AppendChat(
+					data[0], data[1], data[2] if len(data) > 2 else 0, self)
+				if data[1] in (uitreasurehunt.MSG_DUNGEON_GIVEUP_1, uitreasurehunt.MSG_DUNGEON_GIVEUP_2):
+					self.HideTreasureIslandUI()
+			elif packetType == 1 and data:
+				import constInfo
+				constInfo.IS_ENABLE_TREASURE_HUNT_EVENT = (data[0] == 1)
+				if not self.wndTreasureHunt:
+					self.__MakeTreasureHuntWindow()
+				self.wndTreasureHunt.ProcessPacket(packetType, data)
+				if data[0] == 0:
+					self.HideTreasureIslandUI()
+			elif packetType == 5 and data:
+				if not self.wndTreasureHunt:
+					self.__MakeTreasureHuntWindow()
+				self.wndTreasureHunt.ProcessPacket(packetType, data)
+			elif packetType == 3 and data:
+				if not self.wndTreasureHunt:
+					self.__MakeTreasureHuntWindow()
+				self.wndTreasureHunt.ProcessPacket(packetType, data)
+			elif packetType == 2 and data and len(data) >= 10:
+				import constInfo
+				constInfo.IS_ENABLE_TREASURE_HUNT_EVENT = (data[0] == 1)
+				if data[0] == 0:
+					if self.wndTreasureHunt:
+						self.wndTreasureHunt.Close()
+					self.HideTreasureIslandUI()
+				else:
+					inDungeon = data[1]
+					dungeonPhase = data[2]
+					buffMask = data[7]
+					goblinHP = data[8]
+					goblinMaxHP = data[9]
+					self.wndTreasureIsland.ProcessDungeonState(
+						inDungeon, dungeonPhase, goblinHP, goblinMaxHP, buffMask)
+
+		def HideTreasureIslandUI(self):
+			if self.wndTreasureIsland:
+				self.wndTreasureIsland.Hide()

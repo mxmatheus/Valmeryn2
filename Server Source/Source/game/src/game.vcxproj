@@ -193,6 +193,10 @@
     <ClCompile Include="DragonLair.cpp" />
     <ClCompile Include="DragonSoul.cpp" />
     <ClCompile Include="dragon_soul_table.cpp" />
+    <ClCompile Include="event_manager.cpp" />
+    <ClCompile Include="questlua_treasure_hunt.cpp" />
+    <ClCompile Include="treasure_hunt_manager.cpp" />
+    <ClCompile Include="SkillSelect.cpp" />
     <ClCompile Include="dungeon.cpp" />
     <ClCompile Include="empire_text_convert.cpp" />
     <ClCompile Include="entity.cpp" />
@@ -354,6 +358,8 @@
     <ClInclude Include="dev_log.h" />
     <ClInclude Include="DragonLair.h" />
     <ClInclude Include="DragonSoul.h" />
+    <ClInclude Include="event_manager.h" />
+    <ClInclude Include="treasure_hunt_manager.h" />
     <ClInclude Include="dragon_soul_table.h" />
     <ClInclude Include="dungeon.h" />
     <ClInclude Include="empire_text_convert.h" />

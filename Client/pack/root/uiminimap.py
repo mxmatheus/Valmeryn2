@@ -331,6 +331,8 @@ class MiniMap(ui.ScriptWindow):
 		self.tooltipInfo = None
 		self.serverInfo = None
 		self.interface = None
+		if app.ENABLE_EVENT_MANAGER:
+			self.InGameEventButton = 0
 
 		if app.ENABLE_MAILBOX:
 			self.MailBoxGMButton = None
@@ -402,6 +404,11 @@ class MiniMap(ui.ScriptWindow):
 			self.positionInfo = self.GetChild("PositionInfo")
 			self.observerCount = self.GetChild("ObserverCount")
 			self.serverInfo = self.GetChild("ServerInfo")
+			if app.ENABLE_EVENT_MANAGER:
+				self.InGameEventButton = self.GetChild("InGameEventButton")
+				self.InGameEventButton.SetEvent(ui.__mem_func__(self.ToggleInGameEvent))
+			self.VSaat = self.GetChild("Vectors1")
+			self.VTarih = self.GetChild("Vectors2")
 
 			if localeInfo.IsARABIC():
 				self.OpenWindowBGI.LeftRightReverse()
@@ -477,6 +484,10 @@ class MiniMap(ui.ScriptWindow):
 		miniMap.Update(x, y)
 
 		self.positionInfo.SetText("(%.0f, %.0f)" % (x/100, y/100))
+
+		import time
+		self.VSaat.SetText(time.strftime("|cffffcc00%H:%M:%S"))
+		self.VTarih.SetText(time.strftime("|cffffcc00%d.%m.%Y"))
 
 		if self.tooltipInfo:
 			if 1 == self.MiniMapWindow.IsIn():
@@ -599,6 +610,11 @@ class MiniMap(ui.ScriptWindow):
 	def BindInterfaceClass(self, interface):
 		from _weakref import proxy
 		self.interface = proxy(interface)
+
+	if app.ENABLE_EVENT_MANAGER:
+		def ToggleInGameEvent(self):
+			if self.interface:
+				self.interface.ToggleInGameEvent()
 
 	if app.ENABLE_MOVE_CHANNEL:
 		def RefreshServerInfo(self):

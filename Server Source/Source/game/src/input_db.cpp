@@ -23,6 +23,9 @@
 #include "banword.h"
 #include "priv_manager.h"
 #include "db.h"
+#ifdef __EVENT_MANAGER__
+#include "event_manager.h"
+#endif
 #include "building.h"
 #include "login_sim.h"
 #include "wedding.h"
@@ -579,6 +582,9 @@ void CInputDB::Boot(const char* data)
 	sys_log(0, "sizeof(TLand) = %d", sizeof(building::TLand));
 	sys_log(0, "sizeof(TObjectProto) = %d", sizeof(building::TObjectProto));
 	sys_log(0, "sizeof(TObject) = %d", sizeof(building::TObject));
+#ifdef __EVENT_MANAGER__
+	sys_log(0, "sizeof(TEventTable) = %d", sizeof(TEventTable));
+#endif
 #if defined(__CONQUEROR_LEVEL__)
 	sys_log(0, "sizeof(TSungmaTable) = %d", sizeof(TSungmaTable));
 #endif
@@ -910,6 +916,29 @@ void CInputDB::Boot(const char* data)
 		}
 
 		data += size * sizeof(TSungmaTable);
+	}
+#endif
+
+#ifdef __EVENT_MANAGER__
+	/*
+	* EVENT
+	*/
+	if (decode_2bytes(data) != sizeof(TEventTable))
+	{
+		sys_err("event table size error");
+		thecore_shutdown();
+		return;
+	}
+	data += 2;
+
+	size = decode_2bytes(data);
+	data += 2;
+	sys_log(0, "BOOT: EVENT: %d", size);
+
+	if (size)
+	{
+		CEventManager::instance().Initialize((TEventTable*)data, size);
+		data += size * sizeof(TEventTable);
 	}
 #endif
 
@@ -2013,6 +2042,21 @@ void CInputDB::ReloadProto(const char* c_pData)
 		c_pData += wSize * sizeof(TRefineTable);
 	}
 
+#ifdef __EVENT_MANAGER__
+	/*
+	* EVENT
+	*/
+	wSize = decode_2bytes(c_pData);
+	c_pData += 2;
+	sys_log(0, "RELOAD: Event: %d", wSize);
+
+	if (wSize)
+	{
+		CEventManager::instance().Initialize((TEventTable*)c_pData, wSize, true);
+		c_pData += wSize * sizeof(TEventTable);
+	}
+#endif
+
 	CMotionManager::instance().Build();
 
 	CHARACTER_MANAGER::instance().for_each_pc(std::mem_fn(&CHARACTER::ComputePoints));
@@ -2606,6 +2650,16 @@ int CInputDB::Analyze(LPDESC d, BYTE bHeader, const char* c_pData)
 		RespondChannelStatus(DESC_MANAGER::instance().FindByHandle(m_dwHandle), c_pData);
 		break;
 
+#ifdef __EVENT_MANAGER__
+	case HEADER_DG_UPDATE_EVENT_STATUS:
+		CEventManager::Instance().UpdateEventStatus(*(DWORD*)c_pData);
+		break;
+
+	case HEADER_DG_EVENT_NOTIFICATION:
+		EventNotification(c_pData);
+		break;
+#endif
+
 #if defined(__GUILD_DRAGONLAIR__)
 	case HEADER_DG_GUILD_DUNGEON:
 		GuildDungeon(c_pData);
@@ -2842,6 +2896,19 @@ void CInputDB::RespondChannelStatus(LPDESC desc, const char* pcData)
 	desc->Packet(&bSuccess, sizeof(bSuccess));
 	desc->SetChannelStatusRequested(false);
 }
+
+#ifdef __EVENT_MANAGER__
+void CInputDB::EventNotification(const char* c_pData)
+{
+	TPacketSetEventFlag* p = (TPacketSetEventFlag*)c_pData;
+	quest::CQuestManager::instance().SetEventFlag(p->szFlagName, p->lValue);
+
+	if (p->lValue)
+		SendEventBeginNotification();
+	else
+		SendEventEndNotification();
+}
+#endif
 
 #if defined(__MOVE_CHANNEL__)
 void CInputDB::MoveChannel(LPDESC d, const char* pcData)

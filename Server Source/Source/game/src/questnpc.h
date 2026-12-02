@@ -68,6 +68,10 @@ namespace quest
 		bool OnLetter(PC& pc, DWORD quest_index, int state);
 		bool OnChat(PC& pc);
 		bool HasChat();
+#ifdef __EVENT_MANAGER__
+		bool OnEventBegin(PC& pc);
+		bool OnEventEnd(PC& pc);
+#endif
 		bool OnItemInformer(PC& pc, unsigned int vnum);
 
 		bool OnTarget(PC& pc, DWORD dwQuestIndex, const char* c_pszTargetName, const char* c_pszVerb, bool& bRet);

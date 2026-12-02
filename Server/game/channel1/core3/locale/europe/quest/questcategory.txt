@@ -1,0 +1,147 @@
+#######################################
+# Main Quests
+# 0
+0	main_quest_lv1
+0	main_quest_lv2
+0	main_quest_lv3
+0	main_quest_lv6
+0	main_quest_lv7
+0	main_quest_lv9
+0	main_quest_lv10
+0	main_quest_lv12
+0	main_quest_lv14
+0	main_quest_lv15
+0	main_quest_lv16
+0	main_quest_lv27
+0	main_quest_lv30
+0	main_quest_lv32
+0	main_quest_lv40
+0	main_quest_lv47
+0	main_quest_lv50
+0	main_quest_lv55
+0	main_quest_lv60
+0	main_quest_lv66
+0	main_quest_lv72
+0	main_quest_lv78
+0	main_quest_lv84
+0	main_quest_lv90
+0	main_quest_lv91
+0	main_quest_lv92
+0	main_quest_lv93
+0	main_quest_lv94
+0	main_quest_lv95
+0	main_quest_lv96
+0	main_quest_lv97
+0	main_quest_lv98
+0	main_quest_flame_lv99
+0	main_quest_flame_lv100
+0	main_quest_flame_lv101
+0	main_quest_flame_lv102
+0	main_quest_flame_lv103
+0	main_quest_flame_lv104
+0	main_quest_flame_lv105
+
+#######################################
+# Side Quests
+# 1
+1	glove_system_1
+1	find_brother_article
+1	find_senior_soldier
+1	find_squareguard
+1	patrol_townaround
+
+#######################################
+# Hunting Mission
+# 2
+2	hunting_mission
+
+#######################################
+# Event Mission
+# 3
+
+#######################################
+# Biologist Quests
+# 4
+4	collect_quest_lv30
+4	collect_quest_lv40
+4	collect_quest_lv50
+4	collect_quest_lv60
+4	collect_quest_lv70
+4	collect_quest_lv80
+4	collect_quest_lv85
+4	collect_quest_lv90
+4	collect_quest_lv92
+4	collect_quest_lv94
+
+#######################################
+# Game Mission
+# 5
+5	new_quest_lv7
+5	new_quest_lv17
+5	new_quest_lv22
+5	new_quest_lv26
+5	new_quest_lv28
+5	new_quest_lv29
+5	new_quest_lv42
+5	new_quest_lv43
+5	new_quest_lv52
+5	new_quest_lv54
+5	new_quest_lv75
+5	new_quest_lv80
+5	subquest_01
+5	subquest_02
+5	subquest_03
+5	subquest_04
+5	subquest_05
+5	subquest_06
+5	subquest_07
+5	subquest_08
+5	subquest_09
+5	subquest_10
+5	subquest_11
+5	subquest_12
+5	subquest_13
+5	subquest_14
+5	subquest_15
+5	subquest_16
+5	subquest_17
+5	subquest_18
+5	subquest_19
+5	subquest_20
+5	subquest_21
+5	subquest_22
+5	subquest_23
+5	subquest_24
+5	subquest_25
+5	subquest_26
+5	subquest_27
+5	subquest_28
+5	subquest_29
+5	subquest_30
+5	subquest_31
+5	subquest_32
+5	subquest_33
+5	subquest_34
+5	subquest_35
+5	subquest_36
+5	subquest_37
+5	subquest_38
+5	subquest_39
+5	subquest_40
+5	subquest_41
+5	subquest_42
+5	subquest_43
+5	subquest_44
+5	subquest_45
+5	subquest_46
+5	subquest_47
+5	subquest_48
+5	subquest_49
+
+#######################################
+# Mission Book Quests
+# 6
+
+#######################################
+# Daily Quests
+# 7

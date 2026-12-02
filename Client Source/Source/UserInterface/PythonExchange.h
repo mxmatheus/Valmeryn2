@@ -7,7 +7,11 @@ class CPythonExchange : public CSingleton<CPythonExchange>
 public:
 	enum
 	{
+#ifdef ENABLE_NEW_EXCHANGE_WINDOW
+		EXCHANGE_ITEM_MAX_NUM = 24,
+#else
 		EXCHANGE_ITEM_MAX_NUM = 12,
+#endif
 	};
 
 	typedef struct trade
@@ -39,6 +43,9 @@ public:
 #endif
 #if defined(ENABLE_SET_ITEM)
 		uint8_t set_value[EXCHANGE_ITEM_MAX_NUM];
+#endif
+#ifdef ENABLE_NEW_EXCHANGE_WINDOW
+		DWORD race;
 #endif
 	} TExchangeData;
 
@@ -83,6 +90,15 @@ public:
 	uint32_t GetItemSetValueFromSelf(uint8_t pos);
 #endif
 
+#ifdef ENABLE_NEW_EXCHANGE_WINDOW
+	void SetSelfRace(DWORD race);
+	void SetTargetRace(DWORD race);
+	DWORD GetRaceFromSelf();
+	DWORD GetRaceFromTarget();
+	void SetSelfLevel(DWORD level);
+	void SetTargetLevel(DWORD level);
+	DWORD GetLevelFromSelf();
+#endif
 	void SetItemToTarget(DWORD pos, DWORD vnum, WORD count);
 	void SetItemToSelf(DWORD pos, DWORD vnum, WORD count);
 

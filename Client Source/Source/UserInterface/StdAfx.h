@@ -93,6 +93,9 @@ void initmail();
 void initsafebox();
 void initguild();
 void initMessenger();
+#if defined(ENABLE_MESSENGER_RENEWAL)
+void initCommunity();
+#endif
 #ifdef ENABLE_SWITCHBOT
 void initSwitchbot();
 #endif

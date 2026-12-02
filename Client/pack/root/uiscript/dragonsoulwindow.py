@@ -354,6 +354,19 @@ if app.ENABLE_ADDITIONAL_EQUIPMENT_PAGE and app.ENABLE_DS_7_SLOT:
 						"over_image" : "d:/ymir work/ui/game/dragonsoul/m_button02.tga",
 						"down_image" : "d:/ymir work/ui/game/dragonsoul/m_button03.tga",
 					},
+					{
+						"name" : "arindir",
+						"type" : "toggle_button",
+
+						"x" : 155,
+						"y" : 492,
+
+						"text" : uiScriptLocale.DO_REFINE,
+
+						"default_image" : "d:/ymir work/ui/game/dragonsoul/m_button01.tga",
+						"over_image" : "d:/ymir work/ui/game/dragonsoul/m_button02.tga",
+						"down_image" : "d:/ymir work/ui/game/dragonsoul/m_button03.tga",
+					},
 				),
 			},
 		),
@@ -685,6 +698,19 @@ elif app.ENABLE_ADDITIONAL_EQUIPMENT_PAGE and not app.ENABLE_DS_7_SLOT:
 						"y" : 492,
 
 						"text" : uiScriptLocale.DRAGONSOUL_ACTIVATE,
+
+						"default_image" : "d:/ymir work/ui/game/dragonsoul/m_button01.tga",
+						"over_image" : "d:/ymir work/ui/game/dragonsoul/m_button02.tga",
+						"down_image" : "d:/ymir work/ui/game/dragonsoul/m_button03.tga",
+					},
+					{
+						"name" : "arindir",
+						"type" : "toggle_button",
+
+						"x" : 155,
+						"y" : 492,
+
+						"text" : uiScriptLocale.DO_REFINE,
 
 						"default_image" : "d:/ymir work/ui/game/dragonsoul/m_button01.tga",
 						"over_image" : "d:/ymir work/ui/game/dragonsoul/m_button02.tga",
@@ -1035,6 +1061,19 @@ elif not app.ENABLE_ADDITIONAL_EQUIPMENT_PAGE and app.ENABLE_DS_7_SLOT:
 						"over_image" : "d:/ymir work/ui/game/dragonsoul/m_button02.tga",
 						"down_image" : "d:/ymir work/ui/game/dragonsoul/m_button03.tga",
 					},
+					{
+						"name" : "arindir",
+						"type" : "toggle_button",
+
+						"x" : 155,
+						"y" : 492,
+
+						"text" : uiScriptLocale.DO_REFINE,
+
+						"default_image" : "d:/ymir work/ui/game/dragonsoul/m_button01.tga",
+						"over_image" : "d:/ymir work/ui/game/dragonsoul/m_button02.tga",
+						"down_image" : "d:/ymir work/ui/game/dragonsoul/m_button03.tga",
+					},
 				),
 			},
 		),
@@ -1364,6 +1403,19 @@ else:
 						"y" : 492,
 
 						"text" : uiScriptLocale.DRAGONSOUL_ACTIVATE,
+
+						"default_image" : "d:/ymir work/ui/game/dragonsoul/m_button01.tga",
+						"over_image" : "d:/ymir work/ui/game/dragonsoul/m_button02.tga",
+						"down_image" : "d:/ymir work/ui/game/dragonsoul/m_button03.tga",
+					},
+					{
+						"name" : "arindir",
+						"type" : "toggle_button",
+
+						"x" : 155,
+						"y" : 492,
+
+						"text" : uiScriptLocale.DO_REFINE,
 
 						"default_image" : "d:/ymir work/ui/game/dragonsoul/m_button01.tga",
 						"over_image" : "d:/ymir work/ui/game/dragonsoul/m_button02.tga",

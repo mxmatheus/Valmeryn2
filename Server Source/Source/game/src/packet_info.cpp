@@ -183,6 +183,7 @@ CPacketInfoCG::CPacketInfoCG()
 	Set(HEADER_CG_SCRIPT_BUTTON, sizeof(TPacketCGScriptButton), "ScriptButton", true);
 	Set(HEADER_CG_QUEST_INPUT_STRING, sizeof(TPacketCGQuestInputString), "QuestInputString", true);
 	Set(HEADER_CG_QUEST_CONFIRM, sizeof(TPacketCGQuestConfirm), "QuestConfirm", true);
+	Set(HEADER_CG_REQUEST_EVENT_QUEST, sizeof(TPacketCGRequestEventQuest), "RequestEventQuest", true);
 	Set(HEADER_CG_MOVE, sizeof(TPacketCGMove), "Move", true);
 	Set(HEADER_CG_SYNC_POSITION, sizeof(TPacketCGSyncPosition), "SyncPosition", true);
 
@@ -196,6 +197,9 @@ CPacketInfoCG::CPacketInfoCG()
 	Set(HEADER_CG_TARGET, sizeof(TPacketCGTarget), "Target", true);
 	Set(HEADER_CG_WARP, sizeof(TPacketCGWarp), "Warp", true);
 	Set(HEADER_CG_MESSENGER, sizeof(TPacketCGMessenger), "Messenger", true);
+#if defined(__LEFT_SEAT__)
+	Set(HEADER_CG_LEFT_SEAT, sizeof(TPacketCGLeftSeat), "LeftSeat", true);
+#endif
 #if defined(__LUCKY_BOX__)
 	Set(HEADER_CG_LUCKY_BOX, sizeof(TPacketCGLuckyBox), "LuckyBox", true);
 #endif
@@ -235,10 +239,19 @@ CPacketInfoCG::CPacketInfoCG()
 	Set(HEADER_CG_SCRIPT_SELECT_ITEM, sizeof(TPacketCGScriptSelectItem), "ScriptSelectItem", true);
 
 	Set(HEADER_CG_DRAGON_SOUL_REFINE, sizeof(TPacketCGDragonSoulRefine), "DragonSoulRefine", false);
+#ifdef __EVENT_MANAGER__
+	Set(HEADER_CG_REQUEST_EVENT_DATA, sizeof(TPacketCGRequestEventData), "EventRequest", true);
+#endif
+#if defined(__TREASURE_HUNT__)
+	Set(HEADER_CG_TREASURE_HUNT, sizeof(TPacketCGTreasureHunt), "TreasureHunt", true);
+#endif
 #ifdef ENABLE_SWITCHBOT
 	Set(HEADER_CG_SWITCHBOT, sizeof(TPacketGCSwitchbot), "Switchbot", true);
 #endif
 	Set(HEADER_CG_STATE_CHECKER, sizeof(BYTE), "ServerStateCheck", false);
+#if defined(__ENABLE_SKILL_SELECT__)
+	Set(HEADER_CG_SKILL_SELECT, sizeof(TPacketCGSkillSelect), "SkillSelect", true);
+#endif
 #ifdef ENABLE_SHOW_CHEST_DROP
 	Set(HEADER_CG_CHEST_DROP_INFO, sizeof(TPacketCGChestDropInfo), "ChestDropInfo", false);
 #endif
@@ -368,6 +381,13 @@ CPacketInfoGG::CPacketInfoGG()
 	Set(HEADER_GG_MONARCH_TRANSFER, sizeof(TPacketMonarchGGTransfer), "MonarchTransfer", false);
 	Set(HEADER_GG_PCBANG_UPDATE, sizeof(TPacketPCBangUpdate), "PCBangUpdate", false);
 	Set(HEADER_GG_CHECK_AWAKENESS, sizeof(TPacketGGCheckAwakeness), "CheckAwakeness", false);
+#ifdef __EVENT_MANAGER__
+	Set(HEADER_GG_EVENT_RELOAD, sizeof(TPacketGGReloadEvent), "Event", false);
+	Set(HEADER_GG_EVENT, sizeof(TPacketGGEvent), "Event", false);
+#endif
+#if defined(__TREASURE_HUNT__)
+	Set(HEADER_GG_TREASURE_HUNT, sizeof(TPacketGGTreasureHunt), "TreasureHunt", false);
+#endif
 #ifdef ENABLE_SWITCHBOT
 	Set(HEADER_GG_SWITCHBOT, sizeof(TPacketGGSwitchbot), "Switchbot", false);
 #endif

@@ -59,5 +59,8 @@ if app.ENABLE_LOADING_TIP:
 if app.ENABLE_GROWTH_PET_SYSTEM:
 	PET_PREMIUM_FEEDSTUFF_DESC = "%s/pet_premium_feedstuff_desc.txt" % (name)
 
+if app.ENABLE_TREASURE_HUNT:
+	TREASURE_HUNT_DESC_FILE = "%s/treasure_hunt_desc.txt" % (name)
+
 LoadLocaleFile(LOCALE_INTERFACE_FILE_NAME, locals())
 LoadLocaleFile(NEW_LOCALE_INTERFACE_FILE_NAME, locals())

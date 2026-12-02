@@ -122,6 +122,9 @@ public:
 		TSkillInstance aSkill[SKILL_MAX_NUM];
 		long long m_alPoint[POINT_MAX_NUM];
 		long lQuickPageIndex;
+#ifdef ENABLE_QUICKSLOT_IMPROVE
+		bool bQuickSlotExpanded;
+#endif
 
 		void SetPoint(UINT ePoint, long long llPoint);
 		long long GetPoint(UINT ePoint);
@@ -333,6 +336,11 @@ public:
 	BYTE LocalQuickSlotIndexToGlobalQuickSlotIndex(BYTE bLocalSlotIndex);
 
 	void GetGlobalQuickSlotData(BYTE bGlobalSlotIndex, BYTE* pbWndType, WORD* pwWndItemPos);
+#ifdef ENABLE_QUICKSLOT_IMPROVE
+	void RequestAddGlobalQuickSlot(DWORD dwGlobalSlotIndex, DWORD dwWndType, DWORD dwWndItemPos);
+	void RequestMoveGlobalQuickSlot(DWORD dwGlobalSrcSlotIndex, DWORD dwGlobalDstSlotIndex);
+	void RequestUseGlobalQuickSlot(DWORD dwGlobalSlotIndex);
+#endif
 	void GetLocalQuickSlotData(BYTE bSlotPos, BYTE* pbWndType, WORD* pwWndItemPos);
 	void RemoveQuickSlotByValue(BYTE bType, WORD wPosition);
 
@@ -361,6 +369,10 @@ public:
 	// Quickslot
 	int GetQuickPage();
 	void SetQuickPage(BYTE nPageIndex);
+#ifdef ENABLE_QUICKSLOT_IMPROVE
+	bool IsQuickSlotExpanded() const;
+	void SetQuickSlotExpanded(bool isExpanded);
+#endif
 	void AddQuickSlot(BYTE QuickslotIndex, BYTE IconType, WORD IconPosition);
 	void DeleteQuickSlot(BYTE QuickslotIndex);
 	void MoveQuickSlot(BYTE Source, BYTE Target);
@@ -961,6 +973,14 @@ public:
 	// Safebox
 	void SetOpenCubeRenewal(bool isOpen) { m_isOpenCubeRenewal = isOpen; };
 	bool IsOpenCubeRenewal() const { return m_isOpenCubeRenewal; };
+#endif
+
+#if defined(ENABLE_TREASURE_HUNT)
+public:
+	void SetTreasureHuntEnable(DWORD dwEnable) { m_dwTreasureHuntEnable = dwEnable; }
+	DWORD GetTreasureHuntEnable() const { return m_dwTreasureHuntEnable; }
+protected:
+	DWORD m_dwTreasureHuntEnable;
 #endif
 };
 

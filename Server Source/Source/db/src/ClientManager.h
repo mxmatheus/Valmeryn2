@@ -201,6 +201,9 @@ private:
 #if defined(__CONQUEROR_LEVEL__)
 	bool InitializeSungmaTable();
 #endif
+#ifdef __EVENT_MANAGER__
+	bool InitializeEventTable();
+#endif
 
 	bool MirrorMobTableIntoDB();
 	bool MirrorItemTableIntoDB();
@@ -436,6 +439,9 @@ private:
 #if defined(__CONQUEROR_LEVEL__)
 	std::vector<TSungmaTable> m_vec_sungmaTable;
 #endif
+#ifdef __EVENT_MANAGER__
+	std::vector<TEventTable> m_vec_eventTable;
+#endif
 
 	bool m_bShutdowned;
 
@@ -547,6 +553,10 @@ private:
 
 	void UpdateChannelStatus(TChannelStatus* pData);
 	void RequestChannelStatus(CPeer* peer, DWORD dwHandle);
+#ifdef __EVENT_MANAGER__
+	void UpdateEventStatus(DWORD dwID);
+	void EventNotification(TPacketSetEventFlag* p);
+#endif
 
 #if defined(__GUILD_DRAGONLAIR__)
 	void GuildDungeon(TPacketGDGuildDungeon* sPacket);

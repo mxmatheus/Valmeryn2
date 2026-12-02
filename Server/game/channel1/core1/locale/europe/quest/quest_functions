@@ -734,3 +734,12 @@ game.open_aura_evolve_window
 game.open_aura_growth_window
 npc.get_vnum0
 game.open_mount_up_grade
+
+treasure_hunt.apply_goblin_buff
+treasure_hunt.begin_buff_phase
+treasure_hunt.begin_escort_phase
+treasure_hunt.claim_chest_reward
+treasure_hunt.confirm_chest_fail
+treasure_hunt.confirm_chest_success
+treasure_hunt.finish_dungeon_success
+treasure_hunt.is_chest_correct

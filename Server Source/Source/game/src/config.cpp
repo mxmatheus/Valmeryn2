@@ -7,6 +7,9 @@
 #include "constants.h"
 #include "utils.h"
 #include "log.h"
+#if defined(__TREASURE_HUNT__)
+#include "../../common/treasure_hunt.h"
+#endif
 #include "desc.h"
 #include "desc_manager.h"
 #include "item_manager.h"
@@ -1442,6 +1445,11 @@ void config_init(const string & st_localeServiceName)
 	LoadStateUserCount();
 
 	CWarMapManager::instance().LoadWarMapInfo(NULL);
+
+#if defined(__TREASURE_HUNT__)
+	if (g_bChannel == TREASURE_HUNT_DUNGEON_CHANNEL && !map_allow_find(TREASURE_HUNT_MAP_INDEX))
+		map_allow_add(TREASURE_HUNT_MAP_INDEX);
+#endif
 
 	FN_log_adminpage();
 }

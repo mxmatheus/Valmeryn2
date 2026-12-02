@@ -1039,6 +1039,68 @@ void CPythonPlayer::RequestUseLocalQuickSlot(BYTE bLocalSlotIndex)
 	}
 }
 
+#ifdef ENABLE_QUICKSLOT_IMPROVE
+bool CPythonPlayer::IsQuickSlotExpanded() const
+{
+	return m_playerStatus.bQuickSlotExpanded;
+}
+
+void CPythonPlayer::SetQuickSlotExpanded(bool isExpanded)
+{
+	m_playerStatus.bQuickSlotExpanded = isExpanded;
+}
+
+void CPythonPlayer::RequestMoveGlobalQuickSlot(DWORD dwGlobalSrcSlotIndex, DWORD dwGlobalDstSlotIndex)
+{
+	if (dwGlobalSrcSlotIndex >= QUICKSLOT_MAX_COUNT || dwGlobalDstSlotIndex >= QUICKSLOT_MAX_COUNT)
+		return;
+
+	CPythonNetworkStream& rkNetStream = CPythonNetworkStream::Instance();
+	rkNetStream.SendQuickSlotMovePacket((BYTE)dwGlobalSrcSlotIndex, (BYTE)dwGlobalDstSlotIndex);
+}
+
+void CPythonPlayer::RequestAddGlobalQuickSlot(DWORD dwGlobalSlotIndex, DWORD dwWndType, DWORD dwWndItemPos)
+{
+	if (dwGlobalSlotIndex >= QUICKSLOT_MAX_COUNT || dwWndItemPos > 255)
+		return;
+	if (dwWndType != SLOT_TYPE_INVENTORY && dwWndType != SLOT_TYPE_SKILL && dwWndType != SLOT_TYPE_EMOTION)
+		return;
+	if (dwWndType == SLOT_TYPE_INVENTORY && dwWndItemPos == 255)
+		return;
+
+	CPythonNetworkStream::Instance().SendQuickSlotAddPacket((BYTE)dwGlobalSlotIndex, (BYTE)dwWndType, (BYTE)dwWndItemPos);
+}
+
+void CPythonPlayer::RequestUseGlobalQuickSlot(DWORD dwGlobalSlotIndex)
+{
+	if (dwGlobalSlotIndex >= QUICKSLOT_MAX_COUNT)
+		return;
+
+	BYTE dwRegisteredType;
+	WORD dwRegisteredItemPos;
+	GetGlobalQuickSlotData(dwGlobalSlotIndex, &dwRegisteredType, &dwRegisteredItemPos);
+
+	switch (dwRegisteredType)
+	{
+		case SLOT_TYPE_INVENTORY:
+		{
+			CPythonNetworkStream& rkNetStream = CPythonNetworkStream::Instance();
+			rkNetStream.SendItemUsePacket(TItemPos(INVENTORY, dwRegisteredItemPos));
+			break;
+		}
+		case SLOT_TYPE_SKILL:
+		{
+			ClickSkillSlot(dwRegisteredItemPos);
+			break;
+		}
+		case SLOT_TYPE_EMOTION:
+		{
+			PyCallClassMemberFunc(m_ppyGameWindow, "BINARY_ActEmotion", Py_BuildValue("(i)", dwRegisteredItemPos));
+			break;
+		}
+	}
+}
+#endif
 void CPythonPlayer::AddQuickSlot(BYTE QuickSlotIndex, BYTE IconType, WORD IconPosition)
 {
 	if (QuickSlotIndex < 0 || QuickSlotIndex >= QUICKSLOT_MAX_NUM)
@@ -2562,6 +2624,9 @@ CPythonPlayer::CPythonPlayer(void)
 #endif
 
 	m_ppyGameWindow = NULL;
+#if defined(ENABLE_TREASURE_HUNT)
+	m_dwTreasureHuntEnable = 0;
+#endif
 
 	m_sysIsCoolTime = TRUE;
 	m_sysIsLevelLimit = TRUE;

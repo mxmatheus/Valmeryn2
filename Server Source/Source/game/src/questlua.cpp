@@ -545,6 +545,9 @@ namespace quest
 #if defined(__ATTR_6TH_7TH__)
 		RegisterAttr67AddFunctionTable();
 #endif
+#if defined(__TREASURE_HUNT__)
+		RegisterTreasureHuntFunctionTable();
+#endif
 		{
 			luaL_reg member_functions[] =
 			{

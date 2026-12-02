@@ -9,6 +9,7 @@ import localeInfo
 import colorInfo
 import systemSetting
 import m2Info
+import constInfo
 
 if app.ENABLE_CHATTING_WINDOW_RENEWAL:
 	import os
@@ -446,7 +447,13 @@ class ChatLine(ui.EditLine):
 	def __init__(self):
 		ui.EditLine.__init__(self)
 		self.SetWindowName("Chat Line")
-		self.lastShoutTime = 0
+		if app.AUTO_SHOUT:
+			if constInfo.auto_shout_status == 1:
+				self.lastShoutTime = 10
+			else:
+				self.lastShoutTime = 0
+		else:
+			self.lastShoutTime = 0
 		self.eventEscape = lambda *arg : None
 		self.eventReturn = lambda *arg : None
 		self.eventTab = None
@@ -964,6 +971,8 @@ class ChatWindow(ui.Window):
 		self.visibleLineCount = 0
 		self.scrollBarPos = 1.0
 		self.scrollLock = False
+		if app.AUTO_SHOUT:
+			self.interface = None
 
 		chatInputSet = ChatInputSet()
 		chatInputSet.SetParent(self)
@@ -971,6 +980,16 @@ class ChatWindow(ui.Window):
 		chatInputSet.SetReturnEvent(ui.__mem_func__(self.CloseChat))
 		chatInputSet.SetSize(550, 25)
 		self.chatInputSet = chatInputSet
+
+		if app.AUTO_SHOUT:
+			self.btnOtoChat = ui.Button()
+			self.btnOtoChat.SetParent(self)
+			self.btnOtoChat.SetUpVisual("d:/ymir work/ui/game/taskbar/autochat1.png")
+			self.btnOtoChat.SetOverVisual("d:/ymir work/ui/game/taskbar/autochat2.png")
+			self.btnOtoChat.SetDownVisual("d:/ymir work/ui/game/taskbar/autochat3.png")
+			self.btnOtoChat.SetToolTipText("Oto Chat")
+			self.btnOtoChat.SetEvent(lambda : self.interface.OpenShoutWindow() if self.interface else None)
+			self.btnOtoChat.Hide()
 
 		btnSendWhisper = ui.Button()
 		btnSendWhisper.SetParent(self)
@@ -1103,6 +1122,8 @@ class ChatWindow(ui.Window):
 			self.chatInputSet = None
 
 		self.btnSendWhisper = None
+		if app.AUTO_SHOUT:
+			self.btnOtoChat = None
 		self.btnChatLog = None
 		self.btnChatSizing = None
 
@@ -1145,6 +1166,10 @@ class ChatWindow(ui.Window):
 		self.btnSendWhisper.SetPosition(self.GetWidth() - 50, 2)
 		self.btnSendWhisper.Show()
 
+		if app.AUTO_SHOUT:
+			self.btnOtoChat.SetPosition(self.GetWidth() - 75, 2)
+			self.btnOtoChat.Show()
+
 		self.btnChatLog.SetPosition(self.GetWidth() - 25, 2)
 		self.btnChatLog.Show()
 
@@ -1169,6 +1194,9 @@ class ChatWindow(ui.Window):
 		self.btnSendWhisper.Hide()
 		self.btnChatLog.Hide()
 		self.btnChatSizing.Hide()
+
+		if app.AUTO_SHOUT:
+			self.btnOtoChat.Hide()
 
 		self.Refresh()
 		if app.ENABLE_CHATTING_WINDOW_RENEWAL:
@@ -1326,6 +1354,8 @@ class ChatWindow(ui.Window):
 		self.chatInputSet.SetChatFocus()
 
 	def BindInterface(self, interface):
+		if app.AUTO_SHOUT:
+			self.interface = interface
 		self.chatInputSet.BindInterface(interface)
 
 	def hide_btnChatSizing(self):

@@ -1956,6 +1956,72 @@ void BroadcastMonarchNotice(BYTE bEmpire, const char* c_pszBuf)
 	SendMonarchNotice(bEmpire, c_pszBuf);
 }
 
+#ifdef __EVENT_MANAGER__
+struct send_event_begin_notification
+{
+	void operator() (LPDESC d)
+	{
+		if (!d->GetCharacter())
+			return;
+
+		quest::CQuestManager::instance().EventBegin(d->GetCharacter()->GetPlayerID());
+	}
+};
+
+struct send_event_end_notification
+{
+	void operator() (LPDESC d)
+	{
+		if (!d->GetCharacter())
+			return;
+
+		quest::CQuestManager::instance().EventEnd(d->GetCharacter()->GetPlayerID());
+	}
+};
+
+void SendEventBeginNotification()
+{
+	const DESC_MANAGER::DESC_SET& c_ref_set = DESC_MANAGER::instance().GetClientSet();
+	std::for_each(c_ref_set.begin(), c_ref_set.end(), send_event_begin_notification());
+}
+
+void SendEventEndNotification()
+{
+	const DESC_MANAGER::DESC_SET& c_ref_set = DESC_MANAGER::instance().GetClientSet();
+	std::for_each(c_ref_set.begin(), c_ref_set.end(), send_event_end_notification());
+}
+
+struct send_event_reload
+{
+	void operator() (LPDESC d)
+	{
+		if (!d->GetCharacter())
+			return;
+
+		TPacketGCEventReload p;
+		p.bHeader = HEADER_GC_EVENT_RELOAD;
+
+		d->Packet(&p, sizeof(p));
+	}
+};
+
+void BroadcastEventReload()
+{
+	const DESC_MANAGER::DESC_SET& c_ref_set = DESC_MANAGER::instance().GetClientSet();
+	std::for_each(c_ref_set.begin(), c_ref_set.end(), send_event_reload());
+}
+
+void ReloadEvent()
+{
+	TPacketGGReloadEvent p;
+	p.bHeader = HEADER_GG_EVENT_RELOAD;
+
+	P2P_MANAGER::instance().Send(&p, sizeof(p));
+
+	BroadcastEventReload();
+}
+#endif
+
 ACMD(do_notice)
 {
 	if (g_bBroadcastName)
@@ -5996,5 +6062,160 @@ ACMD(do_state_attr)
 	ch->ChatPacket(CHAT_TYPE_INFO, "   RESIST_PER_ELEC:%3d%%", tch->GetPoint(POINT_RESIST_PER_ELEC));
 	ch->ChatPacket(CHAT_TYPE_INFO, "   RESIST_PER_MAGIC:%3d%%", tch->GetPoint(POINT_RESIST_PER_MAGIC));
 	ch->ChatPacket(CHAT_TYPE_INFO, "   RESIST_PER_WIND:%3d%%", tch->GetPoint(POINT_RESIST_PER_WIND));
+}
+#endif
+
+#if defined(__TREASURE_HUNT__)
+#include "treasure_hunt_manager.h"
+#include "locale_service.h"
+
+ACMD(do_treasure_hunt_event)
+{
+	char arg1[256], arg2[256];
+	int iCommand = 1;
+	int iDays = 1;
+	two_arguments(argument, arg1, sizeof(arg1), arg2, sizeof(arg2));
+
+	if (!*arg1 && !*arg2)
+	{
+		ch->ChatPacket(CHAT_TYPE_INFO, "Usage: treasure_hunt_event <command> <days_number>");
+		ch->ChatPacket(CHAT_TYPE_INFO, "	0 = Disable.");
+		ch->ChatPacket(CHAT_TYPE_INFO, "	1 = Enable.");
+		return;
+	}
+
+	if (isnhdigit(*arg1))
+		str_to_number(iCommand, arg1);
+
+	if (*arg2 && isnhdigit(*arg2))
+		str_to_number(iDays, arg2);
+
+	if (iDays <= 0)
+		return;
+
+	if (iCommand == 1)
+	{
+		if (quest::CQuestManager::instance().GetEventFlag("enable_treasure_hunt_event") == 0)
+		{
+			const int iEndTime = get_global_time() + (iDays * 24 * 60 * 60);
+			quest::CQuestManager::instance().SetEventFlag("enable_treasure_hunt_event", 1);
+			quest::CQuestManager::instance().SetEventFlag("ex_enable_treasure_hunt_event", 1);
+			quest::CQuestManager::instance().SetEventFlag("treasure_hunt_event_end_day", iEndTime);
+			quest::CQuestManager::instance().RequestSetEventFlag("enable_treasure_hunt_event", 1);
+			quest::CQuestManager::instance().RequestSetEventFlag("ex_enable_treasure_hunt_event", 1);
+			quest::CQuestManager::instance().RequestSetEventFlag("treasure_hunt_event_end_day", iEndTime);
+			CTreasureHuntManager::instance().InitializeTreasureHunt(1);
+			ch->ChatPacket(CHAT_TYPE_INFO, "You activated treasure hunt event for %d days.", iDays);
+		}
+		else
+		{
+			ch->ChatPacket(CHAT_TYPE_INFO, "This event is already opened.");
+			CTreasureHuntManager::instance().InitializeTreasureHunt(1);
+		}
+	}
+	else
+	{
+		quest::CQuestManager::instance().SetEventFlag("enable_treasure_hunt_event", 0);
+		quest::CQuestManager::instance().SetEventFlag("ex_enable_treasure_hunt_event", 0);
+		quest::CQuestManager::instance().RequestSetEventFlag("enable_treasure_hunt_event", 0);
+		quest::CQuestManager::instance().RequestSetEventFlag("ex_enable_treasure_hunt_event", 0);
+		CTreasureHuntManager::instance().InitializeTreasureHunt(0);
+		ch->ChatPacket(CHAT_TYPE_INFO, "You deactivated treasure hunt event.");
+	}
+}
+
+ACMD(do_treasure_hunt_fail_goblin)
+{
+	if (!CTreasureHuntManager::instance().ForceGoblinFail(ch))
+	{
+		if (CTreasureHuntManager::instance().IsInTreasureHuntMap(ch))
+			ch->ChatPacket(CHAT_TYPE_INFO, "[Hazine Avi] Instance kaydi bulunamadi, komut calismadi.");
+	}
+}
+
+ACMD(do_treasure_hunt_gold)
+{
+	char arg1[256];
+	one_argument(argument, arg1, sizeof(arg1));
+
+	if (!*arg1 || !isnhdigit(*arg1))
+	{
+		ch->ChatPacket(CHAT_TYPE_INFO, "Usage: treasure_hunt_gold <amount>");
+		return;
+	}
+
+	int iGold = 0;
+	str_to_number(iGold, arg1);
+	if (iGold < 0)
+		iGold = 0;
+
+	CTreasureHuntManager::instance().SetPlayerGold(ch, iGold);
+	CTreasureHuntManager::instance().SendInfo(ch);
+	ch->ChatPacket(CHAT_TYPE_INFO, "[Hazine Avi] Doblon = %d", iGold);
+}
+
+ACMD(do_treasure_hunt_round)
+{
+	char arg1[256];
+	one_argument(argument, arg1, sizeof(arg1));
+
+	if (!*arg1 || !isnhdigit(*arg1))
+	{
+		ch->ChatPacket(CHAT_TYPE_INFO, "Usage: treasure_hunt_round <round>");
+		return;
+	}
+
+	int iRound = 0;
+	str_to_number(iRound, arg1);
+	if (iRound < 0)
+		iRound = 0;
+
+	ch->SetQuestFlag("treasure_hunt.round", iRound);
+	ch->SetQuestFlag("treasure_hunt.total_round", iRound);
+	ch->SetQuestFlag("treasure_hunt.claim_count", 0);
+	ch->SetQuestFlag("treasure_hunt.claimed_mask", 0);
+	CTreasureHuntManager::instance().SendInfo(ch);
+	ch->ChatPacket(CHAT_TYPE_INFO, "[Hazine Avi] Tur = %d", iRound);
+}
+
+ACMD(do_treasure_hunt_reload)
+{
+	CTreasureHuntManager& mgr = CTreasureHuntManager::instance();
+	mgr.ReloadMetaConfig();
+	mgr.SendInfo(ch);
+
+	if (mgr.IsDungeonTxtLoaded())
+	{
+		ch->ChatPacket(CHAT_TYPE_INFO,
+			"[Hazine Avi] dungeon.txt yuklendi: %s pool=%u (ornek: %u %u %u)",
+			mgr.GetDungeonTxtPath(),
+			mgr.GetWaveMobPoolSize(),
+			mgr.GetWaveMobPoolVnum(0),
+			mgr.GetWaveMobPoolVnum(1),
+			mgr.GetWaveMobPoolVnum(2));
+	}
+	else
+	{
+		ch->ChatPacket(CHAT_TYPE_INFO,
+			"[Hazine Avi] UYARI: %s bulunamadi veya dungeon_layout eksik (locale=%s); varsayilan mob pool kullaniliyor (pool=%u).",
+			mgr.GetDungeonTxtPath(),
+			LocaleService_GetBasePath().c_str(),
+			mgr.GetWaveMobPoolSize());
+		ch->ChatPacket(CHAT_TYPE_INFO,
+			"[Hazine Avi] Dosya yolu ornegi: %s/common/treasure_hunt_dungeon.txt",
+			LocaleService_GetBasePath().c_str());
+	}
+
+	ch->ChatPacket(CHAT_TYPE_INFO,
+		"[Hazine Avi] Yeni mob listesi bir sonraki dalgadan itibaren gecerli. CH99 game sunucusunda calistirin.");
+	ch->ChatPacket(CHAT_TYPE_INFO, "[Hazine Avi] common/treasure_hunt.txt odul ve tur tablolari da yenilendi.");
+}
+
+ACMD(do_treasure_hunt_reset)
+{
+	CTreasureHuntManager& mgr = CTreasureHuntManager::instance();
+	mgr.ResetPlayerProgress(ch);
+	ch->ChatPacket(CHAT_TYPE_INFO,
+		"[Hazine Avi] Ilerleme sifirlandi (doblon, tur, koruma, odul slotlari, zindan bayraklari).");
 }
 #endif

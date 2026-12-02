@@ -106,6 +106,11 @@ namespace quest
 		void Letter(DWORD pc, DWORD quest_index, int state);
 
 		void ItemInformer(unsigned int pc, unsigned int vnum);
+		void RequestEventQuest(const string& quest_name, unsigned int pc);
+#ifdef __EVENT_MANAGER__
+		void EventBegin(unsigned int pc);
+		void EventEnd(unsigned int pc);
+#endif
 
 		bool CheckQuestLoaded(PC* pc) { return pc && pc->IsLoaded(); }
 

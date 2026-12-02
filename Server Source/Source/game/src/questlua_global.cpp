@@ -23,6 +23,9 @@
 #include "guild.h"
 #include "guild_manager.h"
 #include "sectree_manager.h"
+#ifdef __EVENT_MANAGER__
+#include "event_manager.h"
+#endif
 #include "desc.h"
 
 #undef sys_err
@@ -1372,6 +1375,61 @@ namespace quest
 		}
 	};
 
+#ifdef __EVENT_MANAGER__
+	int _start_event(lua_State* L)
+	{
+		if (false == lua_isnumber(L, 1))
+		{
+			lua_pushnumber(L, 0);
+			return 1;
+		}
+
+		int eventIdx = static_cast<int>(lua_tonumber(L, 1));
+
+		int value0 = 0;
+		int value1 = 0;
+
+		if (lua_isnumber(L, 2))
+			value0 = static_cast<int>(lua_tonumber(L, 2));
+
+		if (lua_isnumber(L, 3))
+			value1 = static_cast<int>(lua_tonumber(L, 3));
+
+		TEventTable table;
+		memset(&table, 0, sizeof(table));
+
+		std::string eventName = CEventManager::Instance().GetEventString(eventIdx);
+		strlcpy(table.szType, eventName.c_str(), sizeof(table.szType));
+		table.iValue0 = value0;
+		table.iValue1 = value1;
+
+		CEventManager::Instance().SetEventState(&table, true);
+
+		return 0;
+	}
+
+	int _end_event(lua_State* L)
+	{
+		if (false == lua_isnumber(L, 1))
+		{
+			lua_pushnumber(L, 0);
+			return 1;
+		}
+
+		int eventIdx = static_cast<int>(lua_tonumber(L, 1));
+
+		TEventTable table;
+		memset(&table, 0, sizeof(table));
+
+		std::string eventName = CEventManager::Instance().GetEventString(eventIdx);
+		strlcpy(table.szType, eventName.c_str(), sizeof(table.szType));
+
+		CEventManager::Instance().SetEventState(&table, false);
+
+		return 0;
+	}
+#endif
+
 	int _warp_all_in_area_to_area(lua_State* L)
 	{
 		int from_x1 = lua_tonumber(L, 1);
@@ -1678,6 +1736,10 @@ namespace quest
 			{ "get_locale_base_path", _get_locale_base_path },
 			{ "purge_area", _purge_area },
 			{ "warp_all_in_area_to_area", _warp_all_in_area_to_area },
+#ifdef __EVENT_MANAGER__
+			{ "start_event", _start_event },
+			{ "end_event", _end_event },
+#endif
 			{ "get_special_item_group", _get_special_item_group },
 			{ "add_restart_city_pos", _add_restart_city_pos },
 			{ "set_quest_flag_in_area", _set_quest_flag_in_area },

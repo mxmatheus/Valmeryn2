@@ -165,6 +165,8 @@
 // #define __RACE_SWAP__ // Swap Race Shape
 // #define __SNOWFLAKE_STICK_EVENT__ // Snowflake Stick Event
 // #define __INGAME_EVENT_MANAGER__ // InGame Event Manager
+#define __EVENT_MANAGER__ // Event Manager (Calendar & Auto Events)
+#define __TREASURE_HUNT__ // Official Treasure Hunt Event
 
 /////////////////////////////////////////////////////////////////////////////////////////////////
 // UI Related
@@ -201,4 +203,10 @@
 #define ENABLE_SHOW_CHEST_DROP // Chest Drop Info System
 #define ENABLE_LARGE_DYNAMIC_PACKET // Large dynamic packet Utility
 #define __AUTO_SELL__ // Auto Sell System (Dracarys v2)
+#define ENABLE_ANTI_EXP // Anti EXP System
+#define AUTO_SHOUT // Auto Shout System
+#define __NEW_EXCHANGE_WINDOW__ // 24-Slot Exchange Window
+#define __MESSENGER_RENEWAL__ // Official Community System
+#define __LEFT_SEAT__ // Official Left Seat (AFK) System
+#define __ENABLE_SKILL_SELECT__ // Skill Select System
 #endif // __INC_COMMON_SERVICE_H__

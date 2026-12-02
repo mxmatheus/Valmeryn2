@@ -1,4 +1,7 @@
 #include "stdafx.h"
+#if defined(__TREASURE_HUNT__)
+#include "treasure_hunt_manager.h"
+#endif
 #include "utils.h"
 #include "config.h"
 #include "desc.h"
@@ -1489,6 +1492,11 @@ void CHARACTER::Dead(LPCHARACTER pkKiller, bool bImmediateDead)
 	SetPosition(POS_DEAD);
 	ClearAffect(true);
 
+#if defined(__TREASURE_HUNT__)
+	if (IsMonster())
+		CTreasureHuntManager::instance().OnWaveMobDead(this);
+#endif
+
 	if (pkKiller && IsPC())
 	{
 		if (!pkKiller->IsPC())
@@ -1772,6 +1780,14 @@ void CHARACTER::Dead(LPCHARACTER pkKiller, bool bImmediateDead)
 	CShipDefenseManager& rkShipDefenseMgr = CShipDefenseManager::Instance();
 	if (rkShipDefenseMgr.IsDungeon(this->GetMapIndex()))
 		rkShipDefenseMgr.OnKill(this, pkKiller);
+#endif
+
+#if defined(__TREASURE_HUNT__)
+	if (IsPC() && CTreasureHuntManager::instance().IsInTreasureHuntMap(this))
+		CTreasureHuntManager::instance().OnPlayerDead(this);
+	else if (!IsPC() && GetRaceNum() == TREASURE_HUNT_MOB_GOBLIN
+		&& TreasureHuntIsTreasureHuntMap(GetMapIndex()))
+		CTreasureHuntManager::instance().OnGoblinDead(this);
 #endif
 }
 

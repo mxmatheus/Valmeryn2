@@ -1,0 +1,39 @@
+Group	XXXX
+{
+	Vnum	[VNUM COFFRE] -- Nom coffre
+	0	460	1	100 -- Épée runique +0
+	1	3190	1	100 -- Lame solaire +0
+	2	6090	1	100 -- Seigneur des dragons+0
+	3	1340	1	100 -- Lame des cinq éléments+0
+	4	12280	1	100 -- Heaume de général +0
+	5	12540	1	100 -- Heaume magique +0
+	6	15370	1	100 -- Chausses d'euphorie +0
+	7	50296	1	100 -- Boîte de parade
+	8	50297	1	100 -- Boîte de bonus
+	9	50299	1	100 -- Caisse de bonus
+	10	55003	1	100 -- Livre de jeune familier
+	11	55004	1	100 -- Livre de famil. sauvage
+	12	55005	1	100 -- Livre de famil. vaillant
+	13	30620	3	100 -- Corne de dragon rouge
+	14	30621	3	100 -- Écaille de dragon rouge
+	15	30192	5	100 -- Latex
+	16	30550	10	100 -- Lanière bleue
+	17	27992	1	100 -- Perle blanche
+	18	27993	1	100 -- Perle bleue
+	19	27994	1	100 -- Perle de sang
+	20	30194	2	100 -- Massue orque
+	21	30193	5	100 -- Os de doigt
+	22	30011	10	100 -- Pelote
+	23	30031	5	100 -- Ornement
+	24	30035	10	100 -- Crème de visage
+	25	30089	10	100 -- Fourrure de Yeti+
+	26	30042	2	100 -- Croc de tigre de combat
+	27	30083	10	100 -- Médicament inconnu+
+	28	30080	10	100 -- Livre maudit+
+--> Item not found: Plan d'armure : casquex5
+	29	0	0	100 -- Item not found
+	30	100700	1	100 -- Flamme du dragon (B)
+	31	1	10	100 -- Yang
+	32	1	20	100 -- Yang
+	33	1	30	100 -- Yang
+}

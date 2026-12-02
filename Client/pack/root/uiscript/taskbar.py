@@ -306,6 +306,21 @@ window = {
 			"down_image" : ROOT + "TaskBar/Mouse_Button_Move_03.sub",
 		},
 
+		## Anti_exp Button
+		{
+			"name" : "AntiexpButton",
+			"type" : "button",
+
+			"x" : 265,
+			"y" : 3 + Y_ADD_POSITION,
+
+			"tooltip_text" : uiScriptLocale.ANTI_EXP_TOOLTIP if hasattr(uiScriptLocale, "ANTI_EXP_TOOLTIP") else "Anti EXP",
+
+			"default_image" : ROOT + "TaskBar/anti_exp_01.png",
+			"over_image" : ROOT + "TaskBar/anti_exp_02.png",
+			"down_image" : ROOT + "TaskBar/anti_exp_03.png",
+		},
+
 		## Button
 		{
 			"name" : "CharacterButton",

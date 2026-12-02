@@ -150,18 +150,23 @@ class EventOverview(ui.ScriptWindow):
 	def __init__(self):
 		ui.ScriptWindow.__init__(self)
 		
+		self.interface = None
 		self.toolTip = uiToolTip.ToolTip()
 		
 		self.bannerDict = {}
 		self.weekendDict = {}
 		self.weekDict = {}
 		self.activeEventDict = {}
+		self.treasureHuntButton = None
 		self.updateTime = 0
 		
 		self.__BuildCalendar()
 		self.calendarWeek = self.__GetCurrentMonthWeek()
 		
 		self.__LoadScript()
+
+	def BindInterface(self, interface):
+		self.interface = interface
 		
 	def __del__(self):
 		ui.ScriptWindow.__del__(self)
@@ -197,6 +202,20 @@ class EventOverview(ui.ScriptWindow):
 			
 			self.__SetCalendarWeek(self.calendarWeek)
 
+			if getattr(app, "ENABLE_TREASURE_HUNT", False):
+				btn = ui.Button()
+				btn.SetParent(self.board)
+				btn.SetUpVisual("d:/ymir work/ui/public/large_button_01.sub")
+				btn.SetOverVisual("d:/ymir work/ui/public/large_button_02.sub")
+				btn.SetDownVisual("d:/ymir work/ui/public/large_button_03.sub")
+				btn.SetText("Hazine Av\xfd")
+				btn.SetPosition(12, 98)
+				btn.SetEvent(ui.__mem_func__(self.__OnClickTreasureHuntButton))
+				btn.Show()
+				self.treasureHuntButton = btn
+				self.SetSize(self.GetWidth(), 126)
+				self.board.SetSize(self.board.GetWidth(), 126)
+
 		except:
 			import exception
 			exception.Abort("EventOverview.__LoadScript.UIScript/EventOverviewWindow.py")
@@ -229,6 +248,10 @@ class EventOverview(ui.ScriptWindow):
 				weekCount += 1
 				weekDays = []
 		
+	def __OnClickTreasureHuntButton(self):
+		if self.interface and hasattr(self.interface, "OpenTreasureHunt"):
+			self.interface.OpenTreasureHunt()
+
 	def Destroy(self):
 		self.ClearDictionary()
 		
@@ -414,8 +437,8 @@ class EventOverview(ui.ScriptWindow):
 						eventReward.SetRewardItemSlot(type)
 						eventReward.Show()
 						
-						self.SetSize(self.GetWidth(), 174 + 50 * activeEventCount)
-						self.board.SetSize(self.board.GetWidth(), 174 + 50 * activeEventCount)
+						self.SetSize(self.GetWidth(), 202 + 50 * activeEventCount)
+						self.board.SetSize(self.board.GetWidth(), 202 + 50 * activeEventCount)
 						
 						self.activeEventDict[id] = eventReward
 						
@@ -424,12 +447,17 @@ class EventOverview(ui.ScriptWindow):
 		if activeEventCount:
 			if not self.eventRewardBar.IsShow():
 				self.eventRewardBar.Show()
+			if self.treasureHuntButton:
+				self.treasureHuntButton.SetPosition(12, self.GetHeight() - 28)
 		else:
 			if self.eventRewardBar.IsShow():
 				self.eventRewardBar.Hide()
 
-				self.SetSize(self.GetWidth(), 100)
-				self.board.SetSize(self.board.GetWidth(), 100)
+			baseH = 126 if self.treasureHuntButton else 100
+			self.SetSize(self.GetWidth(), baseH)
+			self.board.SetSize(self.board.GetWidth(), baseH)
+			if self.treasureHuntButton:
+				self.treasureHuntButton.SetPosition(12, 98)
 				
 					
 	def ArrangeEventRewardPosition(self):
@@ -437,10 +465,13 @@ class EventOverview(ui.ScriptWindow):
 		for event in self.activeEventDict.itervalues(): 
 			event.SetPosition(0, 100 + 20 + (50 * eventCount))
 			
-			self.SetSize(self.GetWidth(), 174 + 50 * eventCount)
-			self.board.SetSize(self.board.GetWidth(), 174 + 50 * eventCount)
+			self.SetSize(self.GetWidth(), 202 + 50 * eventCount)
+			self.board.SetSize(self.board.GetWidth(), 202 + 50 * eventCount)
 			
 			eventCount += 1
+		if self.treasureHuntButton:
+			yPos = (self.GetHeight() - 28) if eventCount else 98
+			self.treasureHuntButton.SetPosition(12, yPos)
 		
 	def OnUpdate(self):
 		if self.updateTime < app.GetTime():

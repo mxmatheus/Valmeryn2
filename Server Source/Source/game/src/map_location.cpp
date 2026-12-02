@@ -1,6 +1,9 @@
 #include "stdafx.h"
 
 #include "map_location.h"
+#if defined(__TREASURE_HUNT__)
+#include "../../common/treasure_hunt.h"
+#endif
 
 #include "sectree_manager.h"
 
@@ -45,6 +48,15 @@ void CMapLocation::Insert(long lIndex, const char* c_pszHost, WORD wPort)
 
 	loc.addr = inet_addr(c_pszHost);
 	loc.port = wPort;
+
+#if defined(__TREASURE_HUNT__)
+	if (lIndex == TREASURE_HUNT_MAP_INDEX)
+	{
+		m_map_address[lIndex] = loc;
+		sys_log(0, "MapLocation::Insert (treasure overwrite) : %d %s %d", lIndex, c_pszHost, wPort);
+		return;
+	}
+#endif
 
 	m_map_address.insert(std::make_pair(lIndex, loc));
 	sys_log(0, "MapLocation::Insert : %d %s %d", lIndex, c_pszHost, wPort);

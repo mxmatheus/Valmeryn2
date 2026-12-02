@@ -806,7 +806,9 @@ class TargetBoard(ui.ThinBoard):
 		localeInfo.TARGET_BUTTON_WHISPER,
 		localeInfo.TARGET_BUTTON_EXCHANGE,
 		localeInfo.TARGET_BUTTON_FIGHT,
-		getattr(localeInfo, "TARGET_BUTTON_EMPIRE_FIGHT", localeInfo.TARGET_BUTTON_AVENGE),
+		localeInfo.TARGET_BUTTON_ACCEPT_FIGHT,
+		localeInfo.TARGET_BUTTON_AVENGE,
+		getattr(localeInfo, "TARGET_BUTTON_EMPIRE_FIGHT", "EMPIRE_FIGHT"),
 		localeInfo.TARGET_BUTTON_FRIEND,
 		localeInfo.TARGET_BUTTON_INVITE_PARTY,
 		localeInfo.TARGET_BUTTON_LEAVE_PARTY,
@@ -916,7 +918,9 @@ class TargetBoard(ui.ThinBoard):
 		self.buttonDict[localeInfo.TARGET_BUTTON_WHISPER].SetEvent(ui.__mem_func__(self.OnWhisper))
 		self.buttonDict[localeInfo.TARGET_BUTTON_EXCHANGE].SetEvent(ui.__mem_func__(self.OnExchange))
 		self.buttonDict[localeInfo.TARGET_BUTTON_FIGHT].SetEvent(ui.__mem_func__(self.OnPVP))
-		self.buttonDict[getattr(localeInfo, "TARGET_BUTTON_EMPIRE_FIGHT", localeInfo.TARGET_BUTTON_AVENGE)].SetEvent(ui.__mem_func__(self.OnPVP))
+		self.buttonDict[localeInfo.TARGET_BUTTON_ACCEPT_FIGHT].SetEvent(ui.__mem_func__(self.OnPVP))
+		self.buttonDict[localeInfo.TARGET_BUTTON_AVENGE].SetEvent(ui.__mem_func__(self.OnPVP))
+		self.buttonDict[getattr(localeInfo, "TARGET_BUTTON_EMPIRE_FIGHT", "EMPIRE_FIGHT")].SetEvent(ui.__mem_func__(self.OnPVP))
 		self.buttonDict[localeInfo.TARGET_BUTTON_FRIEND].SetEvent(ui.__mem_func__(self.OnAppendToMessenger))
 		self.buttonDict[localeInfo.TARGET_BUTTON_FRIEND].SetEvent(ui.__mem_func__(self.OnAppendToMessenger))
 		self.buttonDict[localeInfo.TARGET_BUTTON_INVITE_PARTY].SetEvent(ui.__mem_func__(self.OnPartyInvite))
@@ -1169,7 +1173,7 @@ class TargetBoard(ui.ThinBoard):
 	def SetHP(self, hpPercentage, iMinHP = 0, iMaxHP = 0):
 		if not self.hpGauge.IsShow():
 			(text_width, text_height) = self.name.GetTextSize()
-			self.SetSize(max(260, text_width + 240), self.GetHeight())
+			self.SetSize(max(self.GetWidth(), max(260, text_width + 240)), self.GetHeight())
 			if localeInfo.IsARABIC():
 				self.name.SetPosition(self.GetWidth()-23, 13)
 			else:
@@ -1181,13 +1185,16 @@ class TargetBoard(ui.ThinBoard):
 			self.hpGauge.Show()
 			self.UpdatePosition()
 
-		self.hpGauge.SetPercentage(hpPercentage, 100)
 		if app.ENABLE_VIEW_TARGET_DECIMAL_HP:
 			if iMaxHP > 0:
+				self.hpGauge.SetPercentage(iMinHP, iMaxHP)
 				self.hpDecimal.SetText("%s / %s" % (localeInfo.NumberToDecimal(iMinHP), localeInfo.NumberToDecimal(iMaxHP)))
 				self.hpDecimal.Show()
 			else:
+				self.hpGauge.SetPercentage(hpPercentage, 100)
 				self.hpDecimal.Hide()
+		else:
+			self.hpGauge.SetPercentage(hpPercentage, 100)
 
 	def ShowDefaultButton(self):
 		self.isShowButton = True
@@ -1313,8 +1320,10 @@ class TargetBoard(ui.ThinBoard):
 
 		if player.IsRevengeInstance(self.vid):
 			self.__HideButton(localeInfo.TARGET_BUTTON_FIGHT)
+			self.__ShowButton(localeInfo.TARGET_BUTTON_AVENGE)
 		elif player.IsChallengeInstance(self.vid):
 			self.__HideButton(localeInfo.TARGET_BUTTON_FIGHT)
+			self.__ShowButton(localeInfo.TARGET_BUTTON_ACCEPT_FIGHT)
 		elif player.IsCantFightInstance(self.vid):
 			self.__HideButton(localeInfo.TARGET_BUTTON_FIGHT)
 
@@ -1338,7 +1347,7 @@ class TargetBoard(ui.ThinBoard):
 		for button in self.showingButtonList:
 			button.SetPosition(pos, 33)
 			pos += 68
-		self.SetSize(max(150, showingButtonCount * 75), 65)
+		self.SetSize(max(self.GetWidth(), max(260, showingButtonCount * 75)), 65)
 		self.UpdatePosition()
 
 

@@ -1,0 +1,77 @@
+Module Name: C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\Metin2Release.exe
+Time Stamp: 0x6b101513 - Wed Dec  2 15:54:43 2026
+
+
+Exception Type: 0xc0000005
+
+eax: 0x00000000	ebx: 0x2445a7d8
+ecx: 0x00000000	edx: 0x288a7518
+esi: 0x288a7518	edi: 0x00000000
+ebp: 0x010fe638	esp: 0x010fe638
+
+0x006803b8	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\Metin2Release.exe
+0x006d6209	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\Metin2Release.exe
+0x006c8144	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\Metin2Release.exe
+0x1e0a89a7	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0eb707	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ed98e	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ee8fa	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ea273	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0eb784	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ed98e	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ea211	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0eb784	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ed98e	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ea211	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0eb784	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ed98e	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ee8fa	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ea273	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0eb784	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ed98e	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ee8fa	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e09c601	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e07a7dc	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e086420	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e07a7dc	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ea04c	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e07a782	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x007440fb	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\Metin2Release.exe
+0x00743a18	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\Metin2Release.exe
+0x006cf09f	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\Metin2Release.exe
+0x005122e9	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\Metin2Release.exe
+0x0067a0d7	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\Metin2Release.exe
+0x7603a33f	C:\WINDOWS\System32\USER32.dll
+0x7602931d	C:\WINDOWS\System32\USER32.dll
+0x760282ea	C:\WINDOWS\System32\USER32.dll
+0x760cd461	C:\WINDOWS\System32\USER32.dll
+0x0067c2d4	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\Metin2Release.exe
+0x00505345	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\Metin2Release.exe
+0x1e0eb707	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ed98e	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ea211	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0eb784	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ed98e	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ee8fa	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ee952	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0eeb36	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ecb94	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ee8fa	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ea273	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0eb784	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ed98e	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ea211	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0eb784	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ed98e	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ee8fa	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x1e0ee952	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\python27.dll
+0x00744f24	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\Metin2Release.exe
+0x00744c4b	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\Metin2Release.exe
+0x0063edf8	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\Metin2Release.exe
+0x0063f250	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\Metin2Release.exe
+0x0063f5d9	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\Metin2Release.exe
+0x0078be79	C:\Users\batukksl\Documents\antigravity\UltraMega Valmeryn2\Client\Metin2Release.exe
+0x75d05d49	C:\WINDOWS\System32\KERNEL32.DLL
+0x770ac88b	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x770ac811	C:\WINDOWS\SYSTEM32\ntdll.dll
+

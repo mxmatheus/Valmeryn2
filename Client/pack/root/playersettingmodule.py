@@ -553,6 +553,15 @@ def __LoadGameEffect():
 	chrmgr.RegisterEffect(chrmgr.EFFECT_REFINED+chrmgr.EFFECT_BODYARMOR_SPECIAL2, "Bip01", "D:/ymir work/pc/common/effect/armor/armor-4-2-2.mse")
 	chrmgr.RegisterEffect(chrmgr.EFFECT_REFINED+chrmgr.EFFECT_BODYARMOR_SPECIAL3, "Bip01", "D:/ymir work/pc/common/effect/armor/armor-5-1.mse")
 	chrmgr.RegisterEffect(chrmgr.EFFECT_REFINED+chrmgr.EFFECT_BODYARMOR_SPECIAL4, "Bip01", "D:/ymir work/pc/common/effect/armor/armor-5_jin.mse")
+	chrmgr.RegisterEffect(chrmgr.EFFECT_REFINED+chrmgr.EFFECT_H2026_BODY, "Bip01", "d:/ymir work/effect/halloween2026_06/costume_glow.mse")
+	chrmgr.RegisterEffect(chrmgr.EFFECT_REFINED+chrmgr.EFFECT_H2026_SWORD, "PART_WEAPON", "d:/ymir work/effect/halloween2026_06/sword_glow.mse")
+	chrmgr.RegisterEffect(chrmgr.EFFECT_REFINED+chrmgr.EFFECT_H2026_DAGGER, "PART_WEAPON", "d:/ymir work/effect/halloween2026_06/dagger_glow.mse")
+	chrmgr.RegisterEffect(chrmgr.EFFECT_REFINED+chrmgr.EFFECT_H2026_BOW, "PART_WEAPON_LEFT", "d:/ymir work/effect/halloween2026_06/bow_glow.mse")
+	chrmgr.RegisterEffect(chrmgr.EFFECT_REFINED+chrmgr.EFFECT_H2026_TWOHAND, "PART_WEAPON", "d:/ymir work/effect/halloween2026_06/twohand_glow.mse")
+	chrmgr.RegisterEffect(chrmgr.EFFECT_REFINED+chrmgr.EFFECT_H2026_BELL, "PART_WEAPON", "d:/ymir work/effect/halloween2026_06/bell_glow.mse")
+	chrmgr.RegisterEffect(chrmgr.EFFECT_REFINED+chrmgr.EFFECT_H2026_FAN, "PART_WEAPON", "d:/ymir work/effect/halloween2026_06/fan_glow.mse")
+	chrmgr.RegisterEffect(chrmgr.EFFECT_REFINED+chrmgr.EFFECT_H2026_CLAW, "PART_WEAPON", "d:/ymir work/effect/halloween2026_06/claw_glow.mse")
+	chrmgr.RegisterEffect(chrmgr.EFFECT_REFINED+chrmgr.EFFECT_H2026_SURA_SWORD, "PART_WEAPON", "d:/ymir work/effect/halloween2026_06/sura_sword_glow.mse")
 
 	if app.ENABLE_ACCE_COSTUME_SYSTEM:
 		chrmgr.RegisterEffect(chrmgr.EFFECT_ACCE_BACK, "Bip01", "D:/ymir work/pc/common/effect/armor/acc_01.mse")

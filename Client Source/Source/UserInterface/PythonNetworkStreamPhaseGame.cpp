@@ -15,6 +15,9 @@
 #include "PythonQuest.h"
 #include "PythonEventManager.h"
 #include "PythonMessenger.h"
+#if defined(ENABLE_MESSENGER_RENEWAL)
+#	include "PythonCommunity.h"
+#endif
 #include "PythonApplication.h"
 
 #include "../EterPack/EterPackManager.h"
@@ -635,6 +638,12 @@ void CPythonNetworkStream::GamePhase()
 			ret = RecvChannelPacket();
 			break;
 
+#if defined(__ENABLE_SKILL_SELECT__)
+		case HEADER_GC_SKILL_SELECT:
+			ret = RecvOpenSkillSelectPacket();
+			break;
+#endif
+
 		case HEADER_GC_VIEW_EQUIP:
 			ret = RecvViewEquipPacket();
 			break;
@@ -730,6 +739,22 @@ void CPythonNetworkStream::GamePhase()
 		case HEADER_GC_DRAGON_SOUL_REFINE:
 			ret = RecvDragonSoulRefine();
 			break;
+
+#ifdef ENABLE_EVENT_MANAGER
+		case HEADER_GC_EVENT_INFO:
+			ret = RecvEventInformation();
+			break;
+
+		case HEADER_GC_EVENT_RELOAD:
+			ret = RecvEventReload();
+			break;
+#endif
+
+#if defined(ENABLE_TREASURE_HUNT)
+		case HEADER_GC_TREASURE_HUNT:
+			ret = RecvTreasureHuntPacket();
+			break;
+#endif
 
 #ifdef ENABLE_SHOW_CHEST_DROP
 		case HEADER_GC_CHEST_DROP_INFO:
@@ -1185,6 +1210,7 @@ bool CPythonNetworkStream::SendTargetInfoPacket(DWORD dwVID)
 }
 #endif
 
+
 bool CPythonNetworkStream::RecvObserverRemovePacket()
 {
 	TPacketGCObserverAdd kObserverRemovePacket;
@@ -1404,6 +1430,59 @@ bool CPythonNetworkStream::SendMessengerRemovePacket(const char* c_szKey, const 
 	return SendSequence();
 }
 
+#if defined(ENABLE_MESSENGER_RENEWAL)
+void CPythonNetworkStream::RequestMessengerRefresh()
+{
+}
+
+bool CPythonNetworkStream::SendMessengerSetConnectionStatePacket(BYTE bConnectionState)
+{
+	TPacketCGMessenger packet;
+	packet.header = HEADER_CG_MESSENGER;
+	packet.subheader = MESSENGER_SUBHEADER_CG_SET_CONNECTION_STATE;
+	if (!Send(sizeof(packet), &packet))
+		return false;
+
+	TPacketCGMessengerSetConnectionState statePacket;
+	statePacket.bConnectionState = bConnectionState;
+	if (!Send(sizeof(statePacket), &statePacket))
+		return false;
+
+	return SendSequence();
+}
+
+bool CPythonNetworkStream::SendMessengerSetStatusMessagePacket(const char* c_szMessage)
+{
+	TPacketCGMessenger packet;
+	packet.header = HEADER_CG_MESSENGER;
+	packet.subheader = MESSENGER_SUBHEADER_CG_SET_STATUS_MESSAGE;
+	if (!Send(sizeof(packet), &packet))
+		return false;
+
+	TPacketCGMessengerSetStatusMessage msgPacket;
+	memset(&msgPacket, 0, sizeof(msgPacket));
+	if (c_szMessage)
+		strncpy_s(msgPacket.szStatusMessage, sizeof(msgPacket.szStatusMessage), c_szMessage, _TRUNCATE);
+
+	if (!Send(sizeof(msgPacket), &msgPacket))
+		return false;
+
+	return SendSequence();
+}
+
+bool CPythonNetworkStream::SendMessengerDeleteStatusMessagePacket()
+{
+	TPacketCGMessenger packet;
+	packet.header = HEADER_CG_MESSENGER;
+	packet.subheader = MESSENGER_SUBHEADER_CG_DELETE_STATUS_MESSAGE;
+	if (!Send(sizeof(packet), &packet))
+		return false;
+
+	return SendSequence();
+}
+#endif
+
+
 #if defined(ENABLE_MESSENGER_BLOCK)
 bool CPythonNetworkStream::SendMessengerBlockAddByVIDPacket(DWORD vid)
 {
@@ -1449,6 +1528,7 @@ bool CPythonNetworkStream::SendMessengerBlockRemoveByVIDPacket(const char* c_szK
 	return SendSequence();
 }
 #endif
+
 
 bool CPythonNetworkStream::SendCharacterStatePacket(const TPixelPosition& c_rkPPosDst, float fDstRot, UINT eFunc, UINT uArg)
 {
@@ -2232,6 +2312,7 @@ bool CPythonNetworkStream::SendSelectmetinstone(DWORD dwItemPos)
 }
 #endif
 
+
 bool CPythonNetworkStream::RecvStunPacket()
 {
 	TPacketGCStun StunPacket;
@@ -2326,6 +2407,7 @@ bool CPythonNetworkStream::SendInventoryUnlockSlot()
 	return SendSequence();
 }
 #endif
+
 
 bool CPythonNetworkStream::SendOnClickPacket(DWORD vid)
 {
@@ -2533,6 +2615,10 @@ bool CPythonNetworkStream::RecvExchangePacket()
 		CPythonExchange::Instance().Clear();
 		CPythonExchange::Instance().Start();
 		CPythonExchange::Instance().SetSelfName(CPythonPlayer::Instance().GetName());
+#ifdef ENABLE_NEW_EXCHANGE_WINDOW
+		CPythonExchange::Instance().SetSelfRace(CPythonPlayer::Instance().GetRace());
+		CPythonExchange::Instance().SetSelfLevel(CPythonPlayer::Instance().GetStatus(POINT_LEVEL));
+#endif
 
 		{
 			CInstanceBase* pCharacterInstance = CPythonCharacterManager::Instance().GetInstancePtr(exchange_packet.arg1);
@@ -2540,6 +2626,10 @@ bool CPythonNetworkStream::RecvExchangePacket()
 			if (pCharacterInstance)
 			{
 				CPythonExchange::Instance().SetTargetName(pCharacterInstance->GetNameString());
+#ifdef ENABLE_NEW_EXCHANGE_WINDOW
+				CPythonExchange::Instance().SetTargetRace(pCharacterInstance->GetRace());
+				CPythonExchange::Instance().SetTargetLevel(pCharacterInstance->GetLevel());
+#endif
 				CPythonExchange::Instance().SetLevelToTarget(pCharacterInstance->GetLevel());
 			}
 		}
@@ -2939,6 +3029,7 @@ bool CPythonNetworkStream::SendExchangeChequeAddPacket(DWORD cheque)
 }
 #endif
 
+
 #if defined(ENABLE_SAFEBOX_IMPROVING)
 bool CPythonNetworkStream::SendExchangeItemAddPacket(TItemPos ItemPos, BYTE byDisplayPos, bool SelectPosAuto)
 #else
@@ -3166,6 +3257,381 @@ bool CPythonNetworkStream::SendQuestConfirmPacket(BYTE byAnswer, DWORD dwPID)
 	Tracenf("SendQuestConfirmPacket : %d, %d", byAnswer, dwPID);
 	return SendSequence();
 }
+
+bool CPythonNetworkStream::SendRequestEventQuest(const char* c_szString)
+{
+	TPacketCGRequestEventQuest Packet;
+	Packet.bHeader = HEADER_CG_REQUEST_EVENT_QUEST;
+	strncpy(Packet.szName, c_szString, QUEST_NAME_MAX_NUM);
+
+	if (!Send(sizeof(Packet), &Packet))
+	{
+		Tracen("SendRequestEventQuest Error");
+		return false;
+	}
+
+	return SendSequence();
+}
+
+#ifdef ENABLE_EVENT_MANAGER
+bool CPythonNetworkStream::SendRequestEventData(int iMonth)
+{
+	if (InGameEventManager::Instance().GetRequestEventData())
+		return false;
+
+	SPacketCGRequestEventData p;
+	p.bHeader = HEADER_CG_REQUEST_EVENT_DATA;
+	p.bMonth = BYTE(iMonth);
+
+	if (!Send(sizeof(p), &p))
+	{
+		Tracen("Send SendRequestEventData Packet Error");
+		return false;
+	}
+
+	Tracef("SendRequestEventData\n");
+	return SendSequence();
+}
+
+bool CPythonNetworkStream::RecvEventInformation()
+{
+	TPacketGCEventInfo p;
+
+	if (!Recv(sizeof(TPacketGCEventInfo), &p))
+	{
+		TraceError("CPythonNetworkStream::RecvEventInformation TPacketGCEventInfo Error");
+		return false;
+	}
+
+	std::vector<InGameEventManager::TEventTable> eventVec;
+
+	int iPacketSize = (p.iSize - sizeof(TPacketGCEventInfo));
+	for (; iPacketSize > 0; iPacketSize -= sizeof(TPacketEventData))
+	{
+		TPacketEventData kElement;
+		if (!Recv(sizeof(TPacketEventData), &kElement))
+		{
+			TraceError("CPythonNetworkStream::RecvEventInformation TPacketEventData Error");
+			return false;
+		}
+
+		InGameEventManager::TEventTable table;
+		table.dwID = kElement.dwID;
+		table.bType = kElement.bType;
+		table.startTime = kElement.startTime;
+		table.endTime = kElement.endTime;
+		table.iValue0 = kElement.iValue0;
+		table.iValue1 = kElement.iValue1;
+		table.bCompleted = kElement.bCompleted;
+
+		eventVec.push_back(table);
+	}
+
+	InGameEventManager::Instance().SetRequestEventData(true);
+	InGameEventManager::Instance().AddEventData(eventVec);
+
+	PyCallClassMemberFunc(m_apoPhaseWnd[PHASE_WINDOW_GAME], "BINARY_OpenInGameEvent", Py_BuildValue("()"));
+
+	return true;
+}
+
+bool CPythonNetworkStream::RecvEventReload()
+{
+	TPacketGCEventReload p;
+
+	if (!Recv(sizeof(TPacketGCEventReload), &p))
+	{
+		TraceError("CPythonNetworkStream::RecvEventReload TPacketGCEventReload Error");
+		return false;
+	}
+
+	InGameEventManager::Instance().SetRequestEventData(false);
+	PyCallClassMemberFunc(m_apoPhaseWnd[PHASE_WINDOW_GAME], "BINARY_CloseInGameEvent", Py_BuildValue("()"));
+	return true;
+}
+#endif
+
+#if defined(ENABLE_TREASURE_HUNT)
+bool CPythonNetworkStream::SendTreasureHuntRequestInfo()
+{
+	if (!__CanActMainInstance())
+		return true;
+
+	TPacketCGTreasureHunt packet;
+	packet.bHeader = HEADER_CG_TREASURE_HUNT;
+	packet.bSubHeader = TREASURE_HUNT_CG_REQUEST_INFO;
+
+	if (!Send(sizeof(packet), &packet))
+		return false;
+
+	return SendSequence();
+}
+
+bool CPythonNetworkStream::SendTreasureHuntLeaveDungeon()
+{
+	if (!__CanActMainInstance())
+		return true;
+
+	TPacketCGTreasureHunt packet;
+	packet.bHeader = HEADER_CG_TREASURE_HUNT;
+	packet.bSubHeader = TREASURE_HUNT_CG_LEAVE_DUNGEON;
+
+	if (!Send(sizeof(packet), &packet))
+		return false;
+
+	return SendSequence();
+}
+
+bool CPythonNetworkStream::SendTreasureHuntGoblinArrived()
+{
+	static DWORD s_dwLastSendMs = 0;
+	const DWORD dwNow = ELTimer_GetMSec();
+	if (dwNow - s_dwLastSendMs < 800)
+		return true;
+
+	s_dwLastSendMs = dwNow;
+
+	TPacketCGTreasureHunt packet;
+	packet.bHeader = HEADER_CG_TREASURE_HUNT;
+	packet.bSubHeader = TREASURE_HUNT_CG_GOBLIN_ARRIVED;
+
+	if (!Send(sizeof(packet), &packet))
+		return false;
+
+	return SendSequence();
+}
+
+bool CPythonNetworkStream::SendTreasureHuntRewardSetting()
+{
+	if (!__CanActMainInstance())
+		return true;
+
+	TPacketCGTreasureHunt packet;
+	packet.bHeader = HEADER_CG_TREASURE_HUNT;
+	packet.bSubHeader = TREASURE_HUNT_CG_REQUEST_REWARD_SETTING;
+
+	if (!Send(sizeof(packet), &packet))
+		return false;
+
+	return SendSequence();
+}
+
+bool CPythonNetworkStream::SendTreasureHuntRewardReset()
+{
+	if (!__CanActMainInstance())
+		return true;
+
+	TPacketCGTreasureHunt packet;
+	packet.bHeader = HEADER_CG_TREASURE_HUNT;
+	packet.bSubHeader = TREASURE_HUNT_CG_REQUEST_REWARD_RESET;
+
+	if (!Send(sizeof(packet), &packet))
+		return false;
+
+	return SendSequence();
+}
+
+bool CPythonNetworkStream::SendTreasureHuntClaim()
+{
+	if (!__CanActMainInstance())
+		return true;
+
+	TPacketCGTreasureHunt packet;
+	packet.bHeader = HEADER_CG_TREASURE_HUNT;
+	packet.bSubHeader = TREASURE_HUNT_CG_REQUEST_TREASURE_HUNT;
+
+	if (!Send(sizeof(packet), &packet))
+		return false;
+
+	return SendSequence();
+}
+
+bool CPythonNetworkStream::SendTreasureHuntRequestAccumulatedInfo()
+{
+	if (!__CanActMainInstance())
+		return true;
+
+	TPacketCGTreasureHunt packet;
+	packet.bHeader = HEADER_CG_TREASURE_HUNT;
+	packet.bSubHeader = TREASURE_HUNT_CG_REQUEST_ACCUMULATED_REWARD_INFO;
+
+	if (!Send(sizeof(packet), &packet))
+		return false;
+
+	return SendSequence();
+}
+
+bool CPythonNetworkStream::SendTreasureHuntGetAccumulatedReward()
+{
+	if (!__CanActMainInstance())
+		return true;
+
+	TPacketCGTreasureHunt packet;
+	packet.bHeader = HEADER_CG_TREASURE_HUNT;
+	packet.bSubHeader = TREASURE_HUNT_CG_REQUEST_GET_ACCUMULATED_REWARD;
+
+	if (!Send(sizeof(packet), &packet))
+		return false;
+
+	return SendSequence();
+}
+
+bool CPythonNetworkStream::SendTreasureHuntRequestRanking()
+{
+	if (!__CanActMainInstance())
+		return true;
+
+	TPacketCGTreasureHunt packet;
+	packet.bHeader = HEADER_CG_TREASURE_HUNT;
+	packet.bSubHeader = TREASURE_HUNT_CG_REQUEST_RANKING;
+
+	if (!Send(sizeof(packet), &packet))
+		return false;
+
+	return SendSequence();
+}
+
+bool CPythonNetworkStream::RecvTreasureHuntPacket()
+{
+	TDynamicSizePacketHeader dynHeader;
+	if (!Peek(sizeof(dynHeader), &dynHeader))
+		return false;
+
+	const WORD wSize = dynHeader.size;
+	char buffer[sizeof(TPacketGCTreasureHuntAccumulatedList)];
+
+	if (wSize < sizeof(dynHeader) || wSize > sizeof(buffer))
+	{
+		TraceError("RecvTreasureHuntPacket invalid size %u", wSize);
+		const int iDrain = (wSize > 0 && wSize <= sizeof(buffer)) ? wSize : (int)sizeof(buffer);
+		Recv(iDrain, buffer);
+		return true;
+	}
+
+	if (!Recv(wSize, buffer))
+		return false;
+
+	const BYTE bSubHeader = reinterpret_cast<const TPacketGCTreasureHuntUIInfo*>(buffer)->bSubHeader;
+
+	if (bSubHeader == TREASURE_HUNT_GC_MESSAGE)
+	{
+		const TPacketGCTreasureHuntMessage* packet = reinterpret_cast<const TPacketGCTreasureHuntMessage*>(buffer);
+
+		PyCallClassMemberFunc(
+			m_apoPhaseWnd[PHASE_WINDOW_GAME],
+			"TreasureHuntProcess",
+			Py_BuildValue("(i(iii))",
+				packet->bSubHeader,
+				packet->bChatType,
+				packet->bMessageType,
+				packet->dwData));
+	}
+	else if (bSubHeader == TREASURE_HUNT_GC_UI_INFO)
+	{
+		const TPacketGCTreasureHuntUIInfo* packet = reinterpret_cast<const TPacketGCTreasureHuntUIInfo*>(buffer);
+
+		PyObject* poSlotList = PyList_New(TREASURE_HUNT_REWARD_LIST_COUNT);
+		for (int i = 0; i < TREASURE_HUNT_REWARD_LIST_COUNT; ++i)
+		{
+			const TTreasureHuntUISlotEntry& slot = packet->slots[i];
+			PyList_SetItem(poSlotList, i, Py_BuildValue("(iiii)",
+				slot.dwVnum, slot.wCount, slot.bClaimed, slot.bEnabled));
+		}
+
+		PyCallClassMemberFunc(
+			m_apoPhaseWnd[PHASE_WINDOW_GAME],
+			"TreasureHuntProcess",
+			Py_BuildValue("(i(iiiiiiiiiiO))",
+				packet->bSubHeader,
+				packet->bIsEnable,
+				packet->dwGold,
+				packet->dwRound,
+				packet->bVirtualKeyCount,
+				packet->bClaimCount,
+				packet->bRewardListType,
+				packet->bIsRewardRevealed,
+				packet->bCanGetReward,
+				packet->bCanGetAccumulatedReward,
+				packet->dwClaimedMask,
+				poSlotList));
+		Py_DECREF(poSlotList);
+	}
+	else if (bSubHeader == TREASURE_HUNT_GC_DUNGEON_STATE)
+	{
+		const TPacketGCTreasureHuntDungeonState* packet = reinterpret_cast<const TPacketGCTreasureHuntDungeonState*>(buffer);
+
+		PyCallClassMemberFunc(
+			m_apoPhaseWnd[PHASE_WINDOW_GAME],
+			"TreasureHuntProcess",
+			Py_BuildValue("(i(iiiiiiiiii))",
+				packet->bSubHeader,
+				packet->bIsEnable,
+				packet->bInDungeon,
+				packet->bDungeonPhase,
+				packet->dwGold,
+				packet->dwRound,
+				packet->bCurrentPath,
+				packet->iCheckpointCleared,
+				packet->bGoblinBuffMask,
+				packet->dwGoblinHP,
+				packet->dwGoblinMaxHP));
+	}
+	else if (bSubHeader == TREASURE_HUNT_GC_GET_REWARD_SUCCESS)
+	{
+		const TPacketGCTreasureHuntGetRewardSuccess* packet = reinterpret_cast<const TPacketGCTreasureHuntGetRewardSuccess*>(buffer);
+
+		PyCallClassMemberFunc(
+			m_apoPhaseWnd[PHASE_WINDOW_GAME],
+			"TreasureHuntProcess",
+			Py_BuildValue("(i(iiii))",
+				packet->bSubHeader,
+				packet->bSlotIndex,
+				packet->dwVnum,
+				packet->wCount,
+				packet->bVirtualKeyCount));
+	}
+	else if (bSubHeader == TREASURE_HUNT_GC_OPEN_ACCUMULATED_REWARD_LIST)
+	{
+		const TPacketGCTreasureHuntAccumulatedList* packet = reinterpret_cast<const TPacketGCTreasureHuntAccumulatedList*>(buffer);
+
+		PyObject* poRoundList = PyList_New(TREASURE_HUNT_MAX_ROUND);
+		for (int r = 0; r < TREASURE_HUNT_MAX_ROUND; ++r)
+		{
+			const TTreasureHuntRoundInfo& round = packet->rounds[r];
+
+			int iRewardCount = round.bRewardCount;
+			if (iRewardCount < 0)
+				iRewardCount = 0;
+			if (iRewardCount > TREASURE_HUNT_ROUND_REWARD_MAX)
+				iRewardCount = TREASURE_HUNT_ROUND_REWARD_MAX;
+
+			PyObject* poRewardList = PyList_New(iRewardCount);
+			for (int k = 0; k < iRewardCount; ++k)
+			{
+				const TTreasureHuntRoundRewardEntry& e = round.rewards[k];
+				PyList_SetItem(poRewardList, k, Py_BuildValue("(iiiii)",
+					e.dwVnum, e.wCount, e.bGuaranteed, e.bGlobalLimited, e.iRemaining));
+			}
+
+			PyList_SetItem(poRoundList, r, Py_BuildValue("(iO)",
+				round.bRandomPick, poRewardList));
+			Py_DECREF(poRewardList);
+		}
+
+		PyCallClassMemberFunc(
+			m_apoPhaseWnd[PHASE_WINDOW_GAME],
+			"TreasureHuntProcess",
+			Py_BuildValue("(i(iiO))",
+				packet->bSubHeader,
+				packet->bCurrentRound,
+				packet->bCanClaim,
+				poRoundList));
+		Py_DECREF(poRoundList);
+	}
+
+	return true;
+}
+#endif
 
 bool CPythonNetworkStream::RecvSkillCoolTimeEnd()
 {
@@ -3819,6 +4285,64 @@ bool CPythonNetworkStream::RecvMessenger()
 			return false;
 		char_name[block_logout.length] = 0;
 		CPythonMessenger::Instance().OnBlockLogout(char_name);
+		break;
+	}
+#endif
+
+#if defined(ENABLE_MESSENGER_RENEWAL)
+	case MESSENGER_SUBHEADER_GC_CONNECTION_STATE:
+	{
+		TPacketGCMessengerRenewalInfo info;
+		if (!Recv(sizeof(info), &info))
+			return false;
+
+		if (info.bConnected)
+			CPythonCommunity::Instance().OnFriendOnline(info.szName);
+		else
+			CPythonCommunity::Instance().OnFriendOffline(info.szName);
+
+		CPythonCommunity::Instance().OnFriendRenewalDetails(
+			info.szName, info.bLevel, info.bIsConqueror, info.bChannel, info.lMapIndex);
+		CPythonCommunity::Instance().OnFriendConnectionState(info.szName, info.bConnectionState);
+		CPythonCommunity::Instance().OnFriendStatusMessage(info.szName, info.szStatusMessage);
+		break;
+	}
+
+	case MESSENGER_SUBHEADER_GC_MY_STATUS_MESSAGE:
+	{
+		TPacketGCMessengerMyStatusMessage MyStatusPacket;
+		if (!Recv(sizeof(MyStatusPacket), &MyStatusPacket))
+			return false;
+
+		CPythonCommunity::Instance().NotifyMyStatusMessage(MyStatusPacket.szStatusMessage);
+		break;
+	}
+
+	case MESSENGER_SUBHEADER_GC_STATUS_MESSAGE:
+	{
+		TPacketGCMessengerStatusMessage StatusPacket;
+		if (!Recv(sizeof(StatusPacket), &StatusPacket))
+			return false;
+
+		CPythonCommunity::Instance().OnFriendStatusMessage(StatusPacket.szName, StatusPacket.szStatusMessage);
+		break;
+	}
+
+	case MESSENGER_SUBHEADER_GC_RENEWAL_DETAILS:
+	{
+		TPacketGCMessengerRenewalInfo info;
+		if (!Recv(sizeof(info), &info))
+			return false;
+
+		if (info.bConnected)
+			CPythonCommunity::Instance().OnFriendOnline(info.szName);
+		else
+			CPythonCommunity::Instance().OnFriendOffline(info.szName);
+
+		CPythonCommunity::Instance().OnFriendRenewalDetails(
+			info.szName, info.bLevel, info.bIsConqueror, info.bChannel, info.lMapIndex);
+		CPythonCommunity::Instance().OnFriendConnectionState(info.szName, info.bConnectionState);
+		CPythonCommunity::Instance().OnFriendStatusMessage(info.szName, info.szStatusMessage);
 		break;
 	}
 #endif
@@ -4821,6 +5345,7 @@ bool CPythonNetworkStream::SendFishingPacket(int iRotation)
 }
 #endif
 
+
 bool CPythonNetworkStream::SendGiveItemPacket(DWORD dwTargetVID, TItemPos ItemPos, int iItemCount)
 {
 	TPacketCGGiveItem GiveItemPacket;
@@ -4995,6 +5520,7 @@ bool CPythonNetworkStream::SendMyShopDecoSet(BYTE bType, DWORD dwPolyVnum)
 	return SendSequence();
 }
 #endif
+
 
 bool CPythonNetworkStream::RecvShopSignPacket()
 {
@@ -6018,6 +6544,7 @@ bool CPythonNetworkStream::SendItemCombinationPacket(TItemPos slotMedium, TItemP
 }
 #endif
 
+
 #if defined(ENABLE_SKILLBOOK_COMB_SYSTEM)
 bool CPythonNetworkStream::SendSkillBookCombinationPacket(TItemPos* pPos, BYTE bAction)
 {
@@ -6189,6 +6716,7 @@ bool CPythonNetworkStream::SendAcceRefinePacket()
 	return SendSequence();
 }
 #endif
+
 
 #if defined(ENABLE_CHANGE_LOOK_SYSTEM)
 #define ChangeLookPacket(x) TPacketCGChangeLook Packet(static_cast<std::underlying_type_t<EPacketCGChangeLookSubHeader>>(EPacketCGChangeLookSubHeader::x))
@@ -6521,6 +7049,7 @@ bool CPythonNetworkStream::SendAuraRefineCancel()
 	return SendSequence();
 }
 #endif
+
 
 bool CPythonNetworkStream::SendChangeLanguagePacket(BYTE bLanguage)
 {
@@ -6855,6 +7384,7 @@ bool CPythonNetworkStream::SendPostWrite(const char* szName, const char* szTitle
 	return SendSequence();
 }
 #endif
+
 
 #if defined(ENABLE_REFINE_ELEMENT)
 bool CPythonNetworkStream::RecvRefineElementPacket()
@@ -7528,6 +8058,7 @@ bool CPythonNetworkStream::SendAttr67ClosePacket()
 }
 #endif
 
+
 #if defined(ENABLE_CUBE_RENEWAL)
 bool CPythonNetworkStream::SendCubeRefinePacket(int vnum, int multiplier, int indexImprove, int itemReq[5])
 {
@@ -7851,6 +8382,7 @@ bool CPythonNetworkStream::SendSwitchbotStopPacket(BYTE slot)
 }
 #endif
 
+
 #ifdef ENABLE_SHOW_CHEST_DROP
 bool CPythonNetworkStream::SendChestDropInfo(DWORD dwChestVnum, TItemPos pos)
 {
@@ -7884,6 +8416,89 @@ bool CPythonNetworkStream::RecvChestDropInfo()
 	}
 
 	PyCallClassMemberFunc(m_apoPhaseWnd[PHASE_WINDOW_GAME], "BINARY_RefreshChestDropInfo", Py_BuildValue("(i)", packet.dwChestVnum));
+
+	return true;
+}
+#endif
+
+#if defined(ENABLE_LEFT_SEAT)
+bool CPythonNetworkStream::SendLeftSeatWaitTimeIndexPacket(BYTE bIndex)
+{
+	TPacketCGLeftSeat Packet;
+	Packet.bHeader = HEADER_CG_LEFT_SEAT;
+	Packet.bSubHeader = LEFT_SEAT_SET_WAIT_TIME_INDEX;
+	Packet.bIndex = bIndex;
+
+	if (!Send(sizeof(Packet), &Packet))
+	{
+		Tracef("SendLeftSeatWaitTimeIndexPacket Error\n");
+		return false;
+	}
+
+	return SendSequence();
+}
+
+bool CPythonNetworkStream::SendLeftSeatOffPacket(BYTE bIndex)
+{
+	TPacketCGLeftSeat Packet;
+	Packet.bHeader = HEADER_CG_LEFT_SEAT;
+	Packet.bSubHeader = LEFT_SEAT_SET_LOGOUT_TIME_INDEX;
+	Packet.bIndex = bIndex;
+
+	if (!Send(sizeof(Packet), &Packet))
+	{
+		Tracef("SendLeftSeatOffPacket Error\n");
+		return false;
+	}
+
+	return SendSequence();
+}
+
+bool CPythonNetworkStream::DisableLeftSeatLogOutState()
+{
+	TPacketCGLeftSeat Packet;
+	Packet.bHeader = HEADER_CG_LEFT_SEAT;
+	Packet.bSubHeader = LEFT_SEAT_DISABLE_LOGOUT_STATE;
+	Packet.bIndex = 0;
+
+	if (!Send(sizeof(Packet), &Packet))
+	{
+		Tracef("DisableLeftSeatLogOutState Error\n");
+		return false;
+	}
+
+	return SendSequence();
+}
+#endif
+
+#if defined(__ENABLE_SKILL_SELECT__)
+bool CPythonNetworkStream::SendSkillSelect(uint8_t skill_group)
+{
+	if (!__CanActMainInstance())
+		return true;
+
+	TPacketCGSkillSelect p =
+	{
+		static_cast<uint8_t>(HEADER_CG_SKILL_SELECT),
+		static_cast<uint8_t>(skill_group),
+	};
+
+	if (!Send(sizeof(p), &p))
+	{
+		TraceError("CPythonNetworkStream::SendSkillSelect Error");
+		return false;
+	}
+
+	return SendSequence();
+}
+
+bool CPythonNetworkStream::RecvOpenSkillSelectPacket()
+{
+	TPacketOpenSkillSelect p;
+	if (!Recv(sizeof(p), &p))
+		return false;
+
+	PyCallClassMemberFunc(m_apoPhaseWnd[PHASE_WINDOW_GAME], "OpenSkillSelect", Py_BuildValue("(i)", p.bJob));
 
 	return true;
 }

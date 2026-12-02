@@ -1,0 +1,318 @@
+Group VnumMapper
+{
+	#--#	DragonSoulName	Type
+	1	¹é·æ¼®	11
+	2	È­·æ¼®	12
+	3	Ç³·æ¼®	13
+	4	Ã¶·æ¼®	14
+	5	³ú·æ¼®	15
+	6	Èæ·æ¼®	16
+	7	¼ºÈ¥¼®	17
+}
+
+Group BasicApplys
+{
+	Group ¹é·æ¼®
+	{
+		#--#	Apply_Type	Apply_value
+		1	INT	10
+		2	RESIST_ICE	10
+		3	ENCHANT_ICE	10
+	}
+
+	Group È­·æ¼®
+	{
+		#--#	Apply_Type	Apply_value
+		1	STR	10
+		2	RESIST_FIRE	10
+		3	ENCHANT_FIRE	10
+	}
+	Group Ç³·æ¼®
+	{
+		#--#	Apply_Type	Apply_value
+		1	MAX_SP	500
+		2	RESIST_WIND	10
+		3	ENCHANT_WIND	10
+	}
+	Group Ã¶·æ¼®
+	{
+		#--#	Apply_Type	Apply_value
+		1	DEX	10
+		2	RESIST_EARTH	10
+		3	ENCHANT_EARTH	10
+	}
+	Group ³ú·æ¼®
+	{
+		#--#	Apply_Type	Apply_value
+		1	MAX_HP	1500
+		2	RESIST_ELEC	10
+		3	ENCHANT_ELECT	10
+	}
+	Group Èæ·æ¼®
+	{
+		#--#	Apply_Type	Apply_value
+		1	CON	10
+		2	RESIST_DARK	10
+		3	ENCHANT_DARK	10
+	}
+	Group ¼ºÈ¥¼®
+	{									
+		#--#	Apply_Type	Apply_value
+		1	ATTBONUS_DEVIL	10
+		2	HIT_PCT	10
+		3	SUNGMA_HP	10
+	}
+}
+
+Group AdditionalApplys
+{
+	Group ¹é·æ¼®
+	{
+		#--#	Apply_Type	Apply_value	Prob
+		1	MAGIC_ATT_GRADE	15	10
+		2	MAGIC_DEF_GRADE	15	10
+		3	SKILL_DAMAGE_BONUS	15	10
+		4	SKILL_DEFEND_BONUS	15	10
+	}
+	Group È­·æ¼®
+	{
+		#--#	Apply_Type	Apply_value	Prob
+		1	ATT_GRADE_BONUS	300	10
+		2	DEF_GRADE_BONUS	200	10
+		3	NORMAL_HIT_DAMAGE_BONUS	15	10
+		4	NORMAL_HIT_DEFEND_BONUS	15	10
+	}
+	Group Ç³·æ¼®
+	{
+		#--#	Apply_Type	Apply_value	Prob
+		1	MAX_HP	3000	10
+		2	HP_REGEN	10	10
+		3	STEAL_HP	10	10
+		4	KILL_HP_RECOVER	5	10
+		5	MAX_HP_PCT	20	10
+	}
+	Group Ã¶·æ¼®
+	{
+		#--#	Apply_Type	Apply_value	Prob
+		1	ATTBONUS_WARRIOR	15	10
+		2	ATTBONUS_ASSASSIN	15	10
+		3	ATTBONUS_SURA	15	10
+		4	ATTBONUS_SHAMAN	15	10
+		5	ATTBONUS_WOLFMAN	15	10
+		5	RESIST_WARRIOR	15	10
+		6	RESIST_ASSASSIN	15	10
+		7	RESIST_SURA	15	10
+		8	RESIST_SHAMAN	15	10
+		10	RESIST_WOLFMAN	15	10
+	}
+	Group ³ú·æ¼®
+	{
+		#--#	Apply_Type	Apply_value	Prob
+		1	MAX_SP	1500	10
+		2	SP_REGEN	10	10
+		3	STEAL_SP	10	10
+		4	KILL_SP_RECOVER	5	10
+		5	MAX_SP_PCT	20	10
+	}
+	Group Èæ·æ¼®
+	{
+		#--#	Apply_Type	Apply_value	Prob
+		1	BLOCK	10	10
+		2	DODGE	10	10
+		3	REFLECT_MELEE	10	10
+		4	RESIST_CRITICAL	10	10
+		5	RESIST_PENETRATE	10	10
+	}
+	Group ¼ºÈ¥¼®
+	{
+		#--#	Apply_Type	Apply_value	Prob
+		1	SUNGMA_STR	10	10
+		2	SUNGMA_MOVE	10	10
+		3	SUNGMA_IMMUNE	10	10
+		4	ATTBONUS_STONE	5	10
+	}
+}
+
+Group ApplyNumSettings
+{
+	Group Default
+	{
+		#--#	GRADE_NORMAL	GRADE_BRILLIANT	GRADE_RARE	GRADE_ANCIENT	GRADE_LEGENDARY	GRADE_MYTH
+		basis	1	1	1	2	2	3
+		add_min	0	0	0	0	0	0
+		add_max	0	1	2	2	3	3
+	}
+}
+
+Group WeightTables
+{
+	Group Default
+	{
+		Group GRADE_NORMAL
+		{
+	#		´Ü°è	°­È­
+			#--#	0	1	2	3	4	5	6
+			STEP_LOWEST	1	2	3	0	0	0	0
+			STEP_LOW	2	3	4	0	0	0	0
+			STEP_MID	3	4	5	6	0	0	0
+			STEP_HIGH	4	5	6	7	0	0	0
+			STEP_HIGHEST	5	6	7	8	10	0	0
+		}
+		Group GRADE_BRILLIANT
+		{
+			STEP_LOWEST	3	4	5	6	0	0	0
+			STEP_LOW	4	5	6	8	0	0	0
+			STEP_MID	5	6	8	10	0	0	0
+			STEP_HIGH	6	8	10	12	15	0	0
+			STEP_HIGHEST	8	10	12	15	20	0	0
+		}
+		Group GRADE_RARE
+		{
+			#--#	0	1	2	3	4	5	6
+			STEP_LOWEST	6	7	9	11	15	0	0
+			STEP_LOW	7	9	11	15	20	0	0
+			STEP_MID	9	11	15	20	25	0	0
+			STEP_HIGH	11	15	20	25	30	0	0
+			STEP_HIGHEST	15	20	25	30	40	0	0
+		}
+		Group GRADE_ANCIENT
+		{
+			#--#	0	1	2	3	4	5	6
+			STEP_LOWEST	10	12	15	18	20	0	0
+			STEP_LOW	12	15	18	20	25	0	0
+			STEP_MID	15	18	20	25	35	0	0
+			STEP_HIGH	18	20	25	35	40	0	0
+			STEP_HIGHEST	20	25	35	40	60	80	0
+		}
+		Group GRADE_LEGENDARY
+		{
+			#--#	0	1	2	3	4	5	6
+			STEP_LOWEST	30	35	40	45	50	0	0
+			STEP_LOW	35	40	45	50	55	0	0
+			STEP_MID	40	45	50	55	65	0	0
+			STEP_HIGH	45	50	55	65	75	90	0
+			STEP_HIGHEST	50	55	65	75	90	105	120
+		}
+		Group GRADE_MYTH
+		{
+			#--#	0	1	2	3	4	5	6
+			STEP_LOWEST	35	40	45	50	55	0	0
+			STEP_LOW	45	50	55	60	65	0	0
+			STEP_MID	50	55	60	70	80	0	0
+			STEP_HIGH	65	75	85	95	105	120	0
+			STEP_HIGHEST	75	85	95	105	120	135	160
+		}
+	}
+}
+
+# table
+Group RefineGradeTables
+{
+	Group Default
+	{
+		#--#	NEED_COUNT	FEE	GRADE_NORMAL	GRADE_BRILLIANT	GRADE_RARE	GRADE_ANCIENT	GRADE_LEGENDARY	GRADE_MYTH
+		GRADE_NORMAL	2	30000	50	50	0	0	0	0
+		GRADE_BRILLIANT	2	50000	0	50	50	0	0	0
+		GRADE_RARE	2	70000	0	0	50	50	0	0
+		GRADE_ANCIENT	2	100000	0	0	0	50	50	0
+		GRADE_LEGENDARY	2	150000	0	0	0	0	50	50
+	}
+}
+
+Group RefineStepTables
+{
+	Group Default
+	{
+		#--#	NEED_COUNT	FEE	STEP_LOWEST	STEP_LOW	STEP_MID	STEP_HIGH	STEP_HIGHEST
+		STEP_LOWEST	2	20000	30	70	0	0	0
+		STEP_LOW	2	30000	0	30	70	0	0
+		STEP_MID	2	40000	0	0	30	70	0
+		STEP_HIGH	2	50000	0	0	0	30	70
+	}
+}
+
+Group RefineStrengthTables
+{
+	Group Default
+	{
+		# MATERIAL_DS_REFINE_NORMAL : GRADE_NORMAL °­È­¼®
+		# MATERIAL_DS_REFINE_BLESSED : Ãàº¹ÀÇ °­È­¼®
+		# MATERIAL_DS_REFINE_HOLLY : ¿ë½ÅÀÇ °­È­¼®
+		#--#	FEE	0	1	2	3	4	5
+		MATERIAL_DS_REFINE_NORMAL	10000	100	80	70	50	30	20
+		MATERIAL_DS_REFINE_BLESSED	20000	100	88	77	55	33	22
+		MATERIAL_DS_REFINE_HOLLY	30000	100	90	80	60	40	30
+	}
+}
+
+Group VnumToChangeStoneTypeNameMapper
+{
+	# ½ÃÀÛ vnum.
+	#--#	Vnum	ChangeStoneTypeName
+	1	100600	STONE_OF_CHANGE_NORMAL
+}
+
+Group ChangeStoneTypeTables
+{
+	Group Default
+	{
+		#--#	FEE	GRADE_NORMAL	GRADE_BRILLIANT	GRADE_RARE	GRADE_ANCIENT	GRADE_LEGENDARY	GRADE_MYTH
+		STONE_OF_CHANGE_NORMAL	0	80	65	55	45	35	25
+	}
+}
+
+Group ChangeDSTypeTables
+{
+	Group Default
+	{
+		¹é·æ¼®	50	10	10	10	10	10
+		È­·æ¼®	10	50	10	10	10	10
+		Ç³·æ¼®	10	10	50	10	10	10
+		Ã¶·æ¼®	10	10	10	50	10	10
+		³ú·æ¼®	10	10	10	10	50	10
+		Èæ·æ¼®	10	10	10	10	10	50
+		¼ºÈ¥¼®	10	10	10	10	10	50
+	}
+}
+
+Group DragonHeartExtTables
+{
+	Group Default
+	{
+		CHARGING	5	15	30	50	100
+		GRADE_NORMAL	30	25	24	20	1
+		GRADE_BRILLIANT	0	30	25	25	20
+		GRADE_RARE	0	0	30	30	40
+		GRADE_ANCIENT	0	0	0	30	70
+		GRADE_LEGENDARY	0	0	0	0	100
+		GRADE_MYTH	0	0	0	0	100
+	}
+}
+
+Group DragonSoulExtTables
+{
+	Group Default
+	{
+		#--#	Prob	ByProduct
+		GRADE_NORMAL	50	30270
+		GRADE_BRILLIANT	40	30270
+		GRADE_RARE	30	30270
+		GRADE_ANCIENT	30	30270
+		GRADE_LEGENDARY	20	30270
+		GRADE_MYTH	15	30270
+	}
+}
+
+# (ApplyNumSettings)
+Group ChangeAttrStepTables
+{
+	Group GRADE_MYTH
+	{
+		#--#	STEP	0	1	2	3
+		STEP_LOWEST	500	400	8	1
+		STEP_LOW	500	400	16	5
+		STEP_MID	500	400	40	10
+		STEP_HIGH	500	400	100	30
+		STEP_HIGHEST	500	400	300	150
+	}
+}

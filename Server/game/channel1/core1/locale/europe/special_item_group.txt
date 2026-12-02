@@ -1,0 +1,3128 @@
+Group	WarpGroup
+{
+	Vnum	10031	
+	Type	Quest	
+	1	70058	1	1 -- Teleportation Ring
+	2	76042	1	1 -- Teleportation Ring
+}
+
+Group	TicketGroup
+{
+	Vnum	10033
+	1	71095	1	1 -- Ticket
+	2	71174	1	1 -- Ticket
+	3	71175	1	1 -- Ticket
+	4	76019	1	1 -- Ticket
+	5	71130	1	1 -- Ticket
+}
+
+Group	SpecialGroup
+{
+	Vnum	10050
+	type	special
+	1	71135	100003	1 -- Anneau croissant de lune
+	2	71136	100003	1 -- Sucette de la force
+	3	71143	100004	1 -- Anneau de la joie
+	4	71145	100005	1 -- Bijou de l'amour éternel
+	5	71148	100000	1 -- Anneau de Volonté
+	6	71149	100001	1 -- Anneau de Force mortelle
+	7	71158	100002	1 -- Médaille de héros
+	8	71188	100006	1 -- Sucette magique
+	9	71199	100007	1 -- Choco-amulette
+	10	71202	100008	1 -- Amulette de Nazar
+	11	72703	100009	1 -- Boucles en os de tigre
+	12	72704	100010	1 -- Boucles en os de dragon
+	13	72705	100011	1 -- Bracelet os de tigre
+	14	72706	100012	1 -- Bracelet os de Dragon
+	15	72709	100013	1 -- Boucles en os de tigre
+	16	72710	100014	1 -- Boucles en os de dragon
+	17	72711	100015	1 -- Bracelet os de Tigre
+	18	72712	100016	1 -- Bracelet os de Dragon
+	19	72062	100017	1 -- Anneau d'expérience +200
+	20	70004	100018	1 -- Médaille d'attention
+	21	70005	100019	1 -- Anneau d'expérience (1h)
+}
+
+Group	SpecialGroup0
+{
+	Vnum	100000
+	type	ATTR
+	1	66	30 -- APPLY_MALL_EXPBONUS
+	2	78	20 -- APPLY_RESIST_WARRIOR
+	3	79	20 -- APPLY_RESIST_ASSASSIN
+	4	63	30 -- APPLY_ATTBONUS_MONSTER
+	5	69	10 -- APPLY_MAX_HP_PCT
+	6	70	10 -- APPLY_MAX_SP_PCT
+	7	95	20 -- APPLY_RESIST_WOLFMAN
+}
+
+Group	SpecialGroup1
+{
+	Vnum	100001
+	type	ATTR
+	1	66	30 -- APPLY_MALL_EXPBONUS
+	2	80	20 -- APPLY_RESIST_SURA
+	3	81	20 -- APPLY_RESIST_SHAMAN
+	4	63	30 -- APPLY_ATTBONUS_MONSTER
+	5	69	10 -- APPLY_MAX_HP_PCT
+	6	70	10 -- APPLY_MAX_SP_PCT
+	7	95	20 -- 
+}
+
+Group	SpecialGroup2
+{
+	Vnum	100002
+	type	ATTR
+	1	66	50 -- APPLY_MALL_EXPBONUS
+	2	7	20 -- APPLY_ATT_SPEED
+	3	9	20 -- APPLY_CAST_SPEED
+	4	86	30 -- APPLY_MELEE_MAGIC_ATTBONUS_PER
+	5	69	10 -- APPLY_MAX_HP_PCT
+	6	70	10 -- APPLY_MAX_SP_PCT
+}				
+
+Group	SpecialGroup3
+{
+	Vnum	100003
+	type	ATTR
+	1	66	50 -- APPLY_MALL_EXPBONUS
+	2	7	20 -- APPLY_ATT_SPEED
+	3	9	20 -- APPLY_CAST_SPEED
+	4	86	30 -- APPLY_MELEE_MAGIC_ATTBONUS_PER
+	5	69	10 -- APPLY_MAX_HP_PCT
+	6	70	10 -- APPLY_MAX_SP_PCT
+}
+
+Group	SpecialGroup4
+{
+	Vnum	100004
+	type	ATTR
+	1	66	50 -- APPLY_MALL_EXPBONUS
+	2	7	20 -- APPLY_ATT_SPEED
+	3	9	20 -- APPLY_CAST_SPEED
+	4	63	30 -- APPLY_ATTBONUS_MONSTER
+	5	69	10 -- APPLY_MAX_HP_PCT
+	6	70	10 -- APPLY_MAX_SP_PCT
+}
+
+Group	SpecialGroup5
+{
+	Vnum	100005
+	type	ATTR
+	1	66	30 -- APPLY_MALL_EXPBONUS
+	2	7	10 -- APPLY_ATT_SPEED
+	3	9	10 -- APPLY_CAST_SPEED
+	4	63	10 -- APPLY_ATTBONUS_MONSTER
+	5	69	5 -- APPLY_MAX_HP_PCT
+	6	70	5 -- APPLY_MAX_SP_PCT
+}
+
+Group	SpecialGroup6
+{
+	Vnum	100006
+	type	ATTR
+	1	66	50 -- APPLY_MALL_EXPBONUS
+	2	7	20 -- APPLY_ATT_SPEED
+	3	9	20 -- APPLY_CAST_SPEED
+	4	85	30 -- APPLY_MAGIC_ATTBONUS_PER
+	5	69	10 -- APPLY_MAX_HP_PCT
+	6	70	10 -- APPLY_MAX_SP_PCT
+}
+
+Group	SpecialGroup7
+{
+	Vnum	100007
+	type	ATTR
+	1	66	50 -- APPLY_MALL_EXPBONUS
+	2	7	20 -- APPLY_ATT_SPEED
+	3	9	20 -- APPLY_CAST_SPEED
+	4	63	10 -- APPLY_ATTBONUS_MONSTER
+	5	69	10 -- APPLY_MAX_HP_PCT
+	6	70	10 -- APPLY_MAX_SP_PCT
+}
+
+Group	SpecialGroup8
+{
+	Vnum	100008
+	type	ATTR
+	1	66	50 -- APPLY_MALL_EXPBONUS
+	2	7	20 -- APPLY_ATT_SPEED
+	3	9	20 -- APPLY_CAST_SPEED
+	4	63	10 -- APPLY_ATTBONUS_MONSTER
+	5	86	30 -- APPLY_MELEE_MAGIC_ATTBONUS_PER
+}
+
+Group	SpecialGroup9
+{
+	Vnum	100009
+	type	ATTR
+	1	53	200 -- APPLY_ATT_GRADE_BONUS
+}
+
+Group	SpecialGroup10
+{
+	Vnum	100010
+	type	ATTR
+	1	54	200 -- APPLY_DEF_GRADE_BONUS
+}
+
+Group	SpecialGroup11
+{
+	Vnum	100011
+	type	ATTR
+	1	71	15 -- APPLY_SKILL_DAMAGE_BONUS
+}
+
+Group	SpecialGroup12
+{
+	Vnum	100012
+	type	ATTR
+	1	73	15 -- APPLY_SKILL_DEFEND_BONUS
+}
+
+Group	SpecialGroup13
+{
+	Vnum	100013
+	type	ATTR
+	1	53	200 -- APPLY_ATT_GRADE_BONUS
+}
+
+Group	SpecialGroup14
+{
+	Vnum	100014
+	type	ATTR
+	1	54	300 -- APPLY_DEF_GRADE_BONUS
+}
+
+Group	SpecialGroup15
+{
+	Vnum	100015
+	type	ATTR
+	1	71	30 -- APPLY_SKILL_DAMAGE_BONUS
+}
+
+Group	SpecialGroup16
+{
+	Vnum	100016
+	type	ATTR
+	1	73	30 -- APPLY_SKILL_DEFEND_BONUS
+}
+
+Group	SpecialGroup17
+{
+	Vnum	100017
+	type	ATTR
+	1	66	200	-- APPLY_MALL_EXPBONUS
+}
+
+Group	SpecialGroup18
+{
+	Vnum	100018
+	type	ATTR
+	1	66	20	-- APPLY_MALL_EXPBONUS
+}
+
+Group	SpecialGroup19
+{
+	Vnum	100019
+	type	ATTR
+	1	66	50	-- APPLY_MALL_EXPBONUS
+}
+
+Group	ApprenticeChestI(Sura)
+{
+	Vnum	54041
+	Type	Pct	
+	1	50188	1	100	-- 
+	2	76021	1	100	-- 
+	3	76004	1	100	-- 
+	4	70038	20	100	-- 
+	5	70058	1	100	-- 
+	6	19	1	100	-- 
+	7	71016	1	100	-- 
+	8	71015	1	100	-- 
+	9	76023	10	100	-- 
+	10	76024	10	100	-- 
+	11	50051	1	100	-- 
+	12	71009	1	100	-- 
+	13	11609	1	100	-- 
+	14	12489	1	100	-- 
+	15	13009	1	100	-- 
+	16	14009	1	100	-- 
+	17	15009	1	100	-- 
+	18	16009	1	100	-- 
+	19	17009	1	100	-- 
+	20	50053	1	100	-- 
+}
+
+Group	ApprenticeChestI(Warrior)
+{
+	Vnum	50187
+	Type	Pct
+	1	50188	1	100	-- 
+	2	76021	1	100	-- 
+	3	76004	1	100	-- 
+	4	70038	20	100	-- 
+	5	70058	1	100	-- 
+	6	19	1	100	-- 
+	7	71016	1	100	-- 
+	8	71015	1	100	-- 
+	9	76023	10	100	-- 
+	10	76024	10	100	-- 
+	11	50051	1	100	-- 
+	12	71009	1	100	-- 
+	13	11209	1	100	-- 
+	14	12209	1	100	-- 
+	15	13009	1	100	-- 
+	16	14009	1	100	-- 
+	17	15009	1	100	-- 
+	18	16009	1	100	-- 
+	19	17009	1	100	-- 
+	20	50053	1	100	-- 
+}
+
+Group	ApprenticeChestI(Assassin)
+{
+	Vnum	50212
+	Type	Pct
+	1	50188	1	100	-- 
+	2	76021	1	100	-- 
+	3	76004	1	100	-- 
+	4	70038	20	100	-- 
+	5	70058	1	100	-- 
+	6	1009	1	100	-- 
+	7	71016	1	100	-- 
+	8	71015	1	100	-- 
+	9	76023	10	100	-- 
+	10	76024	10	100	-- 
+	11	50051	1	100	-- 
+	12	71009	1	100	-- 
+	13	11409	1	100	-- 
+	14	12349	1	100	-- 
+	15	13009	1	100	-- 
+	16	14009	1	100	-- 
+	17	15009	1	100	-- 
+	18	16009	1	100	-- 
+	19	17009	1	100	-- 
+	20	50053	1	100	-- 
+}
+
+Group	ApprenticeChestI(Shaman)
+{
+	Vnum	50213
+	Type	Pct	
+	1	50188	1	100	-- 
+	2	76021	1	100	-- 
+	3	76004	1	100	-- 
+	4	70038	20	100	-- 
+	5	70058	1	100	-- 
+	6	7009	1	100	-- 
+	7	71016	1	100	-- 
+	8	71015	1	100	-- 
+	9	76023	10	100	-- 
+	10	76024	10	100	-- 
+	11	50051	1	100	-- 
+	12	71009	1	100	-- 
+	13	11809	1	100	-- 
+	14	12629	1	100	-- 
+	15	13009	1	100	-- 
+	16	14009	1	100	-- 
+	17	15009	1	100	-- 
+	18	16009	1	100	-- 
+	19	17009	1	100	-- 
+	20	50053	1	100	-- 
+}
+
+Group	ApprenticeChestI(Wolfman)
+{
+	Vnum	54043
+	Type	Pct	
+	1	50188	1	100	-- 
+	2	76021	1	100	-- 
+	3	76004	1	100	-- 
+	4	70038	20	100	-- 
+	5	70058	1	100	-- 
+	6	6009	1	100	-- 
+	7	71016	1	100	-- 
+	8	71015	1	100	-- 
+	9	76023	10	100	-- 
+	10	76024	10	100	-- 
+	11	50051	1	100	-- 
+	12	71009	1	100	-- 
+	13	21009	1	100	-- 
+	14	21509	1	100	-- 
+	15	13009	1	100	-- 
+	16	14009	1	100	-- 
+	17	15009	1	100	-- 
+	18	16009	1	100	-- 
+	19	17009	1	100	-- 
+	20	50053	1	100	-- 
+}
+
+Group	ApprenticeChestII
+{
+	Vnum	50188
+	Type	Pct	
+	1	39017	5	100	-- 
+	2	39018	5	100	-- 
+	3	39019	5	100	-- 
+	4	39020	5	100	-- 
+	5	76021	1	100	-- 
+	6	76004	1	100	-- 
+	7	50189	1	100	-- 
+}
+
+Group	ApprenticeChestIII
+{
+	Vnum	50189
+	Type	Pct	
+	1	76004	1	100	-- 
+	2	76015	5	100	-- 
+	3	50190	1	100	-- 
+	4	76023	25	100	-- 
+	5	76024	25	100	-- 
+	6	76021	1	100	-- 
+	7	27053	50	100	-- 
+	8	27054	50	100	-- 
+}
+
+Group	ExpertChestI
+{
+	Vnum	50190
+	Type	Pct	
+	1	27987	10	100	-- 
+	2	76016	15	100	-- 
+	3	76011	1	100	-- 
+	4	50191	1	100	-- 
+}
+
+Group	ExpertChestII
+{
+	Vnum	50191
+	Type	Pct	
+	1	76012	50	100	-- 
+	2	76018	50	100	-- 
+	3	71153	1	100	-- 
+	4	76011	1	100	-- 
+	5	50192	1	100	-- 
+	6	71027	10	100	-- 
+	7	71028	10	100	-- 
+	8	71029	10	100	-- 
+	9	71030	10	100	-- 
+	10	76016	5	100	-- 
+	11	71095	2	100	-- 
+}
+
+Group	ExpertChestIII
+{
+	Vnum	50192
+	Type	Pct	
+	1	76003	10	100	-- 
+	2	39008	20	100	-- 
+	3	39030	20	100	-- 
+	4	76019	15	100	-- 
+	5	50193	1	100	-- 
+	6	39024	10	100	-- 
+	7	39025	10	100	-- 
+}
+
+Group	MasterChestI
+{
+	Vnum	50193
+	Type	Pct	
+	1	71015	1	100	-- 
+	2	39008	35	100	-- 
+	3	39030	35	100	-- 
+	4	76000	50	100	-- 
+	5	50194	1	100	-- 
+	6	27992	1	100	-- 
+}
+
+Group	MasterChestII
+{
+	Vnum	50194
+	Type	Pct	
+	1	76003	10	100	-- 
+	2	71032	3	100	-- 
+	3	76014	200	100	-- 
+	4	50195	1	100	-- 
+	5	76015	10	100	-- 
+	6	50513	1	100	-- 
+	7	27993	1	100	-- 
+	8	30190	5	100	-- 
+}
+
+Group	MasterChestIII
+{
+	Vnum	50195
+	Type	Pct	
+	1	76003	10	100	-- 
+	2	70039	3	100	-- 
+	3	71084	200	100	-- 
+	4	76020	5	100	-- 
+	5	50196	1	100	-- 
+	6	50186	1	100	-- 
+	7	27994	1	100	-- 
+}
+
+Group	GrandmastersChest
+{
+	Vnum	50196
+	Type	Pct	
+	1	50255	25	100	-- 
+	2	76010	3	100	-- 
+	3	76002	3	100	-- 
+	4	76020	5	100	-- 
+	5	50254	3	100	-- 
+	6	25041	3	100	-- 
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Boite_du_chef_orc
+Group	BoiteChefOrc
+{
+	Vnum	50070 -- Boite du chef orc
+	0	11272	1	100 -- Armure balance d'or+2
+	1	11472	1	100 -- Cost. vent meurtrier+2
+	2	11672	1	100 -- Arm. visage spectrale+2
+	3	11872	1	100 -- Robe du chat orange+2
+	4	21052	1	100 -- Armure de Kobold+02
+	5	3141	1	100 -- Lame électromagnétique+1
+	6	1111	1	100 -- Couteau d'éclairs+1
+	7	2131	1	100 -- Arc d'abricot divin+1
+	8	7141	1	100 -- Éventail du salut+1
+	9	5101	1	100 -- Gong terre et ciel+1
+	10	161	1	100 -- Épée de nymphe+1
+	11	6041	1	100 -- Griffe prédatrice+1
+	12	241	1	100 -- Épée d'exorcisme+1
+	13	16163	1	100 -- Collier de cristal+3
+	14	17163	1	100 -- Boucles oreil. cristal+3
+	15	14163	1	100 -- Bracelet de cristal+3
+	16	76016	1	100 -- Parchemin de Bénédiction
+	17	76007	20	100 -- Cape de bravoure
+	18	70048	1	100 -- Cape de l'évadé
+	19	70014	1	100 -- Dragée de sang
+	20	71007	1	100 -- Anneau de Langage
+	21	80019	1	100 -- Tissu fin
+	22	70005	1	100 -- Anneau d'expérience (1h)
+	23	76037	1	100 -- Gants de voleur
+	24	27112	10	100 -- Potion Verte (g)
+	25	70037	1	100 -- Livre de l'oubli
+	26	70012	1	100 -- Larme de la Déesse
+	27	60004	1	100 -- Verre de détection
+	28	38060	1	100 -- Sac à émotion
+	29	gold	200000	100 -- Yang
+	30	gold	100000	100 -- Yang
+	31	gold	50000	100 -- Yang
+	32	exp	100000	100 -- Exp
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Bte_de_la_Reine_Araign%C3%A9e
+Group	BteReineAraignée
+{
+	Vnum	50073 -- Bte de la Reine Araignée
+	0	11281	1	100 -- Armure du dieu dragon+1
+	1	11481	1	100 -- Costume fuschia+1
+	2	11681	1	100 -- Armure d'Esprit+1
+	3	11881	1	100 -- Robe de baronne+1
+	4	21061	1	100 -- Armure de Firellium+1
+	5	3143	1	100 -- Lame électromagnétique+3
+	6	1113	1	100 -- Couteau d'éclairs+3
+	7	2133	1	100 -- Arc d'abricot divin+3
+	8	7143	1	100 -- Éventail du salut+3
+	9	5103	1	100 -- Gong terre et ciel+3
+	10	163	1	100 -- Épée de nymphe+3
+	11	243	1	100 -- Épée d'exorcisme+3
+	12	6043	1	100 -- Griffe prédatrice+3
+	13	16203	1	100 -- Collier larme céleste+3
+	14	17203	1	100 -- Boucle oreil. larme C+3
+	15	14203	1	100 -- Bracelet larme céleste+3
+	16	76016	1	100 -- Parchemin de Bénédiction
+	17	76007	20	100 -- Cape de bravoure
+	18	70048	1	100 -- Cape de l'évadé
+	19	70014	1	100 -- Dragée de sang
+	20	80019	1	100 -- Tissu fin
+	21	70005	1	100 -- Anneau d'expérience (1h)
+	22	76037	1	100 -- Gants de voleur
+	23	27112	15	100 -- Potion Verte (g)
+	24	70037	1	100 -- Livre de l'oubli
+	25	70012	1	100 -- Larme de la Déesse
+	26	60004	1	100 -- Verre de détection
+	27	38060	1	100 -- Sac à émotion
+	28	gold	200000	100 -- Yang
+	29	gold	150000	100 -- Yang
+	30	gold	100000	100 -- Yang
+	31	exp	150000	100 -- Exp
+	32	exp	200000	100 -- Exp
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Bte_de_la_Tortue_g%C3%A9ante
+Group	BteTortueGéante
+{
+	Vnum	50074 -- Bte de l'araignée géante
+	0	11282	1	100 -- Armure du dieu dragon+2
+	1	11482	1	100 -- Costume fuschia+2
+	2	11682	1	100 -- Armure d'Esprit+2
+	3	11882	1	100 -- Robe de baronne+2
+	4	21062	1	100 -- Armure de Firellium+2
+	5	3143	1	100 -- Lame électromagnétique+3
+	6	1113	1	100 -- Couteau d'éclairs+3
+	7	2133	1	100 -- Arc d'abricot divin+3
+	8	7143	1	100 -- Éventail du salut+3
+	9	5103	1	100 -- Gong terre et ciel+3
+	10	163	1	100 -- Épée de nymphe+3
+	11	243	1	100 -- Épée d'exorcisme+3
+	12	6043	1	100 -- Griffe prédatrice+3
+	13	16186	1	100 -- Collier d'améthyste+6
+	14	17186	1	100 -- Boucle oreille améth.+6
+	15	14186	1	100 -- Bracelet d'améthyste+6
+	16	76016	1	100 -- Parchemin de Bénédiction
+	17	76007	20	100 -- Cape de bravoure
+	18	70048	1	100 -- Cape de l'évadé
+	19	70014	1	100 -- Dragée de sang
+	20	80019	1	100 -- Tissu fin
+	21	70005	1	100 -- Anneau d'expérience (1h)
+	22	76037	1	100 -- Gants de voleur
+	23	27112	20	100 -- Potion Verte (g)
+	24	70037	1	100 -- Livre de l'oubli
+	25	70012	1	100 -- Larme de la Déesse
+	26	60004	1	100 -- Verre de détection
+	27	38060	1	100 -- Sac à émotion
+	28	gold	250000	100 -- Yang
+	29	gold	200000	100 -- Yang
+	30	gold	150000	100 -- Yang
+	31	gold	100000	100 -- Yang
+	32	exp	250000	100 -- Exp
+	33	exp	200000	100 -- Exp
+	34	exp	150000	100 -- Exp
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Bo%C3%AEte_de_Neuf-queues
+Group	BoîteNeufQueues
+{
+	Vnum	50077 -- Boîte de Neuf-queues
+	0	11283	1	100 -- Armure du dieu dragon+3
+	1	11483	1	100 -- Costume fuschia+3
+	2	11683	1	100 -- Armure d'Esprit+3
+	3	11883	1	100 -- Robe de baronne+3
+	4	21063	1	100 -- Armure de Firellium+3
+	5	3132	1	100 -- Partisan+2
+	6	142	1	100 -- Épée de bataille+2
+	7	1102	1	100 -- Couteau du dragon+2
+	8	2142	1	100 -- Arc géant drag. jaune+2
+	9	152	1	100 -- Lame de croc fantôme+2
+	10	5092	1	100 -- Gong oiseau tonnerre+2
+	11	7132	1	100 -- Event. oiseau céleste+2
+	12	6042	1	100 -- Griffe prédatrice+2
+	13	16206	1	100 -- Collier larme céleste+6
+	14	17206	1	100 -- Boucle oreil. larme C+6
+	15	14206	1	100 -- Bracelet larme céleste+6
+	16	76016	1	100 -- Parchemin de Bénédiction
+	17	76007	20	100 -- Cape de bravoure
+	18	70048	1	100 -- Cape de l'évadé
+	19	70014	1	100 -- Dragée de sang
+	20	80019	1	100 -- Tissu fin
+	21	70005	1	100 -- Anneau d'expérience (1h)
+	22	76037	1	100 -- Gants de voleur
+	23	27112	20	100 -- Potion Verte (g)
+	24	70037	1	100 -- Livre de l'oubli
+	25	70012	1	100 -- Larme de la Déesse
+	26	60004	1	100 -- Verre de détection
+	27	38060	1	100 -- Sac à émotion
+	28	gold	250000	100 -- Yang
+	29	gold	200000	100 -- Yang
+	30	gold	150000	100 -- Yang
+	31	gold	100000	100 -- Yang
+	32	exp	250000	100 -- Exp
+	33	exp	200000	100 -- Exp
+	34	exp	150000	100 -- Exp
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Bo%C3%AEte_du_roi_des_flammes
+Group	BoîteRoiFlammes
+{
+	Vnum	50079 -- Boîte du roi des flammes
+	0	11283	1	100 -- Armure du dieu dragon+3
+	1	11483	1	100 -- Costume fuschia+3
+	2	11683	1	100 -- Armure d'Esprit+3
+	3	11883	1	100 -- Robe de baronne+3
+	4	21063	1	100 -- Armure de Firellium+3
+	5	3133	1	100 -- Partisan+3
+	6	143	1	100 -- Épée de bataille+3
+	7	1103	1	100 -- Couteau du dragon+3
+	8	2143	1	100 -- Arc géant drag. jaune+3
+	9	153	1	100 -- Lame de croc fantôme+3
+	10	5093	1	100 -- Gong oiseau tonnerre+3
+	11	7133	1	100 -- Event. oiseau céleste+3
+	12	6053	1	100 -- Griffe de scarabée+3
+	13	16166	1	100 -- Collier de cristal+6
+	14	17166	1	100 -- Boucles oreil. cristal+6
+	15	14166	1	100 -- Bracelet de cristal+6
+	16	76016	1	100 -- Parchemin de Bénédiction
+	17	76007	20	100 -- Cape de bravoure
+	18	70048	1	100 -- Cape de l'évadé
+	19	70014	1	100 -- Dragée de sang
+	20	80019	1	100 -- Tissu fin
+	21	70005	1	100 -- Anneau d'expérience (1h)
+	22	76037	1	100 -- Gants de voleur
+	23	27112	25	100 -- Potion Verte (g)
+	24	70037	1	100 -- Livre de l'oubli
+	25	70012	1	100 -- Larme de la Déesse
+	26	60004	1	100 -- Verre de détection
+	27	38060	1	100 -- Sac à émotion
+	28	gold	250000	100 -- Yang
+	29	gold	200000	100 -- Yang
+	30	gold	150000	100 -- Yang
+	31	exp	300000	100 -- Exp
+	32	exp	250000	100 -- Exp
+	33	exp	200000	100 -- Exp
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Bo%C3%AEte_du_Tigre_jaune
+Group	BoîteTigreJaune
+{
+	Vnum	50078 -- Boîte du Tigre jaune
+	0	11284	1	100 -- Armure du dieu dragon+4
+	1	11484	1	100 -- Costume fuschia+4
+	2	11684	1	100 -- Armure d'Esprit+4
+	3	11884	1	100 -- Robe de baronne+4
+	4	21064	1	100 -- Armure de Firellium+4
+	5	3133	1	100 -- Partisan+3
+	6	143	1	100 -- Épée de bataille+3
+	7	1103	1	100 -- Couteau du dragon+3
+	8	2143	1	100 -- Arc géant drag. jaune+3
+	9	153	1	100 -- Lame de croc fantôme+3
+	10	5093	1	100 -- Gong oiseau tonnerre+3
+	11	7133	1	100 -- Event. oiseau céleste+3
+	12	6043	1	100 -- Griffe prédatrice+3
+	13	16186	1	100 -- Collier d'améthyste+6
+	14	17186	1	100 -- Boucle oreille améth.+6
+	15	14186	1	100 -- Bracelet d'améthyste+6
+	16	76016	1	100 -- Parchemin de Bénédiction
+	17	76007	20	100 -- Cape de bravoure
+	18	70048	1	100 -- Cape de l'évadé
+	19	70014	1	100 -- Dragée de sang
+	20	80019	1	100 -- Tissu fin
+	21	70005	1	100 -- Anneau d'expérience (1h)
+	22	76037	1	100 -- Gants de voleur
+	23	27112	30	100 -- Potion Verte (g)
+	24	70037	1	100 -- Livre de l'oubli
+	25	70012	1	100 -- Larme de la Déesse
+	26	60004	1	100 -- Verre de détection
+	27	38060	1	100 -- Sac à émotion
+	28	gold	300000	100 -- Yang
+	29	gold	250000	100 -- Yang
+	30	gold	200000	100 -- Yang
+	31	exp	300000	100 -- Exp
+	32	exp	250000	100 -- Exp
+	33	exp	200000	100 -- Exp
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Bo%C3%AEte_du_Roi_D%C3%A9mon
+Group	BoîteRoiDémon
+{
+	Vnum	50081 -- Boîte du Roi Démon
+	0	11284	1	100 -- Armure du dieu dragon+4
+	1	11484	1	100 -- Costume fuschia+4
+	2	11684	1	100 -- Armure d'Esprit+4
+	3	11884	1	100 -- Robe de baronne+4
+	4	21064	1	100 -- Armure de Firellium+4
+	5	3133	1	100 -- Partisan+3
+	6	143	1	100 -- Épée de bataille+3
+	7	1103	1	100 -- Couteau du dragon+3
+	8	2143	1	100 -- Arc géant drag. jaune+3
+	9	153	1	100 -- Lame de croc fantôme+3
+	10	5093	1	100 -- Gong oiseau tonnerre+3
+	11	7133	1	100 -- Event. oiseau céleste+3
+	12	6053	1	100 -- Griffe de scarabée+3
+	13	6043	1	100 -- Griffe prédatrice+3
+	14	16186	1	100 -- Collier d'améthyste+6
+	15	17186	1	100 -- Boucle oreille améth.+6
+	16	14186	1	100 -- Bracelet d'améthyste+6
+	17	76016	1	100 -- Parchemin de Bénédiction
+	18	76007	20	100 -- Cape de bravoure
+	19	70048	1	100 -- Cape de l'évadé
+	20	70014	1	100 -- Dragée de sang
+	21	80019	1	100 -- Tissu fin
+	22	70005	1	100 -- Anneau d'expérience (1h)
+	23	76037	1	100 -- Gants de voleur
+	24	27112	30	100 -- Potion Verte (g)
+	25	70037	1	100 -- Livre de l'oubli
+	26	70012	1	100 -- Larme de la Déesse
+	27	60004	1	100 -- Verre de détection
+	28	38060	1	100 -- Sac à émotion
+	29	gold	300000	100 -- Yang
+	30	gold	250000	100 -- Yang
+	31	gold	200000	100 -- Yang
+	32	exp	300000	100 -- Exp
+	33	exp	250000	100 -- Exp
+	34	exp	200000	100 -- Exp
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Bo%C3%AEte_du_Roi_D%C3%A9mon
+Group	BoîteFaucheuse
+{
+	Vnum	50082 -- Boîte de la faucheuse
+	0	11284	1	100 -- Armure du dieu dragon+4
+	1	11484	1	100 -- Costume fuschia+4
+	2	11684	1	100 -- Armure d'Esprit+4
+	3	11884	1	100 -- Robe de baronne+4
+	4	21064	1	100 -- Armure de Firellium+4
+	5	11291	1	100 -- Armure d'acier noir+1
+	6	11491	1	100 -- Costume du vent noir+1
+	7	11691	1	100 -- Armure de magie noire+1
+	8	11891	1	100 -- Robe noire+1
+	9	21071	1	100 -- Armure d'ombre+1
+	10	3133	1	100 -- Partisan+3
+	11	143	1	100 -- Épée de bataille+3
+	12	1103	1	100 -- Couteau du dragon+3
+	13	2143	1	100 -- Arc géant drag. jaune+3
+	14	153	1	100 -- Lame de croc fantôme+3
+	15	5093	1	100 -- Gong oiseau tonnerre+3
+	16	7133	1	100 -- Event. oiseau céleste+3
+	17	6053	1	100 -- Griffe de scarabée+3
+	18	6043	1	100 -- Griffe prédatrice+3
+	19	3150	1	100 -- Lame voleuse d'âme+0
+	20	170	1	100 -- Épée de piqûre+0
+	21	1120	1	100 -- Couteau siamois+0
+	22	2180	1	100 -- Arc du dragon bleu+0
+	23	250	1	100 -- Lame démoniaque+0
+	24	7150	1	100 -- Éventail d'extase+0
+	25	3160	1	100 -- Épée de rancune+0
+	26	180	1	100 -- Épée empoisonnée+0
+	27	1130	1	100 -- Chakram aile du diable+0
+	28	2170	1	100 -- Arc de corbeau d'acier+0
+	29	190	1	100 -- Épée du lion+0
+	30	5120	1	100 -- Gong de bambou+0
+	31	6070	1	100 -- Griffe épineuse+0
+	32	80019	1	100 -- Tissu fin
+	33	60004	1	100 -- Verre de détection
+	34	38060	1	100 -- Sac à émotion
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_d%27Azra%C3%ABl
+Group	CoffreAzraël
+{
+	Vnum	50186 -- Coffre d'Azraël
+	0	11292	1	100 -- Armure d'acier noir+2
+	1	11692	1	100 -- Armure de magie noire+2
+	2	11492	1	100 -- Costume du vent noir+2
+	3	11892	1	100 -- Robe noire+2
+	4	21072	1	100 -- Armure d'ombre+2
+	5	3152	1	100 -- Lame voleuse d'âme+2
+	6	172	1	100 -- Épée de piqûre+2
+	7	252	1	100 -- Lame démoniaque+2
+	8	2182	1	100 -- Arc du dragon bleu+2
+	9	1122	1	100 -- Couteau siamois+2
+	10	7152	1	100 -- Éventail d'extase+2
+	11	6062	1	100 -- Griffe de faucon+2
+	12	12260	1	100 -- Masque de la peur +0
+	13	12530	1	100 -- Heaume Viking +0
+	14	12390	1	100 -- Capuchon orc +0
+	15	12670	1	100 -- Chapeau de cardinal +0
+	16	21530	1	100 -- Heaume céleste béni+0
+	17	12280	1	100 -- Heaume de général +0
+	18	12540	1	100 -- Heaume magique +0
+	19	12400	1	100 -- Capuchon arachnoïde +0
+	20	12680	1	100 -- Chapeau d'éclat d'âme +0
+	21	21540	1	100 -- Heaume du Bois Vert+0
+	22	13140	1	100 -- Bouclier des titans+0
+	23	16206	1	100 -- Collier larme céleste+6
+	24	17206	1	100 -- Boucle oreil. larme C+6
+	25	14206	1	100 -- Bracelet larme céleste+6
+	26	16220	1	100 -- Collier cristal d'âme+0
+	27	14220	1	100 -- Bracelet cristal d'âme+0
+	28	17220	1	100 -- Boucles cristal d'âme+0
+	29	27005	200	100 -- Potion Bleue (m)
+	30	27006	100	100 -- Potion Bleue (g)
+	31	27002	200	100 -- Potion Rouge (m)
+	32	27003	100	100 -- Potion Rouge (g)
+	33	80019	1	100 -- Tissu fin
+	34	60004	1	100 -- Verre de détection
+	35	1	500000	100 -- Yang
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_l%27obscurit%C3%A9
+Group	CoffreObscurité
+{
+	Vnum	50254 -- Coffre de l'obscurité
+	0	11297	1	100 -- Armure d'acier noir+7
+	1	11697	1	100 -- Armure de magie noire+7
+	2	11497	1	100 -- Costume du vent noir+7
+	3	11897	1	100 -- Robe noire+7
+	4	21077	1	100 -- Armure d'ombre+7
+	5	20000	1	100 -- Armure corne du diable+0
+	6	20500	1	100 -- Armure plates d'os+0
+	7	20250	1	100 -- Tenue cavalier dragon+0
+	8	20750	1	100 -- Vêtement doré+0
+	9	21090	1	100 -- Armure de général+0
+	10	3147	1	100 -- Lame électromagnétique+7
+	11	157	1	100 -- Lame de croc fantôme+7
+	12	2147	1	100 -- Arc géant drag. jaune+7
+	13	1107	1	100 -- Couteau du dragon+7
+	14	7147	1	100 -- Éventail du salut+7
+	15	5107	1	100 -- Gong terre et ciel+7
+	16	6047	1	100 -- Griffe prédatrice+7
+	17	3154	1	100 -- Lame voleuse d'âme+4
+	18	174	1	100 -- Épée de piqûre+4
+	19	254	1	100 -- Lame démoniaque+4
+	20	2184	1	100 -- Arc du dragon bleu+4
+	21	1124	1	100 -- Couteau siamois+4
+	22	7154	1	100 -- Éventail d'extase+4
+	23	6064	1	100 -- Griffe de faucon+4
+	24	460	1	100 -- Épée runique +0
+	25	3190	1	100 -- Lame solaire +0
+	26	470	1	100 -- Lame dent de dragon +0
+	27	2370	1	100 -- Arc du phénix +0
+	28	1340	1	100 -- Lame des cinq éléments+0
+	29	5340	1	100 -- Cloche d'esprit dragon+0
+	30	7370	1	100 -- Event. dragon couché+0
+	31	6090	1	100 -- Seigneur des dragons+0
+	32	12260	1	100 -- Masque de la peur  +0
+	33	12530	1	100 -- Heaume Viking +0
+	34	12390	1	100 -- Capuchon orc +0
+	35	12670	1	100 -- Chapeau de cardinal +0
+	36	21530	1	100 -- Heaume céleste béni +0
+	37	12280	1	100 -- Heaume de général +0
+	38	12540	1	100 -- Heaume magique +0
+	39	12400	1	100 -- Capuchon arachnoïde +0
+	40	12680	1	100 -- Chapeau d'éclat d'âme +0
+	41	21540	1	100 -- Heaume du Bois Vert+0
+	42	13140	1	100 -- Bouclier des titans+0
+	43	16207	1	100 -- Collier larme céleste+7
+	44	17207	1	100 -- Boucle oreil. larme C+7
+	45	14207	1	100 -- Bracelet larme céleste+7
+	46	16220	1	100 -- Collier cristal d'âme+0
+	47	16500	1	100 -- Collier rubis +0
+	48	16560	1	100 -- Collier saphir +0
+	49	16520	1	100 -- Collier grenat +0
+	50	16540	1	100 -- Collier émeraude +0
+	51	16570	1	100 -- Collier de tourmaline+0
+	52	14220	1	100 -- Bracelet cristal d'âme+0
+	53	14500	1	100 -- Bracelet rubis +0
+	54	14560	1	100 -- Bracelet saphir +0
+	55	14520	1	100 -- Bracelet grenat +0
+	56	14540	1	100 -- Bracelet émeraude +0
+	57	14570	1	100 -- Bracelet de tourmaline+0
+	58	17220	1	100 -- Boucles cristal d'âme+0
+	59	17500	1	100 -- Boucles rubis +0
+	60	17560	1	100 -- Boucles saphir +0
+	61	17520	1	100 -- Boucles grenat +0
+	62	17540	1	100 -- Boucles émeraude +0
+	63	27005	200	100 -- Potion Bleue (m)
+	64	27006	100	100 -- Potion Bleue (g)
+	65	27002	200	100 -- Potion Rouge (m)
+	66	27003	100	100 -- Potion Rouge (g)
+	67	76019	1	100 -- Ticket
+	68	76015	1	100 -- Orbe de bénédiction
+	69	80019	1	100 -- Tissu fin
+	70	60004	1	100 -- Verre de détection
+	71	gold	500000	100 -- Yang
+	72	exp	50000	100 -- Exp
+	73	exp	100000	100 -- Exp
+	74	exp	200000	100 -- Exp
+	75	exp	300000	100 -- Exp
+	76	exp	400000	100 -- Exp
+	77	exp	500000	100 -- Exp
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_Beran-Setaou
+Group	CoffreBeranSetaou
+{
+	Vnum	54700 -- Coffre de Beran-Setaou
+	0	50121	1	100 -- Coffret en fer
+	1	50124	1	100 -- Boîte en Bois Usé
+	2	27993	1	100 -- Perle bleue
+	3	50513	1	100 -- Pierre d'âme
+	4	38060	1	100 -- Sac à émotion
+	5	27994	1	100 -- Perle de sang
+	6	27992	1	100 -- Perle blanche
+	7	76010	4	100 -- Pierre de sang
+	8	71085	3	100 -- Objet de renforcement
+	9	71084	3	100 -- Objet enchanté
+	10	76015	1	100 -- Orbe de bénédiction
+	11	100700	1	100 -- Flamme du dragon (B)
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_Beran-Setaou
+Group	CoffreRazador
+{
+	Vnum	54702 -- Coffre de Razador
+	0	3164	1	100 -- Épée de rancune+4
+	1	5124	1	100 -- Gong de bambou+4
+	2	184	1	100 -- Épée empoisonnée+4
+	3	194	1	100 -- Épée du lion+4
+	4	2174	1	100 -- Arc de corbeau d'acier+4
+	5	1134	1	100 -- Chakram aile du diable+4
+	6	6074	1	100 -- Griffe épineuse+4
+	7	7154	1	100 -- Éventail d'extase+4
+	8	11294	1	100 -- Armure d'acier noir+4
+	9	11494	1	100 -- Costume du vent noir+4
+	10	11694	1	100 -- Armure de magie noire+4
+	11	11894	1	100 -- Robe noire+4
+	12	21074	1	100 -- Armure d'ombre+4
+	13	16201	1	100 -- Collier larme céleste+1
+	14	17201	1	100 -- Boucle oreil. larme C+1
+	15	14201	1	100 -- Bracelet larme céleste+1
+	16	16182	1	100 -- Collier d'améthyste+2
+	17	17182	1	100 -- Boucle oreille améth.+2
+	18	14182	1	100 -- Bracelet d'améthyste+2
+	19	16163	1	100 -- Collier de cristal+3
+	20	17163	1	100 -- Boucles oreil. cristal+3
+	21	14163	1	100 -- Bracelet de cristal+3
+	22	13062	1	100 -- Bouclier du faucon+2
+	23	13102	1	100 -- Boucl. tranc. du lion+2
+	24	13082	1	100 -- Bouclier tigre singe+2
+	25	13122	1	100 -- Boucl. écaille dragon+2
+	26	13162	1	100 -- Boucl. des 3 empereurs+2
+	27	13140	1	100 -- Bouclier des titans+0
+	28	18000	1	100 -- Ceinture en lin+0
+	29	18010	1	100 -- Ceinture en cuir+0
+	30	18080	1	100 -- Ceinture d'Esprit+0
+	31	18020	1	100 -- Ceinture d'apparat+0
+	32	18030	1	100 -- Ceinture de sagesse+0
+	33	30614	1	100 -- Teinture noire
+	34	30603	1	100 -- Teinture rouge
+	35	30604	1	100 -- Teinture grise
+	36	30524	1	100 -- Pierre à flammes
+	37	30600	1	100 -- Patron
+	38	30617	1	100 -- Agate
+	39	30610	1	100 -- Mithril
+	40	30612	1	100 -- Cordons solides
+	41	30623	1	100 -- Livre de la vérité
+	42	30628	1	100 -- Fleur divine
+	43	30629	1	100 -- Élixir des dieux
+	44	30624	1	100 -- Âme de la vérité
+	45	30625	1	100 -- Padparadscha
+	46	50324	1	100 -- Coffre : livre de bonus
+	47	55003	1	100 -- Livre de jeune familier
+	48	55004	1	100 -- Livre de famil. sauvage
+	49	55005	1	100 -- Livre de famil. vaillant
+	50	76044	1	100 -- Malle livres de familier
+	51	55403	1	100 -- Œuf de Razador
+	52	50300	1	100 -- Livre de compétence
+	53	76042	1	100 -- Anneau de téléportation
+	54	70005	1	100 -- Anneau d'expérience (1h)
+	55	30515	1	100 -- Acier de dragon violet
+	56	30509	1	100 -- Acier de dragon bleu
+	57	30512	1	100 -- Acier de dragon rouge
+	58	30504	1	100 -- Bague en argent
+	59	30501	1	100 -- Bague en or
+	60	30507	1	100 -- Bague en bronze
+	61	30520	1	100 -- Boucle dorée
+	62	30522	1	100 -- Chaînon
+	63	30519	1	100 -- Crochet doré
+	64	30521	1	100 -- Élément d'anneau
+	65	30523	1	100 -- Élément de bijou
+	66	30516	1	100 -- Épaulette antique
+	67	30513	1	100 -- Épaulette noble
+	68	30510	1	100 -- Épaulette précieuse
+	69	30518	1	100 -- Fil doré
+	70	30502	1	100 -- Ornement en rubis
+	71	30508	1	100 -- Ornement de saphir
+	72	30505	1	100 -- Ornement d'émeraude
+	73	30500	1	100 -- Pointe à graver - rubis
+	74	30506	1	100 -- Pointe à graver saphir
+	75	30503	1	100 -- Pointe à graver améthyst
+	76	30511	1	100 -- Tissu rouge
+	77	30517	1	100 -- Tissu doré
+	78	30514	1	100 -- Tissu violet
+	79	100700	1	100 -- Flamme du dragon (B)
+	80	76019	1	100 -- Ticket
+	81	50525	1	100 -- Pierre d'âme+
+	82	50254	1	100 -- Coffre de l'obscurité
+	83	38060	1	100 -- Sac à émotion
+	84	27002	1	100 -- Potion Rouge (m)
+	85	27203	1	100 -- Potion rouge (g)
+	86	27005	1	100 -- Potion Bleue (m)
+	87	gold	1000000	100 -- Yang
+	88	gold	800000	100 -- Yang
+	89	gold	600000	100 -- Yang
+	90	exp	600000	100 -- Exp
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_Bagjanamu
+Group	CoffreBagjanamu
+{
+	Vnum	54701 -- Coffre de Bagjanamu
+	0	3146	1	100 -- Lame électromagnétique+6
+	1	146	1	100 -- Épée de bataille+6
+	2	1106	1	100 -- Couteau du dragon+6
+	3	2146	1	100 -- Arc géant drag. jaune+6
+	4	156	1	100 -- Lame de croc fantôme+6
+	5	5106	1	100 -- Gong terre et ciel+6
+	6	7146	1	100 -- Éventail du salut+6
+	7	15374	1	100 -- Chausses d'euphorie +4
+	8	15434	1	100 -- Bottes d'oiseau-glace +4
+	9	30614	1	100 -- Teinture noire
+	10	30603	1	100 -- Teinture rouge
+	11	30602	1	100 -- Teinture bleue
+	12	30615	1	100 -- Teinture blanche
+	13	30619	1	100 -- Teinture or métallisé
+	14	30600	1	100 -- Patron
+	15	30601	1	100 -- Plan d'armure
+	16	30611	1	100 -- Sangles massives
+	17	30617	1	100 -- Agate
+	18	30616	1	100 -- Dioxyde de titane
+	19	30610	1	100 -- Mithril
+	20	30623	1	100 -- Livre de la vérité
+	21	30624	1	100 -- Âme de la vérité
+	22	30629	1	100 -- Élixir des dieux
+	23	50323	1	100 -- Coffre : livr. de parade
+	24	50324	1	100 -- Coffre : livre de bonus
+	25	50515	1	100 -- Livre de parade
+	26	50514	1	100 -- Livre de bonus
+	27	55003	1	100 -- Livre de jeune familier
+	28	55004	1	100 -- Livre de famil. sauvage
+	29	55005	1	100 -- Livre de famil. vaillant
+	30	70005	1	100 -- Anneau d'expérience (1h)
+	31	76037	1	100 -- Gants de voleur
+	32	70102	1	100 -- Haricot Zen
+	33	76007	10	100 -- Cape de bravoure
+	34	70048	1	100 -- Cape de l'évadé
+	35	70014	1	100 -- Dragée de sang
+	36	30515	1	100 -- Acier de dragon violet
+	37	30509	1	100 -- Acier de dragon bleu
+	38	30512	1	100 -- Acier de dragon rouge
+	39	30504	1	100 -- Bague en argent
+	40	30501	1	100 -- Bague en or
+	41	30507	1	100 -- Bague en bronze
+	42	30520	1	100 -- Boucle dorée
+	43	30522	1	100 -- Chaînon
+	44	30519	1	100 -- Crochet doré
+	45	30521	1	100 -- Élément d'anneau
+	46	30523	1	100 -- Élément de bijou
+	47	30516	1	100 -- Épaulette antique
+	48	30513	1	100 -- Épaulette noble
+	49	30510	1	100 -- Épaulette précieuse
+	50	30518	1	100 -- Fil doré
+	51	30502	1	100 -- Ornement en rubis
+	52	30508	1	100 -- Ornement de saphir
+	53	30505	1	100 -- Ornement d'émeraude
+	54	30500	1	100 -- Pointe à graver - rubis
+	55	30506	1	100 -- Pointe à graver saphir
+	56	30503	1	100 -- Pointe à graver améthyst
+	57	30511	1	100 -- Tissu rouge
+	58	30517	1	100 -- Tissu doré
+	59	30514	1	100 -- Tissu violet
+	60	30609	1	100 -- Plates de bronze
+	61	30605	1	100 -- Plates d'or
+	62	30606	1	100 -- Plates d'argent
+	63	30608	1	100 -- Plates d'acier
+	64	30607	1	100 -- Plates de cuivre
+	65	100700	1	100 -- Flamme du dragon (B)
+	66	76016	1	100 -- Parchemin de Bénédiction
+	67	38060	1	100 -- Sac à émotion
+	68	30192	1	100 -- Latex
+	69	70031	1	100 -- Traité d'escrime
+	70	50725	1	100 -- Lilas
+	71	50728	1	100 -- Baie
+	72	gold	300000	100 -- Yang
+	73	gold	700000	100 -- Yang
+	74	exp	300000	100 -- Exp
+	75	exp	500000	100 -- Exp
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_Nemere
+Group	CoffreNemere
+{
+	Vnum	54703 -- Coffre de Nemere
+	0	3164	1	100 -- Épée de rancune+4
+	1	5124	1	100 -- Gong de bambou+4
+	2	184	1	100 -- Épée empoisonnée+4
+	3	194	1	100 -- Épée du lion+4
+	4	2174	1	100 -- Arc de corbeau d'acier+4
+	5	1134	1	100 -- Chakram aile du diable+4
+	6	6074	1	100 -- Griffe épineuse+4
+	7	7154	1	100 -- Éventail d'extase+4
+	8	11294	1	100 -- Armure d'acier noir+4
+	9	11494	1	100 -- Costume du vent noir+4
+	10	11694	1	100 -- Armure de magie noire+4
+	11	11894	1	100 -- Robe noire+4
+	12	21074	1	100 -- Armure d'ombre+4
+	13	16201	1	100 -- Collier larme céleste+1
+	14	17201	1	100 -- Boucle oreil. larme C+1
+	15	14201	1	100 -- Bracelet larme céleste+1
+	16	16182	1	100 -- Collier d'améthyste+2
+	17	17182	1	100 -- Boucle oreille améth.+2
+	18	14182	1	100 -- Bracelet d'améthyste+2
+	19	16163	1	100 -- Collier de cristal+3
+	20	17163	1	100 -- Boucles oreil. cristal+3
+	21	14163	1	100 -- Bracelet de cristal+3
+	22	13062	1	100 -- Bouclier du faucon+2
+	23	13102	1	100 -- Boucl. tranc. du lion+2
+	24	13082	1	100 -- Bouclier tigre singe+2
+	25	13122	1	100 -- Boucl. écaille dragon+2
+	26	13162	1	100 -- Boucl. des 3 empereurs+2
+	27	13140	1	100 -- Bouclier des titans+0
+	28	18000	1	100 -- Ceinture en lin+0
+	29	18010	1	100 -- Ceinture en cuir+0
+	30	18080	1	100 -- Ceinture d'Esprit+0
+	31	18020	1	100 -- Ceinture d'apparat+0
+	32	18030	1	100 -- Ceinture de sagesse+0
+	33	30615	1	100 -- Teinture blanche
+	34	30602	1	100 -- Teinture bleue
+	35	76016	1	100 -- Parchemin de Bénédiction
+	36	30600	1	100 -- Patron
+	37	30616	1	100 -- Dioxyde de titane
+	38	30610	1	100 -- Mithril
+	39	30612	1	100 -- Cordons solides
+	40	30623	1	100 -- Livre de la vérité
+	41	30627	1	100 -- Fruit des dieux
+	42	30624	1	100 -- Âme de la vérité
+	43	30626	1	100 -- Kyanite
+	44	50324	1	100 -- Coffre : livre de bonus
+	45	55003	1	100 -- Livre de jeune familier
+	46	55004	1	100 -- Livre de famil. sauvage
+	47	55005	1	100 -- Livre de famil. vaillant
+	48	76044	1	100 -- Malle livres de familier
+	49	55404	1	100 -- Œuf de Nemere
+	50	50300	1	100 -- Livre de compétence
+	51	70037	1	100 -- Livre de l'oubli
+	52	76042	1	100 -- Anneau de téléportation
+	53	70005	1	100 -- Anneau d'expérience (1h)
+	54	76037	1	100 -- Gants de voleur
+	55	70012	1	100 -- Larme de la Déesse
+	56	76007	20	100 -- Cape de bravoure
+	57	70048	1	100 -- Cape de l'évadé
+	58	70014	1	100 -- Dragée de sang
+	59	30515	1	100 -- Acier de dragon violet
+	60	30509	1	100 -- Acier de dragon bleu
+	61	30512	1	100 -- Acier de dragon rouge
+	62	30504	1	100 -- Bague en argent
+	63	30501	1	100 -- Bague en or
+	64	30507	1	100 -- Bague en bronze
+	65	30520	1	100 -- Boucle dorée
+	66	30522	1	100 -- Chaînon
+	67	30519	1	100 -- Crochet doré
+	68	30521	1	100 -- Élément d'anneau
+	69	30523	1	100 -- Élément de bijou
+	70	30516	1	100 -- Épaulette antique
+	71	30513	1	100 -- Épaulette noble
+	72	30510	1	100 -- Épaulette précieuse
+	73	30518	1	100 -- Fil doré
+	74	30502	1	100 -- Ornement en rubis
+	75	30508	1	100 -- Ornement de saphir
+	76	30505	1	100 -- Ornement d'émeraude
+	77	30500	1	100 -- Pointe à graver - rubis
+	78	30506	1	100 -- Pointe à graver saphir
+	79	30503	1	100 -- Pointe à graver améthyst
+	80	30511	1	100 -- Tissu rouge
+	81	30517	1	100 -- Tissu doré
+	82	30514	1	100 -- Tissu violet
+	83	100700	1	100 -- Flamme du dragon (B)
+	84	76019	1	100 -- Ticket
+	85	50525	1	100 -- Pierre d'âme+
+	86	30525	1	100 -- Pierre à flammes glacées
+	87	50254	1	100 -- Coffre de l'obscurité
+	88	50339	1	100 -- Charisme de l'adepte
+	89	50342	1	100 -- Inspiration de l'adepte
+	90	38060	1	100 -- Sac à émotion
+	91	gold	1000000	100 -- Yang
+	92	gold	800000	100 -- Yang
+	93	gold	600000	100 -- Yang
+	94	exp	800000	100 -- Exp
+	95	exp	600000	100 -- Exp
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_Jotun_Thrym
+Group	CoffreJotunThrym
+{
+	Vnum	54704 -- Coffre de Jotun Thrym
+	0	20000	1	100 -- Armure corne du diable+0
+	1	21090	1	100 -- Armure de général+0
+	2	20500	1	100 -- Armure plates d'os+0
+	3	20750	1	100 -- Vêtement doré+0
+	4	20250	1	100 -- Tenue cavalier dragon+0
+	5	5125	1	100 -- Gong de bambou+5
+	6	185	1	100 -- Épée empoisonnée+5
+	7	195	1	100 -- Épée du lion+5
+	8	2175	1	100 -- Arc de corbeau d'acier+5
+	9	1135	1	100 -- Chakram aile du diable+5
+	10	6075	1	100 -- Griffe épineuse+5
+	11	7155	1	100 -- Éventail d'extase+5
+	12	15375	1	100 -- Chausses d'euphorie +5
+	13	15435	1	100 -- Bottes d'oiseau-glace +5
+	14	13062	1	100 -- Bouclier du faucon+2
+	15	13102	1	100 -- Boucl. tranc. du lion+2
+	16	13082	1	100 -- Bouclier tigre singe+2
+	17	13122	1	100 -- Boucl. écaille dragon+2
+	18	13142	1	100 -- Bouclier des titans+2
+	19	13160	1	100 -- Boucl. des 3 empereurs+0
+	20	18000	1	100 -- Ceinture en lin+0
+	21	18010	1	100 -- Ceinture en cuir+0
+	22	18080	1	100 -- Ceinture d'Esprit+0
+	23	18020	1	100 -- Ceinture d'apparat+0
+	24	18030	1	100 -- Ceinture de sagesse+0
+	25	30614	1	100 -- Teinture noire
+	26	30615	1	100 -- Teinture blanche
+	27	30602	1	100 -- Teinture bleue
+	28	30603	1	100 -- Teinture rouge
+	29	30619	1	100 -- Teinture or métallisé
+	30	76016	1	100 -- Parchemin de Bénédiction
+	31	30618	1	100 -- Pierre de lune
+	32	30617	1	100 -- Agate
+	33	30616	1	100 -- Dioxyde de titane
+	34	30611	1	100 -- Sangles massives
+	35	30610	1	100 -- Mithril
+	36	30612	1	100 -- Cordons solides
+	37	30623	1	100 -- Livre de la vérité
+	38	30629	1	100 -- Élixir des dieux
+	39	30627	1	100 -- Fruit des dieux
+	40	30624	1	100 -- Âme de la vérité
+	41	30628	1	100 -- Fleur divine
+	42	50323	1	100 -- Coffre : livr. de parade
+	43	50324	1	100 -- Coffre : livre de bonus
+	44	50515	1	100 -- Livre de parade
+	45	50514	1	100 -- Livre de bonus
+	46	55003	1	100 -- Livre de jeune familier
+	47	55004	1	100 -- Livre de famil. sauvage
+	48	55005	1	100 -- Livre de famil. vaillant
+	49	27992	1	100 -- Perle blanche
+	50	27993	1	100 -- Perle bleue
+	51	27994	1	100 -- Perle de sang
+	52	30609	1	100 -- Plates de bronze
+	53	30605	1	100 -- Plates d'or
+	54	30606	1	100 -- Plates d'argent
+	55	30608	1	100 -- Plates d'acier
+	56	30607	1	100 -- Plates de cuivre
+	57	30515	1	100 -- Acier de dragon violet
+	58	30509	1	100 -- Acier de dragon bleu
+	59	30512	1	100 -- Acier de dragon rouge
+	60	30504	1	100 -- Bague en argent
+	61	30501	1	100 -- Bague en or
+	62	30507	1	100 -- Bague en bronze
+	63	30520	1	100 -- Boucle dorée
+	64	30522	1	100 -- Chaînon
+	65	30519	1	100 -- Crochet doré
+	66	30521	1	100 -- Élément d'anneau
+	67	30523	1	100 -- Élément de bijou
+	68	30516	1	100 -- Épaulette antique
+	69	30513	1	100 -- Épaulette noble
+	70	30510	1	100 -- Épaulette précieuse
+	71	30518	1	100 -- Fil doré
+	72	30502	1	100 -- Ornement en rubis
+	73	30508	1	100 -- Ornement de saphir
+	74	30505	1	100 -- Ornement d'émeraude
+	75	30500	1	100 -- Pointe à graver - rubis
+	76	30506	1	100 -- Pointe à graver saphir
+	77	30503	1	100 -- Pointe à graver améthyst
+	78	30511	1	100 -- Tissu rouge
+	79	30517	1	100 -- Tissu doré
+	80	30514	1	100 -- Tissu violet
+	81	100700	1	100 -- Flamme du dragon (B)
+	82	76015	1	100 -- Orbe de bénédiction
+	83	50525	1	100 -- Pierre d'âme+
+	84	70031	1	100 -- Traité d'escrime
+	85	30192	1	100 -- Latex
+	86	50725	1	100 -- Lilas
+	87	50728	1	100 -- Baie
+	88	gold	1000000	100 -- Yang
+	89	exp	800000	100 -- Exp
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_l%27%C3%A9veil
+Group	CoffreEveil
+{
+	Vnum	31143 -- Coffre de l'éveil
+	0	31114	2	100 -- Cuir ordinaire
+	1	31108	2	100 -- Pierre d'éveil mineure
+	2	31124	2	100 -- Ficelle fine
+	3	31125	2	100 -- Ficelle épaisse
+	4	31123	2	100 -- Cuir fin
+	5	31149	2	100 -- Corde solide
+	6	31121	2	100 -- Acier
+	7	50513	1	100 -- Pierre d'âme
+	8	50525	1	100 -- Pierre d'âme+
+	9	27992	1	100 -- Perle blanche
+	10	27993	1	100 -- Perle bleue
+	11	27994	1	100 -- Perle de sang
+	12	100700	1	100 -- Flamme du dragon (B)
+	13	76016	1	100 -- Parchemin de Bénédiction
+	14	31144	1	100 -- Médicament illusoire
+	15	38060	1	100 -- Sac à émotion
+	16	76019	1	100 -- Ticket
+	17	50122	1	100 -- Coffre en fer
+	18	50120	1	100 -- Cassette en fer
+	19	50121	1	100 -- Coffret en fer
+	20	70048	1	100 -- Cape de l'évadé
+	21	76007	20	100 -- Cape de bravoure
+	22	70005	1	100 -- Anneau d'expérience (1h)
+	23	27003	50	100 -- Potion Rouge (g)
+	24	27206	50	100 -- Potion bleue (g)
+	25	50300	1	100 -- Livre de compétence
+	26	70037	1	100 -- Livre de l'oubli
+	27	70014	1	100 -- Dragée de sang
+	28	gold	200000	100 -- Yang
+	29	exp	800000	100 -- Exp
+	30	exp	500000	100 -- Exp
+	31	exp	300000	100 -- Exp
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_Beran-Setaou_(EV)
+Group	CoffreBeranSetaouEV
+{
+	Vnum	31139 -- Coffre de Beran-Setaou (EV)
+	0	31136	1	100 -- Pierre du chaos simple
+	1	31137	1	100 -- Pierre du chaos splen.
+	2	31138	1	100 -- Pierre chaos précieuse
+	3	31113	2	100 -- Âme de l'éveil
+	4	31114	2	100 -- Cuir ordinaire
+	5	31127	1	100 -- Dent de dragon
+	6	31131	1	100 -- Soie
+	7	31132	1	100 -- Morceaux
+	8	31122	2	100 -- Tissu
+	9	31108	5	100 -- Pierre d'éveil mineure
+	10	31109	1	100 -- Pierre d'éveil raffinée
+	11	31124	2	100 -- Ficelle fine
+	12	31125	2	100 -- Ficelle épaisse
+	13	31123	2	100 -- Cuir fin
+	14	31117	2	100 -- Fil fin
+	15	31149	2	100 -- Corde solide
+	16	31126	1	100 -- Crâne de dragon
+	17	31133	2	100 -- Teinture ordinaire
+	18	31134	1	100 -- Teinture améliorée
+	19	31135	1	100 -- Teinture rare
+	20	31121	2	100 -- Acier
+	21	50513	1	100 -- Pierre d'âme
+	22	50525	1	100 -- Pierre d'âme+
+	23	27992	1	100 -- Perle blanche
+	24	27993	1	100 -- Perle bleue
+	25	27994	1	100 -- Perle de sang
+	26	100700	1	100 -- Flamme du dragon (B)
+	27	76016	1	100 -- Parchemin de Bénédiction
+	28	31144	5	100 -- Médicament illusoire
+	29	38060	1	100 -- Sac à émotion
+	30	76019	1	100 -- Ticket
+	31	50339	1	100 -- Charisme de l'adepte
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_Nemere_(EV)
+Group	CoffreNemereEV
+{
+	Vnum	31142 -- Coffre de Nemere (EV)
+	0	31136	1	100 -- Pierre du chaos simple
+	1	31137	1	100 -- Pierre du chaos splen.
+	2	31138	1	100 -- Pierre chaos précieuse
+	3	31113	2	100 -- Âme de l'éveil
+	4	31115	2	100 -- Enclume
+	5	31129	1	100 -- Corne de Nemere
+	6	31122	2	100 -- Tissu
+	7	31132	2	100 -- Morceaux
+	8	31108	5	100 -- Pierre d'éveil mineure
+	9	31109	1	100 -- Pierre d'éveil raffinée
+	10	31124	2	100 -- Ficelle fine
+	11	31125	2	100 -- Ficelle épaisse
+	12	31123	2	100 -- Cuir fin
+	13	31117	2	100 -- Fil fin
+	14	31149	2	100 -- Corde solide
+	15	31133	2	100 -- Teinture ordinaire
+	16	31134	1	100 -- Teinture améliorée
+	17	31135	1	100 -- Teinture rare
+	18	31121	2	100 -- Acier
+	19	50513	1	100 -- Pierre d'âme
+	20	50525	1	100 -- Pierre d'âme+
+	21	27992	1	100 -- Perle blanche
+	22	27993	1	100 -- Perle bleue
+	23	27994	1	100 -- Perle de sang
+	24	100700	1	100 -- Flamme du dragon (B)
+	25	76016	1	100 -- Parchemin de Bénédiction
+	26	31144	5	100 -- Médicament illusoire
+	27	38060	1	100 -- Sac à émotion
+	28	76019	1	100 -- Ticket
+	29	50342	1	100 -- Inspiration de l'adepte
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_Razador_(EV)
+Group	CoffreRazadorEV
+{
+	Vnum	31142 -- Coffre de Razador (EV)
+	0	31136	1	100 -- Pierre du chaos simple
+	1	31137	1	100 -- Pierre du chaos splen.
+	2	31138	1	100 -- Pierre chaos précieuse
+	3	31113	2	100 -- Âme de l'éveil
+	4	31114	2	100 -- Cuir ordinaire
+	5	31128	1	100 -- Corne de Razador
+	6	31122	2	100 -- Tissu
+	7	31131	2	100 -- Soie
+	8	31108	5	100 -- Pierre d'éveil mineure
+	9	31109	1	100 -- Pierre d'éveil raffinée
+	10	31124	2	100 -- Ficelle fine
+	11	31125	2	100 -- Ficelle épaisse
+	12	31123	2	100 -- Cuir fin
+	13	31117	2	100 -- Fil fin
+	14	31149	2	100 -- Corde solide
+	15	31133	2	100 -- Teinture ordinaire
+	16	31134	2	100 -- Teinture améliorée
+	17	31135	1	100 -- Teinture rare
+	18	31121	2	100 -- Acier
+	19	50513	1	100 -- Pierre d'âme
+	20	50525	1	100 -- Pierre d'âme+
+	21	27992	1	100 -- Perle blanche
+	22	27993	1	100 -- Perle bleue
+	23	27994	1	100 -- Perle de sang
+	24	100700	1	100 -- Flamme du dragon (B)
+	25	76016	1	100 -- Parchemin de Bénédiction
+	26	31144	5	100 -- Médicament illusoire
+	27	38060	1	100 -- Sac à émotion
+	28	76019	1	100 -- Ticket
+	29	50342	1	100 -- Inspiration de l'adepte
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_Jotun_Thrym_(EV)
+Group	CoffreJotunThrymEV
+{
+	Vnum	31140 -- Coffre de Jotun Thrym (EV)
+	0	31136	1	100 -- Pierre du chaos simple
+	1	31137	1	100 -- Pierre du chaos splen.
+	2	31138	1	100 -- Pierre chaos précieuse
+	3	31113	2	100 -- Âme de l'éveil
+	4	31115	2	100 -- Enclume
+	5	31122	2	100 -- Tissu
+	6	31108	5	100 -- Pierre d'éveil mineure
+	7	31109	1	100 -- Pierre d'éveil raffinée
+	8	31124	2	100 -- Ficelle fine
+	9	31125	2	100 -- Ficelle épaisse
+	10	31123	2	100 -- Cuir fin
+	11	31117	2	100 -- Fil fin
+	12	31149	2	100 -- Corde solide
+	13	31130	1	100 -- Épines acerbes
+	14	31132	1	100 -- Morceaux
+	15	31133	2	100 -- Teinture ordinaire
+	16	31134	1	100 -- Teinture améliorée
+	17	31135	2	100 -- Teinture rare
+	18	31121	2	100 -- Acier
+	19	50513	1	100 -- Pierre d'âme
+	20	50525	1	100 -- Pierre d'âme+
+	21	27992	1	100 -- Perle blanche
+	22	27993	1	100 -- Perle bleue
+	23	27994	1	100 -- Perle de sang
+	24	100700	1	100 -- Flamme du dragon (B)
+	25	76016	1	100 -- Parchemin de Bénédiction
+	26	31144	5	100 -- Médicament illusoire
+	27	38060	1	100 -- Sac à émotion
+	28	76019	1	100 -- Ticket
+	29	50339	1	100 -- Charisme de l'adepte
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_l%27hydre
+Group	CoffreHydre
+{
+	Vnum	54705 -- Coffre de l'hydre
+	0	50926	200	100 -- Gemme précieuse
+	1	27993	1	100 -- Perle bleue
+	2	27992	1	100 -- Perle blanche
+	3	27994	1	100 -- Perle de sang
+	4	71085	1	100 -- Objet de renforcement
+	5	71084	1	100 -- Objet enchanté
+	6	72058	3	100 -- Paquet : pierre d'esprit
+	7	72723	1	100 -- Élixir du soleil (p)
+	8	72727	1	100 -- Élixir de la lune (p)
+	9	76026	2	100 -- Parchemin d'exorcisme
+	10	76031	1	100 -- Fortifiant
+	11	30167	5	100 -- Rameau d'arbre fant. Rge
+	12	30168	5	100 -- Certificat du Chef
+	13	30251	5	100 -- Joyau de Cruauté
+	14	30252	5	100 -- Joyau de Sagesse
+	15	76016	1	100 -- Parchemin de Bénédiction
+	16	55400	1	100 -- Caisse aléatoire
+	17	76019	1	100 -- Ticket
+	18	70303	1	100 -- Anneau de l'hydre
+	19	76028	2	100 -- Livre des pierres
+	20	85003	1	100 -- Étole d'expert (noble)
+	21	72052	1	100 -- Invocation de Yonghan
+	22	72051	1	100 -- Invocation de sorcière
+	23	71142	1	100 -- Tigre royal (blanc)
+	24	39001	1	100 -- Pierre magique
+	25	55410	1	100 -- Œuf de Nessie
+	26	100700	1	100 -- Flamme du dragon (B)
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_au_tr%C3%A9sor_Yohara
+Group	CoffreTrésorYohara
+{
+	Vnum	50528 -- Coffre au trésor Yohara
+	0	3147	1	100 -- Lame électromagnétique+7
+	1	157	1	100 -- Lame de croc fantôme+7
+	2	2147	1	100 -- Arc géant drag. jaune+7
+	3	1107	1	100 -- Couteau du dragon+7
+	4	7147	1	100 -- Éventail du salut+7
+	5	5107	1	100 -- Gong terre et ciel+7
+	6	6047	1	100 -- Griffe prédatrice+7
+	7	463	1	100 -- Épée runique +3
+	8	3193	1	100 -- Lame solaire +3
+	9	473	1	100 -- Lame dent de dragon +3
+	10	2373	1	100 -- Arc du phénix +3
+	11	1343	1	100 -- Lame des cinq éléments+3
+	12	5343	1	100 -- Cloche d'esprit dragon+3
+	13	7373	1	100 -- Event. dragon couché+3
+	14	6093	1	100 -- Seigneur des dragons+3
+	15	11297	1	100 -- Armure d'acier noir+7
+	16	11697	1	100 -- Armure de magie noire+7
+	17	11497	1	100 -- Costume du vent noir+7
+	18	11897	1	100 -- Robe noire+7
+	19	21077	1	100 -- Armure d'ombre+7
+	20	20003	1	100 -- Armure corne du diable+3
+	21	20503	1	100 -- Armure plates d'os+3
+	22	20253	1	100 -- Tenue cavalier dragon+3
+	23	20753	1	100 -- Vêtement doré+3
+	24	21093	1	100 -- Armure de général+3
+	25	16207	1	100 -- Collier larme céleste+7
+	26	17207	1	100 -- Boucle oreil. larme C+7
+	27	14207	1	100 -- Bracelet larme céleste+7
+	28	14580	1	100 -- Bracelet jadéite nacr.+0
+	29	17570	1	100 -- B. oreille jadé. nac.+0
+	30	16580	1	100 -- Collier jadéite nacrée+0
+	31	14503	1	100 -- Bracelet rubis +3
+	32	14563	1	100 -- Bracelet saphir +3
+	33	14523	1	100 -- Bracelet grenat +3
+	34	14543	1	100 -- Bracelet émeraude +3
+	35	14573	1	100 -- Bracelet de tourmaline+3
+	36	16503	1	100 -- Collier rubis +3
+	37	16563	1	100 -- Collier saphir +3
+	38	16523	1	100 -- Collier grenat +3
+	39	16543	1	100 -- Collier émeraude +3
+	40	16573	1	100 -- Collier de tourmaline+3
+	41	17503	1	100 -- Boucles rubis +3
+	42	17563	1	100 -- Boucles saphir +3
+	43	17523	1	100 -- Boucles grenat +3
+	44	17543	1	100 -- Boucles émeraude +3
+	45	81000	1	100 -- Talisman volonté STR+0
+	46	81300	1	100 -- Talisman volonté VIT+0
+	47	81250	1	100 -- Talisman volonté RES+0
+	48	81550	1	100 -- Talisman volonté INT+0
+	49	50325	1	100 -- Livre de précision
+	50	31245	1	100 -- Cuir dur
+	51	31218	1	100 -- Plates acier de forge
+	52	31224	1	100 -- Plates d'acier ornement.
+	53	31216	1	100 -- Plates en métal brut
+	54	72353	9	100 -- Topaze de volonté
+	55	31217	1	100 -- Corne troll
+	56	50527	1	100 -- Potion de talent
+	57	50529	1	100 -- Coffre de livres 9e voie
+	58	72351	1	100 -- Bénédiction mineure
+	59	76015	1	100 -- Orbe de bénédiction
+	60	80019	1	100 -- Tissu fin
+	61	60004	1	100 -- Verre de détection
+	62	27007	50	100 -- Potion rouge (XXL)
+	63	27008	30	100 -- Potion bleue (XXL)
+	64	gold	500000	100 -- Yang
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_labyrinthe
+Group	CoffreLabyrinthe
+{
+	Vnum	31256 -- Coffre de labyrinthe
+	0	14580	1	100 -- Bracelet jadéite nacr.+0
+	1	14590	1	100 -- Bracelet jadéite sol.+0
+	2	17570	1	100 -- B. oreille jadé. nac.+0
+	3	17580	1	100 -- B. oreille jadé. sol.+0
+	4	16580	1	100 -- Collier jadéite nacrée+0
+	5	16590	1	100 -- Collier jadéite sol.+0
+	6	14503	1	100 -- Bracelet rubis +3
+	7	14563	1	100 -- Bracelet saphir +3
+	8	14523	1	100 -- Bracelet grenat +3
+	9	14543	1	100 -- Bracelet émeraude +3
+	10	14573	1	100 -- Bracelet de tourmaline+3
+	11	16503	1	100 -- Collier rubis +3
+	12	16563	1	100 -- Collier saphir +3
+	13	16523	1	100 -- Collier grenat +3
+	14	16543	1	100 -- Collier émeraude +3
+	15	16573	1	100 -- Collier de tourmaline+3
+	16	17503	1	100 -- Boucles rubis +3
+	17	17563	1	100 -- Boucles saphir +3
+	18	17523	1	100 -- Boucles grenat +3
+	19	17543	1	100 -- Boucles émeraude +3
+	20	81000	1	100 -- Talisman volonté STR+0
+	21	81300	1	100 -- Talisman volonté VIT+0
+	22	81250	1	100 -- Talisman volonté RES+0
+	23	81550	1	100 -- Talisman volonté INT+0
+	24	50325	1	100 -- Livre de précision
+	25	31218	1	100 -- Plates acier de forge
+	26	31224	1	100 -- Plates d'acier ornement.
+	27	31216	1	100 -- Plates en métal brut
+	28	31251	1	100 -- Durcisseur de cuir
+	29	72353	1	100 -- Topaze de volonté
+	30	72353	9	100 -- Topaze de volonté
+	31	31217	1	100 -- Corne troll
+	32	50527	1	100 -- Potion de talent
+	33	80019	1	100 -- Tissu fin
+	34	76019	1	100 -- Ticket
+	35	76015	1	100 -- Orbe de bénédiction
+	36	60004	1	100 -- Verre de détection
+	37	27007	50	100 -- Potion rouge (XXL)
+	38	27008	30	100 -- Potion bleue (XXL)
+	39	gold	500000	100 -- Yang
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_ma%C3%AEtre_gnoll
+Group	CoffreMaîtreGnoll
+{
+	Vnum	31253 -- Coffre de maître gnoll
+	0	27003	20	100 -- Potion Rouge (g)
+	1	27006	20	100 -- Potion Bleue (g)
+	2	27112	1	100 -- Potion Verte (g)
+	3	31245	1	100 -- Cuir dur
+	4	31245	2	100 -- Cuir dur
+	5	31247	1	100 -- Rune SungMa rouge
+	6	31250	1	100 -- Rune SungMa jaune
+	7	31248	1	100 -- Rune SungMa mauve
+	8	31249	1	100 -- Rune SungMa bleue
+	9	31246	1	100 -- Croquis de gants
+	10	31246	2	100 -- Croquis de gants
+	11	31252	1	100 -- Durcisseur de cuir+
+	12	31251	1	100 -- Durcisseur de cuir
+	13	50513	1	100 -- Pierre d'âme
+	14	50926	1	100 -- Gemme précieuse
+	15	76019	1	100 -- Ticket
+	16	50529	1	100 -- Coffre de livres 9e voie
+	17	38060	1	100 -- Sac à émotion
+	18	70401	1	100 -- Bannière du crâne
+	19	60004	1	100 -- Verre de détection
+	20	50341	1	100 -- Inspiration du novice
+	21	50342	1	100 -- Inspiration de l'adepte
+	22	50338	1	100 -- Charisme du novice
+	23	50339	1	100 -- Charisme de l'adepte
+	24	gold	200000	100 -- Yang
+	25	exp	100	100 -- Exp
+	26	exp	200	100 -- Exp
+	27	exp	400	100 -- Exp
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_ma%C3%AEtre_ahtrin
+Group	CoffreMaîtreAhtrin
+{
+	Vnum	31254 -- Coffre de maître ahtrin
+	0	27003	20	100 -- Potion Rouge (g)
+	1	27006	20	100 -- Potion Bleue (g)
+	2	27112	1	100 -- Potion Verte (g)
+	3	31245	1	100 -- Cuir dur
+	4	31245	2	100 -- Cuir dur
+	5	31247	1	100 -- Rune SungMa rouge
+	6	31250	1	100 -- Rune SungMa jaune
+	7	31248	1	100 -- Rune SungMa mauve
+	8	31249	1	100 -- Rune SungMa bleue
+	9	31246	1	100 -- Croquis de gants
+	10	31246	2	100 -- Croquis de gants
+	11	31252	1	100 -- Durcisseur de cuir+
+	12	31251	1	100 -- Durcisseur de cuir
+	13	50513	1	100 -- Pierre d'âme
+	14	76019	1	100 -- Ticket
+	15	50529	1	100 -- Coffre de livres 9e voie
+	16	38060	1	100 -- Sac à émotion
+	17	70401	1	100 -- Bannière du crâne
+	18	60004	1	100 -- Verre de détection
+	19	50341	1	100 -- Inspiration du novice
+	20	50342	1	100 -- Inspiration de l'adepte
+	21	50338	1	100 -- Charisme du novice
+	22	50339	1	100 -- Charisme de l'adepte
+	23	50121	1	100 -- Coffret en fer
+	24	gold	200000	100 -- Yang
+	25	gold	400000	100 -- Yang
+	26	exp	100	100 -- Exp
+	27	exp	300	100 -- Exp
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_orn%C3%A9_d%27or
+Group	CoffreOrnéOr
+{
+	Vnum	31255 -- Coffre orné d'or
+	0	27003	50	100 -- Potion Rouge (g)
+	1	27006	50	100 -- Potion Bleue (g)
+	2	31245	1	100 -- Cuir dur
+	3	31245	2	100 -- Cuir dur
+	4	31247	1	100 -- Rune SungMa rouge
+	5	31250	1	100 -- Rune SungMa jaune
+	6	31248	1	100 -- Rune SungMa mauve
+	7	31249	1	100 -- Rune SungMa bleue
+	8	31246	1	100 -- Croquis de gants
+	9	31246	2	100 -- Croquis de gants
+	10	31252	1	100 -- Durcisseur de cuir+
+	11	31251	1	100 -- Durcisseur de cuir
+	12	27992	1	100 -- Perle blanche
+	13	27993	1	100 -- Perle bleue
+	14	27994	1	100 -- Perle de sang
+	15	50513	1	100 -- Pierre d'âme
+	16	50525	1	100 -- Pierre d'âme+
+	17	50926	1	100 -- Gemme précieuse
+	18	76019	1	100 -- Ticket
+	19	50529	1	100 -- Coffre de livres 9e voie
+	20	38060	1	100 -- Sac à émotion
+	21	50341	1	100 -- Inspiration du novice
+	22	50342	1	100 -- Inspiration de l'adepte
+	23	50343	1	100 -- Inspiration du pro
+	24	50338	1	100 -- Charisme du novice
+	25	50339	1	100 -- Charisme de l'adepte
+	26	50340	1	100 -- Charisme du pro
+	27	76016	1	100 -- Parchemin de Bénédiction
+	28	70014	1	100 -- Dragée de sang
+	29	70005	1	100 -- Anneau d'expérience (1h)
+	30	76037	1	100 -- Gants de voleur
+	31	100701	1	100 -- Flamme du dragon
+	32	72351	1	100 -- Bénédiction mineure
+	33	50120	1	100 -- Cassette en fer
+	34	gold	200000	100 -- Yang
+	35	gold	400000	100 -- Yang
+	36	exp	300	100 -- Exp
+	37	exp	600	100 -- Exp
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_la_reine_Meley
+Group	CoffreReineMeleyBoss
+{
+	Vnum	50270 -- Coffre de la reine Meley
+	0	470	1	100 -- Lame dent de dragon +0
+	1	2370	1	100 -- Arc du phénix +0
+	2	5340	1	100 -- Cloche d'esprit dragon+0
+	3	7370	1	100 -- Event. dragon couché+0
+	4	12406	1	100 -- Capuchon arachnoïde +6
+	5	12686	1	100 -- Chapeau d'éclat d'âme +6
+	6	21546	1	100 -- Heaume du Bois Vert+6
+	7	15376	1	100 -- Chausses d'euphorie +6
+	8	15436	1	100 -- Bottes d'oiseau-glace +6
+	9	55406	1	100 -- Œuf de dragon rouge
+	10	50296	1	100 -- Boîte de parade
+	11	50297	1	100 -- Boîte de bonus
+	12	50298	1	100 -- Caisse de parade
+	13	30550	10	100 -- Lanière bleue
+	14	55003	1	100 -- Livre de jeune familier
+	15	55004	1	100 -- Livre de famil. sauvage
+	16	55005	1	100 -- Livre de famil. vaillant
+	17	30620	3	100 -- Corne de dragon rouge
+	18	30621	3	100 -- Écaille de dragon rouge
+	19	30192	5	100 -- Latex
+	20	76015	1	100 -- Orbe de bénédiction
+	21	27992	1	100 -- Perle blanche
+	22	27993	1	100 -- Perle bleue
+	23	27994	1	100 -- Perle de sang
+	24	70031	5	100 -- Traité d'escrime
+	25	50513	1	100 -- Pierre d'âme
+	26	gold	10000000	1000 -- Yang
+	27	gold	20000000	50 -- Yang
+	28	gold	30000000	20 -- Yang
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Bo%C3%AEte_de_parade
+# Group	BoîteParade
+# {
+# 	Vnum	50296 -- Boîte de parade
+# 	0	50515	5	100 -- Livre de parade x5
+# }
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Bo%C3%AEte_de_bonus
+# Group	BoîteBonus
+# {
+# 	Vnum	50297 -- Boîte de bonus
+# 	0	50514	5	100 -- Livre de bonus x5
+# }
+
+#################################################################################
+# Reference:https://fr-wiki.metin2.gameforge.com/index.php/Caisse_de_parade
+# Group	CaisseParade
+# {
+# 	Vnum	50298 -- Caisse de parade
+# 	0	50323	5	100 -- Coffre : livr. de parade x5
+# }
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_des_gardes_du_dr.
+Group	CoffreGardesDuDr
+{
+	Vnum	50271 -- Coffre des gardes du dr.
+	0	460	1	100 -- Épée runique +0
+	1	3190	1	100 -- Lame solaire +0
+	2	6090	1	100 -- Seigneur des dragons+0
+	3	1340	1	100 -- Lame des cinq éléments+0
+	4	12286	1	100 -- Heaume de général +6
+	5	12546	1	100 -- Heaume magique +6
+	6	15376	1	100 -- Chausses d'euphorie +6
+	7	50296	1	100 -- Boîte de parade
+	8	50297	1	100 -- Boîte de bonus
+	9	50299	1	100 -- Caisse de bonus
+	10	55003	1	100 -- Livre de jeune familier
+	11	55004	1	100 -- Livre de famil. sauvage
+	12	55005	1	100 -- Livre de famil. vaillant
+	13	30620	3	100 -- Corne de dragon rouge
+	14	30621	3	100 -- Écaille de dragon rouge
+	15	30192	5	100 -- Latex
+	16	30550	10	100 -- Lanière bleue
+	17	27992	1	100 -- Perle blanche
+	18	27993	1	100 -- Perle bleue
+	19	27994	1	100 -- Perle de sang
+	20	30194	2	100 -- Massue orque
+	21	30193	5	100 -- Os de doigt
+	22	30011	10	100 -- Pelote
+	23	30031	5	100 -- Ornement
+	24	30035	10	100 -- Crème de visage
+	25	30089	10	100 -- Fourrure de Yeti+
+	26	30042	2	100 -- Croc de tigre de combat
+	27	30083	10	100 -- Médicament inconnu+
+	28	30080	10	100 -- Livre maudit+
+	29	30622	5	100 -- Plan d'armure : casque
+	30	100700	1	100 -- Flamme du dragon (B)
+	31	gold	10000000	1000 -- Yang
+	32	gold	20000000	50 -- Yang
+	33	gold	30000000	20 -- Yang
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_la_reine_Meley_(Gaya)
+Group	CoffreReineMeley(Gaya)
+{
+	Vnum	50294 -- Coffre de la reine Meley
+	0	50926	1000	100 -- Gemme précieuse
+	1	50926	1100	100 -- Gemme précieuse
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Tr%C3%A9sor_d%27%C3%A9toile
+Group	TrésorEtoile
+{
+	Vnum	33028 -- Trésor d'étoile
+	0	19690	1	100 -- Harnois du zodiaque+0
+	1	91019	1	100 -- Armure du zodiaque+0
+	2	21200	1	100 -- Cuirasse du zodiaque+0
+	3	19890	1	100 -- Vêtement du zodiaque+0
+	4	19490	1	100 -- Costume du zodiaque+0
+	5	91009	1	100 -- Épée du zodiaque+0
+	6	300	1	100 -- Lame du zodiaque+0
+	7	3220	1	100 -- Glaive du zodiaque+0
+	8	6120	1	100 -- Griffe du zodiaque+0
+	9	7300	1	100 -- Éventail du zodiaque+0
+	10	91041	1	100 -- Arc du zodiaque+0
+	11	5160	1	100 -- Cloche du zodiaque+0
+	12	1180	1	100 -- Dague du zodiaque+0
+	13	9600	1	100 -- Talisman du feu+0
+	14	10750	1	100 -- Talisman de foudre+0
+	15	9830	1	100 -- Talisman de glace+0
+	16	10290	1	100 -- Talisman funeste+0
+	17	10060	1	100 -- Talisman de terre+0
+	18	10520	1	100 -- Talisman du vent+0
+	19	86021	1	100 -- Étole de Chen (simple)
+	20	86041	1	100 -- Étole de Shen (simple)
+	21	86031	1	100 -- Étole de Wu (simple)
+	22	86051	1	100 -- Étole de Xu (simple)
+	23	86011	1	100 -- Étole de Yin (simple)
+	24	86001	1	100 -- Étole de Zi (simple)
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_dor%C3%A9_du_zodiaque
+Group	CoffreDoréDuZodiaque
+{
+	Vnum	33033 -- Coffre doré du zodiaque
+	0	19690	1	100 -- Harnois du zodiaque+0
+	1	91019	1	100 -- Armure du zodiaque+0
+	2	21200	1	100 -- Cuirasse du zodiaque+0
+	3	19890	1	100 -- Vêtement du zodiaque+0
+	4	19490	1	100 -- Costume du zodiaque+0
+	5	91009	1	100 -- Épée du zodiaque+0
+	6	300	1	100 -- Lame du zodiaque+0
+	7	3220	1	100 -- Glaive du zodiaque+0
+	8	6120	1	100 -- Griffe du zodiaque+0
+	9	7300	1	100 -- Éventail du zodiaque+0
+	10	91041	1	100 -- Arc du zodiaque+0
+	11	5160	1	100 -- Cloche du zodiaque+0
+	12	1180	1	100 -- Dague du zodiaque+0
+	13	86021	1	100 -- Étole de Chen (simple)
+	14	86041	1	100 -- Étole de Shen (simple)
+	15	86031	1	100 -- Étole de Wu (simple)
+	16	86051	1	100 -- Étole de Xu (simple)
+	17	86011	1	100 -- Étole de Yin (simple)
+	18	86001	1	100 -- Étole de Zi (simple)
+	19	27002	200	100 -- Potion Rouge (m)
+	20	27203	200	100 -- Potion rouge (g)
+	21	27005	200	100 -- Potion Bleue (m)
+	22	27206	200	100 -- Potion bleue (g)
+	23	76003	5	100 -- Potion de célérité
+	24	76017	5	100 -- Potion d'attaque +15
+	25	76000	5	100 -- Vin de fleur de pêche
+	26	51502	1	100 -- Cor Draconis (brut)
+	27	70107	1	100 -- Orbe de Polymorphie
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Tr%C3%A9sor_d%27aventurine
+Group	TrésorAventurine
+{
+	Vnum	33027 -- Trésor d'aventurine
+	0	91009	1	100 -- Épée du zodiaque+0
+	1	300	1	100 -- Lame du zodiaque+0
+	2	3220	1	100 -- Glaive du zodiaque+0
+	3	6120	1	100 -- Griffe du zodiaque+0
+	4	7300	1	100 -- Éventail du zodiaque+0
+	5	91041	1	100 -- Arc du zodiaque+0
+	6	5160	1	100 -- Cloche du zodiaque+0
+	7	1180	1	100 -- Dague du zodiaque+0
+	8	86021	1	100 -- Étole de Chen (simple)
+	9	86041	1	100 -- Étole de Shen (simple)
+	10	86031	1	100 -- Étole de Wu (simple)
+	11	86051	1	100 -- Étole de Xu (simple)
+	12	86011	1	100 -- Étole de Yin (simple)
+	13	86001	1	100 -- Étole de Zi (simple)
+	14	33001	100	100 -- Insigne de Zi
+	15	33002	100	100 -- Insigne de Chou
+	16	33003	100	100 -- Insigne de Yin
+	17	33004	100	100 -- Insigne de Mao
+	18	33005	100	100 -- Insigne de Chen
+	19	33006	100	100 -- Insigne de Si
+	20	33007	100	100 -- Insigne de Wu
+	21	33008	100	100 -- Insigne de Wei
+	22	33009	100	100 -- Insigne de Shen
+	23	33010	100	100 -- Insigne de Yu
+	24	33011	100	100 -- Insigne de Xu
+	25	33012	100	100 -- Insigne de Hai
+	26	27002	200	100 -- Potion Rouge (m)
+	27	27203	200	100 -- Potion rouge (g)
+	28	27005	200	100 -- Potion Bleue (m)
+	29	27206	200	100 -- Potion bleue (g)
+	30	76003	5	100 -- Potion de célérité
+	31	76017	2	100 -- Potion d'attaque +15
+	32	76000	1	100 -- Vin de fleur de pêche
+	33	51502	5	100 -- Cor Draconis (brut)
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Tr%C3%A9sor_d%27aur%C3%A9oline
+Group	TrésorAuréoline
+{
+	Vnum	33026 -- Trésor d'auréoline
+	0	19690	1	100 -- Harnois du zodiaque+0
+	1	91019	1	100 -- Armure du zodiaque+0
+	2	21200	1	100 -- Cuirasse du zodiaque+0
+	3	19890	1	100 -- Vêtement du zodiaque+0
+	4	19490	1	100 -- Costume du zodiaque+0
+	5	86021	1	100 -- Étole de Chen (simple)
+	6	86041	1	100 -- Étole de Shen (simple)
+	7	86031	1	100 -- Étole de Wu (simple)
+	8	86051	1	100 -- Étole de Xu (simple)
+	9	86011	1	100 -- Étole de Yin (simple)
+	10	86001	1	100 -- Étole de Zi (simple)
+	11	33013	100	100 -- Insigne de Jai
+	12	33014	100	100 -- Insigne de Yi
+	13	33015	100	100 -- Insigne de Bing
+	14	33016	100	100 -- Insigne de Ding
+	15	33017	100	100 -- Insigne de Mu
+	16	33018	100	100 -- Insigne de Gee
+	17	33019	100	100 -- Insigne de Geng
+	18	33020	100	100 -- Insigne de Xin
+	19	33021	100	100 -- Insigne de Ren
+	20	33022	100	100 -- Insigne de Gui
+	21	27002	200	100 -- Potion Rouge (m)
+	22	27203	200	100 -- Potion rouge (g)
+	23	27005	200	100 -- Potion Bleue (m)
+	24	27206	200	100 -- Potion bleue (g)
+	25	76003	5	100 -- Potion de célérité
+	26	76017	2	100 -- Potion d'attaque +15
+	27	76000	1	100 -- Vin de fleur de pêche
+	28	51502	5	100 -- Cor Draconis (brut)
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_Tour_infernale
+# NEED TO FINISH
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Tr%C3%A9sor_du_serpent
+Group	TrésorDuSerpent
+{
+	Vnum	70429 -- Trésor du serpent
+	0	31238	1	100 -- Coquillage brillant
+	1	31258	2	100 -- Soie serpent
+	2	31257	5	100 -- Modèle serpent
+	3	31262	5	100 -- Vernis serpent
+	4	31233	10	100 -- Pierre serpent
+	5	31234	10	100 -- Pierre serpent+
+	6	21366	1	100 -- Mant. serpent vil (fab.)
+	7	21406	1	100 -- Manteau serp. c. (fabr.)
+	8	21326	1	100 -- Manteau serpent (fabri.)
+	9	21386	1	100 -- Manteau serpent p. (fa.)
+	10	21346	1	100 -- Vesteserpent (fabri.)
+	11	31216	3	100 -- Plates en métal brut
+	12	31218	3	100 -- Plates acier de forge
+	13	31224	3	100 -- Plates d'acier ornement.
+	14	31217	3	100 -- Corne troll
+	15	72353	6	100 -- Topaze de volonté
+	16	50662	1	100 -- Jadéite nocturne
+	17	72354	1	100 -- Filon de jadéite mobile
+	18	31239	1	100 -- Perle brillante blanche
+	19	31240	1	100 -- Perle brillante bleue
+	20	31241	1	100 -- Perle de sang brillante
+	21	39081	1	100 -- Fragment sacré (120)
+	22	50325	1	100 -- Livre de précision
+	23	72058	1	100 -- Paquet : pierre d'esprit
+	24	28446	1	100 -- Pierre démoniaque+4
+	25	28447	1	100 -- Pierre de force démon.+4
+	26	55400	1	100 -- Caisse aléatoire
+	27	50926	200	100 -- Gemme précieuse
+	28	38060	1	100 -- Sac à émotion
+	29	76019	1	100 -- Ticket
+	30	76031	1	100 -- Fortifiant
+	31	50527	1	100 -- Potion de talent
+	32	76026	1	100 -- Parchemin d'exorcisme
+	33	72356	1	100 -- Magasin premium privé
+	34	60005	1	100 -- Verre de transaction
+	35	76028	1	100 -- Livre des pierres
+	36	100701	1	100 -- Flamme du dragon
+	37	85003	1	100 -- Étole d'expert (noble)
+	38	76015	1	100 -- Orbe de bénédiction
+	39	76016	1	100 -- Parchemin de Bénédiction
+	40	72351	1	100 -- Bénédiction mineure
+	41	71085	1	100 -- Objet de renforcement
+	42	71084	1	100 -- Objet enchanté
+	43	72740	1	100 -- Licence pour mercenaire
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre-dragon_bl._(fac.)
+Group	CoffreDragonBlFAC
+{
+	Vnum	70411 -- Coffre-dragon bl. (fac.)
+	0	31242	10	100 -- Pierre d'arme d'Aquilon
+	1	31243	10	100 -- Pierre d'arme d'Aquilon+
+	2	31237	1	100 -- Pierre d'âme d'Aquilon
+	3	31235	1	100 -- Tête de dragon blanc
+	4	31236	1	100 -- Écaille de dragon blanc
+	5	31263	3	100 -- Pierre d'affûtage d'Aqu.
+	6	31244	5	100 -- Pierre gants d'Aquilon
+	7	376	1	100 -- Épée serpent (fabri.)
+	8	3266	1	100 -- Grande épée ser. (fabr.)
+	9	396	1	100 -- Lame serpent (fabr.)
+	10	1226	1	100 -- Dague serpent (fabr.)
+	11	2246	1	100 -- Arc serpent (fabr.)
+	12	7346	1	100 -- Éventail serpent (fabr.)
+	13	5216	1	100 -- Cloche serpent (fabr.)
+	14	6166	1	100 -- Griffe de serpent (fab.)
+	15	31239	1	100 -- Perle brillante blanche
+	16	31240	1	100 -- Perle brillante bleue
+	17	31241	1	100 -- Perle de sang brillante
+	18	31238	1	100 -- Coquillage brillant
+	19	72353	6	100 -- Topaze de volonté
+	20	50662	1	100 -- Jadéite nocturne
+	21	50663	1	100 -- Jadéite nuageuse
+	22	30617	1	100 -- Agate
+	23	30616	1	100 -- Dioxyde de titane
+	24	30618	1	100 -- Pierre de lune
+	25	39081	1	100 -- Fragment sacré (120)
+	26	28446	1	100 -- Pierre démoniaque+4
+	27	28447	1	100 -- Pierre de force démon.+4
+	28	55400	1	100 -- Caisse aléatoire
+	29	50926	200	100 -- Gemme précieuse
+	30	38060	1	100 -- Sac à émotion
+	31	76019	1	100 -- Ticket
+	32	76031	1	100 -- Fortifiant
+	33	50325	1	100 -- Livre de précision
+	34	50527	1	100 -- Potion de talent
+	35	76026	1	100 -- Parchemin d'exorcisme
+	36	72356	1	100 -- Magasin premium privé
+	37	60005	1	100 -- Verre de transaction
+	38	100701	1	100 -- Flamme du dragon
+	39	76015	1	100 -- Orbe de bénédiction
+	40	76016	1	100 -- Parchemin de Bénédiction
+	41	76028	1	100 -- Livre des pierres
+	42	72351	3	100 -- Bénédiction mineure
+	43	71085	1	100 -- Objet de renforcement
+	44	71084	1	100 -- Objet enchanté
+	45	49993	1	100 -- Rune d'aura de feu (100)
+	46	72311	3	100 -- Bénédiction du Dragon
+	47	71018	3	100 -- Bénédiction de Vie
+	48	71019	3	100 -- Bénédiction magique
+	49	72740	1	100 -- Licence pour mercenaire
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre-dragon_bl._(dif.)
+Group	CoffreDragonBlDIF
+{
+	Vnum	70412 -- Coffre-dragon bl. (dif.)
+	0	320	1	100 -- Épée du dragon obscur+0
+	1	3230	1	100 -- Lame du dragon obscur+0
+	2	340	1	100 -- Stylet du dragon obs.+0
+	3	2210	1	100 -- Arc du dragon obscur+0
+	4	1190	1	100 -- Dague du dragon obsc.+0
+	5	5170	1	100 -- Gong du dragon obscur+0
+	6	7310	1	100 -- Évent. dragon obscur+0
+	7	6130	1	100 -- Griffe du dragon obs.+0
+	8	21210	1	100 -- Armure du dragon obs.+0
+	9	21250	1	100 -- Armure du dragon mag.+0
+	10	21230	1	100 -- Armure dragon agité+0
+	11	21290	1	100 -- Armure dragon céleste+0
+	12	21270	1	100 -- Armure du dragon div.+0
+	13	360	1	100 -- Épée serpent +0
+	14	3250	1	100 -- Grande épée serpent +0
+	15	380	1	100 -- Lame serpent +0
+	16	1210	1	100 -- Dague serpent +0
+	17	2230	1	100 -- Arc serpent +0
+	18	7330	1	100 -- Éventail serpent +0
+	19	5200	1	100 -- Cloche serpent +0
+	20	6150	1	100 -- Griffe de serpent +0
+	21	55412	1	100 -- Œuf de dragon blanc
+	22	71257	1	100 -- Dragon d'Aqu. majestueux
+	23	31242	15	100 -- Pierre d'arme d'Aquilon
+	24	31243	15	100 -- Pierre d'arme d'Aquilon+
+	25	31237	1	100 -- Pierre d'âme d'Aquilon
+	26	31235	1	100 -- Tête de dragon blanc
+	27	31236	1	100 -- Écaille de dragon blanc
+	28	31263	5	100 -- Pierre d'affûtage d'Aqu.
+	29	31244	7	100 -- Pierre gants d'Aquilon
+	30	376	1	100 -- Épée serpent (fabri.)
+	31	3266	1	100 -- Grande épée ser. (fabr.)
+	32	396	1	100 -- Lame serpent (fabr.)
+	33	1226	1	100 -- Dague serpent (fabr.)
+	34	2246	1	100 -- Arc serpent (fabr.)
+	35	7346	1	100 -- Éventail serpent (fabr.)
+	36	5216	1	100 -- Cloche serpent (fabr.)
+	37	6166	1	100 -- Griffe de serpent (fab.)
+	38	31239	1	100 -- Perle brillante blanche
+	39	31240	1	100 -- Perle brillante bleue
+	40	31241	1	100 -- Perle de sang brillante
+	41	31238	1	100 -- Coquillage brillant
+	42	72353	6	100 -- Topaze de volonté
+	43	50662	1	100 -- Jadéite nocturne
+	44	50663	1	100 -- Jadéite nuageuse
+	45	30617	1	100 -- Agate
+	46	30616	1	100 -- Dioxyde de titane
+	47	30618	1	100 -- Pierre de lune
+	48	39081	1	100 -- Fragment sacré (120)
+	49	28446	1	100 -- Pierre démoniaque+4
+	50	28447	1	100 -- Pierre de force démon.+4
+	51	50926	200	100 -- Gemme précieuse
+	52	76019	1	100 -- Ticket
+	53	76031	1	100 -- Fortifiant
+	54	50325	1	100 -- Livre de précision
+	55	50527	1	100 -- Potion de talent
+	56	72356	1	100 -- Magasin premium privé
+	57	60005	1	100 -- Verre de transaction
+	58	100701	1	100 -- Flamme du dragon
+	59	76015	1	100 -- Orbe de bénédiction
+	60	72351	1	100 -- Bénédiction mineure
+	61	71085	1	100 -- Objet de renforcement
+	62	71084	1	100 -- Objet enchanté
+	63	71025	1	100 -- Pierre du Forgeron
+	64	49993	1	100 -- Rune d'aura de feu (100)
+	65	72311	6	100 -- Bénédiction du Dragon
+	66	71018	6	100 -- Bénédiction de Vie
+	67	71019	6	100 -- Bénédiction magique
+	68	72740	1	100 -- Licence pour mercenaire
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Caisse_au_tr%C3%A9sor_(C)
+Group	CaisseTrésorC
+{
+	Vnum	70440 -- Caisse au trésor (C)
+	0	3150	1	100 -- Lame voleuse d'âme+0
+	1	170	1	100 -- Épée de piqûre+0
+	2	250	1	100 -- Lame démoniaque+0
+	3	2180	1	100 -- Arc du dragon bleu+0
+	4	1120	1	100 -- Couteau siamois+0
+	5	7150	1	100 -- Éventail d'extase+0
+	6	6060	1	100 -- Griffe de faucon+0
+	7	11290	1	100 -- Armure d'acier noir+0
+	8	11490	1	100 -- Costume du vent noir+0
+	9	11690	1	100 -- Armure de magie noire+0
+	10	11890	1	100 -- Robe noire+0
+	11	21070	1	100 -- Armure d'ombre+0
+	12	16200	1	100 -- Collier larme céleste+0
+	13	17200	1	100 -- Boucle oreil. larme C+0
+	14	14200	1	100 -- Bracelet larme céleste+0
+	15	50122	1	100 -- Coffre en fer
+	16	50120	1	100 -- Cassette en fer
+	17	50121	1	100 -- Coffret en fer
+	18	71081	1	100 -- Pierre Metin (N)
+	19	70014	1	100 -- Dragée de sang
+	20	70037	1	100 -- Livre de l'oubli
+	21	50300	1	100 -- Livre de compétence
+	22	76016	1	100 -- Parchemin de Bénédiction
+	23	76007	20	100 -- Cape de bravoure
+	24	70005	1	100 -- Anneau d'expérience (1h)
+	25	76037	1	100 -- Gants de voleur
+	26	70012	1	100 -- Larme de la Déesse
+	27	70048	1	100 -- Cape de l'évadé
+	28	gold	300000	100 -- Yang
+	29	exp	300000	100 -- Exp
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Caisse_au_tr%C3%A9sor_(B)
+Group	CaisseTrésorB
+{
+	Vnum	70441 -- Caisse au trésor (B)
+	0	3150	1	100 -- Lame voleuse d'âme+0
+	1	170	1	100 -- Épée de piqûre+0
+	2	250	1	100 -- Lame démoniaque+0
+	3	2180	1	100 -- Arc du dragon bleu+0
+	4	1120	1	100 -- Couteau siamois+0
+	5	7150	1	100 -- Éventail d'extase+0
+	6	6060	1	100 -- Griffe de faucon+0
+	7	20000	1	100 -- Armure corne du diable+0
+	8	20500	1	100 -- Armure plates d'os+0
+	9	20250	1	100 -- Tenue cavalier dragon+0
+	10	20750	1	100 -- Vêtement doré+0
+	11	21090	1	100 -- Armure de général+0
+	12	16200	1	100 -- Collier larme céleste+0
+	13	17200	1	100 -- Boucle oreil. larme C+0
+	14	14200	1	100 -- Bracelet larme céleste+0
+	15	50122	1	100 -- Coffre en fer
+	16	50120	1	100 -- Cassette en fer
+	17	50121	1	100 -- Coffret en fer
+	18	71082	1	100 -- Pierre Metin (D)
+	19	70014	1	100 -- Dragée de sang
+	20	70037	1	100 -- Livre de l'oubli
+	21	50300	1	100 -- Livre de compétence
+	22	76016	1	100 -- Parchemin de Bénédiction
+	23	76007	20	100 -- Cape de bravoure
+	24	70005	1	100 -- Anneau d'expérience (1h)
+	25	76037	1	100 -- Gants de voleur
+	26	70012	1	100 -- Larme de la Déesse
+	27	70048	1	100 -- Cape de l'évadé
+	28	72349	1	100 -- Accélérateur (30 %)
+	29	76026	1	100 -- Parchemin d'exorcisme
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Caisse_au_tr%C3%A9sor_(B)
+Group	CaisseTrésorA
+{
+	Vnum	70442 -- Caisse au trésor (A)
+	0	460	1	100 -- Épée runique +0
+	1	3190	1	100 -- Lame solaire +0
+	2	470	1	100 -- Lame dent de dragon +0
+	3	2370	1	100 -- Arc du phénix +0
+	4	1340	1	100 -- Lame des cinq éléments+0
+	5	5340	1	100 -- Cloche d'esprit dragon+0
+	6	7370	1	100 -- Event. dragon couché+0
+	7	6090	1	100 -- Seigneur des dragons+0
+	8	20000	1	100 -- Armure corne du diable+0
+	9	20500	1	100 -- Armure plates d'os+0
+	10	20250	1	100 -- Tenue cavalier dragon+0
+	11	20750	1	100 -- Vêtement doré+0
+	12	21090	1	100 -- Armure de général+0
+	13	83067	5	100 -- Coffre de bracelet parf.
+	14	83052	1	100 -- Coffre de collier parf.
+	15	83053	1	100 -- Coffre de boucle parf.
+	16	83051	1	100 -- Coffre de talisman parf.
+	17	83054	1	100 -- Clé parfaite
+	18	72339	1	100 -- Pierre Metin de Yohara
+	19	70014	1	100 -- Dragée de sang
+	20	70012	1	100 -- Larme de la Déesse
+	21	70048	1	100 -- Cape de l'évadé
+	22	70037	1	100 -- Livre de l'oubli
+	23	70005	1	100 -- Anneau d'expérience (1h)
+	24	76037	1	100 -- Gants de voleur
+	25	76007	20	100 -- Cape de bravoure
+	26	76016	1	100 -- Parchemin de Bénédiction
+	27	72349	1	100 -- Accélérateur (30 %)
+	28	76026	1	100 -- Parchemin d'exorcisme
+	29	60005	1	100 -- Verre de transaction
+	30	50529	1	100 -- Coffre de livres 9e voie
+	31	31238	1	100 -- Coquillage brillant
+	32	72740	1	100 -- Licence pour mercenaire
+	33	55070	1	100 -- Aptitude monture coffrée
+	34	76044	1	100 -- Malle livres de familier
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_Zone_en_bois
+Group	CoffreZoneBois
+{
+	Vnum	50290 -- Coffre de Zone en bois
+	0	27993	1	100 -- Perle bleue
+	1	27994	1	100 -- Perle de sang
+	2	27992	1	100 -- Perle blanche
+	3	30005	2	100 -- Morceau d'armure cassée
+	4	30006	2	100 -- Molaire d'orc
+	5	30007	5	100 -- Amulette d'orc
+	6	30192	2	100 -- Latex
+	7	30524	2	100 -- Pierre à flammes
+	8	50108	5	100 -- Toupie de feu d'artifice
+	9	30011	5	100 -- Pelote
+	10	51001	20	100 -- Fragment d'énergie
+	11	30083	2	100 -- Médicament inconnu+
+	12	30074	2	100 -- Uniforme noir usé+
+	13	30040	2	100 -- Feuille
+	14	30550	2	100 -- Lanière bleue
+	15	30196	2	100 -- Cendres de démon
+	16	55003	1	100 -- Livre de jeune familier
+	17	55004	1	100 -- Livre de famil. sauvage
+	18	55005	1	100 -- Livre de famil. vaillant
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_Zone_en_acier
+Group	CoffreZoneAcier
+{
+	Vnum	50285 -- Coffre de Zone en acier
+	0	76005	1	100 -- Élixir de la lune (m)
+	1	76018	3	100 -- Potion d'attaque +20
+	2	76012	3	100 -- Potion de vitesse
+	3	71108	3	100 -- Grenadine
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_Zone_en_acier
+Group	CoffreZoneOr
+{
+	Vnum	50286 -- Coffre de Zone en or
+	0	76005	1	100 -- Élixir de la lune (m)
+	1	71108	10	100 -- Grenadine
+	2	27987	1	100 -- Palourde
+	3	39043	3	100 -- Parchemin du lieu
+	4	71082	1	100 -- Pierre Metin (D)
+	5	72015	1	100 -- Manuel de pêche
+	6	50124	1	100 -- Boîte en Bois Usé
+	7	50126	1	100 -- Coffre mystérieux
+	8	gold	200000	100 -- Yang
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Caisse_du_front_1
+Group	CaisseFront1
+{
+	Vnum	50287 -- Caisse du front 1
+	0	164	1	100 -- Épée de nymphe+4
+	1	2134	1	100 -- Arc d'abricot divin+4
+	2	1114	1	100 -- Couteau d'éclairs+4
+	3	5104	1	100 -- Gong terre et ciel+4
+	4	7144	1	100 -- Éventail du salut+4
+	5	244	1	100 -- Épée d'exorcisme+4
+	6	6044	1	100 -- Griffe prédatrice+4
+	7	3144	1	100 -- Lame électromagnétique+4
+	8	21064	1	100 -- Armure de Firellium+4
+	9	11284	1	100 -- Armure du dieu dragon+4
+	10	11684	1	100 -- Armure d'Esprit+4
+	11	11884	1	100 -- Robe de baronne+4
+	12	11484	1	100 -- Costume fuschia+4
+	13	14164	1	100 -- Bracelet de cristal+4
+	14	14184	1	100 -- Bracelet d'améthyste+4
+	15	14144	1	100 -- Bracelet d'or blanc+4
+	16	17164	1	100 -- Boucles oreil. cristal+4
+	17	17184	1	100 -- Boucle oreille améth.+4
+	18	17144	1	100 -- Boucle oreil. or blanc+4
+	19	16164	1	100 -- Collier de cristal+4
+	20	16184	1	100 -- Collier d'améthyste+4
+	21	16144	1	100 -- Collier d'or blanc+4
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Caisse_du_front_2
+Group	CaisseFront2
+{
+	Vnum	50288 -- Caisse du front 2
+	0	184	1	100 -- Épée empoisonnée+4
+	1	3164	1	100 -- Épée de rancune+4
+	2	1134	1	100 -- Chakram aile du diable+4
+	3	2174	1	100 -- Arc de corbeau d'acier+4
+	4	5124	1	100 -- Gong de bambou+4
+	5	6074	1	100 -- Griffe épineuse+4
+	6	15373	1	100 -- Chausses d'euphorie +3
+	7	15393	1	100 -- Bottes auréolées +3
+	8	15413	1	100 -- Bottes de Qilin +3
+	9	91023	1	100 -- Bottes d'oiseau-glace +3
+	10	16204	1	100 -- Collier larme céleste+4
+	11	17204	1	100 -- Boucle oreil. larme C+4
+	12	14204	1	100 -- Bracelet larme céleste+4
+	13	16500	1	100 -- Collier rubis +0
+	14	16520	1	100 -- Collier grenat +0
+	15	16540	1	100 -- Collier émeraude +0
+	16	14500	1	100 -- Bracelet rubis +0
+	17	14520	1	100 -- Bracelet grenat +0
+	18	14540	1	100 -- Bracelet émeraude +0
+	19	17500	1	100 -- Boucles rubis +0
+	20	17520	1	100 -- Boucles grenat +0
+	21	17540	1	100 -- Boucles émeraude +0
+}
+
+#################################################################################
+#																				#
+#								COFFRE DE BIOLO									#
+#																				#
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Bo%C3%AEte_d%27%C3%A9b%C3%A8ne_rouge
+Group	BoîteEbèneRouge
+{
+	Vnum	50109 -- Boîte d'ébène rouge
+	0	76016	1	100 -- Parchemin de Bénédiction
+	1	72027	5	100 -- Attaque perçante
+	2	72048	5	100 -- Attaque critique
+	3	72003	1	100 -- Anneau d'expérience (3h)
+	4	76037	1	100 -- Gants de voleur
+	5	70102	1	100 -- Haricot Zen
+	5	50401	1	100 -- Man. Triple Lacération
+	6	50402	1	100 -- Man. Moulinet à l'épée
+	7	50403	1	100 -- Manuel de Berserk
+	8	50404	1	100 -- Manuel d'Aura de l'Épée
+	9	50405	1	100 -- Manuel d'Accélération
+	10	50406	1	100 -- Livre : Volonté de vivre
+	11	50416	1	100 -- Man. attaque de l'Esprit
+	12	50417	1	100 -- Manuel de la paume
+	13	50418	1	100 -- Manuel de Charge
+	14	50419	1	100 -- Manuel de Corps puissant
+	15	50420	1	100 -- Man. d'attaque à l'Épée
+	16	50421	1	100 -- Livre : Orbe de l'épée
+	17	50431	1	100 -- Manuel d'embuscade
+	18	50432	1	100 -- Manuel d'attaque rapide
+	19	50433	1	100 -- Manuel de Dague filante
+	20	50434	1	100 -- Manuel de furtivité
+	21	50435	1	100 -- Manuel Brume empoisonnée
+	22	50436	1	100 -- Livre : Poison insidieux
+	23	50446	1	100 -- Manuel Tir à répétition
+	24	50447	1	100 -- Manuel Pluie de flèches
+	25	50448	1	100 -- Manuel de Flèche de Feu
+	26	50449	1	100 -- Manuel de Pas de plume
+	27	50450	1	100 -- Man. Flèche empoisonnée
+	28	50451	1	100 -- Livre : Coup étincelant
+	29	50461	1	100 -- Manuel Toucher brûlant
+	30	50462	1	100 -- Man. Tourbillon du Drag.
+	31	50463	1	100 -- Manuel de Lame enchantée
+	32	50464	1	100 -- Manuel de Peur
+	33	50465	1	100 -- Manuel armure enchantée
+	34	50466	1	100 -- Manuel Contre-sortilège
+	35	50476	1	100 -- Man. attaque Ténèbres
+	36	50477	1	100 -- Man. attaque de flammes
+	37	50478	1	100 -- Manuel Esprit de flammes
+	38	50479	1	100 -- Man. Protect. Ténèbres
+	39	50480	1	100 -- Man. frappe de l'Esprit
+	40	50481	1	100 -- Man. Orbe des Ténèbres
+	41	50491	1	100 -- Manuel Talisman volant
+	42	50492	1	100 -- Manuel Dragon chassant
+	43	50493	1	100 -- Manuel Dragon rugissant
+	44	50494	1	100 -- Manuel de Bénédiction
+	45	50495	1	100 -- Manuel de Reflet
+	46	50496	1	100 -- Manuel Aide du Dragon
+	47	50506	1	100 -- Manuel de Jet de Lumière
+	48	50507	1	100 -- Man. appel de la Lumière
+	49	50508	1	100 -- Manuel Griffe de Lumière
+	50	50509	1	100 -- Manuel de Soin
+	51	50510	1	100 -- Manuel de Promptitude
+	52	50511	1	100 -- Manuel attaque renforcée
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Bo%C3%AEte_d%27%C3%A9b%C3%A8ne_d%27apparat
+Group	BoîteEbèneApparat
+{
+	Vnum	50110 -- Boîte d'ébène d'apparat
+	0	76011	1	100 -- Livre du chef
+	1	76016	1	100 -- Parchemin de Bénédiction
+	2	76009	1	100 -- Parchemin du Dieu Dragon
+	3	72003	1	100 -- Anneau d'expérience (3h)
+	4	76037	1	100 -- Gants de voleur
+	5	50401	1	100 -- Man. Triple Lacération
+	6	50402	1	100 -- Man. Moulinet à l'épée
+	7	50403	1	100 -- Manuel de Berserk
+	8	50404	1	100 -- Manuel d'Aura de l'Épée
+	9	50405	1	100 -- Manuel d'Accélération
+	10	50406	1	100 -- Livre : Volonté de vivre
+	11	50416	1	100 -- Man. attaque de l'Esprit
+	12	50417	1	100 -- Manuel de la paume
+	13	50418	1	100 -- Manuel de Charge
+	14	50419	1	100 -- Manuel de Corps puissant
+	15	50420	1	100 -- Man. d'attaque à l'Épée
+	16	50421	1	100 -- Livre : Orbe de l'épée
+	17	50431	1	100 -- Manuel d'embuscade
+	18	50432	1	100 -- Manuel d'attaque rapide
+	19	50433	1	100 -- Manuel de Dague filante
+	20	50434	1	100 -- Manuel de furtivité
+	21	50435	1	100 -- Manuel Brume empoisonnée
+	22	50436	1	100 -- Livre : Poison insidieux
+	23	50446	1	100 -- Manuel Tir à répétition
+	24	50447	1	100 -- Manuel Pluie de flèches
+	25	50448	1	100 -- Manuel de Flèche de Feu
+	26	50449	1	100 -- Manuel de Pas de plume
+	27	50450	1	100 -- Man. Flèche empoisonnée
+	28	50451	1	100 -- Livre : Coup étincelant
+	29	50461	1	100 -- Manuel Toucher brûlant
+	30	50462	1	100 -- Man. Tourbillon du Drag.
+	31	50463	1	100 -- Manuel de Lame enchantée
+	32	50464	1	100 -- Manuel de Peur
+	33	50465	1	100 -- Manuel armure enchantée
+	34	50466	1	100 -- Manuel Contre-sortilège
+	35	50476	1	100 -- Man. attaque Ténèbres
+	36	50477	1	100 -- Man. attaque de flammes
+	37	50478	1	100 -- Manuel Esprit de flammes
+	38	50479	1	100 -- Man. Protect. Ténèbres
+	39	50480	1	100 -- Man. frappe de l'Esprit
+	40	50481	1	100 -- Man. Orbe des Ténèbres
+	41	50491	1	100 -- Manuel Talisman volant
+	42	50492	1	100 -- Manuel Dragon chassant
+	43	50493	1	100 -- Manuel Dragon rugissant
+	44	50494	1	100 -- Manuel de Bénédiction
+	45	50495	1	100 -- Manuel de Reflet
+	46	50496	1	100 -- Manuel Aide du Dragon
+	47	50506	1	100 -- Manuel de Jet de Lumière
+	48	50507	1	100 -- Man. appel de la Lumière
+	49	50508	1	100 -- Manuel Griffe de Lumière
+	50	50509	1	100 -- Manuel de Soin
+	51	50510	1	100 -- Manuel de Promptitude
+	52	50511	1	100 -- Manuel attaque renforcée
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Bo%C3%AEte_d%27%C3%A9b%C3%A8ne_jaune
+Group	BoîteEbèneJaune
+{
+	Vnum	50111 -- Boîte d'ébène jaune
+	0	76016	1	100 -- Parchemin de Bénédiction
+	1	76009	1	100 -- Parchemin du Dieu Dragon
+	2	72003	1	100 -- Anneau d'expérience (3h)
+	3	76037	1	100 -- Gants de voleur
+	4	50513	1	100 -- Pierre d'âme
+	5	70052	1	100 -- Charme Karma 1
+	6	70050	1	100 -- Symbole du Roi sage
+	7	70051	1	100 -- Gants du Roi sage
+	8	70048	1	100 -- Cape de l'évadé
+	9	70049	1	100 -- Anneau de Lucie
+	10	70102	1	100 -- Haricot Zen
+	11	50401	1	100 -- Man. Triple Lacération
+	12	50402	1	100 -- Man. Moulinet à l'épée
+	13	50403	1	100 -- Manuel de Berserk
+	14	50404	1	100 -- Manuel d'Aura de l'Épée
+	15	50405	1	100 -- Manuel d'Accélération
+	16	50406	1	100 -- Livre : Volonté de vivre
+	17	50416	1	100 -- Man. attaque de l'Esprit
+	18	50417	1	100 -- Manuel de la paume
+	19	50418	1	100 -- Manuel de Charge
+	20	50419	1	100 -- Manuel de Corps puissant
+	21	50420	1	100 -- Man. d'attaque à l'Épée
+	22	50421	1	100 -- Livre : Orbe de l'épée
+	23	50431	1	100 -- Manuel d'embuscade
+	24	50432	1	100 -- Manuel d'attaque rapide
+	25	50433	1	100 -- Manuel de Dague filante
+	26	50434	1	100 -- Manuel de furtivité
+	27	50435	1	100 -- Manuel Brume empoisonnée
+	28	50436	1	100 -- Livre : Poison insidieux
+	29	50446	1	100 -- Manuel Tir à répétition
+	30	50447	1	100 -- Manuel Pluie de flèches
+	31	50448	1	100 -- Manuel de Flèche de Feu
+	32	50449	1	100 -- Manuel de Pas de plume
+	33	50450	1	100 -- Man. Flèche empoisonnée
+	34	50451	1	100 -- Livre : Coup étincelant
+	35	50461	1	100 -- Manuel Toucher brûlant
+	36	50462	1	100 -- Man. Tourbillon du Drag.
+	37	50463	1	100 -- Manuel de Lame enchantée
+	38	50464	1	100 -- Manuel de Peur
+	39	50465	1	100 -- Manuel armure enchantée
+	40	50466	1	100 -- Manuel Contre-sortilège
+	41	50476	1	100 -- Man. attaque Ténèbres
+	42	50477	1	100 -- Man. attaque de flammes
+	43	50478	1	100 -- Manuel Esprit de flammes
+	44	50479	1	100 -- Man. Protect. Ténèbres
+	45	50480	1	100 -- Man. frappe de l'Esprit
+	46	50481	1	100 -- Man. Orbe des Ténèbres
+	47	50491	1	100 -- Manuel Talisman volant
+	48	50492	1	100 -- Manuel Dragon chassant
+	49	50493	1	100 -- Manuel Dragon rugissant
+	50	50494	1	100 -- Manuel de Bénédiction
+	51	50495	1	100 -- Manuel de Reflet
+	52	50496	1	100 -- Manuel Aide du Dragon
+	53	50506	1	100 -- Manuel de Jet de Lumière
+	54	50507	1	100 -- Man. appel de la Lumière
+	55	50508	1	100 -- Manuel Griffe de Lumière
+	56	50509	1	100 -- Manuel de Soin
+	57	50510	1	100 -- Manuel de Promptitude
+	58	50511	1	100 -- Manuel attaque renforcée
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Bo%C3%AEte_d%27%C3%A9b%C3%A8ne_vert_clair
+Group	BoîteEbèneVertClair
+{
+	Vnum	50112 -- Boîte d'ébène vert clair
+	0	76016	1	100 -- Parchemin de Bénédiction
+	1	76009	1	100 -- Parchemin du Dieu Dragon
+	2	72003	1	100 -- Anneau d'expérience (3h)
+	3	76037	1	100 -- Gants de voleur
+	4	50513	1	100 -- Pierre d'âme
+	5	70102	1	100 -- Haricot Zen
+	6	71085	1	100 -- Objet de renforcement
+	7	71084	1	100 -- Objet enchanté
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Bo%C3%AEte_d%27%C3%A9b%C3%A8ne_vert
+Group	BoîteEbèneVert
+{
+	Vnum	50113 -- Boîte d'ébène vert
+	0	50513	1	100 -- Pierre d'âme
+	1	76016	1	100 -- Parchemin de Bénédiction
+	2	76009	1	100 -- Parchemin du Dieu Dragon
+	3	70102	1	100 -- Haricot Zen
+	4	72027	5	100 -- Attaque perçante
+	5	72048	5	100 -- Attaque critique
+	6	71085	1	100 -- Objet de renforcement
+	7	71084	1	100 -- Objet enchanté
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Bo%C3%AEte_d%27%C3%A9b%C3%A8ne_bleue
+Group	BoîteEbèneBleue
+{
+	Vnum	50114 -- Boîte d'ébène bleue
+	0	50513	1	100 -- Pierre d'âme
+	1	76016	1	100 -- Parchemin de Bénédiction
+	2	76009	1	100 -- Parchemin du Dieu Dragon
+	3	70102	1	100 -- Haricot Zen
+	4	72027	5	100 -- Attaque perçante
+	5	72048	5	100 -- Attaque critique
+	6	71085	1	100 -- Objet de renforcement
+	7	71084	1	100 -- Objet enchanté
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Bo%C3%AEte_d%27%C3%A9b%C3%A8ne_pourpre
+Group	BoîteEbènePourpre
+{
+	Vnum	50115 -- Boîte d'ébène pourpre
+	0	50513	1	100 -- Pierre d'âme
+	1	76016	1	100 -- Parchemin de Bénédiction
+	2	76009	1	100 -- Parchemin du Dieu Dragon
+	3	70102	1	100 -- Haricot Zen
+	4	72027	5	100 -- Attaque perçante
+	5	72048	5	100 -- Attaque critique
+	6	71085	1	100 -- Objet de renforcement
+	7	71084	1	100 -- Objet enchanté
+}
+
+#################################################################################
+#																				#
+#									COFFRES CLE									#
+#																				#
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_au_tr%C3%A9sor_d%27or%2B
+Group	CoffreTrésorOr+
+{
+	Vnum	50012 -- Coffre au trésor d'or+
+	0	13200	1	100 -- Bouclier rond noir+0
+	1	1090	1	100 -- Chakram+0
+	2	130	1	100 -- Épée de demi-lune+0
+	3	2120	1	100 -- Arc d'aile géante+0
+	4	3120	1	100 -- Tueuse de lion+0
+	5	5080	1	100 -- Gong d'insecte d'acier+0
+	6	7120	1	100 -- Éventail soleil noir+0
+	7	76016	1	100 -- Parchemin de Bénédiction
+	8	50401	1	100 -- Man. Triple Lacération
+	9	50402	1	100 -- Man. Moulinet à l'épée
+	10	50403	1	100 -- Manuel de Berserk
+	11	50404	1	100 -- Manuel d'Aura de l'Épée
+	12	50405	1	100 -- Manuel d'Accélération
+	13	50406	1	100 -- Livre : Volonté de vivre
+	14	50416	1	100 -- Man. attaque de l'Esprit
+	15	50417	1	100 -- Manuel de la paume
+	16	50418	1	100 -- Manuel de Charge
+	17	50419	1	100 -- Manuel de Corps puissant
+	18	50420	1	100 -- Man. d'attaque à l'Épée
+	19	50421	1	100 -- Livre : Orbe de l'épée
+	20	50431	1	100 -- Manuel d'embuscade
+	21	50432	1	100 -- Manuel d'attaque rapide
+	22	50433	1	100 -- Manuel de Dague filante
+	23	50434	1	100 -- Manuel de furtivité
+	24	50435	1	100 -- Manuel Brume empoisonnée
+	25	50436	1	100 -- Livre : Poison insidieux
+	26	50446	1	100 -- Manuel Tir à répétition
+	27	50447	1	100 -- Manuel Pluie de flèches
+	28	50448	1	100 -- Manuel de Flèche de Feu
+	29	50449	1	100 -- Manuel de Pas de plume
+	30	50450	1	100 -- Man. Flèche empoisonnée
+	31	50451	1	100 -- Livre : Coup étincelant
+	32	50461	1	100 -- Manuel Toucher brûlant
+	33	50462	1	100 -- Man. Tourbillon du Drag.
+	34	50463	1	100 -- Manuel de Lame enchantée
+	35	50464	1	100 -- Manuel de Peur
+	36	50465	1	100 -- Manuel armure enchantée
+	37	50466	1	100 -- Manuel Contre-sortilège
+	38	50476	1	100 -- Man. attaque Ténèbres
+	39	50477	1	100 -- Man. attaque de flammes
+	40	50478	1	100 -- Manuel Esprit de flammes
+	41	50479	1	100 -- Man. Protect. Ténèbres
+	42	50480	1	100 -- Man. frappe de l'Esprit
+	43	50481	1	100 -- Man. Orbe des Ténèbres
+	44	50491	1	100 -- Manuel Talisman volant
+	45	50492	1	100 -- Manuel Dragon chassant
+	46	50493	1	100 -- Manuel Dragon rugissant
+	47	50494	1	100 -- Manuel de Bénédiction
+	48	50495	1	100 -- Manuel de Reflet
+	49	50496	1	100 -- Manuel Aide du Dragon
+	50	50506	1	100 -- Manuel de Jet de Lumière
+	51	50507	1	100 -- Man. appel de la Lumière
+	52	50508	1	100 -- Manuel Griffe de Lumière
+	53	50509	1	100 -- Manuel de Soin
+	54	50510	1	100 -- Manuel de Promptitude
+	55	50511	1	100 -- Manuel attaque renforcée
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_au_tr%C3%A9sor_d%27or
+Group	CoffreTrésorOr
+{
+	Vnum	50006 -- Coffre au trésor d'or
+	0	1080	1	100 -- Couteau de Nervure+0
+	1	120	1	100 -- Épée du magic. volant+0
+	2	7110	1	100 -- Éventails de cils+0
+	3	3110	1	100 -- Lame du salut+0
+	4	5070	1	100 -- Gong d'insecte d'or+0
+	5	13200	1	100 -- Bouclier rond noir+0
+	6	30003	1	100 -- Groin
+	7	30004	1	100 -- Dents de sanglier sauv.
+	8	30055	1	100 -- Pince de scorpion
+	9	30081	1	100 -- Queue de scorpion+
+	10	30045	1	100 -- Dard de scorpion
+	11	30052	1	100 -- Drapeau
+	12	30151	1	100 -- Fourrure de loup
+	13	30070	1	100 -- Fourrure de loup+
+	14	30038	1	100 -- Fourrure de tigre
+	15	30047	1	100 -- Livre maléfique
+	16	30050	1	100 -- Orbe de glace
+	17	30053	1	100 -- Peau de patte d'ours
+	18	30010	1	100 -- Bile d'ours
+	19	30023	1	100 -- Peau de tigre blanc
+	20	30011	1	100 -- Pelote
+	21	30033	1	100 -- Porcelaine brisée
+	22	30022	1	100 -- Queue de serpent
+	23	30075	1	100 -- Shuriken+
+	24	30051	1	100 -- Talisman inconnu
+	25	70049	1	100 -- Anneau de Lucie
+	26	70051	1	100 -- Gants du Roi sage
+	27	70050	1	100 -- Symbole du Roi sage
+	28	70048	1	100 -- Cape de l'évadé
+	29	50002	1	100 -- Anneau d'or
+	30	70008	10	100 -- Drapeau blanc
+	31	70012	1	100 -- Larme de la Déesse
+	32	50300	1	100 -- Livre de compétence
+	33	76016	1	100 -- Parchemin de Bénédiction
+	34	80008	1	100 -- Pépite d'or
+	35	gold	60000	100 -- Yang
+	36	gold	70000	100 -- Yang
+	37	gold	90000	100 -- Yang
+	38	gold	100000	100 -- Yang
+	35	exp	10000	100 -- Exp
+	36	exp	20000	100 -- Exp
+	37	exp	30000	100 -- Exp
+	38	exp	40000	100 -- Exp
+	38	exp	50000	100 -- Exp
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_d%27argent
+Group	CoffreArgent
+{
+	Vnum	50007 -- Coffre d'argent
+	0	27204	50	100 -- Potion bleue (p)
+	1	27005	30	100 -- Potion Bleue (m)
+	2	27006	20	100 -- Potion Bleue (g)
+	3	27201	50	100 -- Potion rouge (p)
+	4	27002	30	100 -- Potion Rouge (m)
+	5	27003	20	100 -- Potion Rouge (g)
+	6	30016	1	100 -- Gemme du Démon
+	7	30075	1	100 -- Shuriken+
+	8	30059	1	100 -- Pattes d'araignée
+	9	30028	1	100 -- Griffe de loup
+	10	30071	1	100 -- Bile d'ours+
+	11	30032	1	100 -- Uniforme noir usé
+	12	30074	1	100 -- Uniforme noir usé+
+	13	30009	1	100 -- Médicament inconnu
+	14	30083	1	100 -- Médicament inconnu+
+	15	30014	1	100 -- Fourrure de Yéti
+	16	30056	1	100 -- Toile d'araignée
+	17	30057	1	100 -- Yeux d'araignée
+	18	30116	1	100 -- Pattes de grenouille
+	19	gold	10000	100 -- Yang
+	20	gold	15000	100 -- Yang
+	21	gold	20000	100 -- Yang
+	22	gold	25000	100 -- Yang
+	23	gold	30000	100 -- Yang
+	24	exp	5000	100 -- Exp
+	25	exp	10000	100 -- Exp
+	26	exp	15000	100 -- Exp
+	27	exp	20000	100 -- Exp
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_d%27argent+
+Group	CoffrArgent+
+{
+	Vnum	50013 -- Coffre d'argent+
+	0	12223	1	100 -- Heaume de fer+3
+	1	12503	1	100 -- Heaume de raillerie+3
+	2	12363	1	100 -- Capuchon de maille+3
+	3	12643	1	100 -- Chapeau de phoenix+3
+	4	13023	1	100 -- Bouclier pentagonal+3
+	5	30076	1	100 -- Amulette d'orc+
+	6	30071	1	100 -- Bile d'ours+
+	7	30035	1	100 -- Crème de visage
+	8	30072	1	100 -- Cuir de patte d'ours+
+	9	30077	1	100 -- Dent d'orc+
+	10	30006	1	100 -- Molaire d'orc
+	11	30069	1	100 -- Griffe de loup+
+	12	30080	1	100 -- Livre maudit+
+	13	30005	1	100 -- Morceau d'armure cassée
+	14	30219	1	100 -- Morceau de Gemme
+	15	30018	1	100 -- Natte de ruban rouge
+	16	30067	1	100 -- Peau de serpent
+	17	30058	1	100 -- Poche d'œuf d'araignée
+	18	30046	1	100 -- Queue de scorpion
+	19	30082	1	100 -- Queue de serpent+
+	20	30075	1	100 -- Shuriken+
+	21	30015	1	100 -- Souvenir de Démon
+	22	30086	1	100 -- Souvenir de Démon+
+	23	76007	20	100 -- Cape de bravoure
+	24	70049	1	100 -- Anneau de Lucie
+	25	50002	1	100 -- Anneau d'or
+	26	70051	1	100 -- Gants du Roi sage
+	27	70012	1	100 -- Larme de la Déesse
+	28	70050	1	100 -- Symbole du Roi sage
+	29	70008	10	100 -- Drapeau blanc
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_des_sir%C3%A8nes
+Group	CoffreSirènes
+{
+	Vnum	83032 -- Coffre des sirènes
+	0	51502	1	100 -- Cor Draconis (brut)
+	1	76031	1	100 -- Fortifiant
+	2	76033	1	100 -- Vin de fleur de pêche+
+	3	76016	1	100 -- Parchemin de Bénédiction
+	4	55400	1	100 -- Caisse aléatoire
+	5	76044	1	100 -- Malle livres de familier
+	6	55005	1	100 -- Livre de famil. vaillant
+	7	55004	1	100 -- Livre de famil. sauvage
+	8	55003	1	100 -- Livre de jeune familier
+	9	76017	1	100 -- Potion d'attaque +15
+	10	76028	1	100 -- Livre des pierres
+	11	27624	1	100 -- Fibre de carbone
+	12	27623	1	100 -- Poignée de canne à pêche
+	13	27621	1	100 -- Canne à pêche brute
+	14	27622	1	100 -- Anneau de canne à pêche
+	15	gold	100000	100 -- Yang
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Cof._au_tr%C3%A9sor_de_Seogan
+Group	CofTrésorSeogan
+{
+	Vnum	83063 -- Cof. au trésor de Seogan
+	0	83057	1	100 -- Cof. au trésor de Namgan
+	1	30032	1	100 -- Uniforme noir usé
+	2	30074	1	100 -- Uniforme noir usé+
+	3	30041	1	100 -- Shuriken
+	4	30075	1	100 -- Shuriken+
+	5	30009	1	100 -- Médicament inconnu
+	6	30083	1	100 -- Médicament inconnu+
+	7	30048	1	100 -- Morceau de glace
+	8	30088	1	100 -- Morceau de glace+
+	9	30030	1	100 -- Lame rouillée
+	10	30058	1	100 -- Poche d'œuf d'araignée
+	11	30014	1	100 -- Fourrure de Yéti
+	12	30057	1	100 -- Yeux d'araignée
+	13	30056	1	100 -- Toile d'araignée
+	14	30059	1	100 -- Pattes d'araignée
+	15	30116	1	100 -- Pattes de grenouille
+	16	30071	1	100 -- Bile d'ours+
+	17	30037	1	100 -- Griffe de tigre
+	18	30039	1	100 -- Morceau de tissu
+	19	30073	1	100 -- Natte de ruban blanc+
+	20	30016	1	100 -- Gemme du Démon
+	21	30017	1	100 -- Épingle de cheveux déco.
+	22	76016	1	100 -- Parchemin de Bénédiction
+	23	27007	50	100 -- Potion rouge (XXL)
+	24	27008	30	100 -- Potion bleue (XXL)
+	25	gold	200000	100 -- Yang
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Cof._au_tr%C3%A9sor_de_Namgan
+Group	CofTrésorNamgan
+{
+	Vnum	83057 -- Cof. au trésor de Namgan
+	0	83059	1	100 -- Cof. au trésor de Yilad
+	1	30053	1	100 -- Peau de patte d'ours
+	2	30010	1	100 -- Bile d'ours
+	3	30031	1	100 -- Ornement
+	4	30007	1	100 -- Amulette d'orc
+	5	30089	1	100 -- Fourrure de Yeti+
+	6	30025	1	100 -- Glande venin d'araignée
+	7	30080	1	100 -- Livre maudit+
+	8	30004	1	100 -- Dents de sanglier sauv.
+	9	30081	1	100 -- Queue de scorpion+
+	10	30023	1	100 -- Peau de tigre blanc
+	11	30033	1	100 -- Porcelaine brisée
+	12	30022	1	100 -- Queue de serpent
+	13	30070	1	100 -- Fourrure de loup+
+	14	30151	1	100 -- Fourrure de loup
+	15	30028	1	100 -- Griffe de loup
+	16	30011	1	100 -- Pelote
+	17	30035	1	100 -- Crème de visage
+	18	30051	1	100 -- Talisman inconnu
+	19	30003	1	100 -- Groin
+	20	30052	1	100 -- Drapeau
+	21	30055	1	100 -- Pince de scorpion
+	22	30045	1	100 -- Dard de scorpion
+	23	30038	1	100 -- Fourrure de tigre
+	24	30006	1	100 -- Molaire d'orc
+	25	30047	1	100 -- Livre maléfique
+	26	30050	1	100 -- Orbe de glace
+	27	30165	1	100 -- Rameau de Zelkova
+	28	30166	1	100 -- Certificat de Tugyis
+	29	27994	1	100 -- Perle de sang
+	30	70048	1	100 -- Cape de l'évadé
+	31	70051	1	100 -- Gants du Roi sage
+	32	70050	1	100 -- Symbole du Roi sage
+	33	70049	1	100 -- Anneau de Lucie
+	34	70012	1	100 -- Larme de la Déesse
+	35	76007	20	100 -- Cape de bravoure
+	36	50529	1	100 -- Coffre de livres 9e voie
+	37	76016	1	100 -- Parchemin de Bénédiction
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Cof._au_tr%C3%A9sor_(platine)
+Group	CofTrésorPlatine
+{
+	Vnum	[VNUM COFFRE] -- Cof. au trésor (platine)
+	0	30072	1	100 -- Cuir de patte d'ours+
+	1	30071	1	100 -- Bile d'ours+
+	2	30031	1	100 -- Ornement
+	3	30058	1	100 -- Poche d'œuf d'araignée
+	4	30060	1	100 -- Langue de grenouille
+	5	30116	1	100 -- Pattes de grenouille
+	6	30194	1	100 -- Massue orque
+	7	30195	1	100 -- Sable silicieux
+	8	30193	1	100 -- Os de doigt
+	9	30197	1	100 -- Graines magiques
+	10	51001	50	100 -- Fragment d'énergie
+	11	27987	1	100 -- Palourde
+	12	31238	1	100 -- Coquillage brillant
+	13	30006	1	100 -- Molaire d'orc
+	14	30047	1	100 -- Livre maléfique
+	15	30015	1	100 -- Souvenir de Démon
+	16	30050	1	100 -- Orbe de glace
+	17	30165	1	100 -- Rameau de Zelkova
+	18	30166	1	100 -- Certificat de Tugyis
+	19	30167	1	100 -- Rameau d'arbre fant. Rge
+	20	30168	1	100 -- Certificat du Chef
+	21	30251	1	100 -- Joyau de Cruauté
+	22	30252	1	100 -- Joyau de Sagesse
+	23	31230	1	100 -- Noyau purifié
+	24	31231	1	100 -- Cristal de Metin
+	25	31232	1	100 -- Osmonde obscure
+	26	27213	1	100 -- Élixir : v. SungMa (STR)
+	27	27214	1	100 -- Élixir : v. SungMa (VIT)
+	28	27215	1	100 -- Élixir : v. SungMa (RES)
+	29	27216	1	100 -- Élixir : v. SungMa (INT)
+	30	39068	1	100 -- Caisse à fragment ornée
+	31	72350	1	100 -- Parchemin du chercheur
+	32	49991	1	100 -- Rune d'aura de feu (10)
+	33	72351	1	100 -- Bénédiction mineure
+}
+
+#################################################################################
+#																				#
+#									EVENEMENTS									#
+#																				#
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_de_Milon
+Group	CoffreMilon
+{
+	Vnum	71159 -- Coffre de Milon
+	0	45328	1	100 -- Bonnet d'ourson (h)
+	1	45329	1	100 -- Bonnet de tigre (h)
+	2	76011	1	100 -- Livre du chef
+	3	27992	1	100 -- Perle blanche
+	4	27993	1	100 -- Perle bleue
+	5	27994	1	100 -- Perle de sang
+	6	71108	15	100 -- Grenadine
+	7	76008	5	100 -- Médaille du Dragon
+	8	76034	1	100 -- Lecture concentrée
+	9	70102	1	100 -- Haricot Zen
+	10	76021	1	100 -- Élixir du soleil (p)
+	11	76004	1	100 -- Élixir de la lune (p)
+	12	71085	1	100 -- Objet de renforcement
+	13	71084	1	100 -- Objet enchanté
+	14	76015	1	100 -- Orbe de bénédiction
+	15	70035	1	100 -- Cuivre magique
+	16	71026	1	100 -- Minerai de fer magique
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Coffre_des_Ath%C3%A9niens
+Group	CoffreAthéniens
+{
+	Vnum	71160 -- Coffre des Athéniens
+	0	45331	1	100 -- Bonnet d'ourson (f)
+	1	45330	1	100 -- Bonnet de tigre (f)
+	2	76011	1	100 -- Livre du chef
+	3	27992	1	100 -- Perle blanche
+	4	27993	1	100 -- Perle bleue
+	5	27994	1	100 -- Perle de sang
+	6	71108	15	100 -- Grenadine
+	7	76008	5	100 -- Médaille du Dragon
+	8	76034	1	100 -- Lecture concentrée
+	9	70102	1	100 -- Haricot Zen
+	10	76021	1	100 -- Élixir du soleil (p)
+	11	76004	1	100 -- Élixir de la lune (p)
+	12	71085	1	100 -- Objet de renforcement
+	13	71084	1	100 -- Objet enchanté
+	14	76015	1	100 -- Orbe de bénédiction
+	15	70035	1	100 -- Cuivre magique
+	16	71026	1	100 -- Minerai de fer magique
+}
+
+#################################################################################
+# Reference: https://fr-wiki.metin2.gameforge.com/index.php/Rose_(rouge)
+Group	Rose
+{
+	Vnum	50024 -- Rose
+	0	27002	20	100 -- Potion Rouge (m)
+	1	27005	20	100 -- Potion Bleue (m)
+	2	27003	5	100 -- Potion Rouge (g)
+	3	27006	5	100 -- Potion Bleue (g)
+	4	76021	1	100 -- Élixir du soleil (p)
+	5	76004	1	100 -- Élixir de la lune (p)
+	6	76012	3	100 -- Potion de vitesse
+	7	76017	3	100 -- Potion d'attaque +15
+	8	76000	5	100 -- Vin de fleur de pêche
+	9	39067	1	100 -- Caisse à fragment
+	10	70102	1	100 -- Haricot Zen
+	11	76016	1	100 -- Parchemin de Bénédiction
+	12	53544	1	100 -- Boîte ourson Valentinia
+	13	gold	100000	100 -- Yang
+}
+
+Group	Goblin_Anahtar_Kutusu
+{
+	Vnum	70619
+	0	70618	1	45
+	1	70618	2	20
+	2	70618	3	10
+	3	71084	5	15
+	4	71085	5	10
+}

@@ -44,6 +44,11 @@ class OptionDialog(ui.ScriptWindow):
 		if app.ENABLE_LOOTING_SYSTEM:
 			self.interface = None
 			self.looting_system_button = None
+		if app.ENABLE_LEFT_SEAT:
+			self.leftSeatWaitButtonList = []
+			self.leftSeatLogoutButtonList = []
+			self.leftSeatWaitIndex = 0
+			self.leftSeatLogoutIndex = 0
 
 		self.IsShow = False
 
@@ -112,6 +117,20 @@ class OptionDialog(ui.ScriptWindow):
 		if app.ENABLE_LOOTING_SYSTEM and self.looting_system_button:
 			self.looting_system_button.SAFE_SetEvent(self.__OnClickLootingSystemButton)
 
+		if app.ENABLE_LEFT_SEAT:
+			for idx, btn in enumerate(self.leftSeatWaitButtonList):
+				if btn:
+					btn.SAFE_SetEvent(self.__OnClickLeftSeatWaitTimeButton, idx)
+			if self.leftSeatWaitButtonList:
+				self.__ClickRadioButton(self.leftSeatWaitButtonList, self.leftSeatWaitIndex)
+
+			logoutIndices = [0, 1, 2, 4]
+			for i, btn in enumerate(self.leftSeatLogoutButtonList):
+				if btn:
+					btn.SAFE_SetEvent(self.__OnClickLeftSeatLogoutTimeButton, i, logoutIndices[i])
+			if self.leftSeatLogoutButtonList:
+				self.__ClickRadioButton(self.leftSeatLogoutButtonList, self.leftSeatLogoutIndex)
+
 	def __Load_LoadScript(self, fileName):
 		try:
 			pyScriptLoader = ui.PythonScriptLoader()
@@ -173,6 +192,16 @@ class OptionDialog(ui.ScriptWindow):
 			
 			if app.ENABLE_LOOTING_SYSTEM:
 				self.looting_system_button = GetObject("looting_system_button")
+
+			if app.ENABLE_LEFT_SEAT:
+				self.leftSeatWaitButtonList.append(get_optional_object("left_seat_wait_10"))
+				self.leftSeatWaitButtonList.append(get_optional_object("left_seat_wait_30"))
+				self.leftSeatWaitButtonList.append(get_optional_object("left_seat_wait_90"))
+
+				self.leftSeatLogoutButtonList.append(get_optional_object("left_seat_logout_30"))
+				self.leftSeatLogoutButtonList.append(get_optional_object("left_seat_logout_60"))
+				self.leftSeatLogoutButtonList.append(get_optional_object("left_seat_logout_120"))
+				self.leftSeatLogoutButtonList.append(get_optional_object("left_seat_logout_off"))
 
 		except:
 			# Eksik UI elemanlarinda pencereyi tamamen dusurme.
@@ -465,3 +494,23 @@ class OptionDialog(ui.ScriptWindow):
 
 	def IsShowWindow(self):
 		return self.IsShow
+
+	def OnPressEscapeKey(self):
+		self.Close()
+		return True
+
+	if app.ENABLE_LEFT_SEAT:
+		def LoadLeftSeatWaitTimeIndexData(self):
+			net.SendLeftSeatWaitTimeIndexPacket(self.leftSeatWaitIndex)
+			logoutIndices = [0, 1, 2, 4]
+			net.SendLeftSeatOffPacket(logoutIndices[self.leftSeatLogoutIndex])
+
+		def __OnClickLeftSeatWaitTimeButton(self, idx):
+			self.leftSeatWaitIndex = idx
+			self.__ClickRadioButton(self.leftSeatWaitButtonList, idx)
+			net.SendLeftSeatWaitTimeIndexPacket(idx)
+
+		def __OnClickLeftSeatLogoutTimeButton(self, btnIdx, packetIdx):
+			self.leftSeatLogoutIndex = btnIdx
+			self.__ClickRadioButton(self.leftSeatLogoutButtonList, btnIdx)
+			net.SendLeftSeatOffPacket(packetIdx)

@@ -102,6 +102,37 @@ uint32_t CPythonExchange::GetItemSetValueFromSelf(uint8_t pos)
 }
 #endif
 
+#ifdef ENABLE_NEW_EXCHANGE_WINDOW
+void CPythonExchange::SetSelfRace(DWORD race)
+{
+	m_self.race = race;
+}
+void CPythonExchange::SetTargetRace(DWORD race)
+{
+	m_victim.race = race;
+}
+DWORD CPythonExchange::GetRaceFromSelf()
+{
+	return m_self.race;
+}
+DWORD CPythonExchange::GetRaceFromTarget()
+{
+	return m_victim.race;
+}
+void CPythonExchange::SetSelfLevel(DWORD level)
+{
+	m_self.level = level;
+}
+void CPythonExchange::SetTargetLevel(DWORD level)
+{
+	m_victim.level = level;
+}
+DWORD CPythonExchange::GetLevelFromSelf()
+{
+	return m_self.level;
+}
+#endif
+
 void CPythonExchange::SetItemToTarget(DWORD pos, DWORD vnum, WORD count)
 {
 	if (pos >= EXCHANGE_ITEM_MAX_NUM)

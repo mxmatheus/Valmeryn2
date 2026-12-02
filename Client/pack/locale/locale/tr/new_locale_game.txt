@@ -1,0 +1,363 @@
+NEW_LOCALE_GAME_STRINGS	NEW_LOCALE_GAME_STRINGS
+SHOP_NOT_ENOUGH_ITEM	Yeterli esyaya sahip degilsiniz.
+SHOP_NOT_ENOUGH_EXP	Yeterli deneyime sahip degilsin.
+PVP_LEVEL0_M	Kahraman
+PVP_LEVEL1_M	Soylu
+PVP_LEVEL2_M	Iyi
+PVP_LEVEL3_M	Dostça
+PVP_LEVEL4_M	Nötr
+PVP_LEVEL5_M	Agresif
+PVP_LEVEL6_M	Katil
+PVP_LEVEL7_M	Kötü Amaçli
+PVP_LEVEL8_M	Zalim
+PVP_LEVEL0_F	Sövalye
+PVP_LEVEL1_F	Asil
+PVP_LEVEL2_F	Iyi
+PVP_LEVEL3_F	Dostça
+PVP_LEVEL4_F	Nötr
+PVP_LEVEL5_F	Agresif
+PVP_LEVEL6_F	Katil
+PVP_LEVEL7_F	Kötü Amaçli
+PVP_LEVEL8_F	Zalim
+GUILD_LEADER_GRADE0	|cffFFD700[L]|r 
+GUILD_LEADER_GRADE1	Genel 
+RESTART_CLIENT_DO_YOU_ACCEPT_1	Degisikliklerin etkili olmasi için istemcinin yeniden baslatilmasi gerekir.
+RESTART_CLIENT_DO_YOU_ACCEPT_2	Istemciyi simdi yeniden baslatmak istiyor musunuz?
+TARGET_INFO_DAMAGE	Saldiri hasari: %s - %s
+TARGET_INFO_DEFENSE	Savunma: %s
+TARGET_INFO_EXP	Deneyim: %s
+TARGET_INFO_CONQUEROR_EXP	Sampiyon Deneyimi: %s
+TARGET_INFO_MAINRACE	Yaris: %s
+TARGET_INFO_MAX_HP	Maks. PV : %s
+TARGET_INFO_NO_ITEM_TEXT	Hiçbir esya düsürülebilir olamaz.
+TARGET_INFO_NO_RACE	Yok
+TARGET_INFO_RACE_METIN	Metin
+TARGET_INFO_RACE_ANIMAL	Hayvanlar
+TARGET_INFO_RACE_DARK	Karanlik
+TARGET_INFO_RACE_DEVIL	Iblis
+TARGET_INFO_RACE_EARTH	Dünya
+TARGET_INFO_RACE_ELEC	Yildirim 
+TARGET_INFO_RACE_FIRE	Yangin
+TARGET_INFO_RACE_HUMAN	Yari Insan
+TARGET_INFO_RACE_INSECT	Incele
+TARGET_INFO_RACE_DESERT	Çöl
+TARGET_INFO_RACE_TREE	Agaçlar
+TARGET_INFO_RACE_ICE	Buz
+TARGET_INFO_RACE_MILGYO	Mystic
+TARGET_INFO_RACE_ORC	Orc
+TARGET_INFO_RACE_CZ	Zodyak
+TARGET_INFO_RACE_UNDEAD	Ölümsüz
+TARGET_INFO_RACE_WIND	Rüzgar
+TARGET_INFO_STONE_NAME	Tas
+TARGET_INFO_RESISTS	Direnç:
+TARGET_INFO_RESISTS_LINE0	Yumruklar: %d%% Kiliçlar: %d%% Iki el: %d%% Gong: %d%%
+TARGET_INFO_RESISTS_LINE1	Hançer: %d%% Taraftarlar: %d%% Ok: %d%%
+TARGET_INFO_RESISTS_LINE2	Hançer: %d%% Yelpazeler: %d%% Ok: %d%% Pençe: %d%%
+TARGET_INFO_REGEN_INFO	Her %d saniyede %d% yenilenme.
+TARGET_INFO_GOLD_MIN_MAX	Yang: %s ~ %s
+TARGET_INFO_SUBRACE	Alt tür: %s
+REFINE_AUTO	
+INFINITE_USE	Sonsuz kullanim
+BLEND_ITEM_TOOLTIP_APPLY	Efekt etkin
+BLEND_ITEM_TOOLTIP_UNAPPLIED	Efekt devre disi
+BLEND_ITEM_TOOLTIP_NO_TIME	Kullanim süresi yok
+TOOLTIP_AFFECT_BLEND_POTION_1	Kritik vurus sansinizi artirir SNA
+TOOLTIP_AFFECT_BLEND_POTION_2	Delici vurus sansinizi artirir SNA
+TOOLTIP_AFFECT_BLEND_POTION_3	Saldiri hizi SNA
+TOOLTIP_AFFECT_BLEND_POTION_4	Sihirli direnç SNA
+TOOLTIP_AFFECT_BLEND_POTION_5	Saldiri degeri SNA
+TOOLTIP_AFFECT_BLEND_POTION_6	Savunma SNA
+TOOLTIP_AFFECT_ENERGY	Enerji SNA
+TOOLTIP_AFFECT_DRAGON_GOD_1	Maksimum HP'nizi artirin SNA
+TOOLTIP_AFFECT_DRAGON_GOD_2	Saldiri degerinizi artirin SNA
+TOOLTIP_AFFECT_DRAGON_GOD_3	Maksimum SP SNA'nizi artirin
+TOOLTIP_AFFECT_DRAGON_GOD_4	Savas sirasinda aldiginiz hasari azaltir SNA
+TOOLTIP_AFFECT_CRITICAL	Kritik vurus sansinizi artirir SNA
+TOOLTIP_AFFECT_PENETRATE	Delici vurus sansinizi artirir SNA
+TOOLTIP_AFFECT_ATTACK_SPEED	Saldiri hizinizi artirin SNA
+TOOLTIP_AFFECT_MOVE_SPEED	Hareket hizinizi artirin SNA
+TOOLTIP_ITEM_SUMMON	Çagirma
+TOOLTIP_ITEM_MOUNT	Ekipman
+TOOLTIP_ITEM_SLOTS	Yuvalar
+MAP_NONE	Bilinmiyor
+MESSENGER_GM	Personel
+SHOW_COSTUME	Kostümü göster
+HIDE_COSTUME	Kostümü gizle
+ACCE_DO_YOU_CLEAN	Tüm aktif bonuslari kaldirmak istiyor musunuz?
+ACCE_FAILURE_CLEAN	Hiçbir bonus kaldirilamaz.
+CHANGE_LOOK_DO_YOU_CLEAN	Transmutasyonu gerçekten kaldirmak istiyor musunuz?
+CHANGE_LOOK_FAILURE_CLEAN	Kaldirilacak bir dönüsüm yok!
+CHEST_DROP_INFO	|Ikey/ctrl|i + |Ikey/mouse_right|i - Bagaja genel bakis
+CHEST_BASE_DROP_INFO	|Ikey/ctrl|i + |Ikey/shift|i + |Ikey/mouse_right|i - Birak
+PREMIUM_PRIVATE_SHOP_WITHDRAW_QUESTIONG	Kazancinizi magazanizdan çekmek ister misiniz?
+PREMIUM_PRIVATE_SHOP_MODIFY_STATE_OPEN_FAIL_TIME	Premium Magaza durumunuzu tekrar degistirmeden önce lütfen bir dakika bekleyin.
+PREMIUM_PRIVATE_SHOP_NOT_MODIFY_STATE	Premium Magazaniz yönetilene kadar bunu yapamazsiniz.
+PREMIUM_PRIVATE_SHOP_NO_BUNDLE_ITEM	Cashmere olmadan kisisel bir magaza açamazsiniz.
+PREMIUM_PRIVATE_SHOP_NO_PREMIUM_BUNDLE_ITEM	Kasmir paketi olmadan bir Premium Magazayi dekore edemezsiniz.
+PREMIUM_PRIVATE_SHOP_SHORT_TITLE	Lütfen daha uzun bir isim seçin.
+PREMIUM_PRIVATE_SHOP_BUILD_RESTRICTED	Premium Magazanizi burada olusturamazsiniz.
+PREMIUM_PRIVATE_SHOP_TIME_EXPIRED	Premium süresi doldu
+PREMIUM_PRIVATE_SHOP_INVALID_ITEM_CHECKIN_POSITION	Artik kisisel magazaniza ürün yerlestiremezsiniz.
+PREMIUM_PRIVATE_SHOP_TOTAL_WORTH	Satis degeri:
+PRIVATE_SHOP_SEARCH_SELECT_NONE	Seçin
+PREMIUM_PRIVATE_SHOP_HYPERLINK_HELP_TOOLTIP	Özel magaza içeriginize bir baglanti olusturmak için CTRL+Sol tiklayin.
+PREMIUM_PRIVATE_SHOP_WARP_HELP_TOOLTIP	Magazaniza isinlanin.
+PRIVATE_SHOP_BUY_VNUM_ITEM_NOT_SELECTED	Satin almak için bir öge seçin.
+PRIVATE_SHOP_BUY_ITEM_SELECTED_OVERFLOW	Bir seferde en fazla 10 öge seçebilirsiniz.
+PRIVATE_SHOP_BUY_ITEM_SELECTED_FAILURE	Satin alinmis veya mevcut olmayan bir ürünü seçemezsiniz.
+PRIVATE_SHOP_SEARCH_TITLE_CLASSIFIERS	Siniflandiricilar
+PRIVATE_SHOP_SEARCH_TITLE_LIMITS	Sinirlar
+PRIVATE_SHOP_SEARCH_TITLE_ATTRIBUTES	Öznitelikler
+PRIVATE_SHOP_SEARCH_TITLE_ALCHEMY	Simya
+PRIVATE_SHOP_SEARCH_LIMIT_STACK	Yigin
+PRIVATE_SHOP_SEARCH_LIMIT_REFINEMENT	Aritma
+PRIVATE_SHOP_SEARCH_LIMIT_LEVEL	Seviye
+PRIVATE_SHOP_SEARCH_SELECT_JOB	Bir sinif seçin
+PRIVATE_SHOP_SEARCH_SELECT_GENDER	Cinsiyet seçin
+PRIVATE_SHOP_SEARCH_SELECT_ATTR	Öznitelik seç: %d
+PRIVATE_SHOP_SEARCH_SELECT_ALCHEMY_LEVEL	Seviye seçin
+PRIVATE_SHOP_SEARCH_SELECT_ALCHEMY_CLARITY	Netlik seçin
+PRIVATE_SHOP_SEARCH_SELECT_SASH_ABSORPTION	Çalinti emilimi
+PRIVATE_SHOP_SEARCH_SELECT_NONE	Yok
+PRIVATE_SHOP_SEARCH_GENDER_MALE	Erkek
+PRIVATE_SHOP_SEARCH_GENDER_FEMALE	Kadin
+PRIVATE_SHOP_SEARCH_MIN	Min.
+PRIVATE_SHOP_SEARCH_MAX	Maks.
+PRIVATE_SHOP_SEARCH_PLAYER_NAME_NOT_SELECTED	Oyuncunun adini girin.
+PRIVATE_SHOP_SEARCH_APPLY_FILTER_QUESTION	'%s' filtre yapilandirmasini uygulamak istiyor musunuz?
+PRIVATE_SHOP_SEARCH_REMOVE_FILTER_QUESTION	'%s' filtre yapilandirmasini silmek istiyor musunuz?
+PRIVATE_SHOP_SEARCH_CATEGORY_NOT_SELECTED	Seçili degil
+CATEGORY_SOUL_ITEM	Rüya ruhu/göksel
+CATEGORY_JEWELRY_ITEM_BELT_RESSOURCE	Kemer malzemeleri
+CATEGORY_ACCESSORY_SOCKET	Aritma
+PRIVATESHOPSEARCH_WATERSTONEPIECE	Tas parçasi
+PRIVATESHOPSEARCH_WATERSTONE	Su tasi
+PRIVATESHOPSEARCH_AURA	Aura rune
+PRIVATESHOPSEARCH_BUCKET	Su sisesi
+PRIVATESHOPSEARCH_MATERIAL_DS_REFINE_NORMAL	Yesil ejder fasulyesi
+PRIVATESHOPSEARCH_MATERIAL_DS_REFINE_BLESSED	Mavi ejder fasulyesi
+PRIVATESHOPSEARCH_MATERIAL_DS_REFINE_HOLLY	Pembe ejder fasulyesi
+PRIVATESHOPSEARCH_MATERIAL_DS_CHANGE_ATTR	Ejderha alevi
+PRIVATESHOPSEARCH_MATERIAL_PASSIVE_WEAPON	Keskin ruh
+PRIVATESHOPSEARCH_MATERIAL_PASSIVE_ARMOR	Koruyucu ruh
+PRIVATESHOPSEARCH_MATERIAL_PASSIVE_ACCE	Süs çekirdegi
+PRIVATESHOPSEARCH_MATERIAL_PASSIVE_ELEMENT	Aydinlik ruh
+PRIVATESHOPSEARCH_DS_HYSTE	Ametist
+PRIVATESHOPSEARCH_IGNORE_REFINE_GRADE	Aritma seviyesini yoksay
+PRIVATESHOPSEARCH_SOUL_RED	Rüya ruhu
+PRIVATESHOPSEARCH_SOUL_BLUE	Göksel ruh
+PRIVATESHOPSEARCH_ADD_ACCESSORY_SOCKET	Elmas
+PRIVATESHOPSEARCH_BELT_ROCK	Kirmizi alevli tas
+PRIVATESHOPSEARCH_INTO_ACCESSORY_SOCKET	Çesitli
+PRIVATESHOPSEARCH_PET_BAG	Tasima çantasi
+PRIVATESHOPSEARCH_PET_SKILL	Kitap
+PRIVATESHOPSEARCH_PET_FEEDSTUFF	Güçlendirici
+PRIVATESHOPSEARCH_PET_SKILL_DEL_BOOK	Familiar Revertus
+PRIVATESHOPSEARCH_PET_NAME_CHANGE	Evcil hayvan isimlerinin P.
+PRIVATESHOPSEARCH_PET_EXPFOOD	Lezzetli ikram
+PRIVATESHOPSEARCH_PET_SKILL_ALL_DEL_BOOK	Reverti aile üyesi
+PRIVATESHOPSEARCH_PET_EXPFOOD_PER	Lezzetli ikram+
+PRIVATESHOPSEARCH_PET_ITEM_TYPE	Tanidik kimlik küre
+PRIVATESHOPSEARCH_PET_ATTR_CHANGE	Evcil hayvan büyüsü
+PRIVATESHOPSEARCH_PET_PREMIUM_FEEDSTUFF	Ilahi Güçlendirici
+DETAILS_CON	Vitality
+DETAILS_DEX	El Becerisi
+DETAILS_INT	Istihbarat	
+DETAILS_STR	Güç
+DETAILS_FAINT_RES	Düsük direnç
+DETAILS_SLOW_RES	Yavas direnç
+CATEGORY_COSTUMES_ACCE	Çalinti
+CATEGORY_COSTUMES_AURA	Aura kiyafeti
+TOOLTIP_VNUM_ITEM	[VNUM : %d]
+TOOLTIP_VNUM_SKILL	[SKILL_VNUM: %d]
+AURA_BOOST_DRAIN_PER	Ek emilim +%d%%.
+AURA_DRAIN_BOOST_PER	Emilim orani %.1f%% (+%d%%)
+AURA_TOOLTIP_EVOLUTION_PER	Sans: %d%% (+%d%%)
+AURA_NOT_OPEN_PRIVATE_SHOP	Önce magazanizi kapatin.
+AURA_NOT_OPEN_REFINE	Önce aritma penceresini kapatin.
+REFINE_ELEMENT_COST	Ilerleme maliyeti: %s Yangs
+REFINE_FAILURE_NO_GOLD_SOCKET0	%s için bos konum yok.
+OPTION_ESCAPE_BUTTON_COOLTIME	Lütfen daha sonra tekrar deneyin.
+OPTION_ESCAPE_CANNOT_ESCAPE_STATE	Su anda bos bir yuva yok. Lütfen daha sonra tekrar deneyin.
+OPTION_ESCAPE_FAR_DISTANCE	10 metreden fazla hareket ettiginiz için kendinizi kurtaramazsiniz.
+OPTION_ESCAPE_QUESTION_ANSWER_NO	Kendinizi serbest birakmadiniz.
+OPTION_ESCAPE_QUESTION_MESSAGE1	Ya bos bir yere ya da köye isinlanacaksiniz.
+OPTION_ESCAPE_QUESTION_MESSAGE2	Karakterinizi serbest birakmak istiyor musunuz?
+OPTION_ESCAPE_SYSTEM_BUTTON_TOOLTIP	Sikistiginizda bu seçenegi kullanin.
+OPTION_ESCAPE_WAIT_MESSAGE	%d saniye içinde serbest birakilacaksiniz.
+INVENTORY_DO_YOU_SORT	Envanterinizi gerçekten düzenlemek istiyor musunuz?
+SPECIAL_INVENTORY_DO_YOU_SORT	Özel envanterinizi gerçekten düzenlemek istiyor musunuz?
+SPECIAL_INVENTORY_SKILL_BOOK	Kilavuzlar
+SPECIAL_INVENTORY_MATERIAL	Malzemeler
+SPECIAL_INVENTORY_STONE	Ruh taslari
+SPECIAL_INVENTORY_CHEST	Sandiklar
+PARTY_EXP_DISTRIBUTION_MODE_EQUAL	Toplam dagitim
+PARTY_EXP_DISTRIBUTION_MODE_EQUAL_TOOLTIP	Tüm grup üyeleri tam EXP alir.
+TOOLTIP_OPEN_MULTIPLE	Çoklu açma
+TOOLTIP_MODIFIE_PRICE	Fiyati degistir
+TOOLTIP_REMOVE_ITEM	Nesneyi kaldir
+CHANNEL_GENERAL	CH-Genel
+CUBE_CATEGORY_ALCHEMY	Kataliz
+MONETARY_UNIT_JUN	Yang
+MONETARY_UNIT_EXP	Exp
+QUICKSLOT_SHRINK_BUTTON_TOOLTIP	Daralt: Yalnýzca tek hýzlý eriþim çubuðunu gör (1x8)
+QUICKSLOT_SWITCH_BUTTON_DESC_0	Seçili hýzlý eriþim çubuðunu deðiþtirir (%s)
+QUICKSLOT_EXPAND_BUTTON_TOOLTIP	Geniþlet: Hýzlý eriþim çubuklarýndaki tüm beceri ve eþyalarý gör (4x8)
+NEW_EXCHANGE_ABORT	%s %s ticareti iptal etti.
+NEW_EXCHANGE_ALERT1	Karþýlýðýnda hiçbir þey almadan eþya/Yang veriyorsun,
+EXCHANGE_TITLE_LEVEL	%s (%d) ile Ticaret
+NEW_EXCHANGE_LEVEL	Sv. %d
+NEW_EXCHANGE_YOU_READY	%s Ticarete hazýrsýn.
+NEW_EXCHANGE_ADDED	%s %s ekledi.
+NEW_EXCHANGE_YOU_ABORT	%s Ticareti iptal ettin.
+NEW_EXCHANGE_YOU_ACCEPT	%s Ticareti onayladýn.
+NEW_EXCHANGE_ACCEPT	%s %s ticareti onayladý.
+NEW_EXCHANGE_ALERT2	ve verdiðin Yang veya eþyalarý geri alamayacaksýn.
+COMMUNITY_ADD_BLOCK	%s engellendi.
+COMMUNITY_ADD_FRIEND	%s arkadaþ listesine eklendi.
+COMMUNITY_ALREADY_BLOCKED	Zaten engellendi.
+COMMUNITY_ALREADY_FRIEND	Zaten arkadaþsýnýz.
+COMMUNITY_ALREADY_REQUESTED_BEFORE	Zaten bir arkadaþlýk isteði gönderdin.
+COMMUNITY_BLOCKED_ALREADY	%s zaten engellendi.
+COMMUNITY_BLOCKED_EXCHANGE	Ticaret
+COMMUNITY_BLOCKED_FRIEND_REQUEST	Arkadaþlýk isteði
+COMMUNITY_BLOCKED_FUNCTION	Engellendi:
+COMMUNITY_BLOCKED_GUILD_INVITE	Lonca daveti
+COMMUNITY_BLOCKED_PARTY_INVITE	Grup isteði
+COMMUNITY_BLOCKED_PARTY_JOIN	Grup daveti
+COMMUNITY_BLOCKED_PARTY_WHISPER	Fýsýltý
+COMMUNITY_CANT_ACTION_TIMER	Lütfen daha sonra tekrar dene.
+COMMUNITY_CANT_ADD_BLOCK_ANYMORE	Daha fazla oyuncu engelleyemezsin (maks. %d).
+COMMUNITY_CANT_ADD_FRIEND_ANYMORE	Daha fazla arkadaþýn olamaz (maks. %d).
+COMMUNITY_CANT_ADD_FRIEND_SELF	Kendini arkadaþ listene ekleyemezsin.
+COMMUNITY_CANT_ADD_GM	Bir GM'i arkadaþ olarak ekleyemezsin.
+COMMUNITY_CANT_BLOCK_FAMILY	Eþini engelleyemezsin.
+COMMUNITY_CANT_BLOCK_FRIEND	%s önce silinmeli.
+COMMUNITY_CANT_BLOCK_REQUEST_FRIEND	Arkadaþlýk isteði gönderdiðin birini engelleyemezsin.
+COMMUNITY_CANT_BLOCK_SELF	Kendini engelleyemezsin.
+COMMUNITY_CANT_REGISTER_NOT_INSURT	Uygunsuz bir dil kullanamazsýn.
+COMMUNITY_CANT_REQUEST_BLOCKED_USER	Önce oyuncuyu engelleme listenden çýkar.
+COMMUNITY_CANT_REQUEST_DUPLICATE	%s þu anda arkadaþ ekleyemediði için lütfen tekrar dene.
+COMMUNITY_CANT_REQUEST_FRIEND_SELF	Kendini arkadaþ listene ekleyemezsin.
+COMMUNITY_CANT_REQUEST_SAME_ACCOUNT	Kendi hesabýndan bir karakteri arkadaþ olarak ekleyemezsin.
+COMMUNITY_DELETE	Sil
+COMMUNITY_DELETE_BLOCK	%s engelleme listenden çýkarýldý.
+COMMUNITY_DELETE_BLOCK_FIRST	Önce oyuncuyu engelleme listenden çýkar.
+COMMUNITY_DELETE_FRIEND	%s arkadaþ listenden çýkarýldý.
+COMMUNITY_DELETE_FRIEND_FIRST	%s önce silinmeli.
+COMMUNITY_DELETE_REQUEST_LIST_FIRST	Önce oyuncuyu arkadaþlýk isteklerinden çýkar.
+COMMUNITY_INVALID_NAME	Bu ad bulunamadý veya mevcut deðil.
+COMMUNITY_INVITE_PARTY	%s adresine bir grup isteði gönderdin.
+COMMUNITY_LOGIN_MEMBER	%s çevrimiçi
+COMMUNITY_MEMBER_LEVEL	(Sv. %d)
+COMMUNITY_REGISTER_COMMENT	Gönder
+COMMUNITY_REGISTER_COMPLETE	Bir yayýn paylaþtýn.
+COMMUNITY_REQUESTED_ALREADY	Bu oyuncu zaten istek listende.
+COMMUNITY_REQUEST_ALARM_AT_LOGIN	Bir arkadaþlýk isteði aldýn. Topluluk penceresini kontrol et.
+COMMUNITY_REQUEST_FRIEND	%s sana bir arkadaþlýk isteði gönderdi.
+COMMUNITY_REQUEST_FRIEND_SUCCESS	%s Ýsimli oyuncuya bir arkadaþlýk isteði gönderdin.
+COMMUNITY_REQUEST_LIST_OVER_MAX	Arkadaþ listen dolu olduðundan %s isimli oyuncuya arkadaþlýk isteði gönderemezsin.
+COMMUNITY_TARGET_BLOCKED_YOU	%s seni engelledi.
+COMMUNITY_TARGET_EXIST_REQUEST_LIST	Bu oyuncu zaten istek listende.
+COMMUNITY_TARGET_MAX_FRIEND_COUNT	%s kullanýcýsýnýn arkadaþlýk listesi dolu. Ýstek gönderilemiyor.
+COMMUNITY_TARGET_REFUSE_REQUEST	%s arkadaþlýk isteðini reddetti.
+COMMUNITY_TARGET_REQUEST_FRIEND_BLOCK_MODE	Bu oyuncu arkadaþlýk isteðini engelledi.
+COMMUNITY_TARGET_RUNNING_QUEST	Bu oyuncu þu anda arkadaþlýk isteðini kabul edemiyor.
+LEFT_SEAT_STATE_ON	AFK moduna geçildi.
+LEFT_SEAT_STATE_OFF	AFK modundan çýkýldý.
+LEFT_SEAT_RELEASE_ASK	AFK modundasýn. Çýkmak için Tamam'a týkla.
+MESSENGER_ADD_BLOCK_FRIEND	Oyuncu Adý:
+MESSENGER_ADD_FRIEND	Arkadaþ Ekle
+MESSENGER_DO_YOU_DELETE	%s silinsin mi?
+MESSENGER_OFFLINE_TIME_TOOLTIP	Son görülme: %s
+UI_NEXTPAGE	Sonraki
+UI_PREVPAGE	Geri
+TOOLTIP_EVENT_MONDAY	Pazartesi
+TOOLTIP_EVENT_TUESDAY	Salý
+TOOLTIP_EVENT_WEDNESDAY	Çarþamba
+TOOLTIP_EVENT_THURSDAY	Perþembe
+TOOLTIP_EVENT_FRIDAY	Cuma
+TOOLTIP_EVENT_SATURDAY	Cumartesi
+TOOLTIP_EVENT_SUNDAY	Pazar
+TOOLTIP_EVENT_TYPE_EXPERIENCE	Tecrübe Etkinliði
+TOOLTIP_EVENT_TYPE_ITEM_DROP	Eþya Düþürme Etkinliði
+TOOLTIP_EVENT_TYPE_BOSS	Patron Avý
+TOOLTIP_EVENT_TYPE_METIN	Metin Yaðmuru
+TOOLTIP_EVENT_TYPE_MINING	Madencilik Etkinliði
+TOOLTIP_EVENT_TYPE_GOLD_FROG	Altýn Kurbaða Etkinliði
+TOOLTIP_EVENT_TYPE_MOONLIGHT	Ayýþýðý Define Sandýðý Etkinliði
+TOOLTIP_EVENT_TYPE_HEXEGONAL_CHEST	Altýgen Hediye Paketi Etkinliði
+TOOLTIP_EVENT_TYPE_FISHING	Balýkçýlýk Etkinliði
+TOOLTIP_EVENT_TYPE_HIDE_AND_SEEK	Saklambaç
+TOOLTIP_EVENT_TYPE_OX	OX Yarýþmasý
+TOOLTIP_EVENT_TYPE_TANAKA	Tanaka Etkinliði
+SOLO_RK_CATEGORY_TREASURE_HUNT	Hazine avý sýralamasý
+SOLO_RK_CATEGORY_TREASURE_HUNT_RECORD_0	Turlar
+TREASURE_HUNT_DUNGEON_CANNOT_GET_GOLD_IN_DUNGEON	Daha fazla Doblon alamazsýn. Ödülleri görmek için birkaç tanesini harca.
+TREASURE_HUNT_DUNGEON_ESCORT_START_1	Hazine Goblinine güvenli bir þekilde varýþ noktasýna kadar refakat et.
+TREASURE_HUNT_DUNGEON_ESCORT_START_2	Sen veya Hazine Goblini ölürse görev baþarýsýz olur.
+TREASURE_HUNT_DUNGEON_FIND_TREASURE_BOX	Hazine Goblinini baþarýyla korudun!
+TREASURE_HUNT_DUNGEON_GET_GOLD_IN_DUNGEON_WHEN_MOB_KILL	1 Doblon kazandýn.
+TREASURE_HUNT_DUNGEON_GIVEUP_1	Refakat korumasý baþarýsýz.
+TREASURE_HUNT_DUNGEON_GIVEUP_2	Birazdan buradan dýþarý ýþýnlanacaksýn
+TREASURE_HUNT_DUNGEON_GIVE_REWARD_GOLD	100 Doblon kazandýn.
+TREASURE_HUNT_DUNGEON_GIVE_UP_BUTTON	Çýk
+TREASURE_HUNT_DUNGEON_GIVE_UP_POPUP	Hazine avýný iptal etmek istiyor musun?
+TREASURE_HUNT_DUNGEON_GOBLIN_BUFF_TOOLTIP_TITLE	\nGoblin kutsamasý
+TREASURE_HUNT_DUNGEON_GOBLIN_IMMUNE_POISON_BUFF_TOOLTIP	Goblin zehir baðýþýklýðý
+TREASURE_HUNT_DUNGEON_GOBLIN_INCREASE_DEF_BUFF_TOOLTIP	Goblin savunmasý
+TREASURE_HUNT_DUNGEON_GOBLIN_INCREASE_HP_BUFF_TOOLTIP	Goblin yaþam gücü
+TREASURE_HUNT_DUNGEON_GOBLIN_INCREASE_SPEED_BUFF_TOOLTIP	Goblin hýzý
+TREASURE_HUNT_DUNGEON_OVER_TIME	Süre doldu ve buradan dýþarý ýþýnlanacaksýn.
+TREASURE_HUNT_DUNGEON_REMAINING_TIME	Kalan süre: %s
+TREASURE_HUNT_DUNGEON_REPLAY_ESCORT	Bu yanlýþ hazine sandýðý. Hazine Goblinine bir kez daha refakat et!
+TREASURE_HUNT_EVENT_ACCUMULATE_COUNT_RANKING_BUTTON	Tur sýralamasý
+TREASURE_HUNT_EVENT_ACCUMULATE_COUNT_TOOLTIP	1 turu tamamlamak için 9 ödül toplamalýsýn.
+TREASURE_HUNT_EVENT_BUFF_TITLE	Arýndýrma kutsamasý
+TOOLTIP_AFFECT_INCREASE_REFINE_PCT	Bir sonraki arýndýrmanýn baþarý þansýný %10 artýrýr.
+TOOLTIP_AFFECT_REFINE_FREE_MATERIAL	Bir sonraki arýndýrmada hiçbir malzeme tüketilmeyecek.
+TREASURE_HUNT_EVENT_CANNOT_ENTER_DUNGEON_LEVEL	Giriþ yapmak için en az seviye 70'e ulaþmýþ olman gerekir.
+TREASURE_HUNT_EVENT_CANNOT_ENTER_DUNGEON_MAX_GOLD	%s Doblonun var. Tekrar katýlmak için bunlarý kullan.
+TREASURE_HUNT_EVENT_CANNOT_ENTER_DUNGEON_PARTY	Bir grupla birlikteyken giriþ yapamazsýn.
+TREASURE_HUNT_EVENT_CANNOT_ENTER_DUNGEON_TIME_OVER	Etkinlik sona erdiði için artýk giriþ yapamazsýn.
+TREASURE_HUNT_EVENT_CANNOT_INCREASE_ACCUMULATED_COUNT	Daha fazla tura eriþemezsin.
+TREASURE_HUNT_EVENT_CANNOT_RESET_REWARD_LIST	En az birini aldýktan sonra ödülleri sýfýrlayabilirsin.
+TREASURE_HUNT_EVENT_CANNOT_REWARD_RESET	Ödülleri sýfýrlayabilmen için tur ödüllerini kabul etmelisin.
+TREASURE_HUNT_EVENT_CANNOT_SHOW_ANCIENT_REWARD_TOOLTIP	Antika: Bu ödüllerin kilidi 5 turdan sonra açýlýr.
+TREASURE_HUNT_EVENT_CANNOT_SHOW_LEGENDARY_REWARD_TOOLTIP	Efsanevi: Bu ödüllerin kilidi 10 turdan sonra açýlýr.
+TREASURE_HUNT_EVENT_CANNOT_SHOW_REAR_REWARD_TOOLTIP	Nadir: Bu ödüllerin kilidi 3 turdan sonra açýlýr.
+TREASURE_HUNT_EVENT_CANNOT_USE_DUNGEON_TICKET_PLACE	Bunu burada kullanamazsýn.
+TREASURE_HUNT_EVENT_CANNOT_USE_MASTER_KEY_BOX	Bunu þimdi kullanamazsýn.
+TREASURE_HUNT_EVENT_CAN_TREASURE_HUNT	Ödüller belirlendi. Bunlarý Hazine Avý menüsünden alabilirsin.
+TREASURE_HUNT_EVENT_ENTER_DUNGEON_POPUP	Hazine adasýna girmek istiyor musun?
+TREASURE_HUNT_EVENT_GET_ACCUMULATED_REWARD_BUTTON_TOOLTIP	Yeni ödülleri görmek için tur ödüllerini toplamalýsýn.
+TREASURE_HUNT_EVENT_GOLD_COUNT	%d
+TREASURE_HUNT_EVENT_GOLD_ICON_TOOLTIP_1	Hazine Goblinini koruyarak Hazine adasýnda elde edilebilir.
+TREASURE_HUNT_EVENT_GOLD_ICON_TOOLTIP_2	Hazine biletini her çeþit hazine sandýðýndan alabilirsin. Maksimum Doblon miktarý: %d
+TREASURE_HUNT_EVENT_INCREASE_ACCUMULATED_COUNT	[Hazine avý] Yeni bir tura ulaþtýn!
+TREASURE_HUNT_EVENT_INCREASE_REFINE_PCT_BUFF_TOOLTIP	Bir sonraki arýndýrmanýn baþarý þansýný %10 artýrýr. (Etkinlik baþýna 1 kez kullanýlabilir)
+TREASURE_HUNT_EVENT_LAST_ACCUMULATED_COUNT_REWARD_POPUP	%d. turdan itibaren yalnýzca\n%d. turun ödüllerini alabilirsin.
+TREASURE_HUNT_EVENT_NOTICE_CAN_GET_ACCUMULATED_REWARD	Tur ödülünü Hazine Avý penceresinde al.
+TREASURE_HUNT_EVENT_NOTICE_EXHAUSTED_BUFF	%d. tur için artýk kutsama kalmadý.
+TREASURE_HUNT_EVENT_NOTICE_REMAIN_BUFF	%d. hazine avý için %d kutsama mevcut.
+TREASURE_HUNT_EVENT_NOT_ENOUGH_DRAGON_SOUL_INVENTORY_SPACE	Ejderha taþý simyasý envanterinde yeterli boþluk yok.
+TREASURE_HUNT_EVENT_NOT_ENOUGH_GOLD	Ödülleri görmek için 30 Doblona ihtiyacýn var.
+TREASURE_HUNT_EVENT_NOT_ENOUGH_INVENTORY_SPACE	Envanterde yeterli alan yok.
+TREASURE_HUNT_EVENT_NOT_ENOUGH_LEVEL	Seviyen bu etkinliðe katýlmak için çok düþük.
+TREASURE_HUNT_EVENT_NOT_ENOUGH_MASTER_KEY	Yeterli Goblin anahtarýn yok.
+TREASURE_HUNT_EVENT_OFF	Hazine avý sona erdi.
+TREASURE_HUNT_EVENT_ON	Hazine avý baþladý.
+TREASURE_HUNT_EVENT_OPEN_ANCIENT_LIST_TYPE	5. tura ulaþýldý: Antika ödüllerin kilidi açýldý!
+TREASURE_HUNT_EVENT_OPEN_LEGENDARY_LIST_TYPE	10. tura ulaþýldý: Efsanevi ödüllerin kilidi açýldý!
+TREASURE_HUNT_EVENT_OPEN_RARE_LIST_TYPE	3. tura ulaþýldý: Nadir ödüllerin kilidi açýldý!
+TREASURE_HUNT_EVENT_REFINE_FREE_MATERIAL_BUFF_TOOLTIP	Bir sonraki arýndýrmada hiçbir malzeme tüketilmeyecek. (Etkinlik baþýna 1 kez kullanýlabilir)
+TREASURE_HUNT_EVENT_REMAIN_BUFF_MAX_TOOLTIP	Sadece %d karakter kutsama alacak.
+TREASURE_HUNT_EVENT_REMAIN_BUFF_REWARD_TOOLTIP	Kalan: %d
+TREASURE_HUNT_EVENT_RESET_BUTTON_TOOLTIP	Sýfýrla
+TREASURE_HUNT_EVENT_REWARD_BUTTON_TOOLTIP_1	Hazine avý
+TREASURE_HUNT_EVENT_REWARD_BUTTON_TOOLTIP_2	Ödülleri görmeden hazine arayamazsýn.
+TREASURE_HUNT_EVENT_REWARD_RESET_POPUP_1	Ödülleri sýfýrlamak istiyor musun?
+TREASURE_HUNT_EVENT_REWARD_RESET_POPUP_2	Tüm ödüller sýfýrlanacak.
+TREASURE_HUNT_EVENT_SET_REWARD_BUTTON_TOOLTIP_1	Ödüllere bak
+TREASURE_HUNT_EVENT_SET_REWARD_BUTTON_TOOLTIP_2	%d Doblon karþýlýðýnda ödüllere bak.
+TREASURE_HUNT_EVENT_SHOW_ACCUMULATE_REWARD_BUTTON_TOOLTIP	Tur ödüllerine git

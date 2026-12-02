@@ -5,7 +5,7 @@
 #include "../GameLib/RaceManager.h"
 
 //////////////////////////////////////////////////////////////////////////
-// RaceData ∞¸∑√ Ω√¿€
+// RaceData Í¥ÄÎ†® ÏãúÏûë
 //////////////////////////////////////////////////////////////////////////
 
 PyObject* chrmgrSetEmpireNameMode(PyObject* poSelf, PyObject* poArgs)
@@ -255,7 +255,7 @@ PyObject* chrmgrRegisterNormalAttack(PyObject* poSelf, PyObject* poArgs)
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
-// æ¯æÓ¡˙ «‘ºˆµÈ
+// ÏóÜÏñ¥Ïßà Ìï®ÏàòÎì§
 PyObject* chrmgrReserveComboAttack(PyObject* poSelf, PyObject* poArgs)
 {
 	int iMode;
@@ -295,7 +295,7 @@ PyObject* chrmgrRegisterComboAttack(PyObject* poSelf, PyObject* poArgs)
 	pRaceData->RegisterComboAttack(iMode, 0, iComboIndex, iMotionIndex);
 	return Py_BuildNone();
 }
-// æ¯æÓ¡˙ «‘ºˆµÈ
+// ÏóÜÏñ¥Ïßà Ìï®ÏàòÎì§
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 PyObject* chrmgrReserveComboAttackNew(PyObject* poSelf, PyObject* poArgs)
@@ -545,7 +545,7 @@ PyObject* chrmgrAppendShapeSkin(PyObject* poSelf, PyObject* poArgs)
 }
 
 //////////////////////////////////////////////////////////////////////////
-// RaceData ∞¸∑√ ≥°
+// RaceData Í¥ÄÎ†® ÎÅù
 //////////////////////////////////////////////////////////////////////////
 
 PyObject* chrmgrSetMovingSpeed(PyObject* poSelf, PyObject* poArgs)
@@ -988,4 +988,13 @@ void initchrmgr()
 	PyModule_AddIntConstant(poModule, "EFFECT_BODYARMOR_SPECIAL2", CInstanceBase::EFFECT_BODYARMOR_SPECIAL2);
 	PyModule_AddIntConstant(poModule, "EFFECT_BODYARMOR_SPECIAL3", CInstanceBase::EFFECT_BODYARMOR_SPECIAL3);
 	PyModule_AddIntConstant(poModule, "EFFECT_BODYARMOR_SPECIAL4", CInstanceBase::EFFECT_BODYARMOR_SPECIAL4);
+	PyModule_AddIntConstant(poModule, "EFFECT_H2026_BODY", CInstanceBase::EFFECT_H2026_BODY);
+	PyModule_AddIntConstant(poModule, "EFFECT_H2026_SWORD", CInstanceBase::EFFECT_H2026_SWORD);
+	PyModule_AddIntConstant(poModule, "EFFECT_H2026_DAGGER", CInstanceBase::EFFECT_H2026_DAGGER);
+	PyModule_AddIntConstant(poModule, "EFFECT_H2026_BOW", CInstanceBase::EFFECT_H2026_BOW);
+	PyModule_AddIntConstant(poModule, "EFFECT_H2026_TWOHAND", CInstanceBase::EFFECT_H2026_TWOHAND);
+	PyModule_AddIntConstant(poModule, "EFFECT_H2026_BELL", CInstanceBase::EFFECT_H2026_BELL);
+	PyModule_AddIntConstant(poModule, "EFFECT_H2026_FAN", CInstanceBase::EFFECT_H2026_FAN);
+	PyModule_AddIntConstant(poModule, "EFFECT_H2026_CLAW", CInstanceBase::EFFECT_H2026_CLAW);
+	PyModule_AddIntConstant(poModule, "EFFECT_H2026_SURA_SWORD", CInstanceBase::EFFECT_H2026_SURA_SWORD);
 }

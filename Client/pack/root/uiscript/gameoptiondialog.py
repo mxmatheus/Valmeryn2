@@ -424,3 +424,97 @@ if app.ENABLE_LOOTING_SYSTEM:
 			"down_image" : ROOT_PATH + "middle_button_03.sub",
 		},
 	]
+
+if app.ENABLE_LEFT_SEAT:
+	CUR_LINE_Y += LINE_STEP
+	window["height"] = window["height"] + 50
+	window["children"][0]["height"] = window["children"][0]["height"] + 50
+	window["children"][0]["children"] = window["children"][0]["children"] + [
+		{
+			"name" : "left_seat_wait_title",
+			"type" : "text",
+			"x" : LINE_LABEL_X,
+			"y" : CUR_LINE_Y + 2,
+			"text" : uiScriptLocale.LEFT_SEAT_WAIT_TIME_TITLE if hasattr(uiScriptLocale, "LEFT_SEAT_WAIT_TIME_TITLE") else "AFK Süresi",
+		},
+		{
+			"name" : "left_seat_wait_10",
+			"type" : "radio_button",
+			"x" : LINE_DATA_X,
+			"y" : CUR_LINE_Y,
+			"text" : "10 dk",
+			"default_image" : ROOT_PATH + "small_button_01.sub",
+			"over_image" : ROOT_PATH + "small_button_02.sub",
+			"down_image" : ROOT_PATH + "small_button_03.sub",
+		},
+		{
+			"name" : "left_seat_wait_30",
+			"type" : "radio_button",
+			"x" : LINE_DATA_X + SMALL_BUTTON_WIDTH,
+			"y" : CUR_LINE_Y,
+			"text" : "30 dk",
+			"default_image" : ROOT_PATH + "small_button_01.sub",
+			"over_image" : ROOT_PATH + "small_button_02.sub",
+			"down_image" : ROOT_PATH + "small_button_03.sub",
+		},
+		{
+			"name" : "left_seat_wait_90",
+			"type" : "radio_button",
+			"x" : LINE_DATA_X + SMALL_BUTTON_WIDTH * 2,
+			"y" : CUR_LINE_Y,
+			"text" : "90 dk",
+			"default_image" : ROOT_PATH + "small_button_01.sub",
+			"over_image" : ROOT_PATH + "small_button_02.sub",
+			"down_image" : ROOT_PATH + "small_button_03.sub",
+		},
+	]
+	CUR_LINE_Y += LINE_STEP
+	window["children"][0]["children"] = window["children"][0]["children"] + [
+		{
+			"name" : "left_seat_logout_title",
+			"type" : "text",
+			"x" : LINE_LABEL_X,
+			"y" : CUR_LINE_Y + 2,
+			"text" : uiScriptLocale.LEFT_SEAT_LOGOUT_TIME_TITLE if hasattr(uiScriptLocale, "LEFT_SEAT_LOGOUT_TIME_TITLE") else "AFK Çıkış",
+		},
+		{
+			"name" : "left_seat_logout_30",
+			"type" : "radio_button",
+			"x" : LINE_DATA_X,
+			"y" : CUR_LINE_Y,
+			"text" : "30",
+			"default_image" : ROOT_PATH + "small_button_01.sub",
+			"over_image" : ROOT_PATH + "small_button_02.sub",
+			"down_image" : ROOT_PATH + "small_button_03.sub",
+		},
+		{
+			"name" : "left_seat_logout_60",
+			"type" : "radio_button",
+			"x" : LINE_DATA_X + SMALL_BUTTON_WIDTH,
+			"y" : CUR_LINE_Y,
+			"text" : "60",
+			"default_image" : ROOT_PATH + "small_button_01.sub",
+			"over_image" : ROOT_PATH + "small_button_02.sub",
+			"down_image" : ROOT_PATH + "small_button_03.sub",
+		},
+		{
+			"name" : "left_seat_logout_120",
+			"type" : "radio_button",
+			"x" : LINE_DATA_X + SMALL_BUTTON_WIDTH * 2,
+			"y" : CUR_LINE_Y,
+			"text" : "120",
+			"default_image" : ROOT_PATH + "small_button_01.sub",
+			"over_image" : ROOT_PATH + "small_button_02.sub",
+			"down_image" : ROOT_PATH + "small_button_03.sub",
+		},
+		{
+			"name" : "left_seat_logout_off",
+			"type" : "radio_button",
+			"x" : LINE_DATA_X + SMALL_BUTTON_WIDTH * 3,
+			"y" : CUR_LINE_Y,
+			"text" : "Off",
+			"default_image" : ROOT_PATH + "small_button_01.sub",
+			"over_image" : ROOT_PATH + "small_button_02.sub",
+			"down_image" : ROOT_PATH + "small_button_03.sub",
+		},
+	]

@@ -322,6 +322,9 @@ void CClientManager::QUERY_BOOT(CPeer* peer, TPacketGDBoot* p)
 #if defined(__CONQUEROR_LEVEL__)
 		sizeof(WORD) + sizeof(WORD) + sizeof(TSungmaTable) * m_vec_sungmaTable.size() +
 #endif
+#ifdef __EVENT_MANAGER__
+		sizeof(WORD) + sizeof(WORD) + sizeof(TEventTable) * m_vec_eventTable.size() +
+#endif
 
 		sizeof(time_t) +
 		sizeof(WORD) + sizeof(WORD) + sizeof(TItemIDRangeTable) * 2 +
@@ -356,6 +359,9 @@ void CClientManager::QUERY_BOOT(CPeer* peer, TPacketGDBoot* p)
 	sys_log(0, "sizeof(TObject) = %d", sizeof(building::TObject));
 #if defined(__CONQUEROR_LEVEL__)
 	sys_log(0, "sizeof(TSungmaTable) = %d", sizeof(TSungmaTable));
+#endif
+#ifdef __EVENT_MANAGER__
+	sys_log(0, "sizeof(TEventTable) = %d", sizeof(TEventTable));
 #endif
 
 	// ADMIN_MANAGER
@@ -423,6 +429,13 @@ void CClientManager::QUERY_BOOT(CPeer* peer, TPacketGDBoot* p)
 
 	while (it != m_map_pkObjectTable.end())
 		peer->Encode((it++)->second, sizeof(building::TObject));
+
+#ifdef __EVENT_MANAGER__
+	peer->EncodeWORD(sizeof(TEventTable));
+	peer->EncodeWORD(static_cast<WORD>(m_vec_eventTable.size()));
+	if (!m_vec_eventTable.empty())
+		peer->Encode(&m_vec_eventTable[0], sizeof(TEventTable) * m_vec_eventTable.size());
+#endif
 
 	time_t now = time(0);
 	peer->Encode(&now, sizeof(time_t));
@@ -2040,6 +2053,9 @@ void CClientManager::QUERY_RELOAD_PROTO()
 			sizeof(WORD) + sizeof(TBanwordTable) * m_vec_banwordTable.size() +
 			sizeof(WORD) + sizeof(TItemTable) * m_vec_itemTable.size() +
 			sizeof(WORD) + sizeof(TMobTable) * m_vec_mobTable.size() +
+#ifdef __EVENT_MANAGER__
+			sizeof(WORD) + sizeof(TEventTable) * m_vec_eventTable.size() +
+#endif
 			sizeof(WORD) + sizeof(TRefineTable) * m_iRefineTableSize);
 
 		tmp->EncodeWORD(static_cast<WORD>(m_vec_skillTable.size()));
@@ -2056,6 +2072,12 @@ void CClientManager::QUERY_RELOAD_PROTO()
 
 		tmp->EncodeWORD(static_cast<WORD>(m_iRefineTableSize));
 		tmp->Encode(m_pRefineTable, sizeof(TRefineTable) * m_iRefineTableSize);
+
+#ifdef __EVENT_MANAGER__
+		tmp->EncodeWORD(static_cast<WORD>(m_vec_eventTable.size()));
+		if (!m_vec_eventTable.empty())
+			tmp->Encode(&m_vec_eventTable[0], sizeof(TEventTable) * m_vec_eventTable.size());
+#endif
 	}
 }
 
@@ -2888,6 +2910,16 @@ void CClientManager::ProcessPackets(CPeer* peer)
 			RequestChannelStatus(peer, dwHandle);
 			break;
 
+#ifdef __EVENT_MANAGER__
+		case HEADER_GD_UPDATE_EVENT_STATUS:
+			UpdateEventStatus(*(DWORD*)data);
+			break;
+
+		case HEADER_GD_EVENT_NOTIFICATION:
+			EventNotification((TPacketSetEventFlag*)data);
+			break;
+#endif
+
 #if defined(__GUILD_DRAGONLAIR__)
 		case HEADER_GD_GUILD_DUNGEON:
 			GuildDungeon((TPacketGDGuildDungeon*)data);
@@ -3191,7 +3223,7 @@ void UsageLog()
 	char* time_s;
 	struct tm lt;
 
-	int avg = g_dwUsageAvg / 3600; // 60 ÃÊ * 60 ºĞ
+	int avg = g_dwUsageAvg / 3600; // 60 ì´ˆ * 60 ë¶„
 
 	fp = fopen("usage.txt", "a+");
 
@@ -3224,7 +3256,7 @@ int CClientManager::Process()
 		++thecore_heart->pulse;
 
 		/*
-		// 30ºĞ¸¶´Ù º¯°æ
+		// 30ë¶„ë§ˆë‹¤ ë³€ê²½
 		if (((thecore_pulse() % (60 * 30 * 10)) == 0))
 		{
 			g_iPlayerCacheFlushSeconds = MAX(60, rand() % 180);
@@ -3385,12 +3417,12 @@ int CClientManager::Process()
 			/////////////////////////////////////////////////////////////////
 		}
 
-		if (!(thecore_heart->pulse % (thecore_heart->passes_per_sec * 60))) // 60ÃÊ¿¡ ÇÑ¹ø
+		if (!(thecore_heart->pulse % (thecore_heart->passes_per_sec * 60))) // 60ì´ˆì— í•œë²ˆ
 		{
 			CClientManager::instance().SendTime();
 		}
 
-		if (!(thecore_heart->pulse % (thecore_heart->passes_per_sec * 3600))) // ÇÑ½Ã°£¿¡ ÇÑ¹ø
+		if (!(thecore_heart->pulse % (thecore_heart->passes_per_sec * 3600))) // í•œì‹œê°„ì— í•œë²ˆ
 		{
 			CMoneyLog::instance().Save();
 		}
@@ -3409,7 +3441,7 @@ int CClientManager::Process()
 	int idx;
 	CPeer* peer;
 
-	for (idx = 0; idx < num_events; ++idx) // ÀÎÇ²
+	for (idx = 0; idx < num_events; ++idx) // ì¸í’‹
 	{
 		peer = (CPeer*)fdwatch_get_client_data(m_fdWatcher, idx);
 
@@ -3490,7 +3522,7 @@ int CClientManager::Process()
 
 DWORD CClientManager::GetUserCount()
 {
-	// ´Ü¼øÈ÷ ·Î±×ÀÎ Ä«¿îÆ®¸¦ ¼¾´Ù.. --;
+	// ë‹¨ìˆœíˆ ë¡œê·¸ì¸ ì¹´ìš´íŠ¸ë¥¼ ì„¼ë‹¤.. --;
 	return m_map_kLogonAccount.size();
 }
 
@@ -3551,7 +3583,7 @@ bool CClientManager::InitializeNowItemID()
 {
 	DWORD dwMin, dwMax;
 
-	// ¾ÆÀÌÅÛ ID¸¦ ÃÊ±âÈ­ ÇÑ´Ù.
+	// ì•„ì´í…œ IDë¥¼ ì´ˆê¸°í™” í•œë‹¤.
 	if (!CConfig::instance().GetTwoValue("ITEM_ID_RANGE", &dwMin, &dwMax))
 	{
 		sys_err("conf.txt: Cannot find ITEM_ID_RANGE [start_item_id] [end_item_id]");
@@ -3991,7 +4023,7 @@ bool CClientManager::InitializeLocalization()
 // ADMIN_MANAGER
 bool CClientManager::__GetAdminInfo(const char* szIP, std::vector<tAdminInfo>& rAdminVec)
 {
-	// szIP == NULL ÀÏ°æ¿ì ¸ğµç¼­¹ö¿¡ ¿î¿µÀÚ ±ÇÇÑÀ» °®´Â´Ù.
+	// szIP == NULL ì¼ê²½ìš° ëª¨ë“ ì„œë²„ì— ìš´ì˜ì ê¶Œí•œì„ ê°–ëŠ”ë‹¤.
 	char szQuery[512];
 	snprintf(szQuery, sizeof(szQuery),
 		"SELECT `mID`, `mAccount`, `mName`, `mContactIP`, `mServerIP`, `mAuthority` FROM `gmlist` WHERE `mServerIP` = 'ALL' OR `mServerIP` = '%s'",
@@ -4584,7 +4616,7 @@ void CClientManager::SendSpareItemIDRange(CPeer* peer)
 }
 
 //
-// Login Key¸¸ ¸Ê¿¡¼­ Áö¿î´Ù.
+// Login Keyë§Œ ë§µì—ì„œ ì§€ìš´ë‹¤.
 //
 void CClientManager::DeleteLoginKey(TPacketDC* data)
 {
@@ -5131,5 +5163,55 @@ void CClientManager::SungmaPremium(CPeer* peer, DWORD dwHandle, DWORD dwAccID)
 	char szQuery[512];
 	sprintf(szQuery, "UPDATE account SET sungma_expire %u WHERE id = %d", tNow + 864000, dwAccID);
 	CDBManager::Instance().AsyncQuery(szQuery, SQL_ACCOUNT);
+}
+#endif
+
+#ifdef __EVENT_MANAGER__
+void CClientManager::UpdateEventStatus(DWORD dwID)
+{
+	char buf[128];
+	snprintf(buf, sizeof(buf), "UPDATE event%s SET completed=TRUE WHERE id=%u", GetTablePostfix(), dwID);
+	CDBManager::instance().AsyncQuery(buf);
+
+	for (auto it = m_vec_eventTable.begin(); it != m_vec_eventTable.end(); ++it)
+	{
+		if (it->dwID == dwID)
+			it->bCompleted = true;
+	}
+
+	ForwardPacket(HEADER_DG_UPDATE_EVENT_STATUS, &dwID, sizeof(DWORD));
+}
+
+void CClientManager::EventNotification(TPacketSetEventFlag* p)
+{
+	ForwardPacket(HEADER_DG_EVENT_NOTIFICATION, p, sizeof(TPacketSetEventFlag));
+
+	bool bChanged = false;
+
+	auto it = m_map_lEventFlag.find(p->szFlagName);
+	if (it == m_map_lEventFlag.end())
+	{
+		bChanged = true;
+		m_map_lEventFlag.insert(std::make_pair(std::string(p->szFlagName), p->lValue));
+	}
+	else if (it->second != p->lValue)
+	{
+		bChanged = true;
+		it->second = p->lValue;
+	}
+
+	if (bChanged)
+	{
+		char szQuery[1024];
+		snprintf(szQuery, sizeof(szQuery),
+			"REPLACE INTO quest%s (dwPID, szName, szState, lValue) VALUES(0, '%s', '', %ld)",
+			GetTablePostfix(), p->szFlagName, p->lValue);
+		szQuery[1023] = '\0';
+
+		CDBManager::instance().AsyncQuery(szQuery);
+		sys_log(0, "HEADER_GD_SET_EVENT_FLAG : Changed CClientmanager::SetEventFlag(%s %d) ", p->szFlagName, p->lValue);
+		return;
+	}
+	sys_log(0, "HEADER_GD_SET_EVENT_FLAG : No Changed CClientmanager::SetEventFlag(%s %d) ", p->szFlagName, p->lValue);
 }
 #endif
