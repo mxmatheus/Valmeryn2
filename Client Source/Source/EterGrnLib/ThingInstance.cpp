@@ -56,7 +56,15 @@ void CGraphicThingInstance::Delete(CGraphicThingInstance* pkThingInst)
 
 void CGraphicThingInstance::SetMotionAtEnd()
 {
-	std::for_each(m_LODControllerVector.begin(), m_LODControllerVector.end(), std::mem_fn(&CGrannyLODController::SetMotionAtEnd));	
+	for (size_t i = 0; i < m_LODControllerVector.size(); ++i)
+	{
+#if defined(ENABLE_ACCE_COSTUME_SYSTEM)
+		if (i == CRaceData::PART_ACCE)
+			continue;
+#endif
+		if (m_LODControllerVector[i])
+			m_LODControllerVector[i]->SetMotionAtEnd();
+	}
 }
 
 bool CGraphicThingInstance::Picking(const D3DXVECTOR3& v, const D3DXVECTOR3& dir, float& out_x, float& out_y)
@@ -345,8 +353,8 @@ bool CGraphicThingInstance::GetBonePosition(int iModelIndex, int iBoneIndex, flo
 	return true;
 }
 
-// iSkelInstance °¡ ÀÖÀ¸¸é ±âº» º»¿¡ Link(º»ÀÌ ºÙ´Â°Í)½ÃÅ°°í,
-// ¾øÀ¸¸é ±âº» º»¿¡ attach(ÁÂÇ¥¸¸ °¡Á®´Ù ¾²´Â°Í) µË´Ï´Ù.
+// iSkelInstance ê°€ ìˆìœ¼ë©´ ê¸°ë³¸ ë³¸ì— Link(ë³¸ì´ ë¶™ëŠ”ê²ƒ)ì‹œí‚¤ê³ ,
+// ì—†ìœ¼ë©´ ê¸°ë³¸ ë³¸ì— attach(ì¢Œí‘œë§Œ ê°€ì ¸ë‹¤ ì“°ëŠ”ê²ƒ) ë©ë‹ˆë‹¤.
 bool CGraphicThingInstance::SetModelInstance(int iDstModelInstance, int iSrcModelThing, int iSrcModel, int iSkelInstance)
 {
 	if (!CheckModelInstanceIndex(iDstModelInstance))
@@ -477,7 +485,14 @@ bool CGraphicThingInstance::SetMotion(DWORD dwMotionKey, float blendTime, int lo
 	SetMotionPointer.m_loopCount = loopCount;
 	SetMotionPointer.m_speedRatio = speedRatio;
 
-	std::for_each(m_LODControllerVector.begin(), m_LODControllerVector.end(), SetMotionPointer);
+	for (size_t i = 0; i < m_LODControllerVector.size(); ++i)
+	{
+#if defined(ENABLE_ACCE_COSTUME_SYSTEM)
+		if (i == CRaceData::PART_ACCE)
+			continue;
+#endif
+		SetMotionPointer(m_LODControllerVector[i]);
+	}
 	return true;
 }
 
@@ -501,13 +516,28 @@ bool CGraphicThingInstance::ChangeMotion(DWORD dwMotionKey, int loopCount, float
 	ChangeMotionPointer.m_loopCount = loopCount;
 	ChangeMotionPointer.m_speedRatio = speedRatio;
 
-	std::for_each(m_LODControllerVector.begin(), m_LODControllerVector.end(), ChangeMotionPointer);
+	for (size_t i = 0; i < m_LODControllerVector.size(); ++i)
+	{
+#if defined(ENABLE_ACCE_COSTUME_SYSTEM)
+		if (i == CRaceData::PART_ACCE)
+			continue;
+#endif
+		ChangeMotionPointer(m_LODControllerVector[i]);
+	}
 	return true;
 }
 
 void CGraphicThingInstance::SetEndStopMotion()
 {
-	std::for_each(m_LODControllerVector.begin(), m_LODControllerVector.end(), CGrannyLODController::FEndStopMotionPointer());
+	CGrannyLODController::FEndStopMotionPointer EndStopMotionPointer;
+	for (size_t i = 0; i < m_LODControllerVector.size(); ++i)
+	{
+#if defined(ENABLE_ACCE_COSTUME_SYSTEM)
+		if (i == CRaceData::PART_ACCE)
+			continue;
+#endif
+		EndStopMotionPointer(m_LODControllerVector[i]);
+	}
 }
 
 void CGraphicThingInstance::RegisterModelThing(int iModelThing, CGraphicThing* pModelThing)
@@ -823,7 +853,7 @@ void CGraphicThingInstance::UpdateLODLevel()
 	const D3DXVECTOR3& c_rv3CameraPosition = pcurCamera->GetEye();
 	const D3DXVECTOR3& c_v3Position = GetPosition();
 
-	// NOTE : Áß½ÉÀ¸·ÎºÎÅÍÀÇ °Å¸® °è»ê¿¡ z°ª Â÷ÀÌ´Â »ç¿ëÇÏÁö ¾Ê´Â´Ù. - [levites]
+	// NOTE : ì¤‘ì‹¬ìœ¼ë¡œë¶€í„°ì˜ ê±°ë¦¬ ê³„ì‚°ì— zê°’ ì°¨ì´ëŠ” ì‚¬ìš©í•˜ì§€ ì•ŠëŠ”ë‹¤. - [levites]
 	CGrannyLODController::FUpdateLODLevel update;
 	update.fDistanceFromCenter = sqrtf((c_rv3TargetPosition.x - c_v3Position.x) * (c_rv3TargetPosition.x - c_v3Position.x) +
 		(c_rv3TargetPosition.y - c_v3Position.y) * (c_rv3TargetPosition.y - c_v3Position.y));

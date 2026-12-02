@@ -1,0 +1,38 @@
+say_title(c_locale(14262))
+say("")
+local pick = select(c_locale(14302), c_locale(14290))
+if pick == 2 then
+	return
+end
+local protection = treasure_hunt.claim_chest_reward()
+if protection == -1 then
+	say_title(c_locale(14262))
+	say("")
+	if pc.getf("treasure_hunt", "chest_inv_full") == 1 then
+		say(c_locale(14280))
+	else
+		say(c_locale(14279))
+		pc.setf("treasure_hunt", "chest_inv_full", 1)
+	end
+	return
+end
+if protection <= 0 then
+	return
+end
+pc.setf("treasure_hunt", "chest_inv_full", 0)
+say_title(c_locale(14262))
+say("")
+say(c_locale(14303, protection))
+wait()
+say_title(c_locale(14262))
+say("")
+say(c_locale(14304))
+wait()
+if protection > 0 and math.mod(protection, 5) == 0 then
+	say_title(c_locale(14262))
+	say("")
+	say(c_locale(14305, protection))
+	wait()
+end
+target.delete("treasure_goblin")
+treasure_hunt.finish_dungeon_success()

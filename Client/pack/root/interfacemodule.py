@@ -45,6 +45,8 @@ import uiEquipmentDialog
 import uiGameButton
 import uiTip
 import uiCube
+if app.ENABLE_OKEY_EVENT_SYSTEM:
+	import uiCards
 import dbg
 import background
 from _weakref import proxy
@@ -659,6 +661,22 @@ class Interface(object):
 		self.wndCubeResult.LoadWindow()
 		self.wndCubeResult.Hide()
 
+	if app.ENABLE_OKEY_EVENT_SYSTEM:
+		def __MakeCardsInfoWindow(self):
+			self.wndCardsInfo = uiCards.CardsInfoWindow()
+			self.wndCardsInfo.LoadWindow()
+			self.wndCardsInfo.Hide()
+
+		def __MakeCardsWindow(self):
+			self.wndCards = uiCards.CardsWindow()
+			self.wndCards.LoadWindow()
+			self.wndCards.Hide()
+
+		def __MakeCardsIconWindow(self):
+			self.wndCardsIcon = uiCards.IngameWindow()
+			self.wndCardsIcon.LoadWindow()
+			self.wndCardsIcon.Hide()
+
 	if app.ENABLE_FISHING_RENEWAL:
 		def __MakeFishingGameWindow(self):
 			self.wndFishingGame = uiFishingGame.FishingGame()
@@ -708,6 +726,10 @@ class Interface(object):
 			self.__MakeGuildDragonLairRanking()
 		self.__MakeCubeWindow()
 		self.__MakeCubeResultWindow()
+		if app.ENABLE_OKEY_EVENT_SYSTEM:
+			self.__MakeCardsInfoWindow()
+			self.__MakeCardsWindow()
+			self.__MakeCardsIconWindow()
 		if app.ENABLE_FISHING_RENEWAL:
 			self.__MakeFishingGameWindow()
 
@@ -948,6 +970,14 @@ class Interface(object):
 		if self.wndHelp:
 			self.wndHelp.Destroy()
 
+		if app.ENABLE_OKEY_EVENT_SYSTEM:
+			if self.wndCardsInfo:
+				self.wndCardsInfo.Destroy()
+			if self.wndCards:
+				self.wndCards.Destroy()
+			if self.wndCardsIcon:
+				self.wndCardsIcon.Destroy()
+
 		if app.ENABLE_ACCE_COSTUME_SYSTEM:
 			if self.wndAcceCombine:
 				self.wndAcceCombine.Destroy()
@@ -1177,6 +1207,10 @@ class Interface(object):
 		del self.wndMall
 		del self.wndParty
 		del self.wndHelp
+		if app.ENABLE_OKEY_EVENT_SYSTEM:
+			del self.wndCardsInfo
+			del self.wndCards
+			del self.wndCardsIcon
 		if app.ENABLE_ACCE_COSTUME_SYSTEM:
 			del self.wndAcceCombine
 			del self.wndAcceAbsorption
@@ -2185,6 +2219,25 @@ class Interface(object):
 
 	def CloseWbWindow(self):
 		self.wndWeb.Close()
+
+	if app.ENABLE_OKEY_EVENT_SYSTEM:
+		def OpenCardsInfoWindow(self):
+			self.wndCardsInfo.Open()
+
+		def OpenCardsWindow(self, safemode):
+			self.wndCards.Open(safemode)
+
+		def UpdateCardsInfo(self, hand_1, hand_1_v, hand_2, hand_2_v, hand_3, hand_3_v, hand_4, hand_4_v, hand_5, hand_5_v, cards_left, points):
+			self.wndCards.UpdateCardsInfo(hand_1, hand_1_v, hand_2, hand_2_v, hand_3, hand_3_v, hand_4, hand_4_v, hand_5, hand_5_v, cards_left, points)
+
+		def UpdateCardsFieldInfo(self, hand_1, hand_1_v, hand_2, hand_2_v, hand_3, hand_3_v, points):
+			self.wndCards.UpdateCardsFieldInfo(hand_1, hand_1_v, hand_2, hand_2_v, hand_3, hand_3_v, points)
+
+		def CardsPutReward(self, hand_1, hand_1_v, hand_2, hand_2_v, hand_3, hand_3_v, points):
+			self.wndCards.CardsPutReward(hand_1, hand_1_v, hand_2, hand_2_v, hand_3, hand_3_v, points)
+
+		def CardsShowIcon(self):
+			self.wndCardsIcon.Show()
 
 	if app.ENABLE_ACCE_COSTUME_SYSTEM:
 		def ActAcce(self, iAct, bWindow):

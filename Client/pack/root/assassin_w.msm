@@ -7,7 +7,7 @@ Group HairData
 {
 	PathName	"d:/ymir Work/pc/assassin/"
 
-	HairDataCount	225
+	HairDataCount	229
 
 	Group HairData00
 	{
@@ -1808,13 +1808,49 @@ Group HairData
 		TargetSkin			"plechito_tex_w.dds"
 	}
 
+	Group HairData225
+	{
+		HairIndex			45683
+		SpecialPath			"d:/ymir work/pc/plechito/christmas2026_01/hair/"
+		Model				"assassin_w.gr2"
+		SourceSkin			"plechito_tex_w.dds"
+		TargetSkin			"plechito_tex_w.dds"
+	}
+
+	Group HairData226
+	{
+		HairIndex			45685
+		SpecialPath			"d:/ymir work/pc/plechito/christmas2026_03/hair/"
+		Model				"assassin_w.gr2"
+		SourceSkin			"plechito_tex_w.dds"
+		TargetSkin			"plechito_tex_w.dds"
+	}
+
+	Group HairData227
+	{
+		HairIndex			45687
+		SpecialPath			"d:/ymir work/pc/plechito/christmas2026_04/hair/"
+		Model				"assassin_w.gr2"
+		SourceSkin			"plechito_tex_w.dds"
+		TargetSkin			"plechito_tex_w.dds"
+	}
+
+	Group HairData228
+	{
+		HairIndex			45689
+		SpecialPath			"d:/ymir work/pc/plechito/christmas2026_05/hair/"
+		Model				"assassin_w.gr2"
+		SourceSkin			"plechito_tex_w.dds"
+		TargetSkin			"plechito_tex_w.dds"
+	}
+
 }
 
 Group ShapeData
 {
 	PathName	"d:/ymir Work/pc/assassin/"
 
-	ShapeDataCount	268
+	ShapeDataCount	272
 
 	Group ShapeData00
 	{
@@ -3958,6 +3994,34 @@ Group ShapeData
 		Model				"assassin_7_1.gr2"
 		SourceSkin			"assassin_7_1.dds"
 		TargetSkin			"assassin_7_2_red.dds"
+	}
+
+	Group ShapeData268
+	{
+		ShapeIndex			41943
+		SpecialPath			"d:/ymir work/pc/plechito/christmas2026_01/"
+		Model				"assassin_w.gr2"
+	}
+
+	Group ShapeData269
+	{
+		ShapeIndex			41945
+		SpecialPath			"d:/ymir work/pc/plechito/christmas2026_03/"
+		Model				"assassin_w.gr2"
+	}
+
+	Group ShapeData270
+	{
+		ShapeIndex			41947
+		SpecialPath			"d:/ymir work/pc/plechito/christmas2026_04/"
+		Model				"assassin_w.gr2"
+	}
+
+	Group ShapeData271
+	{
+		ShapeIndex			41949
+		SpecialPath			"d:/ymir work/pc/plechito/christmas2026_05/"
+		Model				"assassin_w.gr2"
 	}
 
 }

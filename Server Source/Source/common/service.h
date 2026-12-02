@@ -148,6 +148,7 @@
 /////////////////////////////////////////////////////////////////////////////////////////////////
 // Mini-game Related
 #define __MINI_GAME_RUMI__ // Minigame Rumi
+#define ENABLE_OKEY_EVENT_SYSTEM // Scrapper Okey Event System
 #define __MINI_GAME_YUTNORI__ // Mini-Game Yutnori
 // #define __MINI_GAME_CATCH_KING__ // Minigame Catch King
 // #define __FISHING_GAME__ // Fishing Game

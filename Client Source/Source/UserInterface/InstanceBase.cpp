@@ -3204,6 +3204,26 @@ UINT CInstanceBase::__GetRefinedEffect(CItemData* pItem)
 				if (!m_armorRefineEffect)
 					TraceError("H2026_BODY __AttachEffect failed (crc=%u)", ms_adwCRCAffectEffect[eft]);
 			}
+			else if (vnum == 41942 || vnum == 41943)
+			{
+				UINT eft = EFFECT_REFINED + EFFECT_C2026_BODY;
+				if (!ms_adwCRCAffectEffect[eft])
+					RegisterEffect(eft, "Bip01", "d:/ymir work/effect/christmas2026_01/costume_glow.mse", false);
+				m_armorRefineEffect = __AttachEffect(eft);
+				if (!m_armorRefineEffect)
+					TraceError("C2026_BODY __AttachEffect failed (crc=%u)", ms_adwCRCAffectEffect[eft]);
+			}
+			else if (vnum >= 41944 && vnum <= 41949)
+			{
+				const char* folder = (vnum <= 41945) ? "christmas2026_03" : (vnum <= 41947 ? "christmas2026_04" : "christmas2026_05");
+				UINT baseEft = (vnum <= 41945) ? EFFECT_C2026_03_BODY : (vnum <= 41947 ? EFFECT_C2026_04_BODY : EFFECT_C2026_05_BODY);
+				UINT eft = EFFECT_REFINED + baseEft;
+				char szPath[128];
+				snprintf(szPath, sizeof(szPath), "d:/ymir work/effect/%s/costume_glow.mse", folder);
+				if (!ms_adwCRCAffectEffect[eft])
+					RegisterEffect(eft, "Bip01", szPath, false);
+				m_armorRefineEffect = __AttachEffect(eft);
+			}
 			break;
 		case CItemData::COSTUME_WEAPON:
 			__ClearWeaponRefineEffect();
@@ -3221,13 +3241,45 @@ UINT CInstanceBase::__GetRefinedEffect(CItemData* pItem)
 				case 40205: eft = EFFECT_REFINED + EFFECT_H2026_FAN; eftPath = "d:/ymir work/effect/halloween2026_06/fan_glow.mse"; break;
 				case 40206: eft = EFFECT_REFINED + EFFECT_H2026_CLAW; eftPath = "d:/ymir work/effect/halloween2026_06/claw_glow.mse"; break;
 				case 40207: eft = EFFECT_REFINED + EFFECT_H2026_SURA_SWORD; eftPath = "d:/ymir work/effect/halloween2026_06/sura_sword_glow.mse"; break;
+				case 40208: eft = EFFECT_REFINED + EFFECT_C2026_SWORD; eftPath = "d:/ymir work/effect/christmas2026_01/sword_glow.mse"; break;
+				case 40209: eft = EFFECT_REFINED + EFFECT_C2026_DAGGER; eftPath = "d:/ymir work/effect/christmas2026_01/dagger_glow.mse"; break;
+				case 40210: eft = EFFECT_REFINED + EFFECT_C2026_BOW; eftPath = "d:/ymir work/effect/christmas2026_01/bow_glow.mse"; bone = "PART_WEAPON_LEFT"; break;
+				case 40211: eft = EFFECT_REFINED + EFFECT_C2026_TWOHAND; eftPath = "d:/ymir work/effect/christmas2026_01/twohand_glow.mse"; break;
+				case 40212: eft = EFFECT_REFINED + EFFECT_C2026_BELL; eftPath = "d:/ymir work/effect/christmas2026_01/bell_glow.mse"; break;
+				case 40213: eft = EFFECT_REFINED + EFFECT_C2026_FAN; eftPath = "d:/ymir work/effect/christmas2026_01/fan_glow.mse"; break;
+				case 40214: eft = EFFECT_REFINED + EFFECT_C2026_CLAW; eftPath = "d:/ymir work/effect/christmas2026_01/claw_glow.mse"; break;
+				case 40215: eft = EFFECT_REFINED + EFFECT_C2026_SURA_SWORD; eftPath = "d:/ymir work/effect/christmas2026_01/sura_sword_glow.mse"; break;
+				case 40216: eft = EFFECT_REFINED + EFFECT_C2026_03_SWORD; eftPath = "d:/ymir work/effect/christmas2026_03/sword_glow.mse"; break;
+				case 40217: eft = EFFECT_REFINED + EFFECT_C2026_03_DAGGER; eftPath = "d:/ymir work/effect/christmas2026_03/dagger_glow.mse"; break;
+				case 40218: eft = EFFECT_REFINED + EFFECT_C2026_03_BOW; eftPath = "d:/ymir work/effect/christmas2026_03/bow_glow.mse"; bone = "PART_WEAPON_LEFT"; break;
+				case 40219: eft = EFFECT_REFINED + EFFECT_C2026_03_TWOHAND; eftPath = "d:/ymir work/effect/christmas2026_03/twohand_glow.mse"; break;
+				case 40220: eft = EFFECT_REFINED + EFFECT_C2026_03_BELL; eftPath = "d:/ymir work/effect/christmas2026_03/bell_glow.mse"; break;
+				case 40221: eft = EFFECT_REFINED + EFFECT_C2026_03_FAN; eftPath = "d:/ymir work/effect/christmas2026_03/fan_glow.mse"; break;
+				case 40222: eft = EFFECT_REFINED + EFFECT_C2026_03_CLAW; eftPath = "d:/ymir work/effect/christmas2026_03/claw_glow.mse"; break;
+				case 40223: eft = EFFECT_REFINED + EFFECT_C2026_03_SURA_SWORD; eftPath = "d:/ymir work/effect/christmas2026_03/sura_sword_glow.mse"; break;
+				case 40224: eft = EFFECT_REFINED + EFFECT_C2026_04_SWORD; eftPath = "d:/ymir work/effect/christmas2026_04/sword_glow.mse"; break;
+				case 40225: eft = EFFECT_REFINED + EFFECT_C2026_04_DAGGER; eftPath = "d:/ymir work/effect/christmas2026_04/dagger_glow.mse"; break;
+				case 40226: eft = EFFECT_REFINED + EFFECT_C2026_04_BOW; eftPath = "d:/ymir work/effect/christmas2026_04/bow_glow.mse"; bone = "PART_WEAPON_LEFT"; break;
+				case 40227: eft = EFFECT_REFINED + EFFECT_C2026_04_TWOHAND; eftPath = "d:/ymir work/effect/christmas2026_04/twohand_glow.mse"; break;
+				case 40228: eft = EFFECT_REFINED + EFFECT_C2026_04_BELL; eftPath = "d:/ymir work/effect/christmas2026_04/bell_glow.mse"; break;
+				case 40229: eft = EFFECT_REFINED + EFFECT_C2026_04_FAN; eftPath = "d:/ymir work/effect/christmas2026_04/fan_glow.mse"; break;
+				case 40230: eft = EFFECT_REFINED + EFFECT_C2026_04_CLAW; eftPath = "d:/ymir work/effect/christmas2026_04/claw_glow.mse"; break;
+				case 40231: eft = EFFECT_REFINED + EFFECT_C2026_04_SURA_SWORD; eftPath = "d:/ymir work/effect/christmas2026_04/sura_sword_glow.mse"; break;
+				case 40232: eft = EFFECT_REFINED + EFFECT_C2026_05_SWORD; eftPath = "d:/ymir work/effect/christmas2026_05/sword_glow.mse"; break;
+				case 40233: eft = EFFECT_REFINED + EFFECT_C2026_05_DAGGER; eftPath = "d:/ymir work/effect/christmas2026_05/dagger_glow.mse"; break;
+				case 40234: eft = EFFECT_REFINED + EFFECT_C2026_05_BOW; eftPath = "d:/ymir work/effect/christmas2026_05/bow_glow.mse"; bone = "PART_WEAPON_LEFT"; break;
+				case 40235: eft = EFFECT_REFINED + EFFECT_C2026_05_TWOHAND; eftPath = "d:/ymir work/effect/christmas2026_05/twohand_glow.mse"; break;
+				case 40236: eft = EFFECT_REFINED + EFFECT_C2026_05_BELL; eftPath = "d:/ymir work/effect/christmas2026_05/bell_glow.mse"; break;
+				case 40237: eft = EFFECT_REFINED + EFFECT_C2026_05_FAN; eftPath = "d:/ymir work/effect/christmas2026_05/fan_glow.mse"; break;
+				case 40238: eft = EFFECT_REFINED + EFFECT_C2026_05_CLAW; eftPath = "d:/ymir work/effect/christmas2026_05/claw_glow.mse"; break;
+				case 40239: eft = EFFECT_REFINED + EFFECT_C2026_05_SURA_SWORD; eftPath = "d:/ymir work/effect/christmas2026_05/sura_sword_glow.mse"; break;
 				}
 				if (eft && eftPath)
 				{
 					if (!ms_adwCRCAffectEffect[eft])
 						RegisterEffect(eft, bone, eftPath, false);
 					DWORD attached = __AttachEffect(eft);
-					if (vnum == 40202)
+					if (vnum == 40202 || vnum == 40210 || vnum == 40218 || vnum == 40226 || vnum == 40234)
 						m_swordRefineEffectLeft = attached;
 					else
 						m_swordRefineEffectRight = attached;

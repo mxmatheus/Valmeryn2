@@ -48,6 +48,8 @@ JOBDESC_WOLFMAN_PATH = "%s/jobdesc_wolfman.txt" % (name)
 EMPIREDESC_A = "%s/empiredesc_a.txt" % (name)
 EMPIREDESC_B = "%s/empiredesc_b.txt" % (name)
 EMPIREDESC_C = "%s/empiredesc_c.txt" % (name)
+if app.ENABLE_OKEY_EVENT_SYSTEM:
+	CARDS_DESC = "%s/mini_game_okey_desc.txt" % (name)
 
 LOCALE_INTERFACE_FILE_NAME = "%s/locale_interface.txt" % (name)
 NEW_LOCALE_INTERFACE_FILE_NAME = "%s/new_locale_interface.txt" % (name)

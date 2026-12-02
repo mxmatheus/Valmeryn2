@@ -677,8 +677,9 @@ void CActorInstance::AttachAcce(CItemData* pItemData, float fSpecular)
 				strAnim.insert(dotPos, "_a");
 				if (CResourceManager::Instance().IsFileExist(strAnim.c_str()))
 				{
+					CResourceManager::Instance().LoadStaticCache(strAnim.c_str());
 					CGraphicThing* pCand = (CGraphicThing*)CResourceManager::Instance().GetResourcePointer(strAnim.c_str());
-					if (pCand && pCand->GetMotionCount() > 0)
+					if (pCand && pCand->CheckMotionIndex(0))
 						pMotionThing = pCand;
 				}
 			}

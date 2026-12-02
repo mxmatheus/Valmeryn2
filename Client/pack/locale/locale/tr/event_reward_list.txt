@@ -14,4 +14,9 @@ Group EVENT_TYPE_FISHING
 {
 	1	50033	1
 }
+Group EVENT_TYPE_RUMI
+{
+	1	79505	1
+	2	79506	1
+}
 

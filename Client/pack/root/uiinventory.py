@@ -1811,6 +1811,11 @@ class InventoryWindow(ui.ScriptWindow):
 		ItemVNum = player.GetItemIndex(slotIndex)
 		item.SelectItem(ItemVNum)
 
+		if app.ENABLE_OKEY_EVENT_SYSTEM and ItemVNum == 79506:
+			if self.interface and hasattr(self.interface, "OpenCardsInfoWindow"):
+				self.interface.OpenCardsInfoWindow()
+			return
+
 		if app.ENABLE_EXTEND_INVEN_SYSTEM and player.IsExtendInvenKey(ItemVNum):
 			self.__ClickExtendInvenButton(player.GetExtendInvenStage())
 

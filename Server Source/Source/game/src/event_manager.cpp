@@ -492,6 +492,7 @@ void CEventManager::BuildEventNameMap()
 	m_mapEventName["EVENT_TYPE_HIDE_AND_SEEK"] = EVENT_TYPE_HIDE_AND_SEEK;
 	m_mapEventName["EVENT_TYPE_OX"] = EVENT_TYPE_OX;
 	m_mapEventName["EVENT_TYPE_TANAKA"] = EVENT_TYPE_TANAKA;
+	m_mapEventName["EVENT_TYPE_RUMI"] = EVENT_TYPE_RUMI;
 }
 
 bool CEventManager::GetEventState(int iEventType)
@@ -533,6 +534,9 @@ bool CEventManager::GetEventState(int iEventType)
 		break;
 	case EVENT_TYPE_TANAKA:
 		return quest::CQuestManager::instance().GetEventFlag("tanaka_event");
+		break;
+	case EVENT_TYPE_RUMI:
+		return quest::CQuestManager::instance().GetEventFlag("cards_event");
 		break;
 	default:
 		return false;
@@ -590,6 +594,9 @@ void CEventManager::SetEventState(TEventTable* table, bool bState)
 		break;
 	case EVENT_TYPE_TANAKA:
 		ret = SetTanakaEvent(bState, table);
+		break;
+	case EVENT_TYPE_RUMI:
+		ret = SetRumiEvent(bState);
 		break;
 	}
 
@@ -848,6 +855,22 @@ bool CEventManager::SetMoonlightEvent(bool bActive)
 	else
 	{
 		BroadcastNotice("Moonlight Chest Event has ended!");
+	}
+
+	return true;
+}
+
+bool CEventManager::SetRumiEvent(bool bActive)
+{
+	UpdateGameFlag("cards_event", bActive);
+
+	if (bActive)
+	{
+		BroadcastNotice("Okey Kart Etkinligi basladi! Canavarlardan Okey Koleksiyon Karti toplayabilirsiniz!");
+	}
+	else
+	{
+		BroadcastNotice("Okey Kart Etkinligi sona erdi!");
 	}
 
 	return true;

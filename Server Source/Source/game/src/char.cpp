@@ -317,6 +317,10 @@ void CHARACTER::Initialize()
 	memset(&m_points, 0, sizeof(m_points));
 	memset(&m_pointsInstant, 0, sizeof(m_pointsInstant));
 	memset(&m_quickslot, 0, sizeof(m_quickslot));
+#ifdef ENABLE_OKEY_EVENT_SYSTEM
+	memset(&character_cards, 0, sizeof(character_cards));
+	memset(&randomized_cards, 0, sizeof(randomized_cards));
+#endif
 
 	m_bCharType = CHAR_TYPE_MONSTER;
 

@@ -39,6 +39,7 @@ public:
 	bool SetHideAndSeekEvent(bool bActive);
 	bool SetOXEvent(bool bActive);
 	bool SetTanakaEvent(bool bActive, TEventTable* table);
+	bool SetRumiEvent(bool bActive);
 
 	enum EEventTypes
 	{
@@ -55,6 +56,7 @@ public:
 		EVENT_TYPE_HIDE_AND_SEEK,
 		EVENT_TYPE_OX,
 		EVENT_TYPE_TANAKA,
+		EVENT_TYPE_RUMI,
 		EVENT_MAX_NUM
 	};
 

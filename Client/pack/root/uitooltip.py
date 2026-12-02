@@ -3289,7 +3289,7 @@ class ItemToolTip(ToolTip):
 
 	## 
 	def __IsHair(self, itemVnum):
-		if itemVnum in (45680, 45681):
+		if itemVnum in (45680, 45681, 45682, 45683, 45684, 45685, 45686, 45687, 45688, 45689):
 			return 0
 		item.SelectItem(itemVnum)
 		itemType = item.GetItemType()

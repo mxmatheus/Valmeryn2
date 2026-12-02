@@ -12082,3 +12082,67 @@
 21457	ARMOR	icon/item/21450.tga
 21458	ARMOR	icon/item/21450.tga
 21459	ARMOR	icon/item/21450.tga
+41942	ARMOR	icon/item/ch2026_01_costume_m.tga
+41943	ARMOR	icon/item/ch2026_01_costume_w.tga
+45682	ETC	icon/item/ch2026_01_costume_m_h.tga
+45683	ETC	icon/item/ch2026_01_costume_w_h.tga
+40208	WEAPON	icon/item/ch2026_01_sword.tga	d:/ymir work/item/weapon/christmas2026_01/ch2026_01_sword.gr2
+40209	WEAPON	icon/item/ch2026_01_dagger.tga	d:/ymir work/item/weapon/christmas2026_01/ch2026_01_dagger.gr2
+40210	WEAPON	icon/item/ch2026_01_bow.tga	d:/ymir work/item/weapon/christmas2026_01/ch2026_01_bow.gr2
+40211	WEAPON	icon/item/ch2026_01_twohand.tga	d:/ymir work/item/weapon/christmas2026_01/ch2026_01_twohand.gr2
+40212	WEAPON	icon/item/ch2026_01_bell.tga	d:/ymir work/item/weapon/christmas2026_01/ch2026_01_bell.gr2
+40213	WEAPON	icon/item/ch2026_01_fan.tga	d:/ymir work/item/weapon/christmas2026_01/ch2026_01_fan.gr2
+40214	WEAPON	icon/item/ch2026_01_claw.tga	d:/ymir work/item/weapon/christmas2026_01/ch2026_01_claw.gr2
+40215	WEAPON	icon/item/ch2026_01_sura_sword.tga	d:/ymir work/item/weapon/christmas2026_01/ch2026_01_sura_sword.gr2
+86075	WING	icon/item/ch2026_01_wings.tga	d:/ymir work/item/wing/christmas2026_01/christmas2026_01.gr2
+86076	WING	icon/item/ch2026_01_wings.tga	d:/ymir work/item/wing/christmas2026_01/christmas2026_01.gr2
+86077	WING	icon/item/ch2026_01_wings.tga	d:/ymir work/item/wing/christmas2026_01/christmas2026_01.gr2
+86078	WING	icon/item/ch2026_01_wings.tga	d:/ymir work/item/wing/christmas2026_01/christmas2026_01.gr2
+41944	ARMOR	icon/item/ch2026_03_costume_m.tga
+41945	ARMOR	icon/item/ch2026_03_costume_w.tga
+45684	ETC	icon/item/ch2026_03_costume_m_h.tga
+45685	ETC	icon/item/ch2026_03_costume_w_h.tga
+40216	WEAPON	icon/item/ch2026_03_sword.tga	d:/ymir work/item/weapon/christmas2026_03/ch2026_03_sword.gr2
+40217	WEAPON	icon/item/ch2026_03_dagger.tga	d:/ymir work/item/weapon/christmas2026_03/ch2026_03_dagger.gr2
+40218	WEAPON	icon/item/ch2026_03_bow.tga	d:/ymir work/item/weapon/christmas2026_03/ch2026_03_bow.gr2
+40219	WEAPON	icon/item/ch2026_03_twohand.tga	d:/ymir work/item/weapon/christmas2026_03/ch2026_03_twohand.gr2
+40220	WEAPON	icon/item/ch2026_03_bell.tga	d:/ymir work/item/weapon/christmas2026_03/ch2026_03_bell.gr2
+40221	WEAPON	icon/item/ch2026_03_fan.tga	d:/ymir work/item/weapon/christmas2026_03/ch2026_03_fan.gr2
+40222	WEAPON	icon/item/ch2026_03_claw.tga	d:/ymir work/item/weapon/christmas2026_03/ch2026_03_claw.gr2
+40223	WEAPON	icon/item/ch2026_03_sura_sword.tga	d:/ymir work/item/weapon/christmas2026_03/ch2026_03_sura_sword.gr2
+86079	WING	icon/item/ch2026_03_wings.tga	d:/ymir work/item/wing/christmas2026_03/christmas2026_03.gr2
+86080	WING	icon/item/ch2026_03_wings.tga	d:/ymir work/item/wing/christmas2026_03/christmas2026_03.gr2
+86081	WING	icon/item/ch2026_03_wings.tga	d:/ymir work/item/wing/christmas2026_03/christmas2026_03.gr2
+86082	WING	icon/item/ch2026_03_wings.tga	d:/ymir work/item/wing/christmas2026_03/christmas2026_03.gr2
+41946	ARMOR	icon/item/ch2026_04_costume_m.tga
+41947	ARMOR	icon/item/ch2026_04_costume_w.tga
+45686	ETC	icon/item/ch2026_04_costume_m_h.tga
+45687	ETC	icon/item/ch2026_04_costume_w_h.tga
+40224	WEAPON	icon/item/ch2026_04_sword.tga	d:/ymir work/item/weapon/christmas2026_04/ch2026_04_sword.gr2
+40225	WEAPON	icon/item/ch2026_04_dagger.tga	d:/ymir work/item/weapon/christmas2026_04/ch2026_04_dagger.gr2
+40226	WEAPON	icon/item/ch2026_04_bow.tga	d:/ymir work/item/weapon/christmas2026_04/ch2026_04_bow.gr2
+40227	WEAPON	icon/item/ch2026_04_twohand.tga	d:/ymir work/item/weapon/christmas2026_04/ch2026_04_twohand.gr2
+40228	WEAPON	icon/item/ch2026_04_bell.tga	d:/ymir work/item/weapon/christmas2026_04/ch2026_04_bell.gr2
+40229	WEAPON	icon/item/ch2026_04_fan.tga	d:/ymir work/item/weapon/christmas2026_04/ch2026_04_fan.gr2
+40230	WEAPON	icon/item/ch2026_04_claw.tga	d:/ymir work/item/weapon/christmas2026_04/ch2026_04_claw.gr2
+40231	WEAPON	icon/item/ch2026_04_sura_sword.tga	d:/ymir work/item/weapon/christmas2026_04/ch2026_04_sura_sword.gr2
+86083	WING	icon/item/ch2026_04_wings.tga	d:/ymir work/item/wing/christmas2026_04/christmas2026_04.gr2
+86084	WING	icon/item/ch2026_04_wings.tga	d:/ymir work/item/wing/christmas2026_04/christmas2026_04.gr2
+86085	WING	icon/item/ch2026_04_wings.tga	d:/ymir work/item/wing/christmas2026_04/christmas2026_04.gr2
+86086	WING	icon/item/ch2026_04_wings.tga	d:/ymir work/item/wing/christmas2026_04/christmas2026_04.gr2
+41948	ARMOR	icon/item/ch2026_05_costume_m.tga
+41949	ARMOR	icon/item/ch2026_05_costume_w.tga
+45688	ETC	icon/item/ch2026_05_costume_m_h.tga
+45689	ETC	icon/item/ch2026_05_costume_w_h.tga
+40232	WEAPON	icon/item/ch2026_05_sword.tga	d:/ymir work/item/weapon/christmas2026_05/ch2026_05_sword.gr2
+40233	WEAPON	icon/item/ch2026_05_dagger.tga	d:/ymir work/item/weapon/christmas2026_05/ch2026_05_dagger.gr2
+40234	WEAPON	icon/item/ch2026_05_bow.tga	d:/ymir work/item/weapon/christmas2026_05/ch2026_05_bow.gr2
+40235	WEAPON	icon/item/ch2026_05_twohand.tga	d:/ymir work/item/weapon/christmas2026_05/ch2026_05_twohand.gr2
+40236	WEAPON	icon/item/ch2026_05_bell.tga	d:/ymir work/item/weapon/christmas2026_05/ch2026_05_bell.gr2
+40237	WEAPON	icon/item/ch2026_05_fan.tga	d:/ymir work/item/weapon/christmas2026_05/ch2026_05_fan.gr2
+40238	WEAPON	icon/item/ch2026_05_claw.tga	d:/ymir work/item/weapon/christmas2026_05/ch2026_05_claw.gr2
+40239	WEAPON	icon/item/ch2026_05_sura_sword.tga	d:/ymir work/item/weapon/christmas2026_05/ch2026_05_sura_sword.gr2
+86087	WING	icon/item/ch2026_05_wings.tga	d:/ymir work/item/wing/christmas2026_05/christmas2026_05.gr2
+86088	WING	icon/item/ch2026_05_wings.tga	d:/ymir work/item/wing/christmas2026_05/christmas2026_05.gr2
+86089	WING	icon/item/ch2026_05_wings.tga	d:/ymir work/item/wing/christmas2026_05/christmas2026_05.gr2
+86090	WING	icon/item/ch2026_05_wings.tga	d:/ymir work/item/wing/christmas2026_05/christmas2026_05.gr2

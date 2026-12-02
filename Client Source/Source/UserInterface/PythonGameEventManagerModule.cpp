@@ -114,6 +114,7 @@ void initeventmgr()
 	PyModule_AddIntConstant(poModule, "EVENT_TYPE_HIDE_AND_SEEK",	InGameEventManager::EVENT_TYPE_HIDE_AND_SEEK);
 	PyModule_AddIntConstant(poModule, "EVENT_TYPE_OX",				InGameEventManager::EVENT_TYPE_OX);
 	PyModule_AddIntConstant(poModule, "EVENT_TYPE_TANAKA",			InGameEventManager::EVENT_TYPE_TANAKA);
+	PyModule_AddIntConstant(poModule, "EVENT_TYPE_RUMI",			InGameEventManager::EVENT_TYPE_RUMI);
 	PyModule_AddIntConstant(poModule, "EVENT_MAX_NUM",				InGameEventManager::EVENT_MAX_NUM);
 	PyModule_AddIntConstant(poModule, "DAY_MAX_NUM",				InGameEventManager::DAY_MAX_NUM);
 	PyModule_AddIntConstant(poModule, "REWARD_MAX_NUM",				InGameEventManager::REWARD_MAX_NUM);

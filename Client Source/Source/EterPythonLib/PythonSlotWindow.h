@@ -176,6 +176,9 @@ namespace UI
 		, float fx, float fy
 #endif
 		);
+#ifdef ENABLE_OKEY_EVENT_SYSTEM
+		void SetCardSlot(DWORD dwIndex, DWORD dwVirtualNumber, BYTE byWidth, BYTE byHeight, const char* c_szFileName, D3DXCOLOR& diffuseColor);
+#endif
 		void SetSlotCount(DWORD dwIndex, DWORD dwCount);
 		void SetSlotCountNew(DWORD dwIndex, DWORD dwGrade, DWORD dwCount);
 		void SetRealSlotNumber(DWORD dwIndex, DWORD dwID);

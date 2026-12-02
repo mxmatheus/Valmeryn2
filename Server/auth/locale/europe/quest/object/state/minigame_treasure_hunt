@@ -1,0 +1,11 @@
+minigame_treasure_hunt={["start"]=0,["at_chest"]=-1577421316,
+in_dungeon=function()
+	return math.floor(pc.get_map_index() / 10000) == 419
+		and pc.getf("treasure_hunt", "in_dungeon") == 1
+end,
+attach_goblin_target=function()
+	local v = find_npc_by_vnum(20856)
+	if v ~= 0 then
+		target.vid("treasure_goblin", v, c_locale(14262))
+	end
+end}

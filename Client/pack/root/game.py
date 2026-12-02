@@ -2246,6 +2246,22 @@ class GameWindow(ui.ScriptWindow):
 
 	# END_OF_CUBE
 
+	if app.ENABLE_OKEY_EVENT_SYSTEM:
+		def BINARY_Cards_UpdateInfo(self, hand_1, hand_1_v, hand_2, hand_2_v, hand_3, hand_3_v, hand_4, hand_4_v, hand_5, hand_5_v, cards_left, points):
+			self.interface.UpdateCardsInfo(hand_1, hand_1_v, hand_2, hand_2_v, hand_3, hand_3_v, hand_4, hand_4_v, hand_5, hand_5_v, cards_left, points)
+
+		def BINARY_Cards_FieldUpdateInfo(self, hand_1, hand_1_v, hand_2, hand_2_v, hand_3, hand_3_v, points):
+			self.interface.UpdateCardsFieldInfo(hand_1, hand_1_v, hand_2, hand_2_v, hand_3, hand_3_v, points)
+
+		def BINARY_Cards_PutReward(self, hand_1, hand_1_v, hand_2, hand_2_v, hand_3, hand_3_v, points):
+			self.interface.CardsPutReward(hand_1, hand_1_v, hand_2, hand_2_v, hand_3, hand_3_v, points)
+
+		def BINARY_Cards_ShowIcon(self):
+			self.interface.CardsShowIcon()
+
+		def BINARY_Cards_Open(self, safemode):
+			self.interface.OpenCardsWindow(safemode)
+
 	def BINARY_Highlight_Item(self, inven_type, inven_pos):
 		if self.interface:
 			self.interface.Highligt_Item(inven_type, inven_pos)
@@ -3238,9 +3254,11 @@ class GameWindow(ui.ScriptWindow):
 	if app.ENABLE_TREASURE_HUNT:
 		def __TreasureHuntEvent(self, end_time):
 			import constInfo
-			constInfo.IS_ENABLE_TREASURE_HUNT_EVENT = (int(end_time) > 0)
+			end_ts = int(end_time)
+			constInfo.IS_ENABLE_TREASURE_HUNT_EVENT = (end_ts > 0)
+			constInfo.TREASURE_HUNT_END_TIME = end_ts
 			if hasattr(player, "SetTreasureHuntEnable"):
-				player.SetTreasureHuntEnable(int(end_time) > 0)
+				player.SetTreasureHuntEnable(end_ts > 0)
 
 		def OpenTreasureHunt(self):
 			if self.interface:

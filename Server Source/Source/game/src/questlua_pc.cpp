@@ -58,6 +58,32 @@ namespace quest
 		return 1;
 	}
 
+#ifdef ENABLE_OKEY_EVENT_SYSTEM
+	int pc_get_okay_global_rank(lua_State* L)
+	{
+		LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
+		if (!ch)
+			return 0;
+
+		char szBuf[4096 + 1];
+		ch->GetGlobalRank(szBuf, sizeof(szBuf));
+		lua_pushstring(L, szBuf);
+		return 1;
+	}
+
+	int pc_get_okay_rund_rank(lua_State* L)
+	{
+		LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
+		if (!ch)
+			return 0;
+
+		char szBuf[4096 + 1];
+		ch->GetRundRank(szBuf, sizeof(szBuf));
+		lua_pushstring(L, szBuf);
+		return 1;
+	}
+#endif
+
 	int pc_remove_skill_book_no_delay(lua_State* L)
 	{
 		LPCHARACTER ch = CQuestManager::instance().GetCurrentCharacterPtr();
@@ -3610,6 +3636,10 @@ namespace quest
 			{ "set_warp_location_local", pc_set_warp_location_local },
 			{ "get_start_location", pc_get_start_location },
 			{ "has_master_skill", pc_has_master_skill },
+#ifdef ENABLE_OKEY_EVENT_SYSTEM
+			{ "get_okay_global_rank", pc_get_okay_global_rank },
+			{ "get_okay_rund_rank", pc_get_okay_rund_rank },
+#endif
 			{ "set_part", pc_set_part },
 			{ "get_part", pc_get_part },
 			{ "is_polymorphed", pc_is_polymorphed },

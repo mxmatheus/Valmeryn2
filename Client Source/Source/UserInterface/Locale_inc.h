@@ -116,6 +116,7 @@
 /////////////////////////////////////////////////////////////////////////////////////////////////
 // Mini-game Related
 #define ENABLE_MINI_GAME_RUMI // Minigame Rumi (Okey Card)
+#define ENABLE_OKEY_EVENT_SYSTEM // Scrapper Okey Event System
 #define ENABLE_MINI_GAME_YUTNORI // Mini-Game Yutnori
 // #define ENABLE_MINI_GAME_CATCH_KING // Minigame Catch King
 // #define ENABLE_FISHING_GAME // Fishing Game

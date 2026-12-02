@@ -2275,3 +2275,49 @@ function wait_time_to_str(timestamp)
 		end
 	end
 end
+
+
+local __C_LOCALE_TR = {
+	[14262] = "Hazine Goblini",
+	[14263] = "Merhaba macerac\253! Burada de\240erli bir hazine sand\253\240\253 gizli.",
+	[14264] = "Sand\253\240a ula\254mak i\231in tehlikeli engelleri a\254mam gerekiyor.",
+	[14265] = "Bana yol boyunca e\254lik edip koruma sa\240lamaya var m\253s\253n?",
+	[14266] = "Evet, seninle geliyorum.",
+	[14267] = "Hay\253r, daha sonra.",
+	[14268] = "Haz\253r oldu\240unda tekrar yan\253ma gel.",
+	[14269] = "T\252h! Bu sahte bir sand\253km\253\254, aramaya devam etmeliyiz!",
+	[14270] = "Harika! Do\240ru hazine sand\253\240\253n\253 bulduk!",
+	[14271] = "Yola \231\253k\253yoruz! Beni yak\253ndan takip et.",
+	[14279] = "Envanterin dolu! \214d\252l\252 alabilmek i\231in yer a\231.",
+	[14280] = "Envanterinde hala yeterli yer yok!",
+	[14282] = "Yola \231\253kmadan \246nce bana g\252\231lendirici se\231ebilir veya do\240rudan ilerleyebilirsin.",
+	[14283] = "G\252\231lendirme Se\231",
+	[14284] = "Yola \199\253k",
+	[14285] = "H\253z G\252\231lendirmesi",
+	[14286] = "Savunma G\252\231lendirmesi",
+	[14287] = "HP Yenileme G\252\231lendirmesi",
+	[14288] = "Hasar Direnci G\252\231lendirmesi",
+	[14289] = "Bu G\252\231lendirmeyi Se\231",
+	[14290] = "Kapat / Vazge\231",
+	[14291] = "Hazine Goblini'nin hareket h\253z\253n\253 art\253r\253r.",
+	[14292] = "Hazine Goblini'nin savunmas\253n\253 art\253r\253r.",
+	[14293] = "Hazine Goblini'nin HP yenilemesini art\253r\253r.",
+	[14294] = "Hazine Goblini'nin hasar direncini art\253r\253r.",
+	[14295] = "H\253z g\252\231lendirmesi uyguland\253!",
+	[14296] = "Savunma g\252\231lendirmesi uyguland\253!",
+	[14297] = "HP yenileme g\252\231lendirmesi uyguland\253!",
+	[14298] = "Hasar direnci g\252\231lendirmesi uyguland\253!",
+	[14299] = "Bu g\252\231lendirme zaten aktif veya kullan\253lam\253yor.",
+	[14300] = "Yeterli Yang veya malzeme yok.",
+	[14302] = "Hazine \214d\252l\252n\252 Al",
+	[14303] = "Tebrikler! Koruma seviyen: %d",
+	[14304] = "Hazine sand\253\240\253ndan \246d\252l\252n envanterine eklendi!",
+	[14305] = "\214zel %d. tur d\246n\252m noktas\253 bonusu kazand\253n!",
+}
+function c_locale(id, ...)
+	local s = __C_LOCALE_TR[id] or ("TEXT_" .. tostring(id))
+	if arg and table.getn(arg) > 0 then
+		return string.format(s, unpack(arg))
+	end
+	return s
+end

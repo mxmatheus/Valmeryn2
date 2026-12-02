@@ -87,6 +87,7 @@ void InGameEventManager::BuildEventNameMap()
 	m_mapEventName["EVENT_TYPE_HIDE_AND_SEEK"] = EVENT_TYPE_HIDE_AND_SEEK;
 	m_mapEventName["EVENT_TYPE_OX"] = EVENT_TYPE_OX;
 	m_mapEventName["EVENT_TYPE_TANAKA"] = EVENT_TYPE_TANAKA;
+	m_mapEventName["EVENT_TYPE_RUMI"] = EVENT_TYPE_RUMI;
 }
 
 void InGameEventManager::AddEventData(std::vector<TEventTable>& eventVec)

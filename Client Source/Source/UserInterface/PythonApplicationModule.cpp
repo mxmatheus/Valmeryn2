@@ -2522,6 +2522,12 @@ void initapp()
 	PyModule_AddIntConstant(poModule, "ENABLE_TREASURE_HUNT", 0);
 #endif
 
+#if defined(ENABLE_OKEY_EVENT_SYSTEM)
+	PyModule_AddIntConstant(poModule, "ENABLE_OKEY_EVENT_SYSTEM", 1);
+#else
+	PyModule_AddIntConstant(poModule, "ENABLE_OKEY_EVENT_SYSTEM", 0);
+#endif
+
 	PyModule_AddIntConstant(poModule, "PLAYER_PER_ACCOUNT", PLAYER_PER_ACCOUNT4);
 	
 	PyModule_AddIntConstant(poModule, "VERSION", VERSION);

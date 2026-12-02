@@ -209,6 +209,9 @@ ACMD(do_hair);
 ACMD(do_gift);
 ACMD(do_inventory);
 ACMD(do_cube);
+#ifdef ENABLE_OKEY_EVENT_SYSTEM
+ACMD(do_cards);
+#endif
 ACMD(do_siege);
 ACMD(do_temp);
 ACMD(do_frog);
@@ -562,6 +565,9 @@ struct command_info cmd_info[] =
 	{ "hair", do_hair, 0, POS_DEAD, GM_PLAYER },
 	{ "inventory", do_inventory, 0, POS_DEAD, GM_LOW_WIZARD },
 	{ "cube", do_cube, 0, POS_DEAD, GM_PLAYER },
+#ifdef ENABLE_OKEY_EVENT_SYSTEM
+	{ "cards", do_cards, 0, POS_DEAD, GM_PLAYER },
+#endif
 	{ "siege", do_siege, 0, POS_DEAD, GM_LOW_WIZARD },
 	{ "temp", do_temp, 0, POS_DEAD, GM_IMPLEMENTOR },
 	{ "frog", do_frog, 0, POS_DEAD, GM_HIGH_WIZARD },

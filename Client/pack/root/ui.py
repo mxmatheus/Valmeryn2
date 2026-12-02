@@ -1227,6 +1227,9 @@ class AniImageBox(Window):
 		self.end_frame_event = event
 		self.end_frame_args = args
 
+	def SetOnEndFrame(self, event):
+		self.SetEndFrameEvent(event)
+
 	def ResetFrame(self):
 		wndMgr.ResetFrame(self.hWnd)
 
@@ -2034,6 +2037,17 @@ class SlotWindow(Window):
 
 	def SetSlotCountNew(self, slotNumber, grade, count):
 		wndMgr.SetSlotCountNew(self.hWnd, slotNumber, grade, count)
+
+	if app.ENABLE_OKEY_EVENT_SYSTEM:
+		def SetCardSlot(self, renderingSlotNumber, CardIndex, cardIcon, diffuseColor = (1.0, 1.0, 1.0, 1.0)):
+			if 0 == CardIndex or None == CardIndex:
+				wndMgr.ClearSlot(self.hWnd, renderingSlotNumber)
+				return
+
+			item.SelectItem(CardIndex)
+			(width, height) = item.GetItemSize()
+
+			wndMgr.SetCardSlot(self.hWnd, renderingSlotNumber, CardIndex, width, height, cardIcon, diffuseColor)
 
 	def SetItemSlot(self, renderingSlotNumber, ItemIndex, ItemCount = 0, diffuseColor = (1.0, 1.0, 1.0, 1.0)):
 		if 0 == ItemIndex or None == ItemIndex:

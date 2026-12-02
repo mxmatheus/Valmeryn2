@@ -1,0 +1,91 @@
+say_title(c_locale(14262))
+say("")
+if pc.getf("treasure_hunt", "intro_done") == 0 then
+	say(c_locale(14263))
+	wait()
+	say_title(c_locale(14262))
+	say("")
+	say(c_locale(14264))
+	wait()
+	say_title(c_locale(14262))
+	say("")
+	say(c_locale(14265))
+	wait()
+	say_title(c_locale(14262))
+	say("")
+	local accept = select(c_locale(14266), c_locale(14267))
+	if accept == 2 then
+		say_title(c_locale(14262))
+		say("")
+		say(c_locale(14268))
+		wait()
+		return
+	end
+	pc.setf("treasure_hunt", "intro_done", 1)
+	target.delete("treasure_goblin")
+	treasure_hunt.begin_buff_phase()
+	say_title(c_locale(14262))
+	say("")
+	say(c_locale(14282))
+	wait()
+end
+while pc.getf("treasure_hunt", "escort_started") == 0 do
+	say_title(c_locale(14262))
+	say("")
+	local gate_sel = select(c_locale(14283), c_locale(14284))
+	if gate_sel == 2 then
+		say_title(c_locale(14262))
+		say("")
+		say(c_locale(14271))
+		wait()
+		treasure_hunt.begin_escort_phase()
+		return
+	end
+	local buff_loop = true
+	while buff_loop do
+		say_title(c_locale(14262))
+		say("")
+		local sel = select(c_locale(14285), c_locale(14286), c_locale(14287), c_locale(14288), c_locale(14290))
+		if sel == 5 then
+			buff_loop = false
+		else
+			local buff_id = sel - 1
+			say_title(c_locale(14262))
+			say("")
+			if buff_id == 0 then
+				say(c_locale(14291))
+			elseif buff_id == 1 then
+				say(c_locale(14292))
+			elseif buff_id == 2 then
+				say(c_locale(14293))
+			elseif buff_id == 3 then
+				say(c_locale(14294))
+			end
+			wait()
+			say_title(c_locale(14262))
+			say("")
+			local pick = select(c_locale(14289), c_locale(14290))
+			if pick == 1 then
+				local result = treasure_hunt.apply_goblin_buff(buff_id)
+				say_title(c_locale(14262))
+				say("")
+				if result == 0 then
+					if buff_id == 0 then
+						say(c_locale(14295))
+					elseif buff_id == 1 then
+						say(c_locale(14296))
+					elseif buff_id == 2 then
+						say(c_locale(14297))
+					elseif buff_id == 3 then
+						say(c_locale(14298))
+					end
+				elseif result == 1 then
+					say(c_locale(14300))
+				elseif result == 2 then
+					say(c_locale(14299))
+				end
+				wait()
+			end
+		end
+	end
+end

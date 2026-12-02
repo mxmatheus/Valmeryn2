@@ -162,6 +162,7 @@
     <ClCompile Include="ShipDefense.cpp" />
     <ClCompile Include="char_affect.cpp" />
     <ClCompile Include="char_battle.cpp" />
+    <ClCompile Include="char_cards.cpp" />
         <ClCompile Include="char_change_empire.cpp" />
     <ClCompile Include="char_dragonsoul.cpp" />
         <ClCompile Include="char_horse.cpp" />

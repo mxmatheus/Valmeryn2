@@ -3718,7 +3718,7 @@ void CTreasureHuntManager::NormalCore_HandleEnterReply(const TPacketGGTreasureHu
 		ch->RemoveSpecifyItem(TREASURE_HUNT_ITEM_TICKET, 1);
 		PrepareDungeonQuestFlags(ch);
 		ch->SaveExitLocation();
-		if (!ch->WarpSet(p->lSpawnX, p->lSpawnY, p->lPrivateMapIndex, TREASURE_HUNT_MAP_INDEX))
+		if (!ch->WarpSet(p->lSpawnX, p->lSpawnY, p->lPrivateMapIndex))
 		{
 			return;
 		}

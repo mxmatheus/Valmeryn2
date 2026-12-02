@@ -11648,3 +11648,67 @@ VNUM	LOCALE_NAME
 21457	Yakut Zýrhlý Giysi+7
 21458	Yakut Zýrhlý Giysi+8
 21459	Yakut Zýrhlý Giysi+9
+41942	Yýlbaþý 2026 Zýrhý (E)
+41943	Yýlbaþý 2026 Zýrhý (K)
+45682	Yýlbaþý 2026 Baþlýðý (E)
+45683	Yýlbaþý 2026 Baþlýðý (K)
+40208	Yýlbaþý 2026 Kýlýcý
+40209	Yýlbaþý 2026 Hançeri
+40210	Yýlbaþý 2026 Yayý
+40211	Yýlbaþý 2026 Mýzraðý
+40212	Yýlbaþý 2026 Çaný
+40213	Yýlbaþý 2026 Yelpazesi
+40214	Yýlbaþý 2026 Pençesi
+40215	Yýlbaþý 2026 Sura Kýlýcý
+86075	Yýlbaþý 2026 Kanadý (Basit)
+86076	Yýlbaþý 2026 Kanadý (Zarif)
+86077	Yýlbaþý 2026 Kanadý (Asil)
+86078	Yýlbaþý 2026 Kanadý (Efsane)
+41944	Yýlbaþý 2026 #3 Zýrhý (E)
+41945	Yýlbaþý 2026 #3 Zýrhý (K)
+45684	Yýlbaþý 2026 #3 Baþlýðý (E)
+45685	Yýlbaþý 2026 #3 Baþlýðý (K)
+40216	Yýlbaþý 2026 #3 Kýlýcý
+40217	Yýlbaþý 2026 #3 Hançeri
+40218	Yýlbaþý 2026 #3 Yayý
+40219	Yýlbaþý 2026 #3 Mýzraðý
+40220	Yýlbaþý 2026 #3 Çaný
+40221	Yýlbaþý 2026 #3 Yelpazesi
+40222	Yýlbaþý 2026 #3 Pençesi
+40223	Yýlbaþý 2026 #3 Sura Kýlýcý
+86079	Yýlbaþý 2026 #3 Kanadý (Basit)
+86080	Yýlbaþý 2026 #3 Kanadý (Zarif)
+86081	Yýlbaþý 2026 #3 Kanadý (Asil)
+86082	Yýlbaþý 2026 #3 Kanadý (Efsane)
+41946	Yýlbaþý 2026 #4 Zýrhý (E)
+41947	Yýlbaþý 2026 #4 Zýrhý (K)
+45686	Yýlbaþý 2026 #4 Baþlýðý (E)
+45687	Yýlbaþý 2026 #4 Baþlýðý (K)
+40224	Yýlbaþý 2026 #4 Kýlýcý
+40225	Yýlbaþý 2026 #4 Hançeri
+40226	Yýlbaþý 2026 #4 Yayý
+40227	Yýlbaþý 2026 #4 Mýzraðý
+40228	Yýlbaþý 2026 #4 Çaný
+40229	Yýlbaþý 2026 #4 Yelpazesi
+40230	Yýlbaþý 2026 #4 Pençesi
+40231	Yýlbaþý 2026 #4 Sura Kýlýcý
+86083	Yýlbaþý 2026 #4 Kanadý (Basit)
+86084	Yýlbaþý 2026 #4 Kanadý (Zarif)
+86085	Yýlbaþý 2026 #4 Kanadý (Asil)
+86086	Yýlbaþý 2026 #4 Kanadý (Efsane)
+41948	Yýlbaþý 2026 #5 Zýrhý (E)
+41949	Yýlbaþý 2026 #5 Zýrhý (K)
+45688	Yýlbaþý 2026 #5 Baþlýðý (E)
+45689	Yýlbaþý 2026 #5 Baþlýðý (K)
+40232	Yýlbaþý 2026 #5 Kýlýcý
+40233	Yýlbaþý 2026 #5 Hançeri
+40234	Yýlbaþý 2026 #5 Yayý
+40235	Yýlbaþý 2026 #5 Mýzraðý
+40236	Yýlbaþý 2026 #5 Çaný
+40237	Yýlbaþý 2026 #5 Yelpazesi
+40238	Yýlbaþý 2026 #5 Pençesi
+40239	Yýlbaþý 2026 #5 Sura Kýlýcý
+86087	Yýlbaþý 2026 #5 Kanadý (Basit)
+86088	Yýlbaþý 2026 #5 Kanadý (Zarif)
+86089	Yýlbaþý 2026 #5 Kanadý (Asil)
+86090	Yýlbaþý 2026 #5 Kanadý (Efsane)

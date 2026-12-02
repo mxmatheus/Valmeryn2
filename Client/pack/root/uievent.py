@@ -7,8 +7,11 @@ import datetime
 import eventMgr
 import uiToolTip
 import time
+import constInfo
 
 SKILL_SLOT_ENABLE = "d:/ymir work/ui/pet/skill_button/skill_enable_button.sub"
+EVENT_TYPE_TREASURE_HUNT = 999
+TREASURE_HUNT_REWARD_VNUM = 70619
 CALENDAR_LENGHT = 7
 
 SATURDAY = 6
@@ -57,7 +60,10 @@ class EventRewardList(ui.ScriptWindow):
 		self.eventType = event
 		
 		for i in range(eventMgr.REWARD_MAX_NUM):
-			(itemVnum, itemCount) = eventMgr.GetEventRewardData(event, i)
+			if event == EVENT_TYPE_TREASURE_HUNT:
+				(itemVnum, itemCount) = (TREASURE_HUNT_REWARD_VNUM, 1) if i == 0 else (0, 0)
+			else:
+				(itemVnum, itemCount) = eventMgr.GetEventRewardData(event, i)
 			
 			if itemVnum > 0 and itemCount > 0:
 				self.rewardItemSlot.SetItemSlot(i, itemVnum, itemCount)
@@ -109,13 +115,26 @@ class EventRewardList(ui.ScriptWindow):
 			self.wndOverviewEvent.Close()
 			net.SendRequestEventQuest("tanaka_event")
 
+		elif hasattr(eventMgr, "EVENT_TYPE_RUMI") and type == eventMgr.EVENT_TYPE_RUMI:
+			self.wndOverviewEvent.Close()
+			if self.wndOverviewEvent.interface and hasattr(self.wndOverviewEvent.interface, "OpenCardsInfoWindow"):
+				self.wndOverviewEvent.interface.OpenCardsInfoWindow()
+
+		elif type == EVENT_TYPE_TREASURE_HUNT:
+			self.wndOverviewEvent.Close()
+			if self.wndOverviewEvent.interface and hasattr(self.wndOverviewEvent.interface, "OpenTreasureHunt"):
+				self.wndOverviewEvent.interface.OpenTreasureHunt()
+
 	def OverOutItem(self):
 		if None != self.tooltipItem:
 			self.tooltipItem.HideToolTip()
 			
 	def OverInItem(self, slot):
 		if None != self.tooltipItem:
-			(itemVnum, itemCount) = eventMgr.GetEventRewardData(self.eventType, slot)
+			if self.eventType == EVENT_TYPE_TREASURE_HUNT:
+				(itemVnum, itemCount) = (TREASURE_HUNT_REWARD_VNUM, 1) if slot == 0 else (0, 0)
+			else:
+				(itemVnum, itemCount) = eventMgr.GetEventRewardData(self.eventType, slot)
 			if itemVnum:
 				self.tooltipItem.ClearToolTip()
 				self.tooltipItem.AddItemData(itemVnum, 0)
@@ -146,6 +165,8 @@ class EventOverview(ui.ScriptWindow):
 		eventMgr.EVENT_TYPE_OX : localeInfo.TOOLTIP_EVENT_TYPE_OX,
 		eventMgr.EVENT_TYPE_TANAKA : localeInfo.TOOLTIP_EVENT_TYPE_TANAKA,
 	}
+	if hasattr(eventMgr, "EVENT_TYPE_RUMI"):
+		EVENT_NAME_DICT[eventMgr.EVENT_TYPE_RUMI] = "Okey Kart Etkinli\xf0i"
 	
 	def __init__(self):
 		ui.ScriptWindow.__init__(self)
@@ -157,7 +178,6 @@ class EventOverview(ui.ScriptWindow):
 		self.weekendDict = {}
 		self.weekDict = {}
 		self.activeEventDict = {}
-		self.treasureHuntButton = None
 		self.updateTime = 0
 		
 		self.__BuildCalendar()
@@ -202,20 +222,6 @@ class EventOverview(ui.ScriptWindow):
 			
 			self.__SetCalendarWeek(self.calendarWeek)
 
-			if getattr(app, "ENABLE_TREASURE_HUNT", False):
-				btn = ui.Button()
-				btn.SetParent(self.board)
-				btn.SetUpVisual("d:/ymir work/ui/public/large_button_01.sub")
-				btn.SetOverVisual("d:/ymir work/ui/public/large_button_02.sub")
-				btn.SetDownVisual("d:/ymir work/ui/public/large_button_03.sub")
-				btn.SetText("Hazine Av\xfd")
-				btn.SetPosition(12, 98)
-				btn.SetEvent(ui.__mem_func__(self.__OnClickTreasureHuntButton))
-				btn.Show()
-				self.treasureHuntButton = btn
-				self.SetSize(self.GetWidth(), 126)
-				self.board.SetSize(self.board.GetWidth(), 126)
-
 		except:
 			import exception
 			exception.Abort("EventOverview.__LoadScript.UIScript/EventOverviewWindow.py")
@@ -248,10 +254,6 @@ class EventOverview(ui.ScriptWindow):
 				weekCount += 1
 				weekDays = []
 		
-	def __OnClickTreasureHuntButton(self):
-		if self.interface and hasattr(self.interface, "OpenTreasureHunt"):
-			self.interface.OpenTreasureHunt()
-
 	def Destroy(self):
 		self.ClearDictionary()
 		
@@ -443,21 +445,44 @@ class EventOverview(ui.ScriptWindow):
 						self.activeEventDict[id] = eventReward
 						
 					activeEventCount += 1
+
+		treasureKey = "TREASURE_HUNT"
+		if getattr(app, "ENABLE_TREASURE_HUNT", False) and getattr(constInfo, "IS_ENABLE_TREASURE_HUNT_EVENT", False):
+			end_ts = getattr(constInfo, "TREASURE_HUNT_END_TIME", 0)
+			currentTime = int(time.time())
+			durText = localeInfo.SecondToDHM(end_ts - currentTime) if end_ts > currentTime else "Etkinlik Aktif"
+			if treasureKey not in self.activeEventDict:
+				eventReward = EventRewardList(self)
+				eventReward.SetParent(self)
+				eventReward.SetPosition(0, 100 + 20 + (50 * activeEventCount))
+				eventReward.SetEventButtonText("Hazine Av\xfd Etkinli\xf0i")
+				eventReward.SetEventText(durText)
+				eventReward.SetRewardItemSlot(EVENT_TYPE_TREASURE_HUNT)
+				eventReward.Show()
+
+				self.SetSize(self.GetWidth(), 202 + 50 * activeEventCount)
+				self.board.SetSize(self.board.GetWidth(), 202 + 50 * activeEventCount)
+
+				self.activeEventDict[treasureKey] = eventReward
+			else:
+				self.activeEventDict[treasureKey].SetEventText(durText)
+				self.activeEventDict[treasureKey].SetPosition(0, 100 + 20 + (50 * activeEventCount))
+
+			activeEventCount += 1
+		elif treasureKey in self.activeEventDict:
+			self.activeEventDict[treasureKey].Hide()
+			del self.activeEventDict[treasureKey]
+			self.ArrangeEventRewardPosition()
 					
 		if activeEventCount:
 			if not self.eventRewardBar.IsShow():
 				self.eventRewardBar.Show()
-			if self.treasureHuntButton:
-				self.treasureHuntButton.SetPosition(12, self.GetHeight() - 28)
 		else:
 			if self.eventRewardBar.IsShow():
 				self.eventRewardBar.Hide()
 
-			baseH = 126 if self.treasureHuntButton else 100
-			self.SetSize(self.GetWidth(), baseH)
-			self.board.SetSize(self.board.GetWidth(), baseH)
-			if self.treasureHuntButton:
-				self.treasureHuntButton.SetPosition(12, 98)
+			self.SetSize(self.GetWidth(), 100)
+			self.board.SetSize(self.board.GetWidth(), 100)
 				
 					
 	def ArrangeEventRewardPosition(self):
@@ -469,9 +494,6 @@ class EventOverview(ui.ScriptWindow):
 			self.board.SetSize(self.board.GetWidth(), 202 + 50 * eventCount)
 			
 			eventCount += 1
-		if self.treasureHuntButton:
-			yPos = (self.GetHeight() - 28) if eventCount else 98
-			self.treasureHuntButton.SetPosition(12, yPos)
 		
 	def OnUpdate(self):
 		if self.updateTime < app.GetTime():
