@@ -1163,8 +1163,8 @@ float4 ps_main(VS_OUTPUT input) : COLOR0
         float n2 = FBM(cloudUV2);
         float cloudMask1 = smoothstep(0.46f, 0.78f, n1) * smoothstep(0.01f, 0.22f, dir.z);
         float cloudMask2 = smoothstep(0.52f, 0.82f, n2) * smoothstep(0.05f, 0.30f, dir.z) * 0.45f;
-        float3 cloudCol1 = lerp(g_vHorizonColor.rgb * 1.05f, g_vSunColor.rgb * 1.15f + float3(0.25f, 0.25f, 0.25f), 0.45f + 0.55f * pow(sunDot, 3.0f));
-        float3 cloudCol2 = lerp(g_vZenithColor.rgb * 0.9f, g_vSunColor.rgb + float3(0.30f, 0.30f, 0.30f), 0.50f + 0.50f * pow(sunDot, 4.0f));
+        float3 cloudCol1 = lerp(g_vHorizonColor.rgb * 1.05f, g_vSunColor.rgb * 1.15f, 0.45f + 0.55f * pow(sunDot, 3.0f));
+        float3 cloudCol2 = lerp(g_vZenithColor.rgb * 0.9f, g_vSunColor.rgb, 0.50f + 0.50f * pow(sunDot, 4.0f));
         sky = lerp(sky, cloudCol2, cloudMask2);
         sky = lerp(sky, cloudCol1, cloudMask1 * 0.65f);
     }
@@ -1265,6 +1265,9 @@ void CSkyBox::RenderAtmospheric(const D3DXVECTOR3& c_rv3SunDir, const D3DXCOLOR&
 
 void CSkyBox::RenderCloud()
 {
+	if (m_lpSkyVS && m_lpSkyPS)
+		return;
+
 	CGraphicImageInstance* pCloudGraphicImageInstance = m_GraphicImageInstanceMap[m_FaceCloud.m_strfacename];
 	if (!pCloudGraphicImageInstance)
 		return;
