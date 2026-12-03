@@ -1085,20 +1085,72 @@ float4 ps_main(VS_OUTPUT input) : COLOR0
     float disc     = smoothstep(0.9994f, 0.99985f, cosTheta) * 1.15f;
     sky += g_vSunColor.rgb * (mieWide + mieTight + disc) * g_vTimeStars.z;
 
-    // Night stars
-    if (g_vTimeStars.y > 0.01f && dir.z > 0.03f)
+    // Night & Full Moon Sky: Milky Way Band + Async Twinkling Stars + Shooting Stars + Moon Corona
+    if (g_vTimeStars.y > 0.01f && dir.z > 0.02f)
     {
-        float2 starUV = dir.xy / (dir.z + 0.35f) * 85.0f;
-        float2 cell = floor(starUV);
-        float2 local = frac(starUV) - 0.5f;
-        float rnd = Hash21(cell);
-        if (rnd > 0.965f)
+        float nightAlpha = g_vTimeStars.y * smoothstep(0.02f, 0.20f, dir.z);
+
+        // 1. Milky Way Galaxy Band (diagonal nebula dust + dark dust lanes)
+        float bandCoord = dir.x * 0.62f + dir.y * 0.55f - dir.z * 0.56f;
+        float bandMask = exp(-bandCoord * bandCoord * 10.0f);
+        float2 mwUV = float2(dir.x - dir.y, dir.z * 1.6f + dir.x * 0.4f) * 2.4f;
+        float mwNebula = FBM(mwUV);
+        float mwDust = smoothstep(0.42f, 0.72f, FBM(mwUV * 2.4f + float2(5.2f, 8.7f)));
+        float3 mwColor = lerp(float3(0.06f, 0.12f, 0.30f), float3(0.16f, 0.09f, 0.32f), mwNebula);
+        mwColor = lerp(mwColor, float3(0.36f, 0.25f, 0.14f), smoothstep(0.55f, 0.85f, mwNebula) * 0.55f);
+        sky += mwColor * bandMask * (1.0f - mwDust * 0.65f) * nightAlpha * 0.85f;
+
+        // 2. Asynchronous Twinkling Stars (2 layers with per-star phase/frequency & color temperature)
+        float2 starUV1 = dir.xy / (dir.z + 0.32f) * 78.0f;
+        float2 cell1 = floor(starUV1);
+        float2 local1 = frac(starUV1) - 0.5f;
+        float rnd1 = Hash21(cell1);
+        if (rnd1 > 0.962f)
         {
-            float d = length(local);
-            float twinkle = 0.7f + 0.3f * sin(g_vTimeStars.x * 2.5f + rnd * 50.0f);
-            float star = smoothstep(0.22f, 0.02f, d) * twinkle * g_vTimeStars.y * saturate(dir.z * 4.0f);
-            sky += float3(0.85f, 0.90f, 1.0f) * star;
+            float d1 = length(local1);
+            float freq1 = 1.6f + Hash21(cell1 + float2(19.3f, 4.1f)) * 4.4f;
+            float phase1 = Hash21(cell1 + float2(7.1f, 13.7f)) * 6.2831f;
+            float twinkle1 = 0.55f + 0.45f * sin(g_vTimeStars.x * freq1 + phase1);
+            float3 tint1 = lerp(float3(0.75f, 0.86f, 1.0f), float3(1.0f, 0.91f, 0.72f), Hash21(cell1 + float2(3.7f, 9.2f)));
+            sky += tint1 * smoothstep(0.22f, 0.02f, d1) * twinkle1 * nightAlpha;
         }
+
+        float2 starUV2 = dir.xy / (dir.z + 0.38f) * 145.0f + float2(11.3f, 27.9f);
+        float2 cell2 = floor(starUV2);
+        float2 local2 = frac(starUV2) - 0.5f;
+        float rnd2 = Hash21(cell2);
+        if (rnd2 > 0.972f)
+        {
+            float d2 = length(local2);
+            float freq2 = 2.0f + Hash21(cell2 + float2(5.1f, 23.4f)) * 5.0f;
+            float phase2 = Hash21(cell2 + float2(14.9f, 2.3f)) * 6.2831f;
+            float twinkle2 = 0.50f + 0.50f * sin(g_vTimeStars.x * freq2 + phase2);
+            float3 tint2 = lerp(float3(0.80f, 0.88f, 1.0f), float3(1.0f, 0.94f, 0.80f), Hash21(cell2 + float2(8.1f, 6.4f)));
+            sky += tint2 * smoothstep(0.20f, 0.02f, d2) * twinkle2 * nightAlpha * 0.75f;
+        }
+
+        // 3. Shooting Stars (every 8 seconds, thin bright meteor streak)
+        float meteorSlot = floor(g_vTimeStars.x / 8.0f);
+        float meteorT = frac(g_vTimeStars.x / 8.0f);
+        if (meteorT < 0.16f)
+        {
+            float life = meteorT / 0.16f;
+            float fade = sin(life * 3.14159f);
+            float2 mStart = float2(Hash21(float2(meteorSlot, 1.3f)) - 0.5f, Hash21(float2(meteorSlot, 4.7f)) - 0.5f) * 1.3f;
+            float2 mDir = normalize(float2(Hash21(float2(meteorSlot, 9.1f)) - 0.5f, Hash21(float2(meteorSlot, 13.7f)) - 0.5f));
+            float2 mHead = mStart + mDir * (life * 0.55f);
+            float2 mTail = mHead - mDir * 0.16f;
+            float2 skyProj = dir.xy / (dir.z + 0.35f);
+            float2 seg = mHead - mTail;
+            float proj = saturate(dot(skyProj - mTail, seg) / max(dot(seg, seg), 0.0001f));
+            float distSeg = length(skyProj - (mTail + seg * proj));
+            float streak = exp(-distSeg * 180.0f) * proj * fade;
+            sky += float3(0.85f, 0.94f, 1.0f) * streak * 2.2f * nightAlpha;
+        }
+
+        // 4. Moon Corona glow in night/full-moon direction
+        float moonCorona = pow(sunDot, 16.0f) * 0.22f + pow(sunDot, 128.0f) * 0.45f;
+        sky += float3(0.75f, 0.84f, 0.98f) * moonCorona * nightAlpha;
     }
 
     // Soft moving procedural clouds

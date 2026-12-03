@@ -1220,12 +1220,65 @@ void CMapOutdoor::RenderRain()
 	if (!pCam)
 		return;
 
-	const D3DXVECTOR3 vCenter = (pCam->GetEye() + pCam->GetTarget()) * 0.5f;
+	D3DXVECTOR3 vCamDir = pCam->GetTarget() - pCam->GetEye();
+	vCamDir.z = 0.0f;
+	const float fDirLen = sqrtf(vCamDir.x * vCamDir.x + vCamDir.y * vCamDir.y);
+	if (fDirLen > 0.001f)
+	{
+		vCamDir.x /= fDirLen;
+		vCamDir.y /= fDirLen;
+	}
+	else
+	{
+		vCamDir = D3DXVECTOR3(0.0f, 1.0f, 0.0f);
+	}
+
+	const D3DXVECTOR3 vEye = pCam->GetEye();
+	const D3DXVECTOR3 vCenter(vEye.x + vCamDir.x * 800.0f, vEye.y + vCamDir.y * 800.0f, (vEye.z + pCam->GetTarget().z) * 0.5f);
 	const float fTime = (float)dwNow * 0.001f;
 	const D3DXCOLOR& kAtmosTint = STATEMANAGER.GetAtmosphereLightTint();
 	const BYTE rCol = (BYTE)min(255, max(20, (int)(220.0f * kAtmosTint.r)));
 	const BYTE gCol = (BYTE)min(255, max(24, (int)(235.0f * kAtmosTint.g)));
 	const BYTE bCol = (BYTE)min(255, max(35, (int)(255.0f * kAtmosTint.b)));
+
+	static const int c_iGridRes = 64;
+	static const float c_fRadius = 4500.0f;
+	static const float c_fBoxSize = c_fRadius * 2.0f;
+	static float s_afGridH[c_iGridRes * c_iGridRes];
+	static float s_fGridOriginX = 0.0f;
+	static float s_fGridOriginY = 0.0f;
+	static bool s_bGridInit = false;
+
+	const float fCurOriginX = vCenter.x - c_fRadius;
+	const float fCurOriginY = vCenter.y - c_fRadius;
+	if (!s_bGridInit || fabsf(fCurOriginX - s_fGridOriginX) > 256.0f || fabsf(fCurOriginY - s_fGridOriginY) > 256.0f)
+	{
+		s_fGridOriginX = fCurOriginX;
+		s_fGridOriginY = fCurOriginY;
+		s_bGridInit = true;
+		const float fStep = c_fBoxSize / (float)(c_iGridRes - 1);
+		for (int gy = 0; gy < c_iGridRes; ++gy)
+		{
+			const float wy = s_fGridOriginY + (float)gy * fStep;
+			for (int gx = 0; gx < c_iGridRes; ++gx)
+				s_afGridH[gy * c_iGridRes + gx] = GetHeight(s_fGridOriginX + (float)gx * fStep, wy);
+		}
+	}
+
+	auto sampleCachedHeight = [&](float wx, float wy) -> float
+	{
+		const float fx = (wx - s_fGridOriginX) / c_fBoxSize * (float)(c_iGridRes - 1);
+		const float fy = (wy - s_fGridOriginY) / c_fBoxSize * (float)(c_iGridRes - 1);
+		const int ix = max(0, min(c_iGridRes - 2, (int)fx));
+		const int iy = max(0, min(c_iGridRes - 2, (int)fy));
+		const float tx = min(1.0f, max(0.0f, fx - (float)ix));
+		const float ty = min(1.0f, max(0.0f, fy - (float)iy));
+		const float h00 = s_afGridH[iy * c_iGridRes + ix];
+		const float h10 = s_afGridH[iy * c_iGridRes + ix + 1];
+		const float h01 = s_afGridH[(iy + 1) * c_iGridRes + ix];
+		const float h11 = s_afGridH[(iy + 1) * c_iGridRes + ix + 1];
+		return (h00 * (1.0f - tx) + h10 * tx) * (1.0f - ty) + (h01 * (1.0f - tx) + h11 * tx) * ty;
+	};
 
 	struct SRainVertex
 	{
@@ -1233,8 +1286,8 @@ void CMapOutdoor::RenderRain()
 		DWORD color;
 	};
 
-	static const int c_iRainDrops = 2500;
-	static const int c_iSplashes = 180;
+	static const int c_iRainDrops = 2400;
+	static const int c_iSplashes = 160;
 	static SRainVertex s_aRainVerts[c_iRainDrops * 2 + c_iSplashes * 4];
 
 	for (int i = 0; i < c_iRainDrops; ++i)
@@ -1250,15 +1303,30 @@ void CMapOutdoor::RenderRain()
 		const float gust = sinf(fTime * 1.4f + rx * 6.2831f) * 8.0f;
 		const float windX   = ((layer == 0) ? 14.0f : (layer == 1 ? 9.0f : 5.0f)) + angleVar + gust;
 		const float windY   = ((layer == 0) ? 8.0f  : (layer == 1 ? 5.0f : 3.0f)) - angleVar * 0.5f;
-		const DWORD alphaTop = (layer == 0) ? 0x48   : (layer == 1 ? 0x34    : 0x22);
-		const DWORD alphaBot = (layer == 0) ? 0xB0   : (layer == 1 ? 0x80    : 0x55);
 
-		const float x = vCenter.x + (rx - 0.5f) * 4000.0f;
-		const float y = vCenter.y + (ry - 0.5f) * 4000.0f;
+		const float x = vCenter.x + (rx - 0.5f) * c_fBoxSize;
+		const float y = vCenter.y + (ry - 0.5f) * c_fBoxSize;
+		const float dx = x - vEye.x;
+		const float dy = y - vEye.y;
+		const float fDist = sqrtf(dx * dx + dy * dy);
+		const float fDistFade = min(1.0f, max(0.0f, 1.0f - max(0.0f, fDist - 1800.0f) / 2700.0f));
+
+		const float fDropGroundZ = sampleCachedHeight(x, y);
 		const float fFall = fmodf(rz * 1800.0f + fTime * speed, 1800.0f);
-		const float zTop = vCenter.z + 1150.0f - fFall;
-		const float zBot = zTop - length;
+		const float zTop = max(vCenter.z, fDropGroundZ) + 1150.0f - fFall;
+		float zBot = zTop - length;
 
+		if (fDistFade <= 0.02f || zTop <= fDropGroundZ + 2.0f)
+		{
+			s_aRainVerts[i * 2 + 0] = { x, y, fDropGroundZ, 0 };
+			s_aRainVerts[i * 2 + 1] = { x, y, fDropGroundZ, 0 };
+			continue;
+		}
+		if (zBot < fDropGroundZ + 2.0f)
+			zBot = fDropGroundZ + 2.0f;
+
+		const DWORD alphaTop = (DWORD)(((layer == 0) ? 0x48 : (layer == 1 ? 0x34 : 0x22)) * fDistFade);
+		const DWORD alphaBot = (DWORD)(((layer == 0) ? 0xB0 : (layer == 1 ? 0x80 : 0x55)) * fDistFade);
 		const DWORD cTop = (alphaTop << 24) | (rCol << 16) | (gCol << 8) | bCol;
 		const DWORD cBot = (alphaBot << 24) | (rCol << 16) | (gCol << 8) | bCol;
 
@@ -1266,23 +1334,26 @@ void CMapOutdoor::RenderRain()
 		s_aRainVerts[i * 2 + 1] = { x - windX, y - windY, zBot, cBot };
 	}
 
-	const float fGroundZ = m_v3Player.z + 4.0f;
 	for (int s = 0; s < c_iSplashes; ++s)
 	{
 		const float phase = fmodf(fTime * 4.5f + (float)s * 0.137f, 1.0f);
 		const int seed = s + (int)(fTime * 4.5f + (float)s * 0.137f) * 197;
 		const float sx = (float)(((seed * 73856093) ^ 19349663) & 0xFFFF) / 65535.0f;
 		const float sy = (float)(((seed * 83492791) ^ 29712150) & 0xFFFF) / 65535.0f;
-		const float x = m_v3Player.x + (sx - 0.5f) * 2400.0f;
-		const float y = m_v3Player.y + (sy - 0.5f) * 2400.0f;
-		const float rad = 4.0f + phase * 14.0f;
-		const DWORD a = (DWORD)((1.0f - phase) * 140.0f);
+		const float x = m_v3Player.x + (sx - 0.5f) * 2600.0f;
+		const float y = m_v3Player.y + (sy - 0.5f) * 2600.0f;
+		const float fSplashZ = GetHeight(x, y) + 2.0f;
+		const float dHx = (GetHeight(x + 40.0f, y) - GetHeight(x - 40.0f, y)) / 80.0f;
+		const float dHy = (GetHeight(x, y + 40.0f) - GetHeight(x, y - 40.0f)) / 80.0f;
+		const float fNormalZ = 1.0f / sqrtf(1.0f + dHx * dHx + dHy * dHy);
+		const float rad = (fNormalZ > 0.80f) ? (4.0f + phase * 12.0f) : 0.0f;
+		const DWORD a = (fNormalZ > 0.80f) ? (DWORD)((1.0f - phase) * 125.0f) : 0;
 		const DWORD sc = (a << 24) | (rCol << 16) | (gCol << 8) | bCol;
 		const int base = c_iRainDrops * 2 + s * 4;
-		s_aRainVerts[base + 0] = { x - rad, y, fGroundZ, sc };
-		s_aRainVerts[base + 1] = { x + rad, y, fGroundZ, sc };
-		s_aRainVerts[base + 2] = { x, y - rad, fGroundZ, sc };
-		s_aRainVerts[base + 3] = { x, y + rad, fGroundZ, sc };
+		s_aRainVerts[base + 0] = { x - rad, y, fSplashZ, sc };
+		s_aRainVerts[base + 1] = { x + rad, y, fSplashZ, sc };
+		s_aRainVerts[base + 2] = { x, y - rad, fSplashZ, sc };
+		s_aRainVerts[base + 3] = { x, y + rad, fSplashZ, sc };
 	}
 
 	D3DXMATRIX matIdentity;
@@ -1296,6 +1367,7 @@ void CMapOutdoor::RenderRain()
 	STATEMANAGER.SaveRenderState(D3DRS_ZWRITEENABLE, FALSE);
 	STATEMANAGER.SaveFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE);
 	STATEMANAGER.SetTexture(0, NULL);
+	STATEMANAGER.SetTexture(1, NULL);
 	STATEMANAGER.SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_DIFFUSE);
 	STATEMANAGER.SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
 	STATEMANAGER.SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_DIFFUSE);
@@ -1303,6 +1375,7 @@ void CMapOutdoor::RenderRain()
 
 	STATEMANAGER.DrawPrimitiveUP(D3DPT_LINELIST, c_iRainDrops + c_iSplashes * 2, s_aRainVerts, sizeof(SRainVertex));
 
+	STATEMANAGER.SetTexture(0, NULL);
 	STATEMANAGER.RestoreFVF();
 	STATEMANAGER.RestoreRenderState(D3DRS_ZWRITEENABLE);
 	STATEMANAGER.RestoreRenderState(D3DRS_DESTBLEND);
