@@ -386,7 +386,39 @@ struct FCharacterManagerCharacterInstanceListDeform
 
 void CPythonCharacterManager::Deform()
 {
-	std::for_each(m_kAliveInstMap.begin(), m_kAliveInstMap.end(), FCharacterManagerCharacterInstanceDeform());
+	if (m_kAliveInstMap.size() > 25)
+	{
+		static DWORD s_dwDeformFrame = 0;
+		++s_dwDeformFrame;
+
+		CCamera* pCam = CCameraManager::Instance().GetCurrentCamera();
+		const D3DXVECTOR3 vEye = pCam ? pCam->GetEye() : D3DXVECTOR3(0.0f, 0.0f, 0.0f);
+		const bool bHasCam = (pCam != NULL);
+		CInstanceBase* pkInstMain = GetMainInstancePtr();
+		const float fFarDeformDistSq = 2400.0f * 2400.0f;
+		DWORD dwIdx = 0;
+
+		for (TCharacterInstanceMap::iterator it = m_kAliveInstMap.begin(); it != m_kAliveInstMap.end(); ++it, ++dwIdx)
+		{
+			CInstanceBase* pkInst = it->second;
+			if (!pkInst)
+				continue;
+
+			if (bHasCam && pkInst != pkInstMain)
+			{
+				const D3DXVECTOR3& vPos = pkInst->GetGraphicThingInstanceRef().GetPosition();
+				const float dx = vPos.x - vEye.x;
+				const float dy = vPos.y - vEye.y;
+				if ((dx * dx + dy * dy) > fFarDeformDistSq && ((dwIdx + s_dwDeformFrame) & 1) != 0)
+					continue;
+			}
+			pkInst->Deform();
+		}
+	}
+	else
+	{
+		std::for_each(m_kAliveInstMap.begin(), m_kAliveInstMap.end(), FCharacterManagerCharacterInstanceDeform());
+	}
 	std::for_each(m_kDeadInstList.begin(), m_kDeadInstList.end(), FCharacterManagerCharacterInstanceListDeform());
 }
 

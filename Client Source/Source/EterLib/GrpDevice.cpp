@@ -413,7 +413,8 @@ RETRY:
 	ms_d3dPresentParameter.MultiSampleQuality = (eMultiSample != D3DMULTISAMPLE_NONE) ? dwQualityLevels : 0;
 	ms_d3dPresentParameter.Flags = (eMultiSample != D3DMULTISAMPLE_NONE) ? 0 : D3DPRESENTFLAG_LOCKABLE_BACKBUFFER;
 
-	ms_dwD3DBehavior = pkD3DModeInfo->m_dwD3DBehavior;
+	DWORD dwBehaviorFlags = pkD3DModeInfo->m_dwD3DBehavior & ~D3DCREATE_MULTITHREADED;
+	ms_dwD3DBehavior = dwBehaviorFlags;
 
 	D3DDISPLAYMODEEX kFullscreenDM;
 	if (FAILED(ms_hLastResult = ms_lpd3d->CreateDeviceEx(
@@ -421,7 +422,7 @@ RETRY:
 		D3DDEVTYPE_HAL,
 		hWnd,
 		// 2004. 1. 9 myevan 버텍스 프로세싱 방식 자동 선택 추가
-		pkD3DModeInfo->m_dwD3DBehavior,
+		dwBehaviorFlags,
 		&ms_d3dPresentParameter,
 		GetFullscreenDisplayMode(ms_d3dPresentParameter, kFullscreenDM),
 		&ms_lpd3dDevice)))

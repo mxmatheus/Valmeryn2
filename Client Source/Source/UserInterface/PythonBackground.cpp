@@ -630,6 +630,23 @@ void CPythonBackground::RenderCharacterShadowToTexture()
 	CMapOutdoor& rkMap = GetMapOutdoorRef();
 	DWORD t1 = ELTimer_GetMSec();
 
+	static DWORD s_dwShadowFrame = 0;
+	static D3DXVECTOR3 s_vLastFarCamTarget(0.0f, 0.0f, 0.0f);
+	++s_dwShadowFrame;
+
+	bool bUpdateFarCascade = true;
+	if (rkMap.HasFarShadowCascade())
+	{
+		CCamera* pCam = CCameraManager::Instance().GetCurrentCamera();
+		const D3DXVECTOR3 vCurTarget = pCam ? pCam->GetTarget() : D3DXVECTOR3(0.0f, 0.0f, 0.0f);
+		const float dx = vCurTarget.x - s_vLastFarCamTarget.x;
+		const float dy = vCurTarget.y - s_vLastFarCamTarget.y;
+		if ((s_dwShadowFrame & 1) != 0 && (dx * dx + dy * dy) < (128.0f * 128.0f))
+			bUpdateFarCascade = false;
+		else
+			s_vLastFarCamTarget = vCurTarget;
+	}
+
 #if defined(ENABLE_SHADOW_RENDER_QUALITY_OPTION)
 	switch (m_eShadowTargetLevel)
 	{
@@ -639,7 +656,7 @@ void CPythonBackground::RenderCharacterShadowToTexture()
 		D3DXMATRIX matWorld;
 		STATEMANAGER.GetTransform(D3DTS_WORLD, &matWorld);
 		CPythonCharacterManager& rkChrMgr = CPythonCharacterManager::Instance();
-		const int iCascadeCount = rkMap.HasFarShadowCascade() ? 2 : 1;
+		const int iCascadeCount = (rkMap.HasFarShadowCascade() && bUpdateFarCascade) ? 2 : 1;
 		for (int iCascade = 0; iCascade < iCascadeCount; ++iCascade)
 		{
 			if (rkMap.BeginRenderCharacterShadowToTexture(iCascade))
@@ -667,7 +684,7 @@ void CPythonBackground::RenderCharacterShadowToTexture()
 		D3DXMATRIX matWorld;
 		STATEMANAGER.GetTransform(D3DTS_WORLD, &matWorld);
 		CPythonCharacterManager& rkChrMgr = CPythonCharacterManager::Instance();
-		const int iCascadeCount = rkMap.HasFarShadowCascade() ? 2 : 1;
+		const int iCascadeCount = (rkMap.HasFarShadowCascade() && bUpdateFarCascade) ? 2 : 1;
 		for (int iCascade = 0; iCascade < iCascadeCount; ++iCascade)
 		{
 			if (rkMap.BeginRenderCharacterShadowToTexture(iCascade))

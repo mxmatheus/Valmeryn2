@@ -898,6 +898,8 @@ void CheckMD5Filenames()
 
 int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
+	SetPriorityClass(GetCurrentProcess(), HIGH_PRIORITY_CLASS);
+	timeBeginPeriod(1);
 	SetProcessDPIAware();
 
 #if defined(ENABLE_MD5_FILE_CHECK) && !defined(__DEV_CLIENT__)
@@ -1012,6 +1014,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 		MessageBox(NULL, gs_szErrorString, ApplicationStringTable_GetStringz(IDS_APP_NAME, "APP_NAME"), MB_ICONSTOP);
 
 Clean:
+	timeEndPeriod(1);
 	SAFE_FREE_GLOBAL(szArgv);
 
 	return 0;
