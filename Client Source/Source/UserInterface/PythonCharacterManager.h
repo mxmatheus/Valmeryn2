@@ -60,7 +60,7 @@ public:
 	void Deform();
 	void Render();
 	void RenderShadowMainInstance();
-	void RenderShadowAllInstances();
+	void RenderShadowAllInstances(int iCascade = 0);
 	void RenderCollision();
 
 	// Create/Delete Instance

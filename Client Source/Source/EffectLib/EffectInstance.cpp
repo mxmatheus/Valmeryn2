@@ -74,6 +74,12 @@ struct FEffectUpdator
 
 void CEffectInstance::OnUpdate()
 {
+	if (!isActive() || !isShow())
+	{
+		m_fLastTime = CTimer::Instance().GetCurrentSecond();
+		return;
+	}
+
 	Transform();
 
 #ifdef WORLD_EDITOR
@@ -91,6 +97,9 @@ void CEffectInstance::OnUpdate()
 
 void CEffectInstance::OnRender()
 {
+	if (!isActive() || !isShow())
+		return;
+
 	STATEMANAGER.SaveSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_NONE);
 	STATEMANAGER.SaveSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_NONE);
 	STATEMANAGER.SaveRenderState(D3DRS_ALPHABLENDENABLE, true);
@@ -136,6 +145,7 @@ BOOL CEffectInstance::isAlive()
 
 void CEffectInstance::SetActive()
 {
+	m_isActive = true;
 	std::for_each(
 		m_ParticleInstanceVector.begin(),
 		m_ParticleInstanceVector.end(),
@@ -152,6 +162,7 @@ void CEffectInstance::SetActive()
 
 void CEffectInstance::SetDeactive()
 {
+	m_isActive = false;
 	std::for_each(
 		m_ParticleInstanceVector.begin(),
 		m_ParticleInstanceVector.end(),
@@ -268,6 +279,7 @@ void CEffectInstance::Clear()
 void CEffectInstance::__Initialize()
 {
 	m_isAlive = false;
+	m_isActive = true;
 	m_dwFrame = 0;
 	m_pSoundInstanceVector = NULL;
 	m_fBoundingSphereRadius = 0.0f;

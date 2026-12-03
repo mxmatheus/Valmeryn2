@@ -647,7 +647,7 @@ void CPythonBackground::RenderCharacterShadowToTexture()
 				if (m_eShadowTargetLevel == SHADOW_TARGET_GROUND_AND_SOLO)
 					rkChrMgr.RenderShadowMainInstance();
 				else
-					rkChrMgr.RenderShadowAllInstances();
+					rkChrMgr.RenderShadowAllInstances(iCascade);
 
 				rkMap.RenderDirectionalShadowCasters();
 			}
@@ -675,7 +675,7 @@ void CPythonBackground::RenderCharacterShadowToTexture()
 				if (m_eShadowLevel == SHADOW_GROUND_AND_SOLO)
 					rkChrMgr.RenderShadowMainInstance();
 				else
-					rkChrMgr.RenderShadowAllInstances();
+					rkChrMgr.RenderShadowAllInstances(iCascade);
 
 				rkMap.RenderDirectionalShadowCasters();
 			}

@@ -2199,6 +2199,13 @@ void CInstanceBase::Deform()
 	if (!__CanRender())
 		return;
 
+	if (IsStone())
+	{
+		if (IsWaiting() && m_bStoneDeformedOnce)
+			return;
+		m_bStoneDeformedOnce = IsWaiting() ? true : false;
+	}
+
 	++ms_dwDeformCounter;
 
 	m_GraphicThingInstance.INSTANCEBASE_Deform();
@@ -3821,6 +3828,7 @@ void CInstanceBase::__Initialize()
 	// Moving by mouse
 	m_isTextTail = FALSE;
 	m_isGoing = FALSE;
+	m_bStoneDeformedOnce = false;
 	NEW_SetSrcPixelPosition(TPixelPosition(0, 0, 0));
 	NEW_SetDstPixelPosition(TPixelPosition(0, 0, 0));
 

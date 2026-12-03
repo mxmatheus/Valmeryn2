@@ -1,6 +1,7 @@
 #include "StdAfx.h"
 #include "../EterBase/Random.h"
 #include "../Eterlib/StateManager.h"
+#include "../EterLib/Camera.h"
 #include "EffectManager.h"
 
 void CEffectManager::GetInfo(std::string* pstInfo)
@@ -45,7 +46,7 @@ bool CEffectManager::IsAliveEffect(DWORD dwInstanceIndex)
 
 void CEffectManager::Update()
 {
-	// 2004. 3. 1. myevan. ÀÌÆåÆ® ¸ð´ÏÅÍ¸µ ÇÏ´Â ÄÚµå
+	// 2004. 3. 1. myevan. ì´íŽ™íŠ¸ ëª¨ë‹ˆí„°ë§ í•˜ëŠ” ì½”ë“œ
 	/*
 	if (GetAsyncKeyState(VK_F9))
 	{
@@ -60,9 +61,43 @@ void CEffectManager::Update()
 	}
 	*/
 
-	for (TEffectInstanceMap::iterator itor = m_kEftInstMap.begin(); itor != m_kEftInstMap.end();)
+	static DWORD s_dwEftUpdateFrame = 0;
+	++s_dwEftUpdateFrame;
+
+	CCamera* pCam = CCameraManager::Instance().GetCurrentCamera();
+	const D3DXVECTOR3 vEye = pCam ? pCam->GetEye() : D3DXVECTOR3(0.0f, 0.0f, 0.0f);
+	const bool bHasCam = (pCam != NULL);
+	const bool bCrowded = (m_kEftInstMap.size() > 60);
+	const float fMaxEffectDistSq = 4500.0f * 4500.0f;
+	const float fThrottleDistSq = 1800.0f * 1800.0f;
+	DWORD dwIdx = 0;
+
+	for (TEffectInstanceMap::iterator itor = m_kEftInstMap.begin(); itor != m_kEftInstMap.end(); ++dwIdx)
 	{
 		CEffectInstance* pEffectInstance = itor->second;
+		if (!pEffectInstance->isActive() || !pEffectInstance->isShow())
+		{
+			++itor;
+			continue;
+		}
+
+		if (bHasCam)
+		{
+			const D3DXMATRIX& mat = pEffectInstance->GetGlobalMatrix();
+			const float dx = mat._41 - vEye.x;
+			const float dy = mat._42 - vEye.y;
+			const float dSq = dx * dx + dy * dy;
+			if (dSq > fMaxEffectDistSq)
+			{
+				++itor;
+				continue;
+			}
+			if (bCrowded && dSq > fThrottleDistSq && ((dwIdx + s_dwEftUpdateFrame) % 3) != 0)
+			{
+				++itor;
+				continue;
+			}
+		}
 
 		pEffectInstance->Update(/*fElapsedTime*/);
 
@@ -100,13 +135,27 @@ void CEffectManager::Render()
 	STATEMANAGER.SetTexture(0, NULL);
 	STATEMANAGER.SetTexture(1, NULL);
 
+	CCamera* pCam = CCameraManager::Instance().GetCurrentCamera();
+	const D3DXVECTOR3 vEye = pCam ? pCam->GetEye() : D3DXVECTOR3(0.0f, 0.0f, 0.0f);
+	const bool bHasCam = (pCam != NULL);
+	const float fMaxRenderDistSq = 4500.0f * 4500.0f;
+
 	if (m_isDisableSortRendering)
 	{
-		for (TEffectInstanceMap::iterator itor = m_kEftInstMap.begin(); itor != m_kEftInstMap.end();)
+		for (TEffectInstanceMap::iterator itor = m_kEftInstMap.begin(); itor != m_kEftInstMap.end(); ++itor)
 		{
 			CEffectInstance* pEffectInstance = itor->second;
+			if (!pEffectInstance->isActive() || !pEffectInstance->isShow())
+				continue;
+			if (bHasCam)
+			{
+				const D3DXMATRIX& mat = pEffectInstance->GetGlobalMatrix();
+				const float dx = mat._41 - vEye.x;
+				const float dy = mat._42 - vEye.y;
+				if ((dx * dx + dy * dy) > fMaxRenderDistSq)
+					continue;
+			}
 			pEffectInstance->Render();
-			++itor;
 		}
 	}
 	else
@@ -117,7 +166,20 @@ void CEffectManager::Render()
 		TEffectInstanceMap& rkMap_pkEftInstSrc = m_kEftInstMap;
 		TEffectInstanceMap::iterator i;
 		for (i = rkMap_pkEftInstSrc.begin(); i != rkMap_pkEftInstSrc.end(); ++i)
-			s_kVct_pkEftInstSort.push_back(i->second);
+		{
+			CEffectInstance* pEffectInstance = i->second;
+			if (!pEffectInstance->isActive() || !pEffectInstance->isShow())
+				continue;
+			if (bHasCam)
+			{
+				const D3DXMATRIX& mat = pEffectInstance->GetGlobalMatrix();
+				const float dx = mat._41 - vEye.x;
+				const float dy = mat._42 - vEye.y;
+				if ((dx * dx + dy * dy) > fMaxRenderDistSq)
+					continue;
+			}
+			s_kVct_pkEftInstSort.push_back(pEffectInstance);
+		}
 
 		std::sort(s_kVct_pkEftInstSort.begin(), s_kVct_pkEftInstSort.end(), CEffectManager_LessEffectInstancePtrRenderOrder());
 		std::for_each(s_kVct_pkEftInstSort.begin(), s_kVct_pkEftInstSort.end(), CEffectManager_FEffectInstanceRender());

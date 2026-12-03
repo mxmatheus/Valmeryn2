@@ -376,6 +376,9 @@ void CStateManager::RestoreMaterial()
 
 void CStateManager::SetMaterial(const D3DMATERIAL9* pMaterial)
 {
+	if (memcmp(&m_CurrentState.m_D3DMaterial, pMaterial, sizeof(D3DMATERIAL9)) == 0)
+		return;
+
 	m_lpD3DDev->SetMaterial(pMaterial);
 	m_CurrentState.m_D3DMaterial = *pMaterial;
 }

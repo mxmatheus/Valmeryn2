@@ -1334,6 +1334,7 @@ protected:
 	DWORD m_dwNextUpdateHeightTime;
 
 	bool m_isGoing;
+	bool m_bStoneDeformedOnce;
 
 	TPixelPosition m_kPPosDust;
 

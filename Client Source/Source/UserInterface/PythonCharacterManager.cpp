@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "pythoncharactermanager.h"
 #include "PythonBackground.h"
+#include "PythonSystem.h"
 #include "PythonNonPlayer.h"
 #include "AbstractPlayer.h"
 #include "packet.h"
@@ -289,8 +290,8 @@ void CPythonCharacterManager::UpdateTransform()
 
 			pSrcInstance->CheckAdvancing();
 
-			// 2004.08.02.myevan.IsAttacked ÀÏ °æ¿ì Á×¾úÀ»¶§µµ Ã¼Å©ÇÏ¹Ç·Î, 
-			// ½ÇÁúÀûÀ¸·Î °Å¸®°¡ º¯°æµÇ´Â IsPushingÀÏ¶§¸¸ Ã¼Å©ÇÏµµ·Ï ÇÑ´Ù
+			// 2004.08.02.myevan.IsAttacked ì¼ ê²½ìš° ì£½ì—ˆì„ë•Œë„ ì²´í¬í•˜ë¯€ë¡œ, 
+			// ì‹¤ì§ˆì ìœ¼ë¡œ ê±°ë¦¬ê°€ ë³€ê²½ë˜ëŠ” IsPushingì¼ë•Œë§Œ ì²´í¬í•˜ë„ë¡ í•œë‹¤
 			if (pSrcInstance->IsPushing())
 				rkBG.CheckAdvancing(pSrcInstance);
 		}
@@ -525,17 +526,51 @@ void CPythonCharacterManager::RenderShadowMainInstance()
 		pkInstMain->RenderToShadowMap();
 }
 
-struct FCharacterManagerCharacterInstanceRenderToShadowMap
+void CPythonCharacterManager::RenderShadowAllInstances(int iCascade)
 {
-	inline void operator () (const std::pair<DWORD, CInstanceBase*>& cr_Pair)
-	{
-		cr_Pair.second->RenderToShadowMap();
-	}
-};
+	CCamera* pCam = CCameraManager::Instance().GetCurrentCamera();
+	const D3DXVECTOR3 vCenter = pCam ? pCam->GetTarget() : D3DXVECTOR3(0.0f, 0.0f, 0.0f);
+	const bool bIsFarOrLow = (iCascade > 0 || CPythonSystem::Instance().GetShadowQualityLevel() < 2);
+	const float fStoneMaxDistSq = bIsFarOrLow ? (2400.0f * 2400.0f) : (2600.0f * 2600.0f);
+	const float fClusterDistSq = 180.0f * 180.0f;
 
-void CPythonCharacterManager::RenderShadowAllInstances()
-{
-	std::for_each(m_kAliveInstMap.begin(), m_kAliveInstMap.end(), FCharacterManagerCharacterInstanceRenderToShadowMap());
+	static std::vector<D3DXVECTOR3> s_kStoneShadowPositions;
+	s_kStoneShadowPositions.clear();
+
+	for (TCharacterInstanceMap::iterator it = m_kAliveInstMap.begin(); it != m_kAliveInstMap.end(); ++it)
+	{
+		CInstanceBase* pkInst = it->second;
+		if (!pkInst)
+			continue;
+
+		if (pkInst->IsStone())
+		{
+			const D3DXVECTOR3& vPos = pkInst->GetGraphicThingInstanceRef().GetPosition();
+			const float dx = vPos.x - vCenter.x;
+			const float dy = vPos.y - vCenter.y;
+			const float dSq = dx * dx + dy * dy;
+			if (dSq > fStoneMaxDistSq)
+				continue;
+
+			bool bClustered = false;
+			for (size_t k = 0; k < s_kStoneShadowPositions.size(); ++k)
+			{
+				const float cdx = vPos.x - s_kStoneShadowPositions[k].x;
+				const float cdy = vPos.y - s_kStoneShadowPositions[k].y;
+				if ((cdx * cdx + cdy * cdy) < fClusterDistSq)
+				{
+					bClustered = true;
+					break;
+				}
+			}
+			if (bClustered)
+				continue;
+
+			s_kStoneShadowPositions.push_back(vPos);
+		}
+
+		pkInst->RenderToShadowMap();
+	}
 }
 
 struct FCharacterManagerCharacterInstanceRenderCollision
@@ -742,7 +777,7 @@ void CPythonCharacterManager::__UpdatePickedActorList()
 	for (i = m_kAliveInstMap.begin(); i != m_kAliveInstMap.end(); ++i)
 	{
 		CInstanceBase* pkInstEach = i->second;
-		// 2004.07.17.levites.isShow¸¦ ViewFrustumCheck·Î º¯°æ
+		// 2004.07.17.levites.isShowë¥¼ ViewFrustumCheckë¡œ ë³€ê²½
 		if (pkInstEach->CanPickInstance())
 		{
 			if (pkInstEach->IsDead())
@@ -805,7 +840,7 @@ void CPythonCharacterManager::__NEW_Pick()
 		}
 #endif
 
-	// Á¤¹ĞÇÑ Ã¼Å©
+	// ì •ë°€í•œ ì²´í¬
 	{
 		std::vector<CInstanceBase*>::iterator f;
 		for (f = m_kVct_pkInstPicked.begin(); f != m_kVct_pkInstPicked.end(); ++f)
@@ -827,7 +862,7 @@ void CPythonCharacterManager::__NEW_Pick()
 		}
 	}
 
-	// ¸øÃ£°ÚÀ¸¸é °Á ¼ø¼­´ë·Î
+	// ëª»ì°¾ê² ìœ¼ë©´ ê± ìˆœì„œëŒ€ë¡œ
 	{
 		std::vector<CInstanceBase*>::iterator f;
 		for (f = m_kVct_pkInstPicked.begin(); f != m_kVct_pkInstPicked.end(); ++f)
