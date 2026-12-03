@@ -7,6 +7,89 @@
 #include "../UserInterface/PythonSystem.h"
 #include "../UserInterface/PythonBackground.h"
 
+static LPDIRECT3DVERTEXSHADER9 s_lpFlatShadowSlopeVS = NULL;
+static LPDIRECT3DPIXELSHADER9  s_lpFlatShadowSlopePS = NULL;
+static bool s_bFlatShadowSlopeTried = false;
+
+static const char* s_szFlatShadowSlopeVS = R"(
+float4x4 g_matWorldViewProj  : register(c0);
+float4x4 g_matWorldShadowUV  : register(c4);
+float4   g_vLightDir         : register(c8);
+
+struct VS_INPUT
+{
+    float3 Position : POSITION0;
+    float3 Normal   : NORMAL0;
+};
+
+struct VS_OUTPUT
+{
+    float4 Position  : POSITION0;
+    float2 ShadowUV  : TEXCOORD0;
+    float  SlopeMask : TEXCOORD1;
+};
+
+VS_OUTPUT vs_main(VS_INPUT input)
+{
+    VS_OUTPUT o;
+    float4 pos = float4(input.Position, 1.0f);
+    o.Position = mul(pos, g_matWorldViewProj);
+    o.ShadowUV = mul(pos, g_matWorldShadowUV).xy;
+    float3 n = normalize(input.Normal);
+    float flatMask = saturate((n.z - 0.65f) / 0.20f);
+    float ndotlMask = saturate((dot(n, normalize(g_vLightDir.xyz)) - 0.15f) / 0.25f);
+    o.SlopeMask = flatMask * ndotlMask;
+    return o;
+}
+)";
+
+static const char* s_szFlatShadowSlopePS = R"(
+sampler2D g_ShadowSampler : register(s0);
+float4    g_vAtmosTint    : register(c0);
+
+struct VS_OUTPUT
+{
+    float4 Position  : POSITION0;
+    float2 ShadowUV  : TEXCOORD0;
+    float  SlopeMask : TEXCOORD1;
+};
+
+float4 ps_main(VS_OUTPUT input) : COLOR0
+{
+    float3 shadowTex = tex2D(g_ShadowSampler, input.ShadowUV).rgb;
+    float3 shadowCol = lerp(float3(1.0f, 1.0f, 1.0f), shadowTex, input.SlopeMask);
+    return float4(shadowCol * g_vAtmosTint.rgb, 1.0f);
+}
+)";
+
+static void EnsureFlatShadowSlopeShaders(LPDIRECT3DDEVICE9EX lpDev)
+{
+    if (s_bFlatShadowSlopeTried || !lpDev)
+        return;
+    s_bFlatShadowSlopeTried = true;
+
+    LPD3DXBUFFER code = NULL, err = NULL;
+    if (SUCCEEDED(D3DXCompileShader(s_szFlatShadowSlopeVS, (UINT)strlen(s_szFlatShadowSlopeVS), NULL, NULL, "vs_main", "vs_3_0", 0, &code, &err, NULL)))
+    {
+        lpDev->CreateVertexShader((const DWORD*)code->GetBufferPointer(), &s_lpFlatShadowSlopeVS);
+        code->Release();
+    }
+    else if (err)
+    {
+        err->Release();
+    }
+    code = NULL; err = NULL;
+    if (SUCCEEDED(D3DXCompileShader(s_szFlatShadowSlopePS, (UINT)strlen(s_szFlatShadowSlopePS), NULL, NULL, "ps_main", "ps_3_0", 0, &code, &err, NULL)))
+    {
+        lpDev->CreatePixelShader((const DWORD*)code->GetBufferPointer(), &s_lpFlatShadowSlopePS);
+        code->Release();
+    }
+    else if (err)
+    {
+        err->Release();
+    }
+}
+
 void CMapOutdoor::__RenderTerrain_RenderHardwareTransformPatch()
 {
 	DWORD dwFogColor;
@@ -698,35 +781,68 @@ void CMapOutdoor::__HardwareTransformPatch_RenderPatchSplat(long patchnum, WORD 
 
 		if (m_bDrawChrShadow)
 		{
-			STATEMANAGER.SetTransform(D3DTS_TEXTURE0, &m_matDynamicShadow);
+			EnsureFlatShadowSlopeShaders(ms_lpd3dDevice);
 			STATEMANAGER.SetTexture(0, m_lpCharacterShadowMapTexture);
-			STATEMANAGER.SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
-			STATEMANAGER.SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
-			STATEMANAGER.SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
 			STATEMANAGER.SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_BORDER);
 			STATEMANAGER.SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_BORDER);
 			STATEMANAGER.SetSamplerState(0, D3DSAMP_BORDERCOLOR, 0xFFFFFFFF);
 			STATEMANAGER.SetSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR);
 			STATEMANAGER.SetSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
 			STATEMANAGER.SetSamplerState(0, D3DSAMP_MIPFILTER, D3DTEXF_LINEAR);
-
-			if (m_iAtmospherePreset == 5)
-			{
-				STATEMANAGER.SetRenderState(D3DRS_TEXTUREFACTOR, 0xFF262626);
-				STATEMANAGER.SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_TFACTOR);
-				STATEMANAGER.SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
-			}
-
 			STATEMANAGER.SetTexture(1, NULL);
-			STATEMANAGER.SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_DISABLE);
 
-			ms_faceCount += wPrimitiveCount;
-			STATEMANAGER.DrawIndexedPrimitive(ePrimitiveType, 0, m_iPatchTerrainVertexCount, 0, wPrimitiveCount);
-			++m_iRenderedSplatNum;
-
-			if (m_iAtmospherePreset == 5)
+			const D3DXCOLOR& kAtmosTint = STATEMANAGER.GetAtmosphereLightTint();
+			const float fWetDark = 1.0f - 0.22f * m_fWetness;
+			if (s_lpFlatShadowSlopeVS && s_lpFlatShadowSlopePS)
 			{
-				STATEMANAGER.SetRenderState(D3DRS_TEXTUREFACTOR, dwFogColor);
+				D3DXMATRIX matWorld, matWVP, matWorldShadowUV;
+				STATEMANAGER.GetTransform(D3DTS_WORLD, &matWorld);
+				D3DXMatrixMultiply(&matWVP, &matWorld, &ms_matView);
+				D3DXMatrixMultiply(&matWVP, &matWVP, &ms_matProj);
+				D3DXMatrixTranspose(&matWVP, &matWVP);
+
+				D3DXMatrixMultiply(&matWorldShadowUV, &matWorld, &m_matLightView);
+				D3DXMatrixMultiply(&matWorldShadowUV, &matWorldShadowUV, &m_matDynamicShadowScale);
+				D3DXMatrixTranspose(&matWorldShadowUV, &matWorldShadowUV);
+
+				const D3DXVECTOR3& vSun = STATEMANAGER.GetSunDirection();
+				const float vfLightDir[4] = { -vSun.x, -vSun.y, -vSun.z, 0.0f };
+				const float vfTint[4] = { kAtmosTint.r * fWetDark, kAtmosTint.g * fWetDark, kAtmosTint.b * fWetDark, 1.0f };
+
+				STATEMANAGER.SetVertexShader(s_lpFlatShadowSlopeVS);
+				STATEMANAGER.SetPixelShader(s_lpFlatShadowSlopePS);
+				STATEMANAGER.SetVertexShaderConstant(0, (const float*)&matWVP, 4);
+				STATEMANAGER.SetVertexShaderConstant(4, (const float*)&matWorldShadowUV, 4);
+				STATEMANAGER.SetVertexShaderConstant(8, vfLightDir, 1);
+				STATEMANAGER.SetPixelShaderConstant(0, vfTint, 1);
+
+				ms_faceCount += wPrimitiveCount;
+				STATEMANAGER.DrawIndexedPrimitive(ePrimitiveType, 0, m_iPatchTerrainVertexCount, 0, wPrimitiveCount);
+				++m_iRenderedSplatNum;
+
+				STATEMANAGER.SetVertexShader(NULL);
+				STATEMANAGER.SetPixelShader(NULL);
+			}
+			else
+			{
+				STATEMANAGER.SetTransform(D3DTS_TEXTURE0, &m_matDynamicShadow);
+				STATEMANAGER.SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+				STATEMANAGER.SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+				STATEMANAGER.SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
+				D3DXCOLOR kWetTint(kAtmosTint.r * fWetDark, kAtmosTint.g * fWetDark, kAtmosTint.b * fWetDark, 1.0f);
+				const bool bApplyAtmosTint = (kWetTint.r < 0.99f || kWetTint.g < 0.99f || kWetTint.b < 0.99f);
+				if (bApplyAtmosTint)
+				{
+					STATEMANAGER.SetRenderState(D3DRS_TEXTUREFACTOR, (DWORD)kWetTint);
+					STATEMANAGER.SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_TFACTOR);
+					STATEMANAGER.SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
+				}
+				STATEMANAGER.SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_DISABLE);
+				ms_faceCount += wPrimitiveCount;
+				STATEMANAGER.DrawIndexedPrimitive(ePrimitiveType, 0, m_iPatchTerrainVertexCount, 0, wPrimitiveCount);
+				++m_iRenderedSplatNum;
+				if (bApplyAtmosTint)
+					STATEMANAGER.SetRenderState(D3DRS_TEXTUREFACTOR, dwFogColor);
 			}
 		}
 		else

@@ -395,6 +395,20 @@ PyObject* backgroundGetShadowDistance(PyObject* poSelf, PyObject* poArgs)
 	return Py_BuildValue("i", CPythonBackground::Instance().GetShadowDistance());
 }
 
+PyObject* backgroundSetRainMode(PyObject* poSelf, PyObject* poArgs)
+{
+	int iEnable = 0;
+	if (!PyTuple_GetInteger(poArgs, 0, &iEnable))
+		return Py_BadArgument();
+	CPythonBackground::Instance().SetRainMode(iEnable != 0);
+	return Py_BuildNone();
+}
+
+PyObject* backgroundIsRainMode(PyObject* poSelf, PyObject* poArgs)
+{
+	return Py_BuildValue("i", CPythonBackground::Instance().IsRainMode() ? 1 : 0);
+}
+
 #if defined(ENABLE_SHADOW_RENDER_QUALITY_OPTION)
 PyObject* backgroundSetShadowQualityLevel(PyObject* poSelf, PyObject* poArgs)
 {
@@ -686,6 +700,8 @@ void initBackground()
 		{ "GetAtmospherePreset", backgroundGetAtmospherePreset, METH_VARARGS },
 		{ "SetShadowDistance", backgroundSetShadowDistance, METH_VARARGS },
 		{ "GetShadowDistance", backgroundGetShadowDistance, METH_VARARGS },
+		{ "SetRainMode", backgroundSetRainMode, METH_VARARGS },
+		{ "IsRainMode", backgroundIsRainMode, METH_VARARGS },
 #if defined(ENABLE_SHADOW_RENDER_QUALITY_OPTION)
 		{ "SetShadowQualityLevel", backgroundSetShadowQualityLevel, METH_VARARGS },
 		{ "SetShadowTargetLevel", backgroundSetShadowTargetLevel, METH_VARARGS },

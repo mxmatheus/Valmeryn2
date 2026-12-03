@@ -354,8 +354,10 @@ public:
 	void SetShadowCasterMode(bool bEnable) { m_bShadowCasterMode = bEnable; }
 	bool IsShadowCasterMode() const { return m_bShadowCasterMode; }
 
-	void SetNightLightingScale(float fScale) { m_fNightLightingScale = fScale; }
-	float GetNightLightingScale() const { return m_fNightLightingScale; }
+	void SetAtmosphereLightTint(const D3DXCOLOR& kTint) { m_kAtmosphereLightTint = kTint; }
+	const D3DXCOLOR& GetAtmosphereLightTint() const { return m_kAtmosphereLightTint; }
+	void SetSunDirection(const D3DXVECTOR3& v3Dir) { m_v3SunDirection = v3Dir; }
+	const D3DXVECTOR3& GetSunDirection() const { return m_v3SunDirection; }
 
 private:
 	void SetDevice(LPDIRECT3DDEVICE9EX lpDevice);
@@ -369,7 +371,8 @@ private:
 	bool m_bScene;
 	bool m_bShadowCasterMode;
 	D3DXMATRIX m_matShadowLightVP;
-	float m_fNightLightingScale;
+	D3DXCOLOR m_kAtmosphereLightTint;
+	D3DXVECTOR3 m_v3SunDirection;
 	DWORD m_dwBestMinFilter;
 	DWORD m_dwBestMagFilter;
 	LPDIRECT3DDEVICE9EX m_lpD3DDev;

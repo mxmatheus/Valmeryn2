@@ -417,8 +417,9 @@ class OptionDialog(ui.ScriptWindow):
 			h = board.GetHeight()
 			rowY1 = h - 10
 			rowY2 = h + 16
-			board.SetSize(w, h + 58)
-			self.SetSize(self.GetWidth(), self.GetHeight() + 58)
+			rowY3 = h + 42
+			board.SetSize(w, h + 84)
+			self.SetSize(self.GetWidth(), self.GetHeight() + 84)
 
 			lbl = ui.TextLine()
 			lbl.SetParent(board)
@@ -452,8 +453,32 @@ class OptionDialog(ui.ScriptWindow):
 			slider.SetEvent(ui.__mem_func__(self.__OnChangeShadowDistanceSlider))
 			slider.Show()
 			self.shadowDistSlider = slider
+
+			lbl3 = ui.TextLine()
+			lbl3.SetParent(board)
+			lbl3.SetPosition(30, rowY3 + 3)
+			lbl3.SetText("Ya\xf0mur")
+			lbl3.Show()
+			self.rainLabel = lbl3
+
+			self.rainEnabled = background.IsRainMode() != 0
+			rbtn = ui.Button()
+			rbtn.SetParent(board)
+			rbtn.SetPosition(110, rowY3)
+			rbtn.SetUpVisual("d:/ymir work/ui/public/large_button_01.sub")
+			rbtn.SetOverVisual("d:/ymir work/ui/public/large_button_02.sub")
+			rbtn.SetDownVisual("d:/ymir work/ui/public/large_button_03.sub")
+			rbtn.SetText("A\xe7\xfdk" if self.rainEnabled else "Kapal\xfd")
+			rbtn.SAFE_SetEvent(self.__OnClickToggleRain)
+			rbtn.Show()
+			self.rainToggleButton = rbtn
 		except:
 			pass
+
+	def __OnClickToggleRain(self):
+		self.rainEnabled = not self.rainEnabled
+		background.SetRainMode(1 if self.rainEnabled else 0)
+		self.rainToggleButton.SetText("A\xe7\xfdk" if self.rainEnabled else "Kapal\xfd")
 
 	def __OnClickCycleAtmosphere(self):
 		self.atmosphereIndex = (self.atmosphereIndex + 1) % len(self.atmosphereNames)

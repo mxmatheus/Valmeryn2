@@ -221,19 +221,20 @@ void CGrannyModelInstance::RenderMeshNodeListWithOneTexture(CGrannyMesh::EType e
 			}
 
 			rkMtrl.ApplyRenderState();
-			const float fNightScale = STATEMANAGER.GetNightLightingScale();
-			const bool bApplyNightMat = (!STATEMANAGER.IsShadowCasterMode() && fNightScale < 0.99f);
+			const D3DXCOLOR& kAtmosTint = STATEMANAGER.GetAtmosphereLightTint();
+			const bool bApplyNightMat = (!STATEMANAGER.IsShadowCasterMode() && (kAtmosTint.r < 0.99f || kAtmosTint.g < 0.99f || kAtmosTint.b < 0.99f));
 			D3DMATERIAL9 kPrevMat;
 			if (bApplyNightMat)
 			{
 				STATEMANAGER.GetMaterial(&kPrevMat);
 				D3DMATERIAL9 kNightMat = kPrevMat;
-				kNightMat.Diffuse.r *= fNightScale;
-				kNightMat.Diffuse.g *= fNightScale;
-				kNightMat.Diffuse.b *= fNightScale;
-				kNightMat.Ambient.r *= fNightScale;
-				kNightMat.Ambient.g *= fNightScale;
-				kNightMat.Ambient.b *= fNightScale;
+				kNightMat.Diffuse.r *= kAtmosTint.r;
+				kNightMat.Diffuse.g *= kAtmosTint.g;
+				kNightMat.Diffuse.b *= kAtmosTint.b;
+				kNightMat.Ambient.r *= kAtmosTint.r;
+				kNightMat.Ambient.g *= kAtmosTint.g;
+				kNightMat.Ambient.b *= kAtmosTint.b;
+				kNightMat.Emissive = { 0.0f, 0.0f, 0.0f, 0.0f };
 				STATEMANAGER.SetMaterial(&kNightMat);
 			}
 			STATEMANAGER.DrawIndexedPrimitive(D3DPT_TRIANGLELIST, 0, vtxCount, pTriGroupNode->idxPos, pTriGroupNode->triCount);

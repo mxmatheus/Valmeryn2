@@ -187,7 +187,7 @@ bool CMapOutdoor::BeginRenderCharacterShadowToTexture()
 	m_matDynamicShadowScale._41 = 0.5f;
 	m_matDynamicShadowScale._42 = 0.5f;
 	D3DXMatrixLookAtRH(&s_matLightView, &s_v3LightEye, &v3Target, &v3Up);
-	D3DXMatrixOrthoRH(&s_matLightProj, fOrthoExtent, fOrthoExtent, 5000.0f, 25000.0f);
+	D3DXMatrixOrthoRH(&s_matLightProj, fOrthoExtent, fOrthoExtent, 11500.0f, 18500.0f);
 	D3DXMatrixMultiply(&m_matLightViewProj, &s_matLightView, &s_matLightProj);
 
 	STATEMANAGER.SaveTransform(D3DTS_VIEW, &s_matLightView);

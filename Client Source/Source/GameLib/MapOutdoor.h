@@ -130,6 +130,9 @@ public:
 	void GetActiveAtmosphere(D3DXVECTOR3& v3SunDir, D3DXCOLOR& kSunCol, D3DXCOLOR& kZenithCol, D3DXCOLOR& kHorizonCol, D3DXCOLOR& kFogCol, float& fStars) const;
 	const D3DXMATRIX& GetLightViewProj() const { return m_matLightViewProj; }
 	void RenderWater();
+	void SetRainMode(bool bEnable);
+	bool IsRainMode() const { return m_bRainMode; }
+	void RenderRain();
 	void RenderMarkedArea();
 	void RecurseRenderAttr(CTerrainQuadtreeNode* Node, bool bCullEnable = TRUE);
 	void DrawPatchAttr(long patchnum);
@@ -468,6 +471,8 @@ protected:
 	LPDIRECT3DVERTEXSHADER9 m_lpWaterVS;
 	LPDIRECT3DPIXELSHADER9  m_lpWaterPS;
 	bool m_bWaterShaderTried;
+	bool m_bRainMode;
+	float m_fWetness;
 
 	// D3D9Ex Screen-Space God Rays
 	LPDIRECT3DVERTEXSHADER9 m_lpGodRaysVS;

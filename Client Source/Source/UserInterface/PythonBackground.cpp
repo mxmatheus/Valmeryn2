@@ -7,6 +7,7 @@
 #include "../GameLib/MapOutDoor.h"
 #include "../GameLib/PropertyLoader.h"
 #include "../SpeedTreeLib/SpeedTreeForestDirectX8.h"
+#include "../SpeedTreeLib/SpeedTreeForestDirectX8.h"
 
 #include "PythonBackground.h"
 #include "PythonCharacterManager.h"
@@ -70,6 +71,35 @@ void CPythonBackground::ReleaseCharacterShadowTexture()
 	rkMap.ReleaseCharacterShadowTexture();
 }
 
+static int s_iSavedAtmospherePreset = -1;
+
+static int LoadSavedAtmospherePreset()
+{
+	if (s_iSavedAtmospherePreset >= 0)
+		return s_iSavedAtmospherePreset;
+	s_iSavedAtmospherePreset = 0;
+	FILE* fp = fopen("atmosphere.cfg", "r");
+	if (fp)
+	{
+		int val = 0;
+		if (fscanf(fp, "%d", &val) == 1 && val >= 0 && val <= 5)
+			s_iSavedAtmospherePreset = val;
+		fclose(fp);
+	}
+	return s_iSavedAtmospherePreset;
+}
+
+static void SaveAtmospherePresetToFile(int iPreset)
+{
+	s_iSavedAtmospherePreset = iPreset;
+	FILE* fp = fopen("atmosphere.cfg", "w");
+	if (fp)
+	{
+		fprintf(fp, "%d\n", iPreset);
+		fclose(fp);
+	}
+}
+
 void CPythonBackground::RefreshShadowLevel()
 {
 #if defined(ENABLE_SHADOW_RENDER_QUALITY_OPTION)
@@ -78,6 +108,7 @@ void CPythonBackground::RefreshShadowLevel()
 #else
 	SetShadowLevel(CPythonSystem::Instance().GetShadowLevel());
 #endif
+	SetAtmospherePreset(LoadSavedAtmospherePreset());
 }
 
 bool CPythonBackground::SetShadowLevel(int eLevel)
@@ -546,6 +577,26 @@ void CPythonBackground::RenderSnow()
 	m_SnowEnvironment.Render();
 }
 
+void CPythonBackground::SetRainMode(bool bEnable)
+{
+	if (m_pkMap)
+		((CMapOutdoor*)m_pkMap)->SetRainMode(bEnable);
+}
+
+bool CPythonBackground::IsRainMode() const
+{
+	if (!m_pkMap)
+		return false;
+	return ((CMapOutdoor*)m_pkMap)->IsRainMode();
+}
+
+void CPythonBackground::RenderRain()
+{
+	if (!IsMapReady())
+		return;
+	GetMapOutdoorRef().RenderRain();
+}
+
 void CPythonBackground::RenderPCBlocker()
 {
 	if (!IsMapReady())
@@ -984,6 +1035,7 @@ bool CPythonBackground::IsBoomMap()
 
 void CPythonBackground::SetAtmospherePreset(int iPreset)
 {
+	SaveAtmospherePresetToFile(iPreset);
 	if (!m_pkMap)
 		return;
 
@@ -1025,7 +1077,8 @@ void CPythonBackground::SetAtmospherePreset(int iPreset)
 			pEnv->DirLights[ENV_DIRLIGHT_CHARACTER].Ambient    = orig.Ambient;
 			pEnv->Material = orig.Material;
 			pEnv->FogColor = orig.FogColor;
-			STATEMANAGER.SetNightLightingScale(1.0f);
+			STATEMANAGER.SetAtmosphereLightTint(D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f));
+			STATEMANAGER.SetSunDirection(D3DXVECTOR3(orig.Direction.x, orig.Direction.y, orig.Direction.z));
 			STATEMANAGER.SetRenderState(D3DRS_FOGCOLOR, (DWORD)orig.FogColor);
 			CSpeedTreeForestDirectX8::Instance().SetAtmosphereTint(D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f));
 			const float afDir[3] = { orig.Direction.x, orig.Direction.y, orig.Direction.z };
@@ -1058,17 +1111,21 @@ void CPythonBackground::SetAtmospherePreset(int iPreset)
 			pEnv->DirLights[ENV_DIRLIGHT_CHARACTER].Diffuse    = kSunCol;
 			pEnv->DirLights[ENV_DIRLIGHT_CHARACTER].Ambient    = kAmbient;
 
-			if (iPreset == 5)
-			{
-				pEnv->Material.Diffuse = D3DXCOLOR(0.15f, 0.15f, 0.18f, 1.0f);
-				pEnv->Material.Ambient = D3DXCOLOR(0.08f, 0.08f, 0.12f, 1.0f);
-				STATEMANAGER.SetNightLightingScale(0.18f);
-			}
-			else
-			{
-				pEnv->Material = s_origEnvMap[pEnv].Material;
-				STATEMANAGER.SetNightLightingScale(1.0f);
-			}
+			D3DXCOLOR kTint(1.0f, 1.0f, 1.0f, 1.0f);
+			if (iPreset == 1) // Sunset: warm golden-orange * 0.78
+				kTint = D3DXCOLOR(0.78f, 0.56f, 0.39f, 1.0f);
+			else if (iPreset == 2) // Dawn: soft crimson-purple * 0.72
+				kTint = D3DXCOLOR(0.684f, 0.518f, 0.590f, 1.0f);
+			else if (iPreset == 3) // Moonlit Night: cool silver-blue
+				kTint = D3DXCOLOR(0.42f, 0.48f, 0.65f, 1.0f);
+			else if (iPreset == 5) // Zifiri Gece: pitch-black night
+				kTint = D3DXCOLOR(0.14f, 0.15f, 0.20f, 1.0f);
+
+			pEnv->Material.Diffuse  = kTint;
+			pEnv->Material.Ambient  = D3DXCOLOR(kTint.r * 0.75f, kTint.g * 0.75f, kTint.b * 0.75f, 1.0f);
+			pEnv->Material.Emissive = D3DXCOLOR(0.0f, 0.0f, 0.0f, 0.0f);
+			STATEMANAGER.SetAtmosphereLightTint(kTint);
+			STATEMANAGER.SetSunDirection(v3SunDir);
 
 			D3DXCOLOR kTreeTint(1.0f, 1.0f, 1.0f, 1.0f);
 			if (iPreset == 1)
@@ -1095,7 +1152,7 @@ void CPythonBackground::SetAtmospherePreset(int iPreset)
 int CPythonBackground::GetAtmospherePreset() const
 {
 	if (!m_pkMap)
-		return 0;
+		return LoadSavedAtmospherePreset();
 
 	return ((CMapOutdoor*)m_pkMap)->GetAtmospherePreset();
 }

@@ -101,6 +101,9 @@ public:
 	void SetShadowDistance(int iLevel);
 	void SetShadowDistanceFloat(float fDistance);
 	int  GetShadowDistance() const;
+	void SetRainMode(bool bEnable);
+	bool IsRainMode() const;
+	void RenderRain();
 	void SelectViewDistanceNum(int eNum);
 	void SetViewDistanceSet(int eNum, float fFarClip);
 	float GetFarClip();

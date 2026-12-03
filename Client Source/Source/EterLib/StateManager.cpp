@@ -56,7 +56,8 @@ CStateManager::CStateManager(LPDIRECT3DDEVICE9EX lpDevice) : m_lpD3DDev(NULL)
 {
 	m_bScene = false;
 	m_bShadowCasterMode = false;
-	m_fNightLightingScale = 1.0f;
+	m_kAtmosphereLightTint = D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f);
+	m_v3SunDirection = D3DXVECTOR3(0.5f, 0.4f, 0.75f);
 	D3DXMatrixIdentity(&m_matShadowLightVP);
 	m_dwBestMinFilter = D3DTEXF_LINEAR;
 	m_dwBestMagFilter = D3DTEXF_LINEAR;
@@ -88,10 +89,7 @@ void CStateManager::SetDevice(LPDIRECT3DDEVICE9EX lpDevice)
 	D3DCAPS9 d3dCaps;
 	m_lpD3DDev->GetDeviceCaps(&d3dCaps);
 
-	if (d3dCaps.TextureFilterCaps & D3DPTFILTERCAPS_MAGFANISOTROPIC)
-		m_dwBestMagFilter = D3DTEXF_ANISOTROPIC;
-	else
-		m_dwBestMagFilter = D3DTEXF_LINEAR;
+	m_dwBestMagFilter = D3DTEXF_LINEAR;
 
 	if (d3dCaps.TextureFilterCaps & D3DPTFILTERCAPS_MINFANISOTROPIC)
 		m_dwBestMinFilter = D3DTEXF_ANISOTROPIC;

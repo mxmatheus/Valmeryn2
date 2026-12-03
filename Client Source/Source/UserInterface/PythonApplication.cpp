@@ -237,6 +237,7 @@ void CPythonApplication::RenderGame()
 		m_pyBackground.SetBackgroundDirLight();
 		m_pyBackground.RenderWater();
 		m_pyBackground.RenderSnow();
+		m_pyBackground.RenderRain();
 		m_pyBackground.RenderEffect();
 
 		m_pyBackground.EndEnvironment();

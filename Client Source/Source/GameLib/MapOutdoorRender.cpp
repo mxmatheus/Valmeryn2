@@ -1123,6 +1123,95 @@ void CMapOutdoor::ReleaseGodRaysResources()
 	m_bGodRaysShaderTried = false;
 }
 
+void CMapOutdoor::SetRainMode(bool bEnable)
+{
+	m_bRainMode = bEnable;
+}
+
+void CMapOutdoor::RenderRain()
+{
+	static DWORD s_dwLastRainTick = ELTimer_GetMSec();
+	const DWORD dwNow = ELTimer_GetMSec();
+	float fDt = (float)(dwNow - s_dwLastRainTick) * 0.001f;
+	s_dwLastRainTick = dwNow;
+	if (fDt < 0.0f) fDt = 0.0f;
+	if (fDt > 0.2f) fDt = 0.2f;
+
+	if (m_bRainMode)
+	{
+		m_fWetness += fDt * 0.15f;
+		if (m_fWetness > 1.0f)
+			m_fWetness = 1.0f;
+	}
+	else
+	{
+		m_fWetness -= fDt / 30.0f;
+		if (m_fWetness < 0.0f)
+			m_fWetness = 0.0f;
+	}
+
+	if (!m_bRainMode || !ms_lpd3dDevice)
+		return;
+
+	CCamera* pCam = CCameraManager::Instance().GetCurrentCamera();
+	if (!pCam)
+		return;
+
+	const D3DXVECTOR3& vTarget = pCam->GetTarget();
+	const float fTime = (float)dwNow * 0.001f;
+
+	struct SRainVertex
+	{
+		float x, y, z;
+		DWORD color;
+	};
+
+	static const int c_iRainDrops = 420;
+	static SRainVertex s_aRainVerts[c_iRainDrops * 2];
+
+	for (int i = 0; i < c_iRainDrops; ++i)
+	{
+		// Deterministic pseudo-random per drop
+		const float rx = (float)(((i * 73856093) ^ 19349663) & 0xFFFF) / 65535.0f;
+		const float ry = (float)(((i * 83492791) ^ 29712150) & 0xFFFF) / 65535.0f;
+		const float rz = (float)(((i * 49979687) ^ 15485863) & 0xFFFF) / 65535.0f;
+
+		const float x = vTarget.x + (rx - 0.5f) * 2600.0f;
+		const float y = vTarget.y + (ry - 0.5f) * 2600.0f;
+		const float fFall = fmodf(rz * 1400.0f + fTime * 1550.0f, 1400.0f);
+		const float zTop = vTarget.z + 950.0f - fFall;
+		const float zBot = zTop - 52.0f;
+
+		s_aRainVerts[i * 2 + 0] = { x, y, zTop, 0x38DCEBFF };
+		s_aRainVerts[i * 2 + 1] = { x - 6.0f, y - 4.0f, zBot, 0x88DCEBFF };
+	}
+
+	D3DXMATRIX matIdentity;
+	D3DXMatrixIdentity(&matIdentity);
+	STATEMANAGER.SaveTransform(D3DTS_WORLD, &matIdentity);
+	STATEMANAGER.SaveRenderState(D3DRS_LIGHTING, FALSE);
+	STATEMANAGER.SaveRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
+	STATEMANAGER.SaveRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
+	STATEMANAGER.SaveRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
+	STATEMANAGER.SaveRenderState(D3DRS_ZWRITEENABLE, FALSE);
+	STATEMANAGER.SaveFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE);
+	STATEMANAGER.SetTexture(0, NULL);
+	STATEMANAGER.SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_DIFFUSE);
+	STATEMANAGER.SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+	STATEMANAGER.SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_DIFFUSE);
+	STATEMANAGER.SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
+
+	STATEMANAGER.DrawPrimitiveUP(D3DPT_LINELIST, c_iRainDrops, s_aRainVerts, sizeof(SRainVertex));
+
+	STATEMANAGER.RestoreFVF();
+	STATEMANAGER.RestoreRenderState(D3DRS_ZWRITEENABLE);
+	STATEMANAGER.RestoreRenderState(D3DRS_DESTBLEND);
+	STATEMANAGER.RestoreRenderState(D3DRS_SRCBLEND);
+	STATEMANAGER.RestoreRenderState(D3DRS_ALPHABLENDENABLE);
+	STATEMANAGER.RestoreRenderState(D3DRS_LIGHTING);
+	STATEMANAGER.RestoreTransform(D3DTS_WORLD);
+}
+
 void CMapOutdoor::RenderGodRays()
 {
 	if (!ms_lpd3dDevice)
