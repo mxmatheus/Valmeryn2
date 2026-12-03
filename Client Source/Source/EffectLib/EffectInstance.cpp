@@ -74,7 +74,7 @@ struct FEffectUpdator
 
 void CEffectInstance::OnUpdate()
 {
-	if (!isActive() || !isShow())
+	if (!isShow())
 	{
 		m_fLastTime = CTimer::Instance().GetCurrentSecond();
 		return;
@@ -97,7 +97,7 @@ void CEffectInstance::OnUpdate()
 
 void CEffectInstance::OnRender()
 {
-	if (!isActive() || !isShow())
+	if (!isShow())
 		return;
 
 	STATEMANAGER.SaveSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_NONE);
@@ -145,7 +145,6 @@ BOOL CEffectInstance::isAlive()
 
 void CEffectInstance::SetActive()
 {
-	m_isActive = true;
 	std::for_each(
 		m_ParticleInstanceVector.begin(),
 		m_ParticleInstanceVector.end(),
@@ -162,7 +161,6 @@ void CEffectInstance::SetActive()
 
 void CEffectInstance::SetDeactive()
 {
-	m_isActive = false;
 	std::for_each(
 		m_ParticleInstanceVector.begin(),
 		m_ParticleInstanceVector.end(),
@@ -279,7 +277,6 @@ void CEffectInstance::Clear()
 void CEffectInstance::__Initialize()
 {
 	m_isAlive = false;
-	m_isActive = true;
 	m_dwFrame = 0;
 	m_pSoundInstanceVector = NULL;
 	m_fBoundingSphereRadius = 0.0f;

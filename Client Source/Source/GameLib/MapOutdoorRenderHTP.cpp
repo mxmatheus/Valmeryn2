@@ -351,6 +351,11 @@ static void EnsureFlatShadowSlopeShaders(LPDIRECT3DDEVICE9EX lpDev)
 
 void CMapOutdoor::__RenderTerrain_RenderHardwareTransformPatch()
 {
+	STATEMANAGER.SetSamplerState(1, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
+	STATEMANAGER.SetSamplerState(1, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
+	STATEMANAGER.SetSamplerState(2, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
+	STATEMANAGER.SetSamplerState(2, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
+
 	DWORD dwFogColor;
 	float fFogFarDistance;
 	float fFogNearDistance;

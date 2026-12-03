@@ -67,15 +67,12 @@ void CEffectManager::Update()
 	CCamera* pCam = CCameraManager::Instance().GetCurrentCamera();
 	const D3DXVECTOR3 vEye = pCam ? pCam->GetEye() : D3DXVECTOR3(0.0f, 0.0f, 0.0f);
 	const bool bHasCam = (pCam != NULL);
-	const bool bCrowded = (m_kEftInstMap.size() > 60);
 	const float fMaxEffectDistSq = 4500.0f * 4500.0f;
-	const float fThrottleDistSq = 1800.0f * 1800.0f;
-	DWORD dwIdx = 0;
 
-	for (TEffectInstanceMap::iterator itor = m_kEftInstMap.begin(); itor != m_kEftInstMap.end(); ++dwIdx)
+	for (TEffectInstanceMap::iterator itor = m_kEftInstMap.begin(); itor != m_kEftInstMap.end();)
 	{
 		CEffectInstance* pEffectInstance = itor->second;
-		if (!pEffectInstance->isActive() || !pEffectInstance->isShow())
+		if (!pEffectInstance->isShow())
 		{
 			++itor;
 			continue;
@@ -88,11 +85,6 @@ void CEffectManager::Update()
 			const float dy = mat._42 - vEye.y;
 			const float dSq = dx * dx + dy * dy;
 			if (dSq > fMaxEffectDistSq)
-			{
-				++itor;
-				continue;
-			}
-			if (bCrowded && dSq > fThrottleDistSq && ((dwIdx + s_dwEftUpdateFrame) % 3) != 0)
 			{
 				++itor;
 				continue;
@@ -145,7 +137,7 @@ void CEffectManager::Render()
 		for (TEffectInstanceMap::iterator itor = m_kEftInstMap.begin(); itor != m_kEftInstMap.end(); ++itor)
 		{
 			CEffectInstance* pEffectInstance = itor->second;
-			if (!pEffectInstance->isActive() || !pEffectInstance->isShow())
+			if (!pEffectInstance->isShow())
 				continue;
 			if (bHasCam)
 			{
@@ -168,7 +160,7 @@ void CEffectManager::Render()
 		for (i = rkMap_pkEftInstSrc.begin(); i != rkMap_pkEftInstSrc.end(); ++i)
 		{
 			CEffectInstance* pEffectInstance = i->second;
-			if (!pEffectInstance->isActive() || !pEffectInstance->isShow())
+			if (!pEffectInstance->isShow())
 				continue;
 			if (bHasCam)
 			{

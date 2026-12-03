@@ -47,7 +47,6 @@ public:
 	BOOL isAlive();
 	void SetActive();
 	void SetDeactive();
-	bool isActive() const { return m_isActive; }
 	void SetGlobalMatrix(const D3DXMATRIX& c_rmatGlobal);
 	void UpdateSound();
 	void OnUpdate();
@@ -70,7 +69,6 @@ protected:
 
 protected:
 	BOOL m_isAlive;
-	bool m_isActive;
 	DWORD m_dwFrame;
 	D3DXMATRIX m_matGlobal;
 
