@@ -254,6 +254,9 @@
 #define ENABLE_LEFT_SEAT // Official Left Seat (AFK) System
 #define __ENABLE_SKILL_SELECT__ // Skill Select System
 
+#define ENABLE_D3D9EX
+#define DIRECTX9_EX
+
 #if !defined(_DEBUG)
 //#	define ENABLE_PATCH_CHECK // Check Patch Argument
 //#	define ENABLE_CYTHON // Cython (RootLib)

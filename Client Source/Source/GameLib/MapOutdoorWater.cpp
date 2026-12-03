@@ -60,42 +60,24 @@ struct VS_OUTPUT
     float4 ReflPos     : TEXCOORD2;
 };
 
-float WaterHash(float2 p)
-{
-    p = frac(p * float2(123.34f, 456.21f));
-    p += dot(p, p + 45.32f);
-    return frac(p.x * p.y);
-}
-
-float WaterNoise(float2 p)
-{
-    float2 i = floor(p);
-    float2 f = frac(p);
-    f = f * f * (3.0f - 2.0f * f);
-    float a = WaterHash(i);
-    float b = WaterHash(i + float2(1.0f, 0.0f));
-    float c = WaterHash(i + float2(0.0f, 1.0f));
-    float d = WaterHash(i + float2(1.0f, 1.0f));
-    return lerp(lerp(a, b, f.x), lerp(c, d, f.x), f.y);
-}
-
 float3 ComputeProceduralWaveNormal(float2 xy, float t)
 {
-    // Dual-layer animated wave normals at different scales & angles (no repeating grid/tiling)
-    float2 uv1 = xy * 0.016f + float2(t * 0.22f, t * 0.13f);
-    float2 rotXY = float2(xy.x * 0.866f - xy.y * 0.500f, xy.x * 0.500f + xy.y * 0.866f);
-    float2 uv2 = rotXY * 0.037f + float2(-t * 0.29f, t * 0.21f);
+    // 4 non-axis-aligned wave directions (23, 67, 115, 162 deg) to eliminate grid artifacts
+    float2 d1 = float2(0.9205f, 0.3907f);  // 23 deg
+    float2 d2 = float2(0.3907f, 0.9205f);  // 67 deg
+    float2 d3 = float2(-0.4226f, 0.9063f); // 115 deg
+    float2 d4 = float2(-0.9511f, 0.3090f); // 162 deg
 
-    const float eps = 0.12f;
-    float h1 = WaterNoise(uv1);
-    float h1x = WaterNoise(uv1 + float2(eps, 0.0f));
-    float h1y = WaterNoise(uv1 + float2(0.0f, eps));
+    float p1 = dot(xy, d1) * 0.027f + t * 1.15f;
+    float p2 = dot(xy, d2) * 0.043f - t * 1.45f + sin(p1 * 0.7f) * 0.85f;
+    float p3 = dot(xy, d3) * 0.071f + t * 1.95f + sin(p2 * 0.6f) * 0.75f;
+    float p4 = dot(xy, d4) * 0.119f - t * 2.35f + sin(p3 * 0.5f) * 0.65f;
 
-    float h2 = WaterNoise(uv2);
-    float h2x = WaterNoise(uv2 + float2(eps, 0.0f));
-    float h2y = WaterNoise(uv2 + float2(0.0f, eps));
+    float2 grad = d1 * cos(p1 + sin(p2) * 0.55f) * 0.14f
+                + d2 * cos(p2 + cos(p3) * 0.45f) * 0.11f
+                + d3 * cos(p3 + sin(p1) * 0.35f) * 0.08f
+                + d4 * cos(p4) * 0.05f;
 
-    float2 grad = (float2(h1x - h1, h1y - h1) * 0.48f + float2(h2x - h2, h2y - h2) * 0.34f) / eps;
     return normalize(float3(-grad.x, -grad.y, 1.0f));
 }
 
@@ -105,38 +87,48 @@ float4 ps_main(VS_OUTPUT input) : COLOR0
     float3 N = ComputeProceduralWaveNormal(input.WorldPos.xy, t);
     float3 V = normalize(g_vCameraPos.xyz - input.WorldPos);
 
-    // Schlick Fresnel
     float ndotv = saturate(dot(N, V));
-    float fresnel = 0.04f + 0.96f * pow(1.0f - ndotv, 4.0f);
+    float fresnel = 0.12f + 0.88f * pow(1.0f - ndotv, 2.5f);
 
     float3 skyCol = g_vSkyColor.rgb;
-    float skyLuma = saturate(dot(skyCol, float3(0.299f, 0.587f, 0.114f)) + 0.25f);
+    float skyLuma = saturate(dot(skyCol, float3(0.299f, 0.587f, 0.114f)) + 0.22f);
 
     float shoreAlpha = saturate(input.FogAndAlpha.y);
-    float shoreFade = smoothstep(0.02f, 0.35f, shoreAlpha);
+    float depthT = saturate(shoreAlpha * 1.35f);
+    float3 shallowCol = float3(0.05f, 0.34f, 0.38f) * skyLuma;
+    float3 deepCol    = float3(0.01f, 0.09f, 0.16f) * skyLuma;
+    float3 waterBody  = lerp(shallowCol, deepCol, depthT);
 
-    // Deep clear river/sea tone modulated by atmosphere
-    float3 deepCol = float3(0.06f, 0.22f, 0.28f) * skyLuma;
-    float3 shallowCol = float3(0.09f, 0.30f, 0.36f) * skyLuma;
-    float3 waterBody = lerp(shallowCol, deepCol, shoreFade);
+    // Caustics shimmer
+    float c1 = sin(input.WorldPos.x * 0.09f + t * 1.8f) * cos(input.WorldPos.y * 0.09f - t * 1.4f);
+    float c2 = sin((input.WorldPos.x + input.WorldPos.y) * 0.07f - t * 1.5f);
+    float caustic = pow(saturate((c1 + c2) * 0.5f + 0.5f), 4.0f) * (1.0f - depthT * 0.6f) * 0.28f;
+    waterBody += g_vSunColor.rgb * caustic * skyLuma;
 
-    // Planar Reflection + Sky/Horizon Reflection
+    // Planar Reflection distorted by dual-layer wave normals
     float2 reflUV;
     reflUV.x = (input.ReflPos.x / max(input.ReflPos.w, 0.001f)) * 0.5f + 0.5f;
     reflUV.y = (-input.ReflPos.y / max(input.ReflPos.w, 0.001f)) * 0.5f + 0.5f;
-    reflUV += N.xy * 0.04f;
+    reflUV += N.xy * 0.045f;
     float3 planarRefl = tex2D(g_ReflectionSampler, saturate(reflUV)).rgb;
-    float3 skyReflect = lerp(planarRefl, skyCol, 0.35f);
+    float3 skyReflect = lerp(planarRefl, skyCol, 0.18f);
 
-    float3 color = lerp(waterBody, skyReflect, fresnel);
+    float3 color = lerp(waterBody, skyReflect, saturate(fresnel * 0.92f));
 
-    // Sun / Moon Specular Glint on wave crests
+    // Specular Sun Glint
     float3 L = normalize(-g_vSunDir.xyz);
-    float3 R = reflect(-V, N);
-    float specGlint = pow(max(dot(R, L), 0.0f), 64.0f) * 2.4f;
-    color += g_vSunColor.rgb * specGlint;
+    float3 H = normalize(L + V);
+    float ndoth = saturate(dot(N, H));
+    float specTight = pow(ndoth, 72.0f) * 3.4f;
+    float specBroad = pow(ndoth, 14.0f) * 0.45f;
+    color += g_vSunColor.rgb * (specTight + specBroad);
 
-    float outAlpha = saturate(shoreFade * (0.72f + 0.28f * fresnel));
+    // Soft natural shoreline foam (no artificial parallel stripes)
+    float foamFactor = smoothstep(0.14f, 0.01f, shoreAlpha) * saturate(shoreAlpha * 12.0f) * 0.35f;
+    float3 foamColor = lerp(float3(0.88f, 0.95f, 1.0f), g_vSunColor.rgb, 0.25f) * skyLuma;
+    color = lerp(color, foamColor, foamFactor);
+
+    float outAlpha = saturate(shoreAlpha * (0.65f + 0.35f * fresnel) + foamFactor * 0.35f);
     color = lerp(color, g_vFogColor.rgb, input.FogAndAlpha.x);
 
     return float4(color, outAlpha);
