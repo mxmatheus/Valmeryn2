@@ -112,6 +112,8 @@ public:
 	void CreateCharacterShadowTexture();
 	void ReleaseCharacterShadowTexture();
 	void SetShadowTextureSize(WORD size);
+	void SetShadowQuality(int iQuality) { m_iShadowQualityLevel = iQuality; }
+	int  GetShadowQuality() const { return m_iShadowQualityLevel; }
 
 	bool BeginRenderCharacterShadowToTexture(int iCascade = 0);
 	void EndRenderCharacterShadowToTexture();
@@ -497,6 +499,7 @@ protected:
 	// Atmosphere Preset (0=ClearDay, 1=GoldenSunset, 2=CrimsonDawn, 3=MoonlitNight, 4=MapDefault)
 	int m_iAtmospherePreset;
 	int m_iShadowDistanceLevel;
+	int m_iShadowQualityLevel;
 	float m_fShadowOrthoSize;
 	float m_fShadowFadeDistance;
 	D3DXMATRIX m_matLightViewProj;

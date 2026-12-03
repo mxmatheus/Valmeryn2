@@ -238,7 +238,7 @@ static const char* s_szFlatShadowSlopePS = R"(
 sampler2D g_ShadowSampler    : register(s0);
 sampler2D g_FarShadowSampler : register(s1);
 float4    g_vAtmosTint       : register(c0);
-float4    g_vCascadeParams   : register(c1); // x = hasFarCascade (0 or 1)
+float4    g_vCascadeParams   : register(c1); // x = hasFarCascade, y = quality (0,1,2), z = invShadowSize
 
 struct VS_OUTPUT
 {
@@ -248,13 +248,39 @@ struct VS_OUTPUT
     float2 FarShadowUV : TEXCOORD2;
 };
 
+float3 SampleShadowPCF(sampler2D samp, float2 uv, float texel, float quality)
+{
+    if (quality < 0.5f)
+        return tex2D(samp, uv).rgb;
+    if (quality < 1.5f)
+    {
+        float2 o = float2(texel * 0.75f, texel * 0.75f);
+        float3 c = tex2D(samp, uv + float2(-o.x, -o.y)).rgb;
+        c += tex2D(samp, uv + float2( o.x, -o.y)).rgb;
+        c += tex2D(samp, uv + float2(-o.x,  o.y)).rgb;
+        c += tex2D(samp, uv + float2( o.x,  o.y)).rgb;
+        return c * 0.25f;
+    }
+    float3 sum = float3(0.0f, 0.0f, 0.0f);
+    for (int y = -1; y <= 1; ++y)
+    {
+        for (int x = -1; x <= 1; ++x)
+        {
+            sum += tex2D(samp, uv + float2(x, y) * texel).rgb;
+        }
+    }
+    return sum * (1.0f / 9.0f);
+}
+
 float4 ps_main(VS_OUTPUT input) : COLOR0
 {
-    float3 nearShadow = tex2D(g_ShadowSampler, input.ShadowUV).rgb;
+    float qual = g_vCascadeParams.y;
+    float texel = g_vCascadeParams.z;
+    float3 nearShadow = SampleShadowPCF(g_ShadowSampler, input.ShadowUV, texel, qual);
     float3 shadowTex = nearShadow;
     if (g_vCascadeParams.x > 0.5f)
     {
-        float3 farShadow = tex2D(g_FarShadowSampler, input.FarShadowUV).rgb;
+        float3 farShadow = SampleShadowPCF(g_FarShadowSampler, input.FarShadowUV, texel, min(qual, 1.0f));
         float nearEdge = min(min(input.ShadowUV.x, 1.0f - input.ShadowUV.x), min(input.ShadowUV.y, 1.0f - input.ShadowUV.y));
         float nearWeight = saturate(nearEdge * 12.0f);
         shadowTex = lerp(farShadow, nearShadow, nearWeight);
@@ -1062,7 +1088,8 @@ void CMapOutdoor::__HardwareTransformPatch_RenderPatchSplat(long patchnum, WORD 
 				const D3DXVECTOR3& vSun = STATEMANAGER.GetSunDirection();
 				const float vfLightDir[4] = { -vSun.x, -vSun.y, -vSun.z, 0.0f };
 				const float vfTint[4] = { kAtmosTint.r * fWetDark, kAtmosTint.g * fWetDark, kAtmosTint.b * fWetDark, 1.0f };
-				const float vfCascade[4] = { m_lpCharacterShadowMapTexture[1] ? 1.0f : 0.0f, 0.0f, 0.0f, 0.0f };
+				const float fInvSize = 1.0f / (float)(m_wShadowMapSize >= 1024 ? m_wShadowMapSize : 4096);
+				const float vfCascade[4] = { m_lpCharacterShadowMapTexture[1] ? 1.0f : 0.0f, (float)m_iShadowQualityLevel, fInvSize, 0.0f };
 
 				STATEMANAGER.SetVertexShader(s_lpFlatShadowSlopeVS);
 				STATEMANAGER.SetPixelShader(s_lpFlatShadowSlopePS);

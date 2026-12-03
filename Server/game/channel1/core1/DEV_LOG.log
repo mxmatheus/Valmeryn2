@@ -38755,3 +38755,21 @@
 0101 11:31.14.3430 DEB0 (input_login.cpp, 164,CInputLogin::LoginByKey ) check_blocked_country_end
 0101 11:31.14.6870 DEB0 (desc_manager.cpp, 229,DESC_MANAGER::ConnectAccount) BBBB ConnectAccount(mxmatheus)
 0101 11:31.17.7500 DEB0 (desc_manager.cpp, 235,DESC_MANAGER::DisconnectAccount) BBBB DisConnectAccount(mxmatheus)
+0101 11:34.50.2340 DEB0 (input_login.cpp, 155,CInputLogin::LoginByKey ) check_blocked_country_start
+0101 11:34.50.2340 INFO (block_country.cpp, 121,is_blocked_country_ip   ) BLOCKED_COUNTRY_IP (127.0.0.1) : NO
+0101 11:34.50.2340 DEB0 (input_login.cpp, 164,CInputLogin::LoginByKey ) check_blocked_country_end
+0101 11:34.50.7030 DEB0 (desc_manager.cpp, 229,DESC_MANAGER::ConnectAccount) BBBB ConnectAccount(mxmatheus)
+0101 11:34.58.0780 DEB0 (desc_manager.cpp, 235,DESC_MANAGER::DisconnectAccount) BBBB DisConnectAccount(mxmatheus)
+0101 11:34.58.3750 DEB0 (input_login.cpp, 155,CInputLogin::LoginByKey ) check_blocked_country_start
+0101 11:34.58.3750 INFO (block_country.cpp, 121,is_blocked_country_ip   ) BLOCKED_COUNTRY_IP (172.18.224.1) : NO
+0101 11:34.58.3750 DEB0 (input_login.cpp, 164,CInputLogin::LoginByKey ) check_blocked_country_end
+0101 11:34.58.7500 DEB0 (desc_manager.cpp, 229,DESC_MANAGER::ConnectAccount) BBBB ConnectAccount(mxmatheus)
+0101 11:35.29.2810 DEB0 (cmd_general.cpp,2575,do_ride                 ) [DO_RIDE] start
+0101 11:35.29.2810 DEB0 (cmd_general.cpp,2632,do_ride                 ) [DO_RIDE] USE UNIQUE ITEM
+0101 11:37.10.5310 DEB0 (cmd_general.cpp,2575,do_ride                 ) [DO_RIDE] start
+0101 11:37.10.5310 DEB0 (cmd_general.cpp,2603,do_ride                 ) [DO_RIDE] unmount
+0101 11:39.00.6090 DEB0 (cmd_general.cpp,2575,do_ride                 ) [DO_RIDE] start
+0101 11:39.00.6090 DEB0 (cmd_general.cpp,2632,do_ride                 ) [DO_RIDE] USE UNIQUE ITEM
+0101 11:39.02.9210 DEB0 (cmd_general.cpp,2575,do_ride                 ) [DO_RIDE] start
+0101 11:39.02.9210 DEB0 (cmd_general.cpp,2603,do_ride                 ) [DO_RIDE] unmount
+0101 11:41.39.1090 DEB0 (desc_manager.cpp, 235,DESC_MANAGER::DisconnectAccount) BBBB DisConnectAccount(mxmatheus)

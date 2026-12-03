@@ -165,15 +165,18 @@ bool CPythonBackground::SetShadowQualityLevel(int eLevel)
 	switch (eLevel)
 	{
 	case SHADOW_QUALITY_BAD:
-		rkMap.SetShadowTextureSize(1024);
-		rkMap.CreateCharacterShadowTexture();
-		break;
-	case SHADOW_QUALITY_AVERAGE:
+		rkMap.SetShadowQuality(0);
 		rkMap.SetShadowTextureSize(2048);
 		rkMap.CreateCharacterShadowTexture();
 		break;
+	case SHADOW_QUALITY_AVERAGE:
+		rkMap.SetShadowQuality(1);
+		rkMap.SetShadowTextureSize(4096);
+		rkMap.CreateCharacterShadowTexture();
+		break;
 	case SHADOW_QUALITY_GOOD:
-		rkMap.SetShadowTextureSize(8192);
+		rkMap.SetShadowQuality(2);
+		rkMap.SetShadowTextureSize(4096);
 		rkMap.CreateCharacterShadowTexture();
 		break;
 	}

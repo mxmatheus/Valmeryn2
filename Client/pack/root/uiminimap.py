@@ -411,11 +411,15 @@ class MiniMap(ui.ScriptWindow):
 			self.VTarih = self.GetChild("Vectors2")
 			try:
 				(vx, vy) = self.VTarih.GetLocalPosition()
+				parent = self.VTarih.GetParent()
+				if parent and parent.GetHeight() < vy + 32:
+					parent.SetSize(parent.GetWidth(), vy + 32)
 				fpsText = ui.TextLine()
-				fpsText.SetParent(self.VTarih.GetParent())
+				fpsText.SetParent(parent)
 				fpsText.SetPosition(vx, vy + 14)
 				fpsText.SetHorizontalAlignCenter()
-				fpsText.SetText("|cff66ff66FPS: 0")
+				fpsText.SetOutline()
+				fpsText.SetText("|cff66ff66FPS: 0|r")
 				fpsText.Show()
 				self.VFpsText = fpsText
 			except:
@@ -507,7 +511,7 @@ class MiniMap(ui.ScriptWindow):
 				fpsColor = "|cffff9900"
 			else:
 				fpsColor = "|cffff3333"
-			self.VFpsText.SetText("%sFPS: %d" % (fpsColor, fps))
+			self.VFpsText.SetText("%sFPS: %d|r" % (fpsColor, fps))
 
 		if self.tooltipInfo:
 			if 1 == self.MiniMapWindow.IsIn():

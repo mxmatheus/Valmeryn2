@@ -43,9 +43,10 @@ void CMapOutdoor::SetShadowDistanceFloat(float fDistance)
 	if (fDistance > 10000.0f) fDistance = 10000.0f;
 	m_fShadowFadeDistance = fDistance;
 	const float fOrthoExtent = 1500.0f + (fDistance - 1000.0f) * (8500.0f / 9000.0f);
+	const float fHalfTexel = 0.5f / (float)(m_wShadowMapSize >= 1024 ? m_wShadowMapSize : 4096);
 	D3DXMatrixScaling(&m_matDynamicShadowScale, 1.0f / fOrthoExtent, -1.0f / fOrthoExtent, 1.0f);
-	m_matDynamicShadowScale._41 = 0.5f;
-	m_matDynamicShadowScale._42 = 0.5f;
+	m_matDynamicShadowScale._41 = 0.5f + fHalfTexel;
+	m_matDynamicShadowScale._42 = 0.5f + fHalfTexel;
 }
 
 void CMapOutdoor::CreateCharacterShadowTexture()
@@ -57,7 +58,10 @@ void CMapOutdoor::CreateCharacterShadowTexture()
 
 	ReleaseCharacterShadowTexture();
 
-	m_wShadowMapSize = IsLowTextureMemory() ? 2048 : 4096;
+	if (m_wShadowMapSize < 1024)
+		m_wShadowMapSize = 4096;
+	if (IsLowTextureMemory() && m_wShadowMapSize > 2048)
+		m_wShadowMapSize = 2048;
 
 	auto tryCreateShadowCascade = [&](int idx, WORD wSize) -> bool
 	{
@@ -80,12 +84,13 @@ void CMapOutdoor::CreateCharacterShadowTexture()
 		return true;
 	};
 
-	if (!tryCreateShadowCascade(0, m_wShadowMapSize) || !tryCreateShadowCascade(1, m_wShadowMapSize))
+	const bool bNeedFarCascade = (m_iShadowQualityLevel >= 2);
+	if (!tryCreateShadowCascade(0, m_wShadowMapSize) || (bNeedFarCascade && !tryCreateShadowCascade(1, m_wShadowMapSize)))
 	{
 		if (m_wShadowMapSize > 2048)
 		{
 			m_wShadowMapSize = 2048;
-			if (!tryCreateShadowCascade(0, 2048) || !tryCreateShadowCascade(1, 2048))
+			if (!tryCreateShadowCascade(0, 2048) || (bNeedFarCascade && !tryCreateShadowCascade(1, 2048)))
 			{
 				TraceError("CMapOutdoor Unable to create Character Shadow render targets (%dx%d)\n", m_wShadowMapSize, m_wShadowMapSize);
 				ReleaseCharacterShadowTexture();
@@ -203,20 +208,21 @@ bool CMapOutdoor::BeginRenderCharacterShadowToTexture(int iCascade)
 
 	D3DXMatrixLookAtRH(&s_matLightView, &s_v3LightEye, &v3Target, &v3Up);
 	D3DXMatrixOrthoRH(&s_matLightProj, fOrthoExtent, fOrthoExtent, 11500.0f, 18500.0f);
+	const float fHalfTexel = 0.5f / (float)(m_wShadowMapSize >= 1024 ? m_wShadowMapSize : 4096);
 	if (idx == 0)
 	{
 		m_matLightView = s_matLightView;
 		D3DXMatrixScaling(&m_matDynamicShadowScale, 1.0f / fOrthoExtent, -1.0f / fOrthoExtent, 1.0f);
-		m_matDynamicShadowScale._41 = 0.5f;
-		m_matDynamicShadowScale._42 = 0.5f;
+		m_matDynamicShadowScale._41 = 0.5f + fHalfTexel;
+		m_matDynamicShadowScale._42 = 0.5f + fHalfTexel;
 		D3DXMatrixMultiply(&m_matLightViewProj, &s_matLightView, &s_matLightProj);
 	}
 	else
 	{
 		m_matLightViewFar = s_matLightView;
 		D3DXMatrixScaling(&m_matDynamicShadowScaleFar, 1.0f / fOrthoExtent, -1.0f / fOrthoExtent, 1.0f);
-		m_matDynamicShadowScaleFar._41 = 0.5f;
-		m_matDynamicShadowScaleFar._42 = 0.5f;
+		m_matDynamicShadowScaleFar._41 = 0.5f + fHalfTexel;
+		m_matDynamicShadowScaleFar._42 = 0.5f + fHalfTexel;
 	}
 
 	STATEMANAGER.SaveTransform(D3DTS_VIEW, &s_matLightView);

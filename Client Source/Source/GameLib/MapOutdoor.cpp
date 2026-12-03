@@ -96,6 +96,7 @@ CMapOutdoor::CMapOutdoor()
 	, m_iShadowDistanceLevel(2)
 	, m_fShadowOrthoSize(5500.0f)
 	, m_fShadowFadeDistance(10000.0f)
+	, m_iShadowQualityLevel(2)
 {
 	//CGraphicImage* pAlphaFogImage = (CGraphicImage*)CResourceManager::Instance().GetResourcePointer("D:/ymir work/special/fog.tga");
 	CGraphicImage* pAttrImage = (CGraphicImage*)CResourceManager::Instance().GetResourcePointer("d:/ymir work/special/white.dds");
