@@ -50,7 +50,7 @@ CPythonApplication::CPythonApplication() :
 	SetEterExceptionHandler();
 #endif
 
-	CTimer::Instance().UseCustomTime();
+	// Use real wall-clock CTimer so high FPS (144/240/Unlimited) keeps 1.0x animation & game speed
 	m_dwWidth = 800;
 	m_dwHeight = 600;
 
@@ -581,22 +581,7 @@ bool CPythonApplication::Process()
 	BOOL  bCurrentLateUpdate = FALSE;
 
 	s_bFrameSkip = false;
-
-	if (dwCurrentTime > s_uiNextFrameTime)
-	{
-		int dt = dwCurrentTime - s_uiNextFrameTime;
-		int nAdjustTime = ((float)dt / (float)uiFrameTime) * uiFrameTime;
-
-		if (dt >= 500)
-		{
-			s_uiNextFrameTime += nAdjustTime;
-			printf("FrameSkip Adjusting... %d\n", nAdjustTime);
-			CTimer::Instance().Adjust(nAdjustTime);
-		}
-
-		s_bFrameSkip = true;
-		bCurrentLateUpdate = TRUE;
-	}
+	s_uiNextFrameTime = dwCurrentTime;
 
 	//s_bFrameSkip = false;
 
@@ -895,12 +880,40 @@ bool CPythonApplication::Process()
 		}
 	}
 
-	int rest = s_uiNextFrameTime - ELTimer_GetMSec();
-
-	if (rest > 0 && !bCurrentLateUpdate)
+	// FPS Limiter (0=60, 1=144, 2=240, 3=Unlimited) - disabled in Login/Select/Loading; Sleep-based in GamePhase
+	static LARGE_INTEGER s_liFreq = {};
+	static LARGE_INTEGER s_liLastFrame = {};
+	if (s_liFreq.QuadPart == 0)
 	{
-		s_uiLoad -= rest; // 쉰 시간은 로드에서 뺀다..
-		Sleep(rest);
+		QueryPerformanceFrequency(&s_liFreq);
+		QueryPerformanceCounter(&s_liLastFrame);
+	}
+
+	if (!m_pyNetworkStream.IsGamePhase())
+	{
+		QueryPerformanceCounter(&s_liLastFrame);
+	}
+	else
+	{
+		const int iFPSMode = CPythonSystem::Instance().GetFPSLimit();
+		double dTargetFPS = 60.0;
+		if (iFPSMode == 1) dTargetFPS = 144.0;
+		else if (iFPSMode == 2) dTargetFPS = 240.0;
+		else if (iFPSMode >= 3) dTargetFPS = 0.0;
+
+		if (dTargetFPS > 0.0 && s_liFreq.QuadPart > 0)
+		{
+			const double dTargetMs = 1000.0 / dTargetFPS;
+			LARGE_INTEGER liNow;
+			QueryPerformanceCounter(&liNow);
+			const double dElapsedMs = ((double)(liNow.QuadPart - s_liLastFrame.QuadPart) * 1000.0) / (double)s_liFreq.QuadPart;
+			const double dRemainMs = dTargetMs - dElapsedMs;
+			if (dRemainMs >= 1.0)
+			{
+				Sleep((DWORD)dRemainMs);
+			}
+		}
+		QueryPerformanceCounter(&s_liLastFrame);
 	}
 
 	++s_dwUpdateFrameCount;

@@ -11,16 +11,7 @@ static DWORD gs_dwFrameTime = 0;
 
 BOOL ELTimer_Init()
 {
-	/*
-	gs_liTickCountPerSec.QuadPart = 0;
-
-	if (!QueryPerformanceFrequency(&gs_liTickCountPerSec))
-		return 0;
-
-	LARGE_INTEGER liTickCount;
-	QueryPerformanceCounter(&liTickCount);
-	gs_dwBaseTime = (liTickCount.QuadPart * 1000 / gs_liTickCountPerSec.QuadPart);
-	*/
+	timeBeginPeriod(1);
 	gs_dwBaseTime = timeGetTime();
 	return 1;
 }
@@ -28,7 +19,7 @@ BOOL ELTimer_Init()
 DWORD ELTimer_GetMSec()
 {
 	/*
-	assert(gs_dwBaseTime != 0 && "ELTimer_Init ¸¦ ¸ÕÀú ½ÇÇàÇÏ¼¼¿ä");
+	assert(gs_dwBaseTime != 0 && "ELTimer_Init ë¥¼ ë¨¼ì € ì‹¤í–‰í•˜ì„¸ìš”");
 	LARGE_INTEGER liTickCount;
 	QueryPerformanceCounter(&liTickCount);
 	*/
@@ -38,7 +29,7 @@ DWORD ELTimer_GetMSec()
 VOID ELTimer_SetServerMSec(DWORD dwServerTime)
 {
 	NANOBEGIN
-		if (0 != dwServerTime) // nanomite¸¦ À§ÇÑ ´õ¹Ì if
+		if (0 != dwServerTime) // nanomiteë¥¼ ìœ„í•œ ë”ë¯¸ if
 		{
 			gs_dwServerTime = dwServerTime;
 			gs_dwClientTime = CTimer::instance().GetCurrentMillisecond();
@@ -72,13 +63,18 @@ CTimer::CTimer()
 	ELTimer_Init();
 
 	NANOBEGIN
-		if (this) // nanomite¸¦ À§ÇÑ ´õ¹Ì if
+		if (this) // nanomiteë¥¼ ìœ„í•œ ë”ë¯¸ if
 		{
 			m_dwCurrentTime = 0;
 			m_bUseRealTime = true;
 			m_index = 0;
 
 			m_dwElapsedTime = 0;
+			m_fElapsedTime = 0.0f;
+			m_liFreq.QuadPart = 0;
+			m_liPrevTime.QuadPart = 0;
+			QueryPerformanceFrequency(&m_liFreq);
+			QueryPerformanceCounter(&m_liPrevTime);
 
 			m_fCurrentTime = 0.0f;
 		}
@@ -115,6 +111,16 @@ void CTimer::Advance()
 
 		m_dwElapsedTime = currentTime - m_dwCurrentTime;
 		m_dwCurrentTime = currentTime;
+
+		LARGE_INTEGER liNow;
+		QueryPerformanceCounter(&liNow);
+		double dDeltaSec = (m_liFreq.QuadPart > 0)
+			? (double)(liNow.QuadPart - m_liPrevTime.QuadPart) / (double)m_liFreq.QuadPart
+			: (double)m_dwElapsedTime / 1000.0;
+		if (dDeltaSec < 0.0) dDeltaSec = 0.0;
+		if (dDeltaSec > 0.25) dDeltaSec = 0.25;
+		m_fElapsedTime = (float)dDeltaSec;
+		m_liPrevTime = liNow;
 	}
 }
 
@@ -141,6 +147,9 @@ DWORD CTimer::GetCurrentMillisecond()
 
 float CTimer::GetElapsedSecond()
 {
+	if (m_bUseRealTime)
+		return m_fElapsedTime;
+
 	return GetElapsedMilliecond() / 1000.0f;
 }
 

@@ -635,20 +635,21 @@ void CPythonBackground::RenderCharacterShadowToTexture()
 	{
 		D3DXMATRIX matWorld;
 		STATEMANAGER.GetTransform(D3DTS_WORLD, &matWorld);
-
-		bool canRender = rkMap.BeginRenderCharacterShadowToTexture();
-		if (canRender)
+		CPythonCharacterManager& rkChrMgr = CPythonCharacterManager::Instance();
+		const int iCascadeCount = rkMap.HasFarShadowCascade() ? 2 : 1;
+		for (int iCascade = 0; iCascade < iCascadeCount; ++iCascade)
 		{
-			CPythonCharacterManager& rkChrMgr = CPythonCharacterManager::Instance();
+			if (rkMap.BeginRenderCharacterShadowToTexture(iCascade))
+			{
+				if (m_eShadowTargetLevel == SHADOW_TARGET_GROUND_AND_SOLO)
+					rkChrMgr.RenderShadowMainInstance();
+				else
+					rkChrMgr.RenderShadowAllInstances();
 
-			if (m_eShadowTargetLevel == SHADOW_TARGET_GROUND_AND_SOLO)
-				rkChrMgr.RenderShadowMainInstance();
-			else
-				rkChrMgr.RenderShadowAllInstances();
-
-			rkMap.RenderDirectionalShadowCasters();
+				rkMap.RenderDirectionalShadowCasters();
+			}
+			rkMap.EndRenderCharacterShadowToTexture();
 		}
-		rkMap.EndRenderCharacterShadowToTexture();
 		STATEMANAGER.SetTransform(D3DTS_WORLD, &matWorld);
 	}
 	break;
@@ -662,21 +663,21 @@ void CPythonBackground::RenderCharacterShadowToTexture()
 	{
 		D3DXMATRIX matWorld;
 		STATEMANAGER.GetTransform(D3DTS_WORLD, &matWorld);
-
-		bool canRender = rkMap.BeginRenderCharacterShadowToTexture();
-		if (canRender)
+		CPythonCharacterManager& rkChrMgr = CPythonCharacterManager::Instance();
+		const int iCascadeCount = rkMap.HasFarShadowCascade() ? 2 : 1;
+		for (int iCascade = 0; iCascade < iCascadeCount; ++iCascade)
 		{
-			CPythonCharacterManager& rkChrMgr = CPythonCharacterManager::Instance();
+			if (rkMap.BeginRenderCharacterShadowToTexture(iCascade))
+			{
+				if (m_eShadowLevel == SHADOW_GROUND_AND_SOLO)
+					rkChrMgr.RenderShadowMainInstance();
+				else
+					rkChrMgr.RenderShadowAllInstances();
 
-			if (m_eShadowLevel == SHADOW_GROUND_AND_SOLO)
-				rkChrMgr.RenderShadowMainInstance();
-			else
-				rkChrMgr.RenderShadowAllInstances();
-
-			rkMap.RenderDirectionalShadowCasters();
+				rkMap.RenderDirectionalShadowCasters();
+			}
+			rkMap.EndRenderCharacterShadowToTexture();
 		}
-		rkMap.EndRenderCharacterShadowToTexture();
-
 		STATEMANAGER.SetTransform(D3DTS_WORLD, &matWorld);
 	}
 #endif

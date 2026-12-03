@@ -27,6 +27,9 @@ protected:
 	DWORD m_dwCurrentTime;
 	float m_fCurrentTime;
 	DWORD m_dwElapsedTime;
+	float m_fElapsedTime;
+	LARGE_INTEGER m_liFreq;
+	LARGE_INTEGER m_liPrevTime;
 	int m_index;
 };
 

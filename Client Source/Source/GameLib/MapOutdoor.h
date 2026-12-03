@@ -113,14 +113,15 @@ public:
 	void ReleaseCharacterShadowTexture();
 	void SetShadowTextureSize(WORD size);
 
-	bool BeginRenderCharacterShadowToTexture();
+	bool BeginRenderCharacterShadowToTexture(int iCascade = 0);
 	void EndRenderCharacterShadowToTexture();
 	void RenderDirectionalShadowCasters();
+	bool HasFarShadowCascade() const { return m_lpCharacterShadowMapTexture[1] != NULL; }
 	void RenderGodRays();
 	void ReleaseGodRaysResources();
 	void RenderWaterReflection(float fWaterZ, D3DXMATRIX& matOutReflVP);
 	void ReleaseWaterReflectionResources();
-	void GetShadowLightVectors(D3DXVECTOR3& v3OutEye, D3DXVECTOR3& v3OutTarget) const;
+	void GetShadowLightVectors(D3DXVECTOR3& v3OutEye, D3DXVECTOR3& v3OutTarget, float fOrthoExtent = 3200.0f) const;
 	void SetAtmospherePreset(int iPreset);
 	int  GetAtmospherePreset() const { return m_iAtmospherePreset; }
 	void SetShadowDistance(int iLevel);
@@ -456,9 +457,9 @@ protected:
 
 	//////////////////////////////////////////////////////////////////////////
 	// Character Shadow
-	LPDIRECT3DTEXTURE9 m_lpCharacterShadowMapTexture;
-	LPDIRECT3DSURFACE9 m_lpCharacterShadowMapRenderTargetSurface;
-	LPDIRECT3DSURFACE9 m_lpCharacterShadowMapDepthSurface;
+	LPDIRECT3DTEXTURE9 m_lpCharacterShadowMapTexture[2];
+	LPDIRECT3DSURFACE9 m_lpCharacterShadowMapRenderTargetSurface[2];
+	LPDIRECT3DSURFACE9 m_lpCharacterShadowMapDepthSurface[2];
 	D3DVIEWPORT9 m_ShadowMapViewport;
 	WORD m_wShadowMapSize;
 
@@ -534,6 +535,8 @@ protected:
 	D3DXMATRIX m_matStaticShadow;
 	D3DXMATRIX m_matDynamicShadow;
 	D3DXMATRIX m_matDynamicShadowScale;
+	D3DXMATRIX m_matLightViewFar;
+	D3DXMATRIX m_matDynamicShadowScaleFar;
 	D3DXMATRIX m_matLightView;
 
 	float m_fTerrainTexCoordBase;

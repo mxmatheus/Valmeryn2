@@ -281,6 +281,19 @@ void CPythonSystem::SetShadowLevel(unsigned int level)
 	CPythonBackground::instance().RefreshShadowLevel();
 }
 
+int CPythonSystem::GetFPSLimit()
+{
+	return m_Config.iFPSLimit;
+}
+
+void CPythonSystem::SetFPSLimit(int iLimit)
+{
+	if (iLimit < 0) iLimit = 0;
+	if (iLimit > 3) iLimit = 3;
+	m_Config.iFPSLimit = iLimit;
+	SaveConfig();
+}
+
 int CPythonSystem::IsSaveID()
 {
 	return m_Config.isSaveID;
@@ -340,6 +353,7 @@ void CPythonSystem::SetDefaultConfig()
 	m_Config.bDecompressDDS = 0;
 	m_Config.bSoftwareTiling = 0;
 	m_Config.iShadowLevel = 3;
+	m_Config.iFPSLimit = 0;
 #if defined(ENABLE_FOV_OPTION)
 	m_Config.fFOV = c_fDefaultCameraPerspective;
 #endif
@@ -743,6 +757,8 @@ bool CPythonSystem::LoadConfig()
 			m_Config.bDecompressDDS = atoi(value) == 1 ? true : false;
 		else if (!stricmp(command, "NO_SOUND_CARD"))
 			m_Config.bNoSoundCard = atoi(value) == 1 ? true : false;
+		else if (!stricmp(command, "FPS_LIMIT"))
+			m_Config.iFPSLimit = MINMAX(0, atoi(value), 3);
 		else if (!stricmp(command, "VIEW_CHAT"))
 			m_Config.bViewChat = atoi(value) == 1 ? true : false;
 		else if (!stricmp(command, "ALWAYS_VIEW_NAME"))
@@ -918,6 +934,7 @@ bool CPythonSystem::SaveConfig()
 #if defined(ENABLE_SAVE_CAMERA_MODE)
 	fprintf(fp, "CAMERA_MODE\t\t\t%d\n", m_Config.bCameraMode);
 #endif
+	fprintf(fp, "FPS_LIMIT %d\n", m_Config.iFPSLimit);
 	fprintf(fp, "\n");
 
 	fclose(fp);

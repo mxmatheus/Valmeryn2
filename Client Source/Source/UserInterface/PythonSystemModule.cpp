@@ -372,6 +372,21 @@ PyObject* systemSetShadowLevel(PyObject* poSelf, PyObject* poArgs)
 	return Py_BuildNone();
 }
 
+PyObject* systemGetFPSLimit(PyObject* poSelf, PyObject* poArgs)
+{
+	return Py_BuildValue("i", CPythonSystem::Instance().GetFPSLimit());
+}
+
+PyObject* systemSetFPSLimit(PyObject* poSelf, PyObject* poArgs)
+{
+	int iLimit;
+	if (!PyTuple_GetInteger(poArgs, 0, &iLimit))
+		return Py_BuildException();
+
+	CPythonSystem::Instance().SetFPSLimit(iLimit);
+	return Py_BuildNone();
+}
+
 #if defined(ENABLE_SHADOW_RENDER_QUALITY_OPTION)
 PyObject* systemGetShadowQualityLevel(PyObject* poSelf, PyObject* poArgs)
 {
@@ -718,6 +733,8 @@ void initsystem()
 		{ "IsShowSalesText", systemIsShowSalesText, METH_VARARGS },
 
 		{ "GetShadowLevel", systemGetShadowLevel, METH_VARARGS },
+		{ "GetFPSLimit", systemGetFPSLimit, METH_VARARGS },
+		{ "SetFPSLimit", systemSetFPSLimit, METH_VARARGS },
 		{ "SetShadowLevel", systemSetShadowLevel, METH_VARARGS },
 
 #if defined(ENABLE_SHADOW_RENDER_QUALITY_OPTION)

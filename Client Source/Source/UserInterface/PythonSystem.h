@@ -111,6 +111,7 @@ public:
 #if defined(ENABLE_SAVE_CAMERA_MODE)
 		BYTE bCameraMode;
 #endif
+		int iFPSLimit;
 	} TConfig;
 
 public:
@@ -245,6 +246,9 @@ public:
 	// Shadow
 	int GetShadowLevel();
 	void SetShadowLevel(unsigned int level);
+
+	int GetFPSLimit();
+	void SetFPSLimit(int iLimit);
 
 #if defined(ENABLE_SHADOW_RENDER_QUALITY_OPTION)
 	int GetShadowQualityLevel();

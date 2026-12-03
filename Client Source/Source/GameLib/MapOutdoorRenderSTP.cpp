@@ -432,7 +432,7 @@ void CMapOutdoor::__SoftwareTransformPatch_ApplyStaticShadowRenderState()
 
 void CMapOutdoor::__SoftwareTransformPatch_ApplyDynamicShadowRenderState()
 {
-	STATEMANAGER.SetTexture(1, m_lpCharacterShadowMapTexture);
+	STATEMANAGER.SetTexture(1, m_lpCharacterShadowMapTexture[0]);
 	STATEMANAGER.SetTextureStageState(1, D3DTSS_COLORARG1, D3DTA_TEXTURE);
 	STATEMANAGER.SetTextureStageState(1, D3DTSS_COLORARG2, D3DTA_CURRENT);
 	STATEMANAGER.SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_MODULATE);

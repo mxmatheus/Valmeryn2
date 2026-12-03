@@ -418,8 +418,9 @@ class OptionDialog(ui.ScriptWindow):
 			rowY1 = h - 10
 			rowY2 = h + 16
 			rowY3 = h + 42
-			board.SetSize(w, h + 84)
-			self.SetSize(self.GetWidth(), self.GetHeight() + 84)
+			rowY4 = h + 68
+			board.SetSize(w, h + 110)
+			self.SetSize(self.GetWidth(), self.GetHeight() + 110)
 
 			lbl = ui.TextLine()
 			lbl.SetParent(board)
@@ -472,8 +473,36 @@ class OptionDialog(ui.ScriptWindow):
 			rbtn.SAFE_SetEvent(self.__OnClickToggleRain)
 			rbtn.Show()
 			self.rainToggleButton = rbtn
+
+			self.fpsLimitNames = ["60 Hz", "144 Hz", "240 Hz", "S\xfdn\xfdrs\xfdz"]
+			self.fpsLimitIndex = systemSetting.GetFPSLimit()
+			if self.fpsLimitIndex < 0 or self.fpsLimitIndex >= len(self.fpsLimitNames):
+				self.fpsLimitIndex = 0
+
+			lbl4 = ui.TextLine()
+			lbl4.SetParent(board)
+			lbl4.SetPosition(30, rowY4 + 3)
+			lbl4.SetText("FPS Limiti")
+			lbl4.Show()
+			self.fpsLimitLabel = lbl4
+
+			fbtn = ui.Button()
+			fbtn.SetParent(board)
+			fbtn.SetPosition(110, rowY4)
+			fbtn.SetUpVisual("d:/ymir work/ui/public/large_button_01.sub")
+			fbtn.SetOverVisual("d:/ymir work/ui/public/large_button_02.sub")
+			fbtn.SetDownVisual("d:/ymir work/ui/public/large_button_03.sub")
+			fbtn.SetText(self.fpsLimitNames[self.fpsLimitIndex])
+			fbtn.SAFE_SetEvent(self.__OnClickCycleFPSLimit)
+			fbtn.Show()
+			self.fpsLimitButton = fbtn
 		except:
 			pass
+
+	def __OnClickCycleFPSLimit(self):
+		self.fpsLimitIndex = (self.fpsLimitIndex + 1) % len(self.fpsLimitNames)
+		self.fpsLimitButton.SetText(self.fpsLimitNames[self.fpsLimitIndex])
+		systemSetting.SetFPSLimit(self.fpsLimitIndex)
 
 	def __OnClickToggleRain(self):
 		self.rainEnabled = not self.rainEnabled

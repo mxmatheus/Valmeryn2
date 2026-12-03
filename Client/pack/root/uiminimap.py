@@ -409,6 +409,17 @@ class MiniMap(ui.ScriptWindow):
 				self.InGameEventButton.SetEvent(ui.__mem_func__(self.ToggleInGameEvent))
 			self.VSaat = self.GetChild("Vectors1")
 			self.VTarih = self.GetChild("Vectors2")
+			try:
+				(vx, vy) = self.VTarih.GetLocalPosition()
+				fpsText = ui.TextLine()
+				fpsText.SetParent(self.VTarih.GetParent())
+				fpsText.SetPosition(vx, vy + 14)
+				fpsText.SetHorizontalAlignCenter()
+				fpsText.SetText("|cff66ff66FPS: 0")
+				fpsText.Show()
+				self.VFpsText = fpsText
+			except:
+				self.VFpsText = None
 
 			if localeInfo.IsARABIC():
 				self.OpenWindowBGI.LeftRightReverse()
@@ -488,6 +499,15 @@ class MiniMap(ui.ScriptWindow):
 		import time
 		self.VSaat.SetText(time.strftime("|cffffcc00%H:%M:%S"))
 		self.VTarih.SetText(time.strftime("|cffffcc00%d.%m.%Y"))
+		if getattr(self, "VFpsText", None):
+			fps = app.GetRenderFPS()
+			if fps >= 60:
+				fpsColor = "|cff66ff66"
+			elif fps >= 30:
+				fpsColor = "|cffff9900"
+			else:
+				fpsColor = "|cffff3333"
+			self.VFpsText.SetText("%sFPS: %d" % (fpsColor, fps))
 
 		if self.tooltipInfo:
 			if 1 == self.MiniMapWindow.IsIn():

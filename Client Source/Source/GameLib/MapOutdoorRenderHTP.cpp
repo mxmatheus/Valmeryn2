@@ -93,15 +93,21 @@ float4 ps_main(VS_OUTPUT input) : COLOR0
 
     if (g_vRainParams.y > 0.05f && puddle > 0.05f)
     {
-        float2 c1 = frac(input.WorldPos.xy * 0.017f) - 0.5f;
+        float2 grid1 = input.WorldPos.xy * 0.017f;
+        float2 cell1 = floor(grid1);
+        float2 c1 = frac(grid1) - 0.5f;
+        float ph1 = hash21(cell1) * 6.2831f;
         float d1 = length(c1);
-        float r1 = sin(d1 * 38.0f - t * 14.0f) * smoothstep(0.45f, 0.04f, d1);
+        float r1 = sin(d1 * 38.0f - t * 14.0f + ph1) * smoothstep(0.45f, 0.04f, d1);
 
-        float2 c2 = frac(input.WorldPos.xy * 0.023f + float2(0.37f, 0.61f)) - 0.5f;
+        float2 grid2 = input.WorldPos.xy * 0.023f + float2(0.37f, 0.61f);
+        float2 cell2 = floor(grid2);
+        float2 c2 = frac(grid2) - 0.5f;
+        float ph2 = hash21(cell2 + 17.3f) * 6.2831f;
         float d2 = length(c2);
-        float r2 = sin(d2 * 42.0f - t * 16.5f + 2.1f) * smoothstep(0.45f, 0.04f, d2);
+        float r2 = sin(d2 * 42.0f - t * 16.5f + ph2) * smoothstep(0.45f, 0.04f, d2);
 
-        n.xy += c1 * r1 * 0.40f + c2 * r2 * 0.35f;
+        n.xy += c1 * r1 * 0.35f + c2 * r2 * 0.30f;
     }
     n = normalize(n);
 
@@ -114,7 +120,7 @@ float4 ps_main(VS_OUTPUT input) : COLOR0
     float spec = pow(saturate(dot(reflDir, lightDir)), 48.0f) * 1.6f;
 
     float fresnel = pow(1.0f - saturate(dot(n, viewDir)), 2.4f);
-    float3 wetBase = g_vSkyCol.rgb * 0.18f;
+    float3 wetBase = g_vSkyCol.rgb * 0.16f;
     float3 hdrCol = lerp(wetBase, skyRefl, fresnel) + g_vSunCol.rgb * spec;
     float alpha = saturate(puddle * (0.28f + 0.58f * fresnel));
     return float4(hdrCol, alpha);
@@ -194,9 +200,10 @@ float4 ps_main(VS_OUTPUT input) : COLOR0
 )";
 
 static const char* s_szFlatShadowSlopeVS = R"(
-float4x4 g_matWorldViewProj  : register(c0);
-float4x4 g_matWorldShadowUV  : register(c4);
-float4   g_vLightDir         : register(c8);
+float4x4 g_matWorldViewProj    : register(c0);
+float4x4 g_matWorldShadowUV    : register(c4);
+float4   g_vLightDir           : register(c8);
+float4x4 g_matWorldFarShadowUV : register(c9);
 
 struct VS_INPUT
 {
@@ -206,9 +213,10 @@ struct VS_INPUT
 
 struct VS_OUTPUT
 {
-    float4 Position  : POSITION0;
-    float2 ShadowUV  : TEXCOORD0;
-    float  SlopeMask : TEXCOORD1;
+    float4 Position    : POSITION0;
+    float2 ShadowUV    : TEXCOORD0;
+    float  SlopeMask   : TEXCOORD1;
+    float2 FarShadowUV : TEXCOORD2;
 };
 
 VS_OUTPUT vs_main(VS_INPUT input)
@@ -217,6 +225,7 @@ VS_OUTPUT vs_main(VS_INPUT input)
     float4 pos = float4(input.Position, 1.0f);
     o.Position = mul(pos, g_matWorldViewProj);
     o.ShadowUV = mul(pos, g_matWorldShadowUV).xy;
+    o.FarShadowUV = mul(pos, g_matWorldFarShadowUV).xy;
     float3 n = normalize(input.Normal);
     float flatMask = saturate((n.z - 0.65f) / 0.20f);
     float ndotlMask = saturate((dot(n, normalize(g_vLightDir.xyz)) - 0.15f) / 0.25f);
@@ -226,19 +235,30 @@ VS_OUTPUT vs_main(VS_INPUT input)
 )";
 
 static const char* s_szFlatShadowSlopePS = R"(
-sampler2D g_ShadowSampler : register(s0);
-float4    g_vAtmosTint    : register(c0);
+sampler2D g_ShadowSampler    : register(s0);
+sampler2D g_FarShadowSampler : register(s1);
+float4    g_vAtmosTint       : register(c0);
+float4    g_vCascadeParams   : register(c1); // x = hasFarCascade (0 or 1)
 
 struct VS_OUTPUT
 {
-    float4 Position  : POSITION0;
-    float2 ShadowUV  : TEXCOORD0;
-    float  SlopeMask : TEXCOORD1;
+    float4 Position    : POSITION0;
+    float2 ShadowUV    : TEXCOORD0;
+    float  SlopeMask   : TEXCOORD1;
+    float2 FarShadowUV : TEXCOORD2;
 };
 
 float4 ps_main(VS_OUTPUT input) : COLOR0
 {
-    float3 shadowTex = tex2D(g_ShadowSampler, input.ShadowUV).rgb;
+    float3 nearShadow = tex2D(g_ShadowSampler, input.ShadowUV).rgb;
+    float3 shadowTex = nearShadow;
+    if (g_vCascadeParams.x > 0.5f)
+    {
+        float3 farShadow = tex2D(g_FarShadowSampler, input.FarShadowUV).rgb;
+        float nearEdge = min(min(input.ShadowUV.x, 1.0f - input.ShadowUV.x), min(input.ShadowUV.y, 1.0f - input.ShadowUV.y));
+        float nearWeight = saturate(nearEdge * 12.0f);
+        shadowTex = lerp(farShadow, nearShadow, nearWeight);
+    }
     float3 shadowCol = lerp(float3(1.0f, 1.0f, 1.0f), shadowTex, input.SlopeMask);
     return float4(shadowCol * g_vAtmosTint.rgb, 1.0f);
 }
@@ -992,20 +1012,33 @@ void CMapOutdoor::__HardwareTransformPatch_RenderPatchSplat(long patchnum, WORD 
 		if (m_bDrawChrShadow)
 		{
 			EnsureFlatShadowSlopeShaders(ms_lpd3dDevice);
-			STATEMANAGER.SetTexture(0, m_lpCharacterShadowMapTexture);
+			STATEMANAGER.SetTexture(0, m_lpCharacterShadowMapTexture[0]);
 			STATEMANAGER.SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_BORDER);
 			STATEMANAGER.SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_BORDER);
 			STATEMANAGER.SetSamplerState(0, D3DSAMP_BORDERCOLOR, 0xFFFFFFFF);
 			STATEMANAGER.SetSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR);
 			STATEMANAGER.SetSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
 			STATEMANAGER.SetSamplerState(0, D3DSAMP_MIPFILTER, D3DTEXF_LINEAR);
-			STATEMANAGER.SetTexture(1, NULL);
+			if (m_lpCharacterShadowMapTexture[1])
+			{
+				STATEMANAGER.SetTexture(1, m_lpCharacterShadowMapTexture[1]);
+				STATEMANAGER.SetSamplerState(1, D3DSAMP_ADDRESSU, D3DTADDRESS_BORDER);
+				STATEMANAGER.SetSamplerState(1, D3DSAMP_ADDRESSV, D3DTADDRESS_BORDER);
+				STATEMANAGER.SetSamplerState(1, D3DSAMP_BORDERCOLOR, 0xFFFFFFFF);
+				STATEMANAGER.SetSamplerState(1, D3DSAMP_MINFILTER, D3DTEXF_LINEAR);
+				STATEMANAGER.SetSamplerState(1, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
+				STATEMANAGER.SetSamplerState(1, D3DSAMP_MIPFILTER, D3DTEXF_LINEAR);
+			}
+			else
+			{
+				STATEMANAGER.SetTexture(1, NULL);
+			}
 
 			const D3DXCOLOR& kAtmosTint = STATEMANAGER.GetAtmosphereLightTint();
 			const float fWetDark = 1.0f - 0.22f * m_fWetness;
 			if (s_lpFlatShadowSlopeVS && s_lpFlatShadowSlopePS)
 			{
-				D3DXMATRIX matWorld, matWVP, matWorldShadowUV;
+				D3DXMATRIX matWorld, matWVP, matWorldShadowUV, matWorldFarShadowUV;
 				STATEMANAGER.GetTransform(D3DTS_WORLD, &matWorld);
 				D3DXMatrixMultiply(&matWVP, &matWorld, &ms_matView);
 				D3DXMatrixMultiply(&matWVP, &matWVP, &ms_matProj);
@@ -1015,16 +1048,30 @@ void CMapOutdoor::__HardwareTransformPatch_RenderPatchSplat(long patchnum, WORD 
 				D3DXMatrixMultiply(&matWorldShadowUV, &matWorldShadowUV, &m_matDynamicShadowScale);
 				D3DXMatrixTranspose(&matWorldShadowUV, &matWorldShadowUV);
 
+				if (m_lpCharacterShadowMapTexture[1])
+				{
+					D3DXMatrixMultiply(&matWorldFarShadowUV, &matWorld, &m_matLightViewFar);
+					D3DXMatrixMultiply(&matWorldFarShadowUV, &matWorldFarShadowUV, &m_matDynamicShadowScaleFar);
+					D3DXMatrixTranspose(&matWorldFarShadowUV, &matWorldFarShadowUV);
+				}
+				else
+				{
+					matWorldFarShadowUV = matWorldShadowUV;
+				}
+
 				const D3DXVECTOR3& vSun = STATEMANAGER.GetSunDirection();
 				const float vfLightDir[4] = { -vSun.x, -vSun.y, -vSun.z, 0.0f };
 				const float vfTint[4] = { kAtmosTint.r * fWetDark, kAtmosTint.g * fWetDark, kAtmosTint.b * fWetDark, 1.0f };
+				const float vfCascade[4] = { m_lpCharacterShadowMapTexture[1] ? 1.0f : 0.0f, 0.0f, 0.0f, 0.0f };
 
 				STATEMANAGER.SetVertexShader(s_lpFlatShadowSlopeVS);
 				STATEMANAGER.SetPixelShader(s_lpFlatShadowSlopePS);
 				STATEMANAGER.SetVertexShaderConstant(0, (const float*)&matWVP, 4);
 				STATEMANAGER.SetVertexShaderConstant(4, (const float*)&matWorldShadowUV, 4);
 				STATEMANAGER.SetVertexShaderConstant(8, vfLightDir, 1);
+				STATEMANAGER.SetVertexShaderConstant(9, (const float*)&matWorldFarShadowUV, 4);
 				STATEMANAGER.SetPixelShaderConstant(0, vfTint, 1);
+				STATEMANAGER.SetPixelShaderConstant(1, vfCascade, 1);
 
 				ms_faceCount += wPrimitiveCount;
 				STATEMANAGER.DrawIndexedPrimitive(ePrimitiveType, 0, m_iPatchTerrainVertexCount, 0, wPrimitiveCount);

@@ -524,7 +524,7 @@ void CMapOutdoor::RenderArea(bool bRenderAmbience)
 
 		// Transform
 		STATEMANAGER.SaveTransform(D3DTS_TEXTURE1, &m_matDynamicShadow);
-		STATEMANAGER.SetTexture(1, m_lpCharacterShadowMapTexture);
+		STATEMANAGER.SetTexture(1, m_lpCharacterShadowMapTexture[0]);
 
 		STATEMANAGER.SetTextureStageState(1, D3DTSS_COLORARG1, D3DTA_TEXTURE);
 		STATEMANAGER.SetTextureStageState(1, D3DTSS_COLORARG2, D3DTA_CURRENT);
@@ -617,7 +617,70 @@ void CMapOutdoor::RenderArea(bool bRenderAmbience)
 		}
 
 		std::sort(s_kVct_pkOpaqueThingInstSort.begin(), s_kVct_pkOpaqueThingInstSort.end(), CMapOutdoor_LessThingInstancePtrRenderOrder());
+
+		const D3DXCOLOR& kAtmosTint = STATEMANAGER.GetAtmosphereLightTint();
+		const bool bTintBuildings = (kAtmosTint.r < 0.99f || kAtmosTint.g < 0.99f || kAtmosTint.b < 0.99f);
+		D3DLIGHT9 kSavedLight0 = {};
+		if (bTintBuildings)
+		{
+			STATEMANAGER.SaveRenderState(D3DRS_COLORVERTEX, FALSE);
+			STATEMANAGER.SaveRenderState(D3DRS_AMBIENTMATERIALSOURCE, D3DMCS_MATERIAL);
+			STATEMANAGER.SaveRenderState(D3DRS_DIFFUSEMATERIALSOURCE, D3DMCS_MATERIAL);
+			STATEMANAGER.SaveRenderState(D3DRS_EMISSIVEMATERIALSOURCE, D3DMCS_MATERIAL);
+
+			const DWORD dwOldAmb = STATEMANAGER.GetRenderState(D3DRS_AMBIENT);
+			D3DXCOLOR kAmbCol(dwOldAmb);
+			kAmbCol.r *= kAtmosTint.r;
+			kAmbCol.g *= kAtmosTint.g;
+			kAmbCol.b *= kAtmosTint.b;
+			STATEMANAGER.SaveRenderState(D3DRS_AMBIENT, (DWORD)kAmbCol);
+
+			STATEMANAGER.GetLight(0, &kSavedLight0);
+			D3DLIGHT9 kScaledLight = kSavedLight0;
+			kScaledLight.Diffuse.r *= kAtmosTint.r;
+			kScaledLight.Diffuse.g *= kAtmosTint.g;
+			kScaledLight.Diffuse.b *= kAtmosTint.b;
+			kScaledLight.Ambient.r *= kAtmosTint.r;
+			kScaledLight.Ambient.g *= kAtmosTint.g;
+			kScaledLight.Ambient.b *= kAtmosTint.b;
+			kScaledLight.Specular.r *= kAtmosTint.r;
+			kScaledLight.Specular.g *= kAtmosTint.g;
+			kScaledLight.Specular.b *= kAtmosTint.b;
+			STATEMANAGER.SetLight(0, &kScaledLight);
+
+			D3DMATERIAL9 kCurMat = {};
+			STATEMANAGER.GetMaterial(&kCurMat);
+			kCurMat.Emissive.r = 0.0f;
+			kCurMat.Emissive.g = 0.0f;
+			kCurMat.Emissive.b = 0.0f;
+			STATEMANAGER.SaveMaterial(&kCurMat);
+
+			STATEMANAGER.SaveRenderState(D3DRS_TEXTUREFACTOR, (DWORD)kAtmosTint);
+			STATEMANAGER.SetTexture(1, NULL);
+			STATEMANAGER.SetTextureStageState(1, D3DTSS_COLORARG1, D3DTA_CURRENT);
+			STATEMANAGER.SetTextureStageState(1, D3DTSS_COLORARG2, D3DTA_TFACTOR);
+			STATEMANAGER.SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_MODULATE);
+			STATEMANAGER.SetTextureStageState(1, D3DTSS_ALPHAARG1, D3DTA_CURRENT);
+			STATEMANAGER.SetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
+		}
+
 		std::for_each(s_kVct_pkOpaqueThingInstSort.begin(), s_kVct_pkOpaqueThingInstSort.end(), CMapOutdoor_FOpaqueThingInstanceRender());
+
+		if (bTintBuildings)
+		{
+			STATEMANAGER.SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_DISABLE);
+			STATEMANAGER.SetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
+			STATEMANAGER.SetTextureStageState(1, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+			STATEMANAGER.SetTextureStageState(1, D3DTSS_COLORARG2, D3DTA_CURRENT);
+			STATEMANAGER.RestoreRenderState(D3DRS_TEXTUREFACTOR);
+			STATEMANAGER.RestoreMaterial();
+			STATEMANAGER.SetLight(0, &kSavedLight0);
+			STATEMANAGER.RestoreRenderState(D3DRS_AMBIENT);
+			STATEMANAGER.RestoreRenderState(D3DRS_EMISSIVEMATERIALSOURCE);
+			STATEMANAGER.RestoreRenderState(D3DRS_DIFFUSEMATERIALSOURCE);
+			STATEMANAGER.RestoreRenderState(D3DRS_AMBIENTMATERIALSOURCE);
+			STATEMANAGER.RestoreRenderState(D3DRS_COLORVERTEX);
+		}
 	}
 
 	STATEMANAGER.RestoreRenderState(D3DRS_ZWRITEENABLE);

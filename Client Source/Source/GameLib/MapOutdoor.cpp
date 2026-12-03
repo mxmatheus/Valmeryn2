@@ -166,9 +166,12 @@ bool CMapOutdoor::Initialize()
 
 	//////////////////////////////////////////////////////////////////////////
 	// Character Shadow
-	m_lpCharacterShadowMapTexture = NULL;
-	m_lpCharacterShadowMapRenderTargetSurface = NULL;
-	m_lpCharacterShadowMapDepthSurface = NULL;
+	m_lpCharacterShadowMapTexture[0] = NULL;
+	m_lpCharacterShadowMapTexture[1] = NULL;
+	m_lpCharacterShadowMapRenderTargetSurface[0] = NULL;
+	m_lpCharacterShadowMapRenderTargetSurface[1] = NULL;
+	m_lpCharacterShadowMapDepthSurface[0] = NULL;
+	m_lpCharacterShadowMapDepthSurface[1] = NULL;
 
 	m_lpBackupRenderTargetSurface = NULL;
 	m_lpBackupDepthSurface = NULL;

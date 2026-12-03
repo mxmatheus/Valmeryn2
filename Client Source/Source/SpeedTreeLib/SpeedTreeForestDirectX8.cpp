@@ -238,6 +238,20 @@ void CSpeedTreeForestDirectX8::Render(unsigned long ulRenderBitVector)
 	// choose fixed function pipeline or custom shader for fronds and branches
 	STATEMANAGER.SetFVF(m_dwBranchVertexShader);
 
+	const bool bApplyTreeTint = (!(ulRenderBitVector & Forest_RenderToShadow) && !(ulRenderBitVector & Forest_RenderToMiniMap) && m_dwAtmosphereTint != 0xFFFFFFFF);
+	if (bApplyTreeTint)
+	{
+		D3DMATERIAL9 kTreeMat = {};
+		kTreeMat.Ambient = D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f);
+		kTreeMat.Diffuse = D3DXCOLOR(0.0f, 0.0f, 0.0f, 1.0f);
+		STATEMANAGER.SaveMaterial(&kTreeMat);
+		STATEMANAGER.SaveRenderState(D3DRS_AMBIENT, m_dwAtmosphereTint);
+		STATEMANAGER.SaveRenderState(D3DRS_AMBIENTMATERIALSOURCE, D3DMCS_COLOR1);
+		STATEMANAGER.SaveRenderState(D3DRS_DIFFUSEMATERIALSOURCE, D3DMCS_COLOR1);
+		STATEMANAGER.SetRenderState(D3DRS_COLORVERTEX, TRUE);
+		STATEMANAGER.SetRenderState(D3DRS_LIGHTING, TRUE);
+	}
+
 	// render branches
 	if (ulRenderBitVector & Forest_RenderBranches)
 	{
@@ -296,17 +310,6 @@ void CSpeedTreeForestDirectX8::Render(unsigned long ulRenderBitVector)
 		STATEMANAGER.SetVertexDeclaration(NULL);
 		STATEMANAGER.SetFVF(m_dwLeafVertexShader);
 
-		const bool bApplyTint = (!(ulRenderBitVector & Forest_RenderToShadow) && m_dwAtmosphereTint != 0xFFFFFFFF);
-		if (bApplyTint)
-		{
-			STATEMANAGER.SaveRenderState(D3DRS_TEXTUREFACTOR, m_dwAtmosphereTint);
-			STATEMANAGER.SetTexture(1, NULL);
-			STATEMANAGER.SetTextureStageState(1, D3DTSS_COLORARG1, D3DTA_CURRENT);
-			STATEMANAGER.SetTextureStageState(1, D3DTSS_COLORARG2, D3DTA_TFACTOR);
-			STATEMANAGER.SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_MODULATE);
-			STATEMANAGER.SetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
-		}
-
 		if (STATEMANAGER.GetRenderState(D3DRS_FOGENABLE))
 		{
 #if defined WRAPPER_USE_GPU_WIND || defined WRAPPER_USE_GPU_LEAF_PLACEMENT
@@ -351,14 +354,14 @@ void CSpeedTreeForestDirectX8::Render(unsigned long ulRenderBitVector)
 
 		STATEMANAGER.SetVertexShader(NULL);
 		STATEMANAGER.SetVertexDeclaration(NULL);
+	}
 
-		if (bApplyTint)
-		{
-			STATEMANAGER.RestoreRenderState(D3DRS_TEXTUREFACTOR);
-			STATEMANAGER.SetTextureStageState(1, D3DTSS_COLORARG1, D3DTA_TEXTURE);
-			STATEMANAGER.SetTextureStageState(1, D3DTSS_COLORARG2, D3DTA_CURRENT);
-			STATEMANAGER.SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_MODULATE);
-		}
+	if (bApplyTreeTint)
+	{
+		STATEMANAGER.RestoreRenderState(D3DRS_DIFFUSEMATERIALSOURCE);
+		STATEMANAGER.RestoreRenderState(D3DRS_AMBIENTMATERIALSOURCE);
+		STATEMANAGER.RestoreRenderState(D3DRS_AMBIENT);
+		STATEMANAGER.RestoreMaterial();
 	}
 
 	// render billboards
