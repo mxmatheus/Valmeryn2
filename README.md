@@ -2,7 +2,7 @@
 
 # ⚔️ Valmeryn2 — MMORPG Server & Client Repository
 
-**Modernized Metin2 Infrastructure • C++20 / VS2026 (v145) • Multi-Language (12 Languages) • Custom Systems**
+**Modernized Metin2 Infrastructure • C++20 / VS2026 (v145) • DirectX 9Ex • Multi-Language (12 Languages) • Custom Systems**
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%20(Win32)-0078D6?style=for-the-badge&logo=windows)](https://github.com/mxmatheus)
 [![Compiler](https://img.shields.io/badge/Toolset-MSVC%20v145-5C2D91?style=for-the-badge&logo=visualstudio)](https://visualstudio.microsoft.com/)
@@ -49,6 +49,7 @@ UltraMega Valmeryn2/
 ### 🎨 Grafik, Atmosfer & FPS İyileştirmeleri
 | Özellik | Kapsam | Açıklama |
 | :--- | :--- | :--- |
+| **DirectX 8 → DirectX 9Ex Yükseltmesi** | `EterLib`, `GameLib`, `SpeedTreeLib` | Tam `IDirect3DDevice9Ex` / `SM 3.0` (`vs_3_0` & `ps_3_0`) grafik hattı, donanımsal bellek yönetimi (`D3DPOOL_DEFAULT` / `D3DUSAGE_DYNAMIC`) ve yüksek kare hızı kararlılığı |
 | **Prosedürel Atmosferik SkyBox** | `EterLib/SkyBox.cpp` | Rayleigh/Mie ufuk-tepe gradyanı, Samanyolu galaksi bandı, asenkron parıldayan yıldızlar, kayan yıldızlar, ay halosu ve rüzgarla akan tek katmanlı dinamik bulutlar (`vs_3_0` / `ps_3_0`) |
 | **2 Katmanlı Gölge & Kalite** | `GameLib/MapOutdoorCharacterShadow.cpp` | Yakın (`Cascade 0`) ve Uzak (`Cascade 1`) katmanlı gölge haritası, uzak katman yenileme optimizasyonu ve gölge kalitesi kademeleri |
 | **3D Yağmur & Saydam Gölet** | `GameLib/MapOutdoorRender.cpp` | Kamera yönüne odaklı geniş alan (`4500` birim) `GetHeight` rampa uyumlu 3D yağmur, zemin sıçramaları ve saydam gölet shader'ı |
