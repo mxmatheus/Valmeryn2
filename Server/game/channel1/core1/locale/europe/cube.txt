@@ -47243,3 +47243,107 @@ reward	86071	1
 category	ETC
 percent	100
 end
+
+section
+npc	20406
+item	85000	40
+reward	86075	1
+category	ETC
+percent	100
+end
+
+section
+npc	20406
+item	85000	40
+reward	86079	1
+category	ETC
+percent	100
+end
+
+section
+npc	20406
+item	85000	40
+reward	86083	1
+category	ETC
+percent	100
+end
+
+section
+npc	20406
+item	85000	40
+reward	86087	1
+category	ETC
+percent	100
+end
+
+section
+npc	60003
+item	85000	40
+reward	85001	1
+category	ETC
+percent	100
+end
+
+section
+npc	60003
+item	85000	40
+reward	85005	1
+category	ETC
+percent	100
+end
+
+section
+npc	60003
+item	85000	40
+reward	85011	1
+category	ETC
+percent	100
+end
+
+section
+npc	60003
+item	85000	40
+reward	85015	1
+category	ETC
+percent	100
+end
+
+section
+npc	60003
+item	85000	40
+reward	86071	1
+category	ETC
+percent	100
+end
+
+section
+npc	60003
+item	85000	40
+reward	86075	1
+category	ETC
+percent	100
+end
+
+section
+npc	60003
+item	85000	40
+reward	86079	1
+category	ETC
+percent	100
+end
+
+section
+npc	60003
+item	85000	40
+reward	86083	1
+category	ETC
+percent	100
+end
+
+section
+npc	60003
+item	85000	40
+reward	86087	1
+category	ETC
+percent	100
+end

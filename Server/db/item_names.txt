@@ -11594,10 +11594,10 @@ VNUM	LOCALE_NAME
 40205	Cadýlar Bayramý 2026 Yelpazesi
 40206	Cadýlar Bayramý 2026 Pençesi
 40207	Cadýlar Bay. 2026 Sura Kýlýcý
-86071	Cadýlar Bayramý 2026 Kanadý (Basit)
-86072	Cadýlar Bayramý 2026 Kanadý (Zarif)
-86073	Cadýlar Bayramý 2026 Kanadý (Asil)
-86074	Cadýlar Bayramý 2026 Kanadý (Efsane)
+86071	Cadýlar Bayramý 2026 Kanadý (basit)
+86072	Cadýlar Bayramý 2026 Kanadý (zarif)
+86073	Cadýlar Bayramý 2026 Kanadý (asil)
+86074	Cadýlar Bayramý 2026 Kanadý (kiþiye öz.)
 21410	Yakut Zýrh+0
 21411	Yakut Zýrh+1
 21412	Yakut Zýrh+2
@@ -11660,10 +11660,10 @@ VNUM	LOCALE_NAME
 40213	Yýlbaþý 2026 Yelpazesi
 40214	Yýlbaþý 2026 Pençesi
 40215	Yýlbaþý 2026 Sura Kýlýcý
-86075	Yýlbaþý 2026 Kanadý (Basit)
-86076	Yýlbaþý 2026 Kanadý (Zarif)
-86077	Yýlbaþý 2026 Kanadý (Asil)
-86078	Yýlbaþý 2026 Kanadý (Efsane)
+86075	Yýlbaþý 2026 Kanadý (basit)
+86076	Yýlbaþý 2026 Kanadý (zarif)
+86077	Yýlbaþý 2026 Kanadý (asil)
+86078	Yýlbaþý 2026 Kanadý (kiþiye öz.)
 41944	Yýlbaþý 2026 #3 Zýrhý (E)
 41945	Yýlbaþý 2026 #3 Zýrhý (K)
 45684	Yýlbaþý 2026 #3 Baþlýðý (E)
@@ -11676,10 +11676,10 @@ VNUM	LOCALE_NAME
 40221	Yýlbaþý 2026 #3 Yelpazesi
 40222	Yýlbaþý 2026 #3 Pençesi
 40223	Yýlbaþý 2026 #3 Sura Kýlýcý
-86079	Yýlbaþý 2026 #3 Kanadý (Basit)
-86080	Yýlbaþý 2026 #3 Kanadý (Zarif)
-86081	Yýlbaþý 2026 #3 Kanadý (Asil)
-86082	Yýlbaþý 2026 #3 Kanadý (Efsane)
+86079	Yýlbaþý 2026 #3 Kanadý (basit)
+86080	Yýlbaþý 2026 #3 Kanadý (zarif)
+86081	Yýlbaþý 2026 #3 Kanadý (asil)
+86082	Yýlbaþý 2026 #3 Kanadý (kiþiye öz.)
 41946	Yýlbaþý 2026 #4 Zýrhý (E)
 41947	Yýlbaþý 2026 #4 Zýrhý (K)
 45686	Yýlbaþý 2026 #4 Baþlýðý (E)
@@ -11692,10 +11692,10 @@ VNUM	LOCALE_NAME
 40229	Yýlbaþý 2026 #4 Yelpazesi
 40230	Yýlbaþý 2026 #4 Pençesi
 40231	Yýlbaþý 2026 #4 Sura Kýlýcý
-86083	Yýlbaþý 2026 #4 Kanadý (Basit)
-86084	Yýlbaþý 2026 #4 Kanadý (Zarif)
-86085	Yýlbaþý 2026 #4 Kanadý (Asil)
-86086	Yýlbaþý 2026 #4 Kanadý (Efsane)
+86083	Yýlbaþý 2026 #4 Kanadý (basit)
+86084	Yýlbaþý 2026 #4 Kanadý (zarif)
+86085	Yýlbaþý 2026 #4 Kanadý (asil)
+86086	Yýlbaþý 2026 #4 Kanadý (kiþiye öz.)
 41948	Yýlbaþý 2026 #5 Zýrhý (E)
 41949	Yýlbaþý 2026 #5 Zýrhý (K)
 45688	Yýlbaþý 2026 #5 Baþlýðý (E)
@@ -11708,7 +11708,7 @@ VNUM	LOCALE_NAME
 40237	Yýlbaþý 2026 #5 Yelpazesi
 40238	Yýlbaþý 2026 #5 Pençesi
 40239	Yýlbaþý 2026 #5 Sura Kýlýcý
-86087	Yýlbaþý 2026 #5 Kanadý (Basit)
-86088	Yýlbaþý 2026 #5 Kanadý (Zarif)
-86089	Yýlbaþý 2026 #5 Kanadý (Asil)
-86090	Yýlbaþý 2026 #5 Kanadý (Efsane)
+86087	Yýlbaþý 2026 #5 Kanadý (basit)
+86088	Yýlbaþý 2026 #5 Kanadý (zarif)
+86089	Yýlbaþý 2026 #5 Kanadý (asil)
+86090	Yýlbaþý 2026 #5 Kanadý (kiþiye öz.)

@@ -221,10 +221,113 @@ void CMapOutdoor::RenderScreenFiltering()
 	m_ScreenFilter.Render();
 }
 
+void CMapOutdoor::SetAtmospherePreset(int iPreset)
+{
+	if (iPreset < 0 || iPreset > 5)
+		iPreset = 0;
+	m_iAtmospherePreset = iPreset;
+}
+
+void CMapOutdoor::GetActiveAtmosphere(D3DXVECTOR3& v3SunDir, D3DXCOLOR& kSunCol, D3DXCOLOR& kZenithCol, D3DXCOLOR& kHorizonCol, D3DXCOLOR& kFogCol, float& fStars) const
+{
+	auto makeDir = [](float fElevDeg, float fAzimDeg) -> D3DXVECTOR3
+	{
+		float fElev = D3DXToRadian(fElevDeg);
+		float fAzim = D3DXToRadian(fAzimDeg);
+		// Direction FROM sun TO world
+		D3DXVECTOR3 d(-cosf(fElev) * cosf(fAzim), -cosf(fElev) * sinf(fAzim), -sinf(fElev));
+		D3DXVec3Normalize(&d, &d);
+		return d;
+	};
+
+	fStars = 0.0f;
+	switch (m_iAtmospherePreset)
+	{
+	case 0: // Clear Day (28 deg)
+		v3SunDir    = makeDir(28.0f, 45.0f);
+		kSunCol     = D3DXCOLOR(1.00f, 0.95f, 0.84f, 1.0f);
+		kZenithCol  = D3DXCOLOR(0.14f, 0.40f, 0.85f, 1.0f);
+		kHorizonCol = D3DXCOLOR(0.58f, 0.80f, 0.98f, 1.0f);
+		kFogCol     = D3DXCOLOR(0.62f, 0.76f, 0.90f, 1.0f);
+		break;
+
+	case 1: // Golden Sunset (15 deg)
+		v3SunDir    = makeDir(15.0f, 35.0f);
+		kSunCol     = D3DXCOLOR(1.00f, 0.56f, 0.20f, 1.0f);
+		kZenithCol  = D3DXCOLOR(0.16f, 0.14f, 0.36f, 1.0f);
+		kHorizonCol = D3DXCOLOR(0.98f, 0.48f, 0.16f, 1.0f);
+		kFogCol     = D3DXCOLOR(0.82f, 0.48f, 0.28f, 1.0f);
+		fStars      = 0.10f;
+		break;
+
+	case 2: // Crimson Dawn (18 deg)
+		v3SunDir    = makeDir(18.0f, 65.0f);
+		kSunCol     = D3DXCOLOR(1.00f, 0.50f, 0.44f, 1.0f);
+		kZenithCol  = D3DXCOLOR(0.20f, 0.16f, 0.38f, 1.0f);
+		kHorizonCol = D3DXCOLOR(0.92f, 0.36f, 0.42f, 1.0f);
+		kFogCol     = D3DXCOLOR(0.76f, 0.42f, 0.46f, 1.0f);
+		fStars      = 0.15f;
+		break;
+
+	case 3: // Moonlit Night (32 deg)
+		v3SunDir    = makeDir(32.0f, 50.0f);
+		kSunCol     = D3DXCOLOR(0.45f, 0.60f, 0.88f, 1.0f);
+		kZenithCol  = D3DXCOLOR(0.02f, 0.04f, 0.10f, 1.0f);
+		kHorizonCol = D3DXCOLOR(0.08f, 0.14f, 0.26f, 1.0f);
+		kFogCol     = D3DXCOLOR(0.06f, 0.10f, 0.18f, 1.0f);
+		fStars      = 1.0f;
+		break;
+
+	case 5: // Zifiri Gece (Pitch-Black Night for Dynamic Effect Lights)
+		v3SunDir    = makeDir(35.0f, 50.0f);
+		kSunCol     = D3DXCOLOR(0.08f, 0.09f, 0.14f, 1.0f);
+		kZenithCol  = D3DXCOLOR(0.005f, 0.008f, 0.018f, 1.0f);
+		kHorizonCol = D3DXCOLOR(0.018f, 0.022f, 0.040f, 1.0f);
+		kFogCol     = D3DXCOLOR(0.015f, 0.018f, 0.032f, 1.0f);
+		fStars      = 1.0f;
+		break;
+
+	case 4: // Map Default (.msenv)
+	default:
+		v3SunDir    = D3DXVECTOR3(-0.577f, -0.408f, -0.707f);
+		kSunCol     = D3DXCOLOR(1.00f, 0.95f, 0.85f, 1.0f);
+		kZenithCol  = D3DXCOLOR(0.18f, 0.42f, 0.80f, 1.0f);
+		kHorizonCol = D3DXCOLOR(0.55f, 0.72f, 0.90f, 1.0f);
+		kFogCol     = D3DXCOLOR(0.55f, 0.65f, 0.75f, 1.0f);
+		if (mc_pEnvironmentData)
+		{
+			D3DXVECTOR3 v3EnvDir = mc_pEnvironmentData->DirLights[ENV_DIRLIGHT_BACKGROUND].Direction;
+			if (D3DXVec3LengthSq(&v3EnvDir) > 0.0001f)
+				D3DXVec3Normalize(&v3SunDir, &v3EnvDir);
+			kSunCol = mc_pEnvironmentData->DirLights[ENV_DIRLIGHT_BACKGROUND].Diffuse;
+			kFogCol = mc_pEnvironmentData->FogColor;
+			if (!mc_pEnvironmentData->SkyBoxGradientColorVector.empty())
+			{
+				const TColor& cTop = mc_pEnvironmentData->SkyBoxGradientColorVector[0].m_FirstColor;
+				const TColor& cBot = mc_pEnvironmentData->SkyBoxGradientColorVector[0].m_SecondColor;
+				kZenithCol  = D3DXCOLOR(cTop.r, cTop.g, cTop.b, 1.0f);
+				kHorizonCol = D3DXCOLOR(cBot.r, cBot.g, cBot.b, 1.0f);
+			}
+			else
+			{
+				kHorizonCol = kFogCol;
+			}
+		}
+		break;
+	}
+}
+
 void CMapOutdoor::RenderSky()
 {
 	if (IsVisiblePart(PART_SKY))
-		m_SkyBox.Render();
+	{
+		D3DXVECTOR3 v3SunDir;
+		D3DXCOLOR kSunCol, kZenithCol, kHorizonCol, kFogCol;
+		float fStars = 0.0f;
+		GetActiveAtmosphere(v3SunDir, kSunCol, kZenithCol, kHorizonCol, kFogCol, fStars);
+		const float fGlareScale = (m_iAtmospherePreset == 0 || m_iAtmospherePreset == 4) ? 0.40f : 1.0f;
+		m_SkyBox.RenderAtmospheric(v3SunDir, kSunCol, kZenithCol, kHorizonCol, fStars, fGlareScale);
+	}
 }
 
 void CMapOutdoor::RenderCloud()
@@ -248,13 +351,15 @@ void CMapOutdoor::SetInverseViewAndDynamicShaodwMatrices()
 
 	m_matViewInverse = pCamera->GetInverseViewMatrix();
 
-	D3DXVECTOR3 v3Target = pCamera->GetTarget();
+	D3DXVECTOR3 v3LightEye, v3Target;
+	GetShadowLightVectors(v3LightEye, v3Target);
 
-	D3DXVECTOR3 v3LightEye(v3Target.x - 1.732f * 1250.0f,
-		v3Target.y - 1250.0f,
-		v3Target.z + 2.0f * 1.732f * 1250.0f);
+	D3DXVECTOR3 v3SunDir = v3Target - v3LightEye;
+	D3DXVec3Normalize(&v3SunDir, &v3SunDir);
+	D3DXVECTOR3 vv(0.0f, 0.0f, 1.0f);
+	if (fabsf(v3SunDir.z) > 0.99f)
+		vv = D3DXVECTOR3(0.0f, 1.0f, 0.0f);
 
-	const auto vv = D3DXVECTOR3(0.0f, 0.0f, 1.0f);
 	D3DXMatrixLookAtRH(&m_matLightView, &v3LightEye, &v3Target, &vv);
 	m_matDynamicShadow = m_matViewInverse * m_matLightView * m_matDynamicShadowScale;
 }
@@ -404,8 +509,8 @@ void CMapOutdoor::RenderArea(bool bRenderAmbience)
 	// PCBlocker
 	std::for_each(m_PCBlockerVector.begin(), m_PCBlockerVector.end(), FPCBlockerHide());
 
-	// Shadow Receiver
-	if (m_bDrawShadow && m_bDrawChrShadow)
+	// Shadow Receiver (disabled on buildings/bridges to prevent self-shadowing darkening)
+	if (false && m_bDrawShadow && m_bDrawChrShadow)
 	{
 		if (mc_pEnvironmentData != NULL)
 			STATEMANAGER.SetRenderState(D3DRS_FOGCOLOR, 0xFFFFFFFF);
@@ -518,8 +623,8 @@ void CMapOutdoor::RenderArea(bool bRenderAmbience)
 	STATEMANAGER.RestoreRenderState(D3DRS_ZWRITEENABLE);
 
 #ifndef WORLD_EDITOR
-	// Shadow Receiver
-	if (m_bDrawShadow && m_bDrawChrShadow)
+	// Shadow Receiver (disabled on buildings/bridges to prevent self-shadowing darkening)
+	if (false && m_bDrawShadow && m_bDrawChrShadow)
 	{
 		std::for_each(m_ShadowReceiverVector.begin(), m_ShadowReceiverVector.end(), std::mem_fn(&CGraphicObjectInstance::Show));
 	}
@@ -960,4 +1065,249 @@ void CMapOutdoor::DrawPatchAttr(long patchnum)
 #else
 	STATEMANAGER.DrawIndexedPrimitive(D3DPT_TRIANGLESTRIP, 0, m_iPatchTerrainVertexCount, 0, m_wNumIndices[0] - 2);
 #endif
+}
+
+static bool CompileGodRaysShaderFromFile(LPDIRECT3DDEVICE9EX lpDevice, const char* c_szFile, const char* c_szEntry, const char* c_szProfile, LPDIRECT3DVERTEXSHADER9* ppVS, LPDIRECT3DPIXELSHADER9* ppPS)
+{
+	LPD3DXBUFFER lpShaderCode = NULL;
+	LPD3DXBUFFER lpErrorMsg = NULL;
+
+	HRESULT hr = D3DXCompileShaderFromFileA(
+		c_szFile,
+		NULL,
+		NULL,
+		c_szEntry,
+		c_szProfile,
+		0,
+		&lpShaderCode,
+		&lpErrorMsg,
+		NULL);
+
+	if (FAILED(hr))
+	{
+		if (lpErrorMsg)
+		{
+			TraceError("GodRays HLSL compile error (%s:%s): %s", c_szFile, c_szEntry, (const char*)lpErrorMsg->GetBufferPointer());
+			lpErrorMsg->Release();
+		}
+		else
+		{
+			TraceError("GodRays HLSL compile failed (%s:%s) hr=0x%08X", c_szFile, c_szEntry, hr);
+		}
+		SAFE_RELEASE(lpShaderCode);
+		return false;
+	}
+
+	SAFE_RELEASE(lpErrorMsg);
+
+	if (ppVS)
+		hr = lpDevice->CreateVertexShader((const DWORD*)lpShaderCode->GetBufferPointer(), ppVS);
+	else if (ppPS)
+		hr = lpDevice->CreatePixelShader((const DWORD*)lpShaderCode->GetBufferPointer(), ppPS);
+
+	SAFE_RELEASE(lpShaderCode);
+	return SUCCEEDED(hr);
+}
+
+void CMapOutdoor::ReleaseGodRaysResources()
+{
+	SAFE_RELEASE(m_lpGodRaysSceneSurf);
+	SAFE_RELEASE(m_lpGodRaysSceneTex);
+	SAFE_RELEASE(m_lpGodRaysHalfSurf);
+	SAFE_RELEASE(m_lpGodRaysHalfTex);
+	SAFE_RELEASE(m_lpGodRaysVS);
+	SAFE_RELEASE(m_lpGodRaysExtractPS);
+	SAFE_RELEASE(m_lpGodRaysBlurPS);
+	m_uGodRaysWidth = 0;
+	m_uGodRaysHeight = 0;
+	m_bGodRaysShaderTried = false;
+}
+
+void CMapOutdoor::RenderGodRays()
+{
+	if (!ms_lpd3dDevice)
+		return;
+
+	D3DXVECTOR3 v3SunDir;
+	D3DXCOLOR kSunCol, kZenithCol, kHorizonCol, kFogCol;
+	float fStars = 0.0f;
+	GetActiveAtmosphere(v3SunDir, kSunCol, kZenithCol, kHorizonCol, kFogCol, fStars);
+
+	const float fSunLuma = kSunCol.r * 0.299f + kSunCol.g * 0.587f + kSunCol.b * 0.114f;
+	if (fSunLuma < 0.02f)
+		return;
+
+	CCamera* pCam = CCameraManager::Instance().GetCurrentCamera();
+	if (!pCam)
+		return;
+
+	// Project sun/moon position to screen space; skip if behind camera or far offscreen
+	D3DXVECTOR3 v3SunWorld = pCam->GetEye() - v3SunDir * 10000.0f;
+	D3DXMATRIX matVP;
+	D3DXMatrixMultiply(&matVP, &ms_matView, &ms_matProj);
+	D3DXVECTOR4 v4Clip;
+	D3DXVec3Transform(&v4Clip, &v3SunWorld, &matVP);
+	if (v4Clip.w <= 0.001f)
+		return;
+
+	const float fNdcX = v4Clip.x / v4Clip.w;
+	const float fNdcY = v4Clip.y / v4Clip.w;
+	const float fMaxNdc = max(fabsf(fNdcX), fabsf(fNdcY));
+	if (fMaxNdc > 1.6f)
+		return;
+
+	const float fSunU = fNdcX * 0.5f + 0.5f;
+	const float fSunV = -fNdcY * 0.5f + 0.5f;
+	const float fEdgeFade = (fMaxNdc > 1.0f) ? max(0.0f, 1.0f - (fMaxNdc - 1.0f) / 0.6f) : 1.0f;
+	const float fDayFade = min(1.0f, (fSunLuma - 0.02f) / 0.20f);
+	const float fIntensity = fEdgeFade * fDayFade;
+	if (fIntensity <= 0.01f)
+		return;
+
+	if (!m_bGodRaysShaderTried)
+	{
+		m_bGodRaysShaderTried = true;
+		CompileGodRaysShaderFromFile(ms_lpd3dDevice, "shader/godrays.hlsl", "vs_main", "vs_3_0", &m_lpGodRaysVS, NULL);
+		CompileGodRaysShaderFromFile(ms_lpd3dDevice, "shader/godrays.hlsl", "ps_extract_sun", "ps_3_0", NULL, &m_lpGodRaysExtractPS);
+		CompileGodRaysShaderFromFile(ms_lpd3dDevice, "shader/godrays.hlsl", "ps_radial_blur", "ps_3_0", NULL, &m_lpGodRaysBlurPS);
+		if (!m_lpGodRaysVS || !m_lpGodRaysExtractPS || !m_lpGodRaysBlurPS)
+		{
+			SAFE_RELEASE(m_lpGodRaysVS);
+			SAFE_RELEASE(m_lpGodRaysExtractPS);
+			SAFE_RELEASE(m_lpGodRaysBlurPS);
+		}
+	}
+
+	if (!m_lpGodRaysVS || !m_lpGodRaysExtractPS || !m_lpGodRaysBlurPS)
+		return;
+
+	LPDIRECT3DSURFACE9 lpBackBuffer = NULL;
+	if (FAILED(ms_lpd3dDevice->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &lpBackBuffer)) || !lpBackBuffer)
+		return;
+
+	D3DSURFACE_DESC bbDesc;
+	lpBackBuffer->GetDesc(&bbDesc);
+
+	if (!m_lpGodRaysSceneTex || !m_lpGodRaysHalfTex || m_uGodRaysWidth != bbDesc.Width || m_uGodRaysHeight != bbDesc.Height)
+	{
+		SAFE_RELEASE(m_lpGodRaysSceneSurf);
+		SAFE_RELEASE(m_lpGodRaysSceneTex);
+		SAFE_RELEASE(m_lpGodRaysHalfSurf);
+		SAFE_RELEASE(m_lpGodRaysHalfTex);
+
+		m_uGodRaysWidth = bbDesc.Width;
+		m_uGodRaysHeight = bbDesc.Height;
+		UINT uHalfW = max(1u, m_uGodRaysWidth / 2);
+		UINT uHalfH = max(1u, m_uGodRaysHeight / 2);
+
+		if (FAILED(ms_lpd3dDevice->CreateTexture(m_uGodRaysWidth, m_uGodRaysHeight, 1, D3DUSAGE_RENDERTARGET, bbDesc.Format, D3DPOOL_DEFAULT, &m_lpGodRaysSceneTex, NULL)) ||
+			FAILED(m_lpGodRaysSceneTex->GetSurfaceLevel(0, &m_lpGodRaysSceneSurf)) ||
+			FAILED(ms_lpd3dDevice->CreateTexture(uHalfW, uHalfH, 1, D3DUSAGE_RENDERTARGET, bbDesc.Format, D3DPOOL_DEFAULT, &m_lpGodRaysHalfTex, NULL)) ||
+			FAILED(m_lpGodRaysHalfTex->GetSurfaceLevel(0, &m_lpGodRaysHalfSurf)))
+		{
+			SAFE_RELEASE(lpBackBuffer);
+			SAFE_RELEASE(m_lpGodRaysSceneSurf);
+			SAFE_RELEASE(m_lpGodRaysSceneTex);
+			SAFE_RELEASE(m_lpGodRaysHalfSurf);
+			SAFE_RELEASE(m_lpGodRaysHalfTex);
+			return;
+		}
+	}
+
+	// Resolve MSAA BackBuffer into non-MSAA scene texture
+	if (FAILED(ms_lpd3dDevice->StretchRect(lpBackBuffer, NULL, m_lpGodRaysSceneSurf, NULL, D3DTEXF_NONE)))
+	{
+		SAFE_RELEASE(lpBackBuffer);
+		return;
+	}
+
+	LPDIRECT3DSURFACE9 lpOldRT = NULL;
+	LPDIRECT3DSURFACE9 lpOldDS = NULL;
+	D3DVIEWPORT9 oldViewport;
+	ms_lpd3dDevice->GetRenderTarget(0, &lpOldRT);
+	ms_lpd3dDevice->GetDepthStencilSurface(&lpOldDS);
+	ms_lpd3dDevice->GetViewport(&oldViewport);
+
+	struct SGodRaysQuadVertex
+	{
+		float x, y, z;
+		float u, v;
+	};
+	const UINT uHalfW = max(1u, m_uGodRaysWidth / 2);
+	const UINT uHalfH = max(1u, m_uGodRaysHeight / 2);
+	const float fHalfOffX = 1.0f / (float)m_uGodRaysWidth;
+	const float fHalfOffY = 1.0f / (float)m_uGodRaysHeight;
+	const SGodRaysQuadVertex aQuad[4] = {
+		{ -1.0f - fHalfOffX,  1.0f + fHalfOffY, 0.0f, 0.0f, 0.0f },
+		{  1.0f - fHalfOffX,  1.0f + fHalfOffY, 0.0f, 1.0f, 0.0f },
+		{ -1.0f - fHalfOffX, -1.0f + fHalfOffY, 0.0f, 0.0f, 1.0f },
+		{  1.0f - fHalfOffX, -1.0f + fHalfOffY, 0.0f, 1.0f, 1.0f }
+	};
+
+	STATEMANAGER.SaveRenderState(D3DRS_ZENABLE, FALSE);
+	STATEMANAGER.SaveRenderState(D3DRS_ZWRITEENABLE, FALSE);
+	STATEMANAGER.SaveRenderState(D3DRS_FOGENABLE, FALSE);
+	STATEMANAGER.SaveRenderState(D3DRS_CULLMODE, D3DCULL_NONE);
+	STATEMANAGER.SaveRenderState(D3DRS_ALPHABLENDENABLE, FALSE);
+	STATEMANAGER.SaveRenderState(D3DRS_SRCBLEND, D3DBLEND_ONE);
+	STATEMANAGER.SaveRenderState(D3DRS_DESTBLEND, D3DBLEND_ONE);
+	STATEMANAGER.SaveFVF(D3DFVF_XYZ | D3DFVF_TEX1);
+	STATEMANAGER.SaveSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR);
+	STATEMANAGER.SaveSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
+	STATEMANAGER.SaveSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
+	STATEMANAGER.SaveSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
+
+	// Pass 1: Extract bright sun sky onto half-res RenderTarget
+	ms_lpd3dDevice->SetRenderTarget(0, m_lpGodRaysHalfSurf);
+	ms_lpd3dDevice->SetDepthStencilSurface(NULL);
+	D3DVIEWPORT9 halfVP = { 0, 0, uHalfW, uHalfH, 0.0f, 1.0f };
+	ms_lpd3dDevice->SetViewport(&halfVP);
+
+	const float fAspect = (float)m_uGodRaysWidth / (float)max(1u, m_uGodRaysHeight);
+	const float vfExtract0[4] = { fSunU, fSunV, fAspect, fIntensity };
+	const float vfExtract1[4] = { kSunCol.r, kSunCol.g, kSunCol.b, 1.0f };
+
+	STATEMANAGER.SetVertexShader(m_lpGodRaysVS);
+	STATEMANAGER.SetPixelShader(m_lpGodRaysExtractPS);
+	STATEMANAGER.SetPixelShaderConstant(0, vfExtract0, 1);
+	STATEMANAGER.SetPixelShaderConstant(1, vfExtract1, 1);
+	STATEMANAGER.SetTexture(0, m_lpGodRaysSceneTex);
+	STATEMANAGER.DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, aQuad, sizeof(SGodRaysQuadVertex));
+
+	// Pass 2: Radial Blur Light Scattering additively onto BackBuffer
+	ms_lpd3dDevice->SetRenderTarget(0, lpOldRT);
+	ms_lpd3dDevice->SetDepthStencilSurface(lpOldDS);
+	ms_lpd3dDevice->SetViewport(&oldViewport);
+
+	const float fExposure = (m_iAtmospherePreset == 0 || m_iAtmospherePreset == 4) ? 0.22f : 0.48f;
+	const float vfBlur0[4] = { fSunU, fSunV, 0.95f, 0.085f };
+	const float vfBlur1[4] = { 0.975f, fExposure, fIntensity, 0.0f };
+
+	STATEMANAGER.SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
+	STATEMANAGER.SetPixelShader(m_lpGodRaysBlurPS);
+	STATEMANAGER.SetPixelShaderConstant(0, vfBlur0, 1);
+	STATEMANAGER.SetPixelShaderConstant(1, vfBlur1, 1);
+	STATEMANAGER.SetTexture(0, m_lpGodRaysHalfTex);
+	STATEMANAGER.DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, aQuad, sizeof(SGodRaysQuadVertex));
+
+	STATEMANAGER.SetVertexShader(NULL);
+	STATEMANAGER.SetPixelShader(NULL);
+	STATEMANAGER.SetTexture(0, NULL);
+
+	STATEMANAGER.RestoreSamplerState(0, D3DSAMP_MINFILTER);
+	STATEMANAGER.RestoreSamplerState(0, D3DSAMP_MAGFILTER);
+	STATEMANAGER.RestoreSamplerState(0, D3DSAMP_ADDRESSU);
+	STATEMANAGER.RestoreSamplerState(0, D3DSAMP_ADDRESSV);
+	STATEMANAGER.RestoreFVF();
+	STATEMANAGER.RestoreRenderState(D3DRS_ALPHABLENDENABLE);
+	STATEMANAGER.RestoreRenderState(D3DRS_SRCBLEND);
+	STATEMANAGER.RestoreRenderState(D3DRS_DESTBLEND);
+	STATEMANAGER.RestoreRenderState(D3DRS_ZENABLE);
+	STATEMANAGER.RestoreRenderState(D3DRS_ZWRITEENABLE);
+	STATEMANAGER.RestoreRenderState(D3DRS_FOGENABLE);
+	STATEMANAGER.RestoreRenderState(D3DRS_CULLMODE);
+
+	SAFE_RELEASE(lpOldRT);
+	SAFE_RELEASE(lpOldDS);
+	SAFE_RELEASE(lpBackBuffer);
 }

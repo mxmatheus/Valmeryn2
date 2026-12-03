@@ -6,6 +6,7 @@
 
 #include "../GameLib/MapOutDoor.h"
 #include "../GameLib/PropertyLoader.h"
+#include "../SpeedTreeLib/SpeedTreeForestDirectX8.h"
 
 #include "PythonBackground.h"
 #include "PythonCharacterManager.h"
@@ -30,6 +31,7 @@ bool CPythonBackground::SetVisiblePart(int eMapOutDoorPart, bool isVisible)
 	return true;
 }
 
+
 void CPythonBackground::EnableTerrainOnlyForHeight()
 {
 	if (!m_pkMap)
@@ -48,6 +50,7 @@ bool CPythonBackground::SetSplatLimit(int iSplatNum)
 	rkMap.SetSplatLimit(iSplatNum);
 	return true;
 }
+
 
 void CPythonBackground::CreateCharacterShadowTexture()
 {
@@ -93,42 +96,30 @@ bool CPythonBackground::SetShadowLevel(int eLevel)
 	{
 	case SHADOW_NONE:
 		rkMap.SetDrawShadow(false);
-		rkMap.SetShadowTextureSize(512);
+		rkMap.SetDrawCharacterShadow(false);
 		break;
 
 	case SHADOW_GROUND:
-		rkMap.SetDrawShadow(true);
-		rkMap.SetDrawCharacterShadow(false);
-		rkMap.SetShadowTextureSize(512);
-		break;
-
 	case SHADOW_GROUND_AND_SOLO:
 		rkMap.SetDrawShadow(true);
-		rkMap.SetDrawCharacterShadow(true);
-		rkMap.SetShadowTextureSize(512);
+		rkMap.SetDrawCharacterShadow(m_eShadowLevel == SHADOW_GROUND_AND_SOLO);
+		rkMap.SetShadowTextureSize(2048);
+		rkMap.CreateCharacterShadowTexture();
 		break;
 
 	case SHADOW_ALL:
-		rkMap.SetDrawShadow(true);
-		rkMap.SetDrawCharacterShadow(true);
-		rkMap.SetShadowTextureSize(512);
-		break;
-
 	case SHADOW_ALL_HIGH:
-		rkMap.SetDrawShadow(true);
-		rkMap.SetDrawCharacterShadow(true);
-		rkMap.SetShadowTextureSize(1024);
-		break;
-
 	case SHADOW_ALL_MAX:
 		rkMap.SetDrawShadow(true);
 		rkMap.SetDrawCharacterShadow(true);
-		rkMap.SetShadowTextureSize(2048);
+		rkMap.SetShadowTextureSize(4096);
+		rkMap.CreateCharacterShadowTexture();
 		break;
 	}
 
 	return true;
 }
+
 
 #if defined(ENABLE_SHADOW_RENDER_QUALITY_OPTION)
 bool CPythonBackground::SetShadowQualityLevel(int eLevel)
@@ -143,21 +134,22 @@ bool CPythonBackground::SetShadowQualityLevel(int eLevel)
 	switch (eLevel)
 	{
 	case SHADOW_QUALITY_BAD:
-		rkMap.SetShadowTextureSize(512);
-		rkMap.CreateCharacterShadowTexture();
-		break;
-	case SHADOW_QUALITY_AVERAGE:
 		rkMap.SetShadowTextureSize(1024);
 		rkMap.CreateCharacterShadowTexture();
 		break;
-	case SHADOW_QUALITY_GOOD:
+	case SHADOW_QUALITY_AVERAGE:
 		rkMap.SetShadowTextureSize(2048);
+		rkMap.CreateCharacterShadowTexture();
+		break;
+	case SHADOW_QUALITY_GOOD:
+		rkMap.SetShadowTextureSize(4096);
 		rkMap.CreateCharacterShadowTexture();
 		break;
 	}
 
 	return true;
 }
+
 
 bool CPythonBackground::SetShadowTargetLevel(int eLevel)
 {
@@ -186,6 +178,7 @@ bool CPythonBackground::SetShadowTargetLevel(int eLevel)
 
 	return true;
 }
+
 #endif
 
 void CPythonBackground::SelectViewDistanceNum(int eNum)
@@ -534,6 +527,7 @@ bool CPythonBackground::__IsSame(std::set<int>& rleft, std::set<int>& rright)
 	return true;
 }
 
+
 void CPythonBackground::Render()
 {
 	if (!IsMapReady())
@@ -600,6 +594,8 @@ void CPythonBackground::RenderCharacterShadowToTexture()
 				rkChrMgr.RenderShadowMainInstance();
 			else
 				rkChrMgr.RenderShadowAllInstances();
+
+			rkMap.RenderDirectionalShadowCasters();
 		}
 		rkMap.EndRenderCharacterShadowToTexture();
 		STATEMANAGER.SetTransform(D3DTS_WORLD, &matWorld);
@@ -625,6 +621,8 @@ void CPythonBackground::RenderCharacterShadowToTexture()
 				rkChrMgr.RenderShadowMainInstance();
 			else
 				rkChrMgr.RenderShadowAllInstances();
+
+			rkMap.RenderDirectionalShadowCasters();
 		}
 		rkMap.EndRenderCharacterShadowToTexture();
 
@@ -764,6 +762,15 @@ void CPythonBackground::RenderAfterLensFlare()
 	rkMap.RenderAfterLensFlare();
 }
 
+void CPythonBackground::RenderGodRays()
+{
+	if (!IsMapReady())
+		return;
+
+	CMapOutdoor& rkMap = GetMapOutdoorRef();
+	rkMap.RenderGodRays();
+}
+
 void CPythonBackground::ClearGuildArea()
 {
 	if (!IsMapReady())
@@ -790,6 +797,9 @@ void CPythonBackground::SetCharacterDirLight()
 	if (!mc_pcurEnvironmentData)
 		return;
 
+	if (GetAtmospherePreset() != 4)
+		SetAtmospherePreset(GetAtmospherePreset());
+
 	STATEMANAGER.SetLight(0, &mc_pcurEnvironmentData->DirLights[ENV_DIRLIGHT_CHARACTER]);
 }
 
@@ -799,6 +809,9 @@ void CPythonBackground::SetBackgroundDirLight()
 		return;
 	if (!mc_pcurEnvironmentData)
 		return;
+
+	if (GetAtmospherePreset() != 4)
+		SetAtmospherePreset(GetAtmospherePreset());
 
 	STATEMANAGER.SetLight(0, &mc_pcurEnvironmentData->DirLights[ENV_DIRLIGHT_BACKGROUND]);
 }
@@ -967,6 +980,148 @@ bool CPythonBackground::IsBoomMap()
 		return false;
 
 	return true;
+}
+
+void CPythonBackground::SetAtmospherePreset(int iPreset)
+{
+	if (!m_pkMap)
+		return;
+
+	CMapOutdoor& rkMap = GetMapOutdoorRef();
+	rkMap.SetAtmospherePreset(iPreset);
+
+	if (mc_pcurEnvironmentData)
+	{
+		struct TOrigEnvLight
+		{
+			D3DVECTOR Direction;
+			D3DCOLORVALUE Diffuse;
+			D3DCOLORVALUE Ambient;
+			D3DMATERIAL9 Material;
+			D3DXCOLOR FogColor;
+		};
+		static std::map<const TEnvironmentData*, TOrigEnvLight> s_origEnvMap;
+
+		TEnvironmentData* pEnv = (TEnvironmentData*)mc_pcurEnvironmentData;
+		if (s_origEnvMap.find(pEnv) == s_origEnvMap.end())
+		{
+			TOrigEnvLight orig;
+			orig.Direction = pEnv->DirLights[ENV_DIRLIGHT_BACKGROUND].Direction;
+			orig.Diffuse   = pEnv->DirLights[ENV_DIRLIGHT_BACKGROUND].Diffuse;
+			orig.Ambient   = pEnv->DirLights[ENV_DIRLIGHT_BACKGROUND].Ambient;
+			orig.Material  = pEnv->Material;
+			orig.FogColor  = pEnv->FogColor;
+			s_origEnvMap[pEnv] = orig;
+		}
+
+		if (iPreset == 4)
+		{
+			const TOrigEnvLight& orig = s_origEnvMap[pEnv];
+			pEnv->DirLights[ENV_DIRLIGHT_BACKGROUND].Direction = orig.Direction;
+			pEnv->DirLights[ENV_DIRLIGHT_BACKGROUND].Diffuse   = orig.Diffuse;
+			pEnv->DirLights[ENV_DIRLIGHT_BACKGROUND].Ambient   = orig.Ambient;
+			pEnv->DirLights[ENV_DIRLIGHT_CHARACTER].Direction  = orig.Direction;
+			pEnv->DirLights[ENV_DIRLIGHT_CHARACTER].Diffuse    = orig.Diffuse;
+			pEnv->DirLights[ENV_DIRLIGHT_CHARACTER].Ambient    = orig.Ambient;
+			pEnv->Material = orig.Material;
+			pEnv->FogColor = orig.FogColor;
+			STATEMANAGER.SetNightLightingScale(1.0f);
+			STATEMANAGER.SetRenderState(D3DRS_FOGCOLOR, (DWORD)orig.FogColor);
+			CSpeedTreeForestDirectX8::Instance().SetAtmosphereTint(D3DXCOLOR(1.0f, 1.0f, 1.0f, 1.0f));
+			const float afDir[3] = { orig.Direction.x, orig.Direction.y, orig.Direction.z };
+			const float afAmb[4] = { orig.Ambient.r, orig.Ambient.g, orig.Ambient.b, 1.0f };
+			const float afDif[4] = { orig.Diffuse.r, orig.Diffuse.g, orig.Diffuse.b, 1.0f };
+			CSpeedTreeForestDirectX8::Instance().SetLight(afDir, afAmb, afDif);
+		}
+		else
+		{
+			D3DXVECTOR3 v3SunDir;
+			D3DXCOLOR kSunCol, kZenithCol, kHorizonCol, kFogCol;
+			float fStars = 0.0f;
+			rkMap.GetActiveAtmosphere(v3SunDir, kSunCol, kZenithCol, kHorizonCol, kFogCol, fStars);
+
+			D3DXCOLOR kAmbient(0.50f, 0.52f, 0.56f, 1.0f);
+			if (iPreset == 1) // Sunset
+				kAmbient = D3DXCOLOR(0.45f, 0.34f, 0.28f, 1.0f);
+			else if (iPreset == 2) // Dawn
+				kAmbient = D3DXCOLOR(0.44f, 0.34f, 0.36f, 1.0f);
+			else if (iPreset == 3) // Moonlit Night
+				kAmbient = D3DXCOLOR(0.24f, 0.28f, 0.38f, 1.0f);
+			else if (iPreset == 5) // Zifiri Gece (Pitch-Black Night)
+				kAmbient = D3DXCOLOR(0.08f, 0.08f, 0.10f, 1.0f);
+
+			pEnv->DirLights[ENV_DIRLIGHT_BACKGROUND].Direction = v3SunDir;
+			pEnv->DirLights[ENV_DIRLIGHT_BACKGROUND].Diffuse   = kSunCol;
+			pEnv->DirLights[ENV_DIRLIGHT_BACKGROUND].Ambient   = kAmbient;
+
+			pEnv->DirLights[ENV_DIRLIGHT_CHARACTER].Direction  = v3SunDir;
+			pEnv->DirLights[ENV_DIRLIGHT_CHARACTER].Diffuse    = kSunCol;
+			pEnv->DirLights[ENV_DIRLIGHT_CHARACTER].Ambient    = kAmbient;
+
+			if (iPreset == 5)
+			{
+				pEnv->Material.Diffuse = D3DXCOLOR(0.15f, 0.15f, 0.18f, 1.0f);
+				pEnv->Material.Ambient = D3DXCOLOR(0.08f, 0.08f, 0.12f, 1.0f);
+				STATEMANAGER.SetNightLightingScale(0.18f);
+			}
+			else
+			{
+				pEnv->Material = s_origEnvMap[pEnv].Material;
+				STATEMANAGER.SetNightLightingScale(1.0f);
+			}
+
+			D3DXCOLOR kTreeTint(1.0f, 1.0f, 1.0f, 1.0f);
+			if (iPreset == 1)
+				kTreeTint = D3DXCOLOR(1.0f, 0.72f, 0.55f, 1.0f);
+			else if (iPreset == 2)
+				kTreeTint = D3DXCOLOR(0.95f, 0.75f, 0.80f, 1.0f);
+			else if (iPreset == 3)
+				kTreeTint = D3DXCOLOR(0.45f, 0.52f, 0.70f, 1.0f);
+			else if (iPreset == 5)
+				kTreeTint = D3DXCOLOR(0.16f, 0.16f, 0.22f, 1.0f);
+
+			CSpeedTreeForestDirectX8::Instance().SetAtmosphereTint(kTreeTint);
+			const float afDir[3] = { v3SunDir.x, v3SunDir.y, v3SunDir.z };
+			const float afAmb[4] = { kAmbient.r, kAmbient.g, kAmbient.b, 1.0f };
+			const float afDif[4] = { kSunCol.r, kSunCol.g, kSunCol.b, 1.0f };
+			CSpeedTreeForestDirectX8::Instance().SetLight(afDir, afAmb, afDif);
+
+			pEnv->FogColor = kFogCol;
+			STATEMANAGER.SetRenderState(D3DRS_FOGCOLOR, (DWORD)kFogCol);
+		}
+	}
+}
+
+int CPythonBackground::GetAtmospherePreset() const
+{
+	if (!m_pkMap)
+		return 0;
+
+	return ((CMapOutdoor*)m_pkMap)->GetAtmospherePreset();
+}
+
+void CPythonBackground::SetShadowDistance(int iLevel)
+{
+	if (!m_pkMap)
+		return;
+
+	GetMapOutdoorRef().SetShadowDistance(iLevel);
+}
+
+void CPythonBackground::SetShadowDistanceFloat(float fDistance)
+{
+	if (!m_pkMap)
+		return;
+
+	GetMapOutdoorRef().SetShadowDistanceFloat(fDistance);
+}
+
+int CPythonBackground::GetShadowDistance() const
+{
+	if (!m_pkMap)
+		return 2;
+
+	return ((CMapOutdoor*)m_pkMap)->GetShadowDistance();
 }
 #endif
 

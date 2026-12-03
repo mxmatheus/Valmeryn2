@@ -262,8 +262,6 @@ class OptionDialog(ui.ScriptWindow):
 		self.__Load_LoadScript("uiscript/systemoptiondialog.py")
 		self.__Load_BindObject()
 
-		self.SetCenterPosition()
-
 		self.titleBar.SetCloseEvent(ui.__mem_func__(self.Close))
 
 		self.ctrlMusicVolume.SetSliderPos(float(systemSetting.GetMusicVolume()))
@@ -378,6 +376,9 @@ class OptionDialog(ui.ScriptWindow):
 			self.effectLevelApplyButton.SAFE_SetEvent(self.__OnClickEffectApplyButton)
 			self.dropItemLevelApplyButton.SAFE_SetEvent(self.__OnClickDropItemApplyButton)
 
+		self.__BuildAtmosphereOption()
+		self.SetCenterPosition()
+
 	if app.ENABLE_PREMIUM_PRIVATE_SHOP:
 		def OnChangePrivateShopViewDistance(self):
 			pos = self.privateShopTitleDistSlider.GetSliderPos()
@@ -405,6 +406,65 @@ class OptionDialog(ui.ScriptWindow):
 
 			net.ExitGame()
 
+	def __BuildAtmosphereOption(self):
+		self.atmosphereNames = ["G\xfcnd\xfcz", "G\xfcnbat\xfdm\xfd", "\xdeafak", "Dolunay", "Varsay\xfdlan", "Zifiri Gece"]
+		self.atmosphereIndex = background.GetAtmospherePreset()
+		if self.atmosphereIndex < 0 or self.atmosphereIndex >= len(self.atmosphereNames):
+			self.atmosphereIndex = 0
+		try:
+			board = self.GetChild("board")
+			w = board.GetWidth()
+			h = board.GetHeight()
+			rowY1 = h - 10
+			rowY2 = h + 16
+			board.SetSize(w, h + 58)
+			self.SetSize(self.GetWidth(), self.GetHeight() + 58)
+
+			lbl = ui.TextLine()
+			lbl.SetParent(board)
+			lbl.SetPosition(30, rowY1 + 3)
+			lbl.SetText("Atmosfer")
+			lbl.Show()
+			self.atmosphereLabel = lbl
+
+			btn = ui.Button()
+			btn.SetParent(board)
+			btn.SetPosition(110, rowY1)
+			btn.SetUpVisual("d:/ymir work/ui/public/large_button_01.sub")
+			btn.SetOverVisual("d:/ymir work/ui/public/large_button_02.sub")
+			btn.SetDownVisual("d:/ymir work/ui/public/large_button_03.sub")
+			btn.SetText("<  %s  >" % self.atmosphereNames[self.atmosphereIndex])
+			btn.SAFE_SetEvent(self.__OnClickCycleAtmosphere)
+			btn.Show()
+			self.atmosphereCycleButton = btn
+
+			lbl2 = ui.TextLine()
+			lbl2.SetParent(board)
+			lbl2.SetPosition(30, rowY2 + 2)
+			lbl2.SetText("G\xf6lge Alan")
+			lbl2.Show()
+			self.shadowDistLabel = lbl2
+
+			slider = ui.SliderBar()
+			slider.SetParent(board)
+			slider.SetPosition(110, rowY2 + 4)
+			slider.SetSliderPos(1.0)
+			slider.SetEvent(ui.__mem_func__(self.__OnChangeShadowDistanceSlider))
+			slider.Show()
+			self.shadowDistSlider = slider
+		except:
+			pass
+
+	def __OnClickCycleAtmosphere(self):
+		self.atmosphereIndex = (self.atmosphereIndex + 1) % len(self.atmosphereNames)
+		self.atmosphereCycleButton.SetText("<  %s  >" % self.atmosphereNames[self.atmosphereIndex])
+		background.SetAtmospherePreset(self.atmosphereIndex)
+
+	def __OnChangeShadowDistanceSlider(self):
+		pos = self.shadowDistSlider.GetSliderPos()
+		fDist = 1000.0 + pos * 9000.0
+		background.SetShadowDistance(fDist)
+
 	def __OnClickChangeMusicButton(self):
 		if not self.musicListDlg:
 			self.musicListDlg = uiSelectMusic.FileListDialog()
@@ -413,13 +473,13 @@ class OptionDialog(ui.ScriptWindow):
 		self.musicListDlg.Open()
 
 	def __ClickRadioButton(self, buttonList, buttonIndex):
-		try:
-			selButton = buttonList[buttonIndex]
-		except IndexError:
-			return
-
 		for eachButton in buttonList:
 			eachButton.SetUp()
+
+		try:
+			selButton = buttonList[int(buttonIndex)]
+		except (IndexError, TypeError, ValueError):
+			return
 
 		selButton.Down()
 
@@ -743,7 +803,8 @@ class OptionDialog(ui.ScriptWindow):
 
 			self.language_button_dict[key] = button
 
-		self.mouse_over_image.SetParent(self.language_select_window_bar)
+		if self.mouse_over_image:
+			self.mouse_over_image.SetParent(self.language_select_window_bar)
 
 		self.__AdjustLanguageSelectWindowPosition()
 

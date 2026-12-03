@@ -65,7 +65,7 @@ public:
 
 private:
 	TPDTVertex m_Vertex[4];
-	TIndex m_Indices[4]; // ÀÎµ¦½º ¹öÆÛ...
+	TIndex m_Indices[4]; // ì¸ë±ìŠ¤ ë²„í¼...
 	CColorTransitionHelper m_Helper[4];
 
 };
@@ -102,7 +102,7 @@ protected:
 
 protected:
 	//////////////////////////////////////////////////////////////////////////
-	// Å¸ÀÔ Á¤ÀÇ
+	// íƒ€ì… ì •ì˜
 
 	typedef std::vector<CSkyObjectQuad> TSkyObjectQuadVector;
 	typedef TSkyObjectQuadVector::iterator TSkyObjectQuadIterator;
@@ -121,8 +121,8 @@ protected:
 
 	//////////////////////////////////////////////////////////////////////////
 
-	// ±¸¸§...
-	TSkyObjectFace m_FaceCloud; // ±¸¸§ ÀÏ´Ü ÇÑÀå...
+	// êµ¬ë¦„...
+	TSkyObjectFace m_FaceCloud; // êµ¬ë¦„ ì¼ë‹¨ í•œì¥...
 	D3DXMATRIX m_matWorldCloud, m_matTranslationCloud, m_matTextureCloud;
 	D3DXVECTOR3 m_v3PositionCloud;
 	float m_fCloudScaleX, m_fCloudScaleY, m_fCloudHeight;
@@ -132,7 +132,7 @@ protected:
 
 	DWORD m_dwlastTime;
 
-	// ½ºÄ«ÀÌ ¹Ú½º ÀÌ¹ÌÁö...
+	// ìŠ¤ì¹´ì´ ë°•ìŠ¤ ì´ë¯¸ì§€...
 	TGraphicImageInstanceMap m_GraphicImageInstanceMap;
 
 	// Transform...
@@ -140,7 +140,7 @@ protected:
 	D3DXVECTOR3 m_v3Position;
 	float m_fScaleX, m_fScaleY, m_fScaleZ;
 
-	// ·£´õ¸µ °ü·Ã... ÀÓ½Ã º¯¼ö..
+	// ëœë”ë§ ê´€ë ¨... ì„ì‹œ ë³€ìˆ˜..
 	unsigned char m_ucRenderMode;
 
 	std::string m_strCurTime;
@@ -159,6 +159,8 @@ public:
 
 	void Update();
 	void Render();
+	void RenderAtmospheric(const D3DXVECTOR3& c_rv3SunDir, const D3DXCOLOR& c_rkSunColor, const D3DXCOLOR& c_rkZenithColor, const D3DXCOLOR& c_rkHorizonColor, float fStarsIntensity, float fGlareScale = 1.0f);
+	void RenderSun(const D3DXVECTOR3& c_rv3SunDir, const D3DXCOLOR& c_rkSunColor);
 	void RenderCloud();
 
 	void Destroy();
@@ -187,6 +189,10 @@ protected:
 	unsigned char m_ucVirticalGradientLevelUpper;
 	unsigned char m_ucVirticalGradientLevelLower;
 	TSkyObjectFace m_Faces[6];
+
+	LPDIRECT3DVERTEXSHADER9 m_lpSkyVS;
+	LPDIRECT3DPIXELSHADER9  m_lpSkyPS;
+	bool m_bSkyShaderTried;
 };
 
 #endif // !defined(AFX_SKYBOX_H__AB5049E1_8F1C_4C35_9406_45EC7EF4AD1B__INCLUDED_)

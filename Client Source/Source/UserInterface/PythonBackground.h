@@ -96,6 +96,11 @@ public:
 	bool SetShadowTargetLevel(int eLevel);
 #endif
 	void RefreshShadowLevel();
+	void SetAtmospherePreset(int iPreset);
+	int  GetAtmospherePreset() const;
+	void SetShadowDistance(int iLevel);
+	void SetShadowDistanceFloat(float fDistance);
+	int  GetShadowDistance() const;
 	void SelectViewDistanceNum(int eNum);
 	void SetViewDistanceSet(int eNum, float fFarClip);
 	float GetFarClip();
@@ -123,6 +128,7 @@ public:
 	void RenderEffect();
 	void RenderBeforeLensFlare();
 	void RenderAfterLensFlare();
+	void RenderGodRays();
 #if defined(ENABLE_OX_RENDER_AREA)
 	void RenderOXEventArea(OXArea eArea);
 #endif

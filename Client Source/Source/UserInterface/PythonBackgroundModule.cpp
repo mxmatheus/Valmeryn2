@@ -361,6 +361,40 @@ PyObject* backgroundSetShadowLevel(PyObject* poSelf, PyObject* poArgs)
 	return Py_BuildNone();
 }
 
+PyObject* backgroundSetAtmospherePreset(PyObject* poSelf, PyObject* poArgs)
+{
+	int iPreset;
+	if (!PyTuple_GetInteger(poArgs, 0, &iPreset))
+		return Py_BadArgument();
+
+	CPythonBackground::Instance().SetAtmospherePreset(iPreset);
+	return Py_BuildNone();
+}
+
+PyObject* backgroundGetAtmospherePreset(PyObject* poSelf, PyObject* poArgs)
+{
+	return Py_BuildValue("i", CPythonBackground::Instance().GetAtmospherePreset());
+}
+
+PyObject* backgroundSetShadowDistance(PyObject* poSelf, PyObject* poArgs)
+{
+	float fDist = 10000.0f;
+	if (PyTuple_GetFloat(poArgs, 0, &fDist))
+	{
+		if (fDist <= 2.0f)
+			CPythonBackground::Instance().SetShadowDistance((int)fDist);
+		else
+			CPythonBackground::Instance().SetShadowDistanceFloat(fDist);
+		return Py_BuildNone();
+	}
+	return Py_BadArgument();
+}
+
+PyObject* backgroundGetShadowDistance(PyObject* poSelf, PyObject* poArgs)
+{
+	return Py_BuildValue("i", CPythonBackground::Instance().GetShadowDistance());
+}
+
 #if defined(ENABLE_SHADOW_RENDER_QUALITY_OPTION)
 PyObject* backgroundSetShadowQualityLevel(PyObject* poSelf, PyObject* poArgs)
 {
@@ -648,6 +682,10 @@ void initBackground()
 		{ "GetHeight", backgroundGetHeight, METH_VARARGS },
 
 		{ "SetShadowLevel", backgroundSetShadowLevel, METH_VARARGS },
+		{ "SetAtmospherePreset", backgroundSetAtmospherePreset, METH_VARARGS },
+		{ "GetAtmospherePreset", backgroundGetAtmospherePreset, METH_VARARGS },
+		{ "SetShadowDistance", backgroundSetShadowDistance, METH_VARARGS },
+		{ "GetShadowDistance", backgroundGetShadowDistance, METH_VARARGS },
 #if defined(ENABLE_SHADOW_RENDER_QUALITY_OPTION)
 		{ "SetShadowQualityLevel", backgroundSetShadowQualityLevel, METH_VARARGS },
 		{ "SetShadowTargetLevel", backgroundSetShadowTargetLevel, METH_VARARGS },

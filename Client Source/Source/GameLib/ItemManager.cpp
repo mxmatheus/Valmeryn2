@@ -348,12 +348,14 @@ bool CItemManager::LoadItemTable(const char* c_szFileName)
 #endif
 
 	CItemData::TItemTable* table = (CItemData::TItemTable*) zObj.GetBuffer();
-	std::map<DWORD, DWORD> itemNameMap;
+	std::unordered_map<DWORD, DWORD> itemNameMap;
+	itemNameMap.reserve(dwElements);
 
 	for (DWORD i = 0; i < dwElements; ++i, ++table)
 	{
 		CItemData* pItemData;
 		DWORD dwVnum = table->dwVnum;
+		DWORD dwNameHash = GetHashCode(table->szName);
 
 		TItemMap::iterator f = m_ItemMap.find(dwVnum);
 		if (m_ItemMap.end() == f)
@@ -362,7 +364,7 @@ bool CItemManager::LoadItemTable(const char* c_szFileName)
 
 			if (CResourceManager::Instance().IsFileExist(szName) == false)
 			{
-				std::map<DWORD, DWORD>::iterator itVnum = itemNameMap.find(GetHashCode(table->szName));
+				auto itVnum = itemNameMap.find(dwNameHash);
 
 				if (itVnum != itemNameMap.end())
 					_snprintf(szName, sizeof(szName), "icon/item/%05d.tga", itVnum->second);
@@ -382,14 +384,13 @@ bool CItemManager::LoadItemTable(const char* c_szFileName)
 			pItemData = CItemData::New();
 
 			pItemData->SetDefaultItemData(szName);
-			m_ItemMap.insert(TItemMap::value_type(dwVnum, pItemData));
+			m_ItemMap.emplace(dwVnum, pItemData);
 		}
 		else
 		{
 			pItemData = f->second;
 		}
-		if (itemNameMap.find(GetHashCode(table->szName)) == itemNameMap.end())
-			itemNameMap.insert(std::map<DWORD, DWORD>::value_type(GetHashCode(table->szName), table->dwVnum));
+		itemNameMap.emplace(dwNameHash, dwVnum);
 		pItemData->SetItemTableData(table);
 		
 #if defined(ENABLE_PREMIUM_PRIVATE_SHOP)

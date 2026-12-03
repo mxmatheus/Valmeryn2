@@ -351,8 +351,11 @@ public:
 	LPDIRECT3DDEVICE9EX GetDevice() { return m_lpD3DDev; }
 
 	// Shadow Caster Helper (D3D9Ex HLSL)
-	void SetShadowCasterLightVP(const D3DXMATRIX* pMatLightVP);
+	void SetShadowCasterMode(bool bEnable) { m_bShadowCasterMode = bEnable; }
 	bool IsShadowCasterMode() const { return m_bShadowCasterMode; }
+
+	void SetNightLightingScale(float fScale) { m_fNightLightingScale = fScale; }
+	float GetNightLightingScale() const { return m_fNightLightingScale; }
 
 private:
 	void SetDevice(LPDIRECT3DDEVICE9EX lpDevice);
@@ -366,6 +369,7 @@ private:
 	bool m_bScene;
 	bool m_bShadowCasterMode;
 	D3DXMATRIX m_matShadowLightVP;
+	float m_fNightLightingScale;
 	DWORD m_dwBestMinFilter;
 	DWORD m_dwBestMagFilter;
 	LPDIRECT3DDEVICE9EX m_lpD3DDev;

@@ -72,6 +72,28 @@ CMapOutdoor::CMapOutdoor()
 	, m_lpSpeedTreeShadowCasterPS(NULL)
 	, m_lpTerrainShadowReceiverVS(NULL)
 	, m_lpTerrainShadowReceiverPS(NULL)
+	, m_lpWaterVS(NULL)
+	, m_lpWaterPS(NULL)
+	, m_bWaterShaderTried(false)
+	, m_lpGodRaysVS(NULL)
+	, m_lpGodRaysExtractPS(NULL)
+	, m_lpGodRaysBlurPS(NULL)
+	, m_lpGodRaysSceneTex(NULL)
+	, m_lpGodRaysSceneSurf(NULL)
+	, m_lpGodRaysHalfTex(NULL)
+	, m_lpGodRaysHalfSurf(NULL)
+	, m_uGodRaysWidth(0)
+	, m_uGodRaysHeight(0)
+	, m_bGodRaysShaderTried(false)
+	, m_lpWaterReflectionTex(NULL)
+	, m_lpWaterReflectionSurf(NULL)
+	, m_lpWaterReflectionDepth(NULL)
+	, m_uWaterReflSize(512)
+	, m_bRenderingReflection(false)
+	, m_iAtmospherePreset(0)
+	, m_iShadowDistanceLevel(2)
+	, m_fShadowOrthoSize(5500.0f)
+	, m_fShadowFadeDistance(10000.0f)
 {
 	//CGraphicImage* pAlphaFogImage = (CGraphicImage*)CResourceManager::Instance().GetResourcePointer("D:/ymir work/special/fog.tga");
 	CGraphicImage* pAttrImage = (CGraphicImage*)CResourceManager::Instance().GetResourcePointer("d:/ymir work/special/white.dds");
@@ -197,7 +219,7 @@ bool CMapOutdoor::Initialize()
 	m_bEnableTerrainOnlyForHeight = FALSE;
 	m_bEnablePortal = FALSE;
 
-	m_wShadowMapSize = 2048;
+	m_wShadowMapSize = 4096;
 	return true;
 }
 
@@ -212,6 +234,8 @@ bool CMapOutdoor::Destroy()
 	DestroyTerrain();
 	DestroyArea();
 	DestroyTerrainPatchProxyList();
+	ReleaseGodRaysResources();
+	ReleaseWaterReflectionResources();
 
 	FreeQuadTree();
 	ReleaseCharacterShadowTexture();

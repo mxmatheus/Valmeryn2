@@ -8166,16 +8166,18 @@ bool CPythonNetworkStream::RecvPreloadEntitiesPacket()
 		if (!Recv(sizeof(uint32_t), &dwEntityRace))
 			return false;
 
-#ifdef _DEBUG
-		TraceError("Preloading %d", dwEntityRace);
-#endif
+		if (rkChrMgr.GetInstancePtr(dwEntityRace))
+			continue;
+
+		CRaceData* pRaceData = nullptr;
+		if (!CRaceManager::Instance().GetRaceDataPointer(dwEntityRace, &pRaceData) || !pRaceData)
+			continue;
+
 		d.m_dwRace = dwEntityRace;
 		d.m_dwVID = dwEntityRace;
 
 		if (rkChrMgr.CreateInstance(d)) // create the entity, force it to load absolutely everything
 			rkChrMgr.DeleteInstance(dwEntityRace); // now get rid of it
-		else
-			TraceError("Failed to preload race %d", dwEntityRace);
 	}
 
 	return true;

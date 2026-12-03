@@ -253,6 +253,7 @@ void CPythonApplication::RenderGame()
 		m_pyBackground.EndEnvironment();
 
 		m_pyBackground.RenderAfterLensFlare();
+		m_pyBackground.RenderGodRays();
 
 		return;
 	}
@@ -323,6 +324,7 @@ void CPythonApplication::RenderGame()
 	m_pyBackground.EndEnvironment();
 	DWORD t17 = ELTimer_GetMSec();
 	m_pyBackground.RenderAfterLensFlare();
+	m_pyBackground.RenderGodRays();
 	DWORD t18 = ELTimer_GetMSec();
 	DWORD tEnd = ELTimer_GetMSec();
 

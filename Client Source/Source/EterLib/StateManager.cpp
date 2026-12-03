@@ -56,6 +56,7 @@ CStateManager::CStateManager(LPDIRECT3DDEVICE9EX lpDevice) : m_lpD3DDev(NULL)
 {
 	m_bScene = false;
 	m_bShadowCasterMode = false;
+	m_fNightLightingScale = 1.0f;
 	D3DXMatrixIdentity(&m_matShadowLightVP);
 	m_dwBestMinFilter = D3DTEXF_LINEAR;
 	m_dwBestMagFilter = D3DTEXF_LINEAR;
@@ -685,24 +686,6 @@ void CStateManager::RestoreTransform(D3DTRANSFORMSTATETYPE Type)
 }
 
 // Don't cache-check the transform.  To much to do
-void CStateManager::SetShadowCasterLightVP(const D3DXMATRIX* pMatLightVP)
-{
-	if (pMatLightVP)
-	{
-		m_bShadowCasterMode = true;
-		m_matShadowLightVP = *pMatLightVP;
-		D3DXMATRIX matWVP;
-		D3DXMatrixMultiply(&matWVP, &m_CurrentState.m_Matrices[D3DTS_WORLD], &m_matShadowLightVP);
-		D3DXMatrixTranspose(&matWVP, &matWVP);
-		if (m_lpD3DDev)
-			m_lpD3DDev->SetVertexShaderConstantF(0, (const float*)&matWVP, 4);
-	}
-	else
-	{
-		m_bShadowCasterMode = false;
-	}
-}
-
 void CStateManager::SetTransform(D3DTRANSFORMSTATETYPE Type, const D3DMATRIX* pMatrix)
 {
 	if (m_bScene)
@@ -715,14 +698,6 @@ void CStateManager::SetTransform(D3DTRANSFORMSTATETYPE Type, const D3DMATRIX* pM
 	}
 
 	m_CurrentState.m_Matrices[Type] = *pMatrix;
-
-	if (m_bShadowCasterMode && Type == D3DTS_WORLD && m_lpD3DDev)
-	{
-		D3DXMATRIX matWVP;
-		D3DXMatrixMultiply(&matWVP, (const D3DXMATRIX*)pMatrix, &m_matShadowLightVP);
-		D3DXMatrixTranspose(&matWVP, &matWVP);
-		m_lpD3DDev->SetVertexShaderConstantF(0, (const float*)&matWVP, 4);
-	}
 }
 
 void CStateManager::GetTransform(D3DTRANSFORMSTATETYPE Type, D3DMATRIX* pMatrix)

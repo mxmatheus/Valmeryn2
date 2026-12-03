@@ -45,7 +45,7 @@ void CGrannyModelInstance::DeformNoSkin(const D3DXMATRIX* c_pWorldMatrix)
 // With One Texture
 void CGrannyModelInstance::RenderWithOneTexture()
 {
-	// FIXME : Deform, Render, BlendRender¸¦ ¹­¾î »óÀ§¿¡¼­ °É·¯ÁÖ´Â °ÍÀÌ ´õ ³ªÀ» µí - [levites]
+	// FIXME : Deform, Render, BlendRenderë¥¼ ë¬¶ì–´ ìƒìœ„ì—ì„œ ê±¸ëŸ¬ì£¼ëŠ” ê²ƒì´ ë” ë‚˜ì„ ë“¯ - [levites]
 	if (IsEmpty())
 		return;
 
@@ -104,7 +104,7 @@ void CGrannyModelInstance::BlendRenderWithOneTexture()
 // With Two Texture
 void CGrannyModelInstance::RenderWithTwoTexture()
 {
-	// FIXME : Deform, Render, BlendRender¸¦ ¹­¾î »óÀ§¿¡¼­ °É·¯ÁÖ´Â °ÍÀÌ ´õ ³ªÀ» µí - [levites]
+	// FIXME : Deform, Render, BlendRenderë¥¼ ë¬¶ì–´ ìƒìœ„ì—ì„œ ê±¸ëŸ¬ì£¼ëŠ” ê²ƒì´ ë” ë‚˜ì„ ë“¯ - [levites]
 	if (IsEmpty())
 		return;
 
@@ -221,7 +221,24 @@ void CGrannyModelInstance::RenderMeshNodeListWithOneTexture(CGrannyMesh::EType e
 			}
 
 			rkMtrl.ApplyRenderState();
+			const float fNightScale = STATEMANAGER.GetNightLightingScale();
+			const bool bApplyNightMat = (!STATEMANAGER.IsShadowCasterMode() && fNightScale < 0.99f);
+			D3DMATERIAL9 kPrevMat;
+			if (bApplyNightMat)
+			{
+				STATEMANAGER.GetMaterial(&kPrevMat);
+				D3DMATERIAL9 kNightMat = kPrevMat;
+				kNightMat.Diffuse.r *= fNightScale;
+				kNightMat.Diffuse.g *= fNightScale;
+				kNightMat.Diffuse.b *= fNightScale;
+				kNightMat.Ambient.r *= fNightScale;
+				kNightMat.Ambient.g *= fNightScale;
+				kNightMat.Ambient.b *= fNightScale;
+				STATEMANAGER.SetMaterial(&kNightMat);
+			}
 			STATEMANAGER.DrawIndexedPrimitive(D3DPT_TRIANGLELIST, 0, vtxCount, pTriGroupNode->idxPos, pTriGroupNode->triCount);
+			if (bApplyNightMat)
+				STATEMANAGER.SetMaterial(&kPrevMat);
 			rkMtrl.RestoreRenderState();
 
 			pTriGroupNode = pTriGroupNode->pNextTriGroupNode;

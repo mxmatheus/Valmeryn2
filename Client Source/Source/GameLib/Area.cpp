@@ -251,6 +251,23 @@ void CArea::Render()
 	m_kRenderedGrapphicThingInstanceVector.clear();
 	TGraphicThingInstanceCRCMap::iterator aGraphicThingInstanceCRCMapIterator;
 
+	const float fNightScale = STATEMANAGER.GetNightLightingScale();
+	const bool bApplyNightMat = (!STATEMANAGER.IsShadowCasterMode() && fNightScale < 0.99f);
+	D3DMATERIAL9 kPrevMat;
+	if (bApplyNightMat)
+	{
+		STATEMANAGER.GetMaterial(&kPrevMat);
+		D3DMATERIAL9 kNightMat = kPrevMat;
+		kNightMat.Diffuse.r *= fNightScale;
+		kNightMat.Diffuse.g *= fNightScale;
+		kNightMat.Diffuse.b *= fNightScale;
+		kNightMat.Ambient.r *= fNightScale;
+		kNightMat.Ambient.g *= fNightScale;
+		kNightMat.Ambient.b *= fNightScale;
+		STATEMANAGER.SetMaterial(&kNightMat);
+		STATEMANAGER.SaveRenderState(D3DRS_LIGHTING, TRUE);
+	}
+
 	while (i != m_ThingCloneInstaceVector.end())
 	{
 		pkThingInst = *i++;
@@ -276,6 +293,11 @@ void CArea::Render()
 				rCRCWithNumber.dwNumber += 1;
 			}
 		}
+	}
+	if (bApplyNightMat)
+	{
+		STATEMANAGER.SetMaterial(&kPrevMat);
+		STATEMANAGER.RestoreRenderState(D3DRS_LIGHTING);
 	}
 	std::sort(m_kRenderedThingInstanceCRCWithNumberVector.begin(), m_kRenderedThingInstanceCRCWithNumberVector.end(), CRCNumComp());
 }
@@ -512,7 +534,7 @@ void CArea::__Load_BuildObjectInstances()
 
 		__SetObjectInstance(*it, c_pObjectData);
 
-		// √÷¿˚»≠øÎ
+		// ÏµúÏ†ÅÌôîÏö©
 		if ((*it)->dwType == prt::PROPERTY_TYPE_BUILDING)
 			m_GraphicThingInstanceCRCMap.insert(TGraphicThingInstanceCRCMap::value_type((*it)->pThingInstance, c_pObjectData->dwCRC));
 	}
@@ -746,7 +768,7 @@ void CArea::__SetObjectInstance_SetDungeonBlock(TObjectInstance* pObjectInstance
 
 void CArea::__LoadAttribute(TObjectInstance* pObjectInstance, const char* c_szAttributeFileName)
 {
-	// OBB∏¶ ªÁøÎ«— √Êµπ ¡§∫∏ ¿⁄µø ª˝º∫.
+	// OBBÎ•º ÏÇ¨Ïö©Ìïú Ï∂©Îèå Ï†ïÎ≥¥ ÏûêÎèô ÏÉùÏÑ±.
 	const bool bFileExist = CResourceManager::Instance().IsFileExist(c_szAttributeFileName);
 
 	CAttributeData* pAttributeData = (CAttributeData*)CResourceManager::Instance().GetResourcePointer(c_szAttributeFileName);
@@ -761,7 +783,7 @@ void CArea::__LoadAttribute(TObjectInstance* pObjectInstance, const char* c_szAt
 		std::transform(attrFileName.begin(), attrFileName.end(), attrFileName.begin(), [](unsigned char c) { return std::tolower(c); });
 		const bool bIsDungeonObject = (std::string::npos != attrFileName.find("/dungeon/")) || (std::string::npos != attrFileName.find("\\dungeon\\"));
 
-		// NOTE: dungeon ø¿∫Í¡ß∆Æ¥¬ Dummy Collision¿ª ¿⁄µø¿∏∑Œ ª˝º∫«œ¡ˆ æ µµ∑œ «‘ (¥¯¿¸¿« ∞ÊøÏ ¥ıπÃ ƒ√∏Æ¿¸∂ßπÆø° πÆ¡¶∞° µ» ∞ÊøÏ∞° ºˆ¬˜∑  ¿÷æ˙¿Ω. ¿Ã∑∏∞‘ «œ±‚∑Œ ±◊∑°«» ∆¿∞˙ «˘¿« øœ∑·)
+		// NOTE: dungeon Ïò§Î∏åÏ†ùÌä∏Îäî Dummy CollisionÏùÑ ÏûêÎèôÏúºÎ°ú ÏÉùÏÑ±ÌïòÏßÄ ÏïäÎèÑÎ°ù Ìï® (ÎçòÏ†ÑÏùò Í≤ΩÏö∞ ÎçîÎØ∏ Ïª¨Î¶¨Ï†ÑÎïåÎ¨∏Ïóê Î¨∏Ï†úÍ∞Ä Îêú Í≤ΩÏö∞Í∞Ä ÏàòÏ∞®Î°Ä ÏûàÏóàÏùå. Ïù¥Î†áÍ≤å ÌïòÍ∏∞Î°ú Í∑∏ÎûòÌîΩ ÌåÄÍ≥º ÌòëÏùò ÏôÑÎ£å)
 		if (pAttributeData->IsEmpty() && false == bIsDungeonObject)
 		{
 			if (NULL != pObjectInstance && NULL != pObjectInstance->pThingInstance)
@@ -802,7 +824,7 @@ void CArea::__LoadAttribute(TObjectInstance* pObjectInstance, const char* c_szAt
 /*
 void CArea::__LoadAttribute(TObjectInstance* pObjectInstance, const char* c_szAttributeFileName)
 {
-	// AABB∏¶ ªÁøÎ«— √Êµπ ¡§∫∏ ¿⁄µø ª˝º∫.
+	// AABBÎ•º ÏÇ¨Ïö©Ìïú Ï∂©Îèå Ï†ïÎ≥¥ ÏûêÎèô ÏÉùÏÑ±.
 	const bool bFileExist = CResourceManager::Instance().IsFileExist(c_szAttributeFileName);
 
 	CAttributeData* pAttributeData = (CAttributeData*)CResourceManager::Instance().GetResourcePointer(c_szAttributeFileName);
@@ -830,7 +852,7 @@ void CArea::__LoadAttribute(TObjectInstance* pObjectInstance, const char* c_szAt
 				collision.v3Position = (v3Min + v3Max) * 0.5f;
 
 				D3DXVECTOR3 vDelta = (v3Max - v3Min);
-				collision.fDimensions[0] = vDelta.x * 0.5f; // v3Min, v3Max∏¶ ±∏«œ±‚ ¿ß«— ∞°∑Œ, ºº∑Œ, ≥Ù¿Ã¿« ¿˝π›∞™ ¿˙¿Â
+				collision.fDimensions[0] = vDelta.x * 0.5f; // v3Min, v3MaxÎ•º Íµ¨ÌïòÍ∏∞ ÏúÑÌïú Í∞ÄÎ°ú, ÏÑ∏Î°ú, ÎÜíÏù¥Ïùò Ï†àÎ∞òÍ∞í Ï†ÄÏû•
 				collision.fDimensions[1] = vDelta.y * 0.5f;
 				collision.fDimensions[2] = vDelta.z * 0.5f;
 
@@ -855,7 +877,7 @@ void CArea::__LoadAttribute(TObjectInstance* pObjectInstance, const char* c_szAt
 /*
 void CArea::__LoadAttribute(TObjectInstance* pObjectInstance, const char* c_szAttributeFileName)
 {
-	// Sphere∏¶ ªÁøÎ«— √Êµπ ¡§∫∏ ¿⁄µø ª˝º∫.
+	// SphereÎ•º ÏÇ¨Ïö©Ìïú Ï∂©Îèå Ï†ïÎ≥¥ ÏûêÎèô ÏÉùÏÑ±.
 	const bool bFileExist = CResourceManager::Instance().IsFileExist(c_szAttributeFileName);
 
 	CAttributeData* pAttributeData = (CAttributeData*)CResourceManager::Instance().GetResourcePointer(c_szAttributeFileName);
@@ -964,7 +986,7 @@ bool CArea::__Load_LoadObject(const char* c_szFileName)
 		ObjectData.Position.z = atof(c_rstrzPosition.c_str());
 		ObjectData.dwCRC = atoi(c_rstrCRC.c_str());
 
-		// 20041217.myevan.∑Œ≈◊¿Ãº« ∞¯Ωƒ ∫Ø∞Ê
+		// 20041217.myevan.Î°úÌÖåÏù¥ÏÖò Í≥µÏãù Î≥ÄÍ≤Ω
 		ObjectData.InitializeRotation(); //ObjectData.m_fYaw = ObjectData.m_fPitch = ObjectData.m_fRoll = 0;
 		if (rVector.size() > 4)
 		{
@@ -1064,7 +1086,7 @@ bool CArea::__Load_LoadAmbience(const char* c_szFileName)
 		ObjectData.dwCRC = atoi(c_rstrCRC.c_str());
 		ObjectData.dwRange = atoi(c_rstrRange.c_str());
 
-		// 20041217.myevan.∑Œ≈◊¿Ãº« √ ±‚»≠
+		// 20041217.myevan.Î°úÌÖåÏù¥ÏÖò Ï¥àÍ∏∞Ìôî
 		ObjectData.InitializeRotation();
 		ObjectData.m_fHeightBias = 0.0f;
 		ObjectData.fMaxVolumeAreaPercentage = 0.0f;
@@ -1297,7 +1319,7 @@ void CArea::__Clear_DestroyObjectInstance(TObjectInstance* pObjectInstance)
 }
 
 //////////////////////////////////////////////////////////////////////////
-// Coordination ∞¸∑√
+// Coordination Í¥ÄÎ†®
 void CArea::GetCoordinate(unsigned short* usCoordX, unsigned short* usCoordY)
 {
 	*usCoordX = m_wX;

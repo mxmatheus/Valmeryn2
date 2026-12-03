@@ -116,6 +116,18 @@ public:
 	bool BeginRenderCharacterShadowToTexture();
 	void EndRenderCharacterShadowToTexture();
 	void RenderDirectionalShadowCasters();
+	void RenderGodRays();
+	void ReleaseGodRaysResources();
+	void RenderWaterReflection(float fWaterZ, D3DXMATRIX& matOutReflVP);
+	void ReleaseWaterReflectionResources();
+	void GetShadowLightVectors(D3DXVECTOR3& v3OutEye, D3DXVECTOR3& v3OutTarget) const;
+	void SetAtmospherePreset(int iPreset);
+	int  GetAtmospherePreset() const { return m_iAtmospherePreset; }
+	void SetShadowDistance(int iLevel);
+	void SetShadowDistanceFloat(float fDistance);
+	float GetShadowFadeDistance() const { return m_fShadowFadeDistance; }
+	int  GetShadowDistance() const { return m_iShadowDistanceLevel; }
+	void GetActiveAtmosphere(D3DXVECTOR3& v3SunDir, D3DXCOLOR& kSunCol, D3DXCOLOR& kZenithCol, D3DXCOLOR& kHorizonCol, D3DXCOLOR& kFogCol, float& fStars) const;
 	const D3DXMATRIX& GetLightViewProj() const { return m_matLightViewProj; }
 	void RenderWater();
 	void RenderMarkedArea();
@@ -453,6 +465,34 @@ protected:
 	LPDIRECT3DPIXELSHADER9  m_lpSpeedTreeShadowCasterPS;
 	LPDIRECT3DVERTEXSHADER9 m_lpTerrainShadowReceiverVS;
 	LPDIRECT3DPIXELSHADER9  m_lpTerrainShadowReceiverPS;
+	LPDIRECT3DVERTEXSHADER9 m_lpWaterVS;
+	LPDIRECT3DPIXELSHADER9  m_lpWaterPS;
+	bool m_bWaterShaderTried;
+
+	// D3D9Ex Screen-Space God Rays
+	LPDIRECT3DVERTEXSHADER9 m_lpGodRaysVS;
+	LPDIRECT3DPIXELSHADER9  m_lpGodRaysExtractPS;
+	LPDIRECT3DPIXELSHADER9  m_lpGodRaysBlurPS;
+	LPDIRECT3DTEXTURE9      m_lpGodRaysSceneTex;
+	LPDIRECT3DSURFACE9      m_lpGodRaysSceneSurf;
+	LPDIRECT3DTEXTURE9      m_lpGodRaysHalfTex;
+	LPDIRECT3DSURFACE9      m_lpGodRaysHalfSurf;
+	UINT m_uGodRaysWidth;
+	UINT m_uGodRaysHeight;
+	bool m_bGodRaysShaderTried;
+
+	// D3D9Ex Planar Water Reflection
+	LPDIRECT3DTEXTURE9 m_lpWaterReflectionTex;
+	LPDIRECT3DSURFACE9 m_lpWaterReflectionSurf;
+	LPDIRECT3DSURFACE9 m_lpWaterReflectionDepth;
+	UINT m_uWaterReflSize;
+	bool m_bRenderingReflection;
+
+	// Atmosphere Preset (0=ClearDay, 1=GoldenSunset, 2=CrimsonDawn, 3=MoonlitNight, 4=MapDefault)
+	int m_iAtmospherePreset;
+	int m_iShadowDistanceLevel;
+	float m_fShadowOrthoSize;
+	float m_fShadowFadeDistance;
 	D3DXMATRIX m_matLightViewProj;
 
 	// Backup Device Context

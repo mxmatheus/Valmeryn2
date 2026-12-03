@@ -1,3 +1,6 @@
+if math.floor(pc.get_map_index() / 10000) ~= 419 then
+	return
+end
 if pc.getf("treasure_hunt", "chest_claim_ready") == 1 then
 	say_title(c_locale(14262))
 	say("")

@@ -50,9 +50,11 @@ public:
 
 	void UploadWindMatrix(unsigned int uiLocation, const float* pMatrix) const;
 	void UpdateCompundMatrix(const D3DXVECTOR3& c_rEyeVec, const D3DXMATRIX& c_rmatView, const D3DXMATRIX& c_rmatProj);
+	void UpdateShadowCompoundMatrix(const D3DXMATRIX& c_rmatView, const D3DXMATRIX& c_rmatProj);
 
 	void Render(unsigned long ulRenderBitVector = Forest_RenderAll);
 	bool SetRenderingDevice(LPDIRECT3DDEVICE9EX pDevice);
+	void SetAtmosphereTint(const D3DXCOLOR& kTint);
 
 private:
 	bool InitVertexShaders();
@@ -62,4 +64,5 @@ private:
 
 	DWORD m_dwBranchVertexShader; // branch/frond vertex shaders
 	DWORD m_dwLeafVertexShader; // leaf vertex shader
+	DWORD m_dwAtmosphereTint;
 };

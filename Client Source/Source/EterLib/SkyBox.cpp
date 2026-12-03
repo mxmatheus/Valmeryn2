@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "../EterBase/Stl.h"
 #include "SkyBox.h"
 #include "Camera.h"
 #include "StateManager.h"
@@ -219,6 +220,9 @@ void CSkyObject::TSkyObjectFace::Render()
 //////////////////////////////////////////////////////////////////////////
 
 CSkyBox::CSkyBox()
+	: m_lpSkyVS(NULL)
+	, m_lpSkyPS(NULL)
+	, m_bSkyShaderTried(false)
 {
 	m_ucVirticalGradientLevelUpper = 0;
 	m_ucVirticalGradientLevelLower = 0;
@@ -231,6 +235,9 @@ CSkyBox::~CSkyBox()
 
 void CSkyBox::Destroy()
 {
+	safe_release(m_lpSkyVS);
+	safe_release(m_lpSkyPS);
+	m_bSkyShaderTried = false;
 	Unload();
 }
 
@@ -275,7 +282,7 @@ void CSkyBox::SetCloudTexture(const char* c_szFileName)
 	CGraphicImageInstance* pGraphicImageInstance = GenerateTexture(c_szFileName);
 	m_GraphicImageInstanceMap.insert(TGraphicImageInstanceMap::value_type(m_FaceCloud.m_strfacename, pGraphicImageInstance));
 
-	// ¿Ã∞≈ æ»æ≤¥¬∞≈ ∞∞¿∫µ•ø‰? [cronan]
+	// Ïù¥Í±∞ ÏïàÏì∞ÎäîÍ±∞ Í∞ôÏùÄÎç∞Ïöî? [cronan]
 	//CGraphicImage* pImage = (CGraphicImage*)CResourceManager::Instance().GetResourcePointer("D:\\Ymir Work\\special/cloudalpha.tga");
 	//m_CloudAlphaImageInstance.SetImagePointer(pImage);
 }
@@ -812,7 +819,7 @@ void CSkyBox::Update()
 
 void CSkyBox::Render()
 {
-	// 2004.01.25 myevan √≥∏Æ∏¶ ∑ª¥ı∏µ »ƒπ›¿∏∑Œ ø≈±‚∞Ì, DepthTest √≥∏Æ
+	// 2004.01.25 myevan Ï≤òÎ¶¨Î•º Î†åÎçîÎßÅ ÌõÑÎ∞òÏúºÎ°ú ÏòÆÍ∏∞Í≥†, DepthTest Ï≤òÎ¶¨
 	STATEMANAGER.SaveRenderState(D3DRS_ZENABLE, true);
 	STATEMANAGER.SaveRenderState(D3DRS_ZWRITEENABLE, false);
 	STATEMANAGER.SaveRenderState(D3DRS_LIGHTING, false);
@@ -862,6 +869,26 @@ void CSkyBox::Render()
 		{
 			m_Faces[i].Render();
 		}
+
+		// Subtle warm atmospheric horizon glow
+		STATEMANAGER.SaveRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
+		STATEMANAGER.SaveRenderState(D3DRS_DESTBLEND, D3DBLEND_ONE);
+		STATEMANAGER.SaveRenderState(D3DRS_TEXTUREFACTOR, 0x1AFFC278);
+		STATEMANAGER.SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
+		STATEMANAGER.SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TFACTOR);
+		STATEMANAGER.SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+		STATEMANAGER.SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TFACTOR);
+		STATEMANAGER.SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
+
+		for (unsigned int i = 0; i < 4; ++i)
+		{
+			m_Faces[i].Render();
+		}
+
+		STATEMANAGER.SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
+		STATEMANAGER.RestoreRenderState(D3DRS_TEXTUREFACTOR);
+		STATEMANAGER.RestoreRenderState(D3DRS_DESTBLEND);
+		STATEMANAGER.RestoreRenderState(D3DRS_SRCBLEND);
 	}
 
 	STATEMANAGER.RestoreRenderState(D3DRS_LIGHTING);
@@ -875,13 +902,322 @@ void CSkyBox::Render()
 	STATEMANAGER.RestoreTextureStageState(0, D3DTSS_COLORARG2);
 }
 
+void CSkyBox::RenderSun(const D3DXVECTOR3& c_rv3SunDir, const D3DXCOLOR& c_rkSunColor)
+{
+	const float fSunLuma = c_rkSunColor.r * 0.299f + c_rkSunColor.g * 0.587f + c_rkSunColor.b * 0.114f;
+	if (fSunLuma < 0.02f)
+		return;
+
+	CCamera* pCam = CCameraManager::Instance().GetCurrentCamera();
+	if (!pCam)
+		return;
+
+	D3DXVECTOR3 v3SunDir = c_rv3SunDir;
+	if (D3DXVec3LengthSq(&v3SunDir) < 0.0001f)
+		v3SunDir = D3DXVECTOR3(-0.577f, -0.408f, -0.707f);
+	else
+		D3DXVec3Normalize(&v3SunDir, &v3SunDir);
+
+	const D3DXVECTOR3 v3SunPos = pCam->GetEye() - v3SunDir * 8000.0f;
+	const D3DXMATRIX& matInvView = pCam->GetInverseViewMatrix();
+	const D3DXVECTOR3 v3Right(matInvView._11, matInvView._12, matInvView._13);
+	const D3DXVECTOR3 v3Up(matInvView._21, matInvView._22, matInvView._23);
+
+	const BYTE byR = (BYTE)min(255, max(0, (int)(min(1.0f, c_rkSunColor.r * 1.15f + 0.20f) * 255.0f)));
+	const BYTE byG = (BYTE)min(255, max(0, (int)(min(1.0f, c_rkSunColor.g * 1.05f + 0.12f) * 255.0f)));
+	const BYTE byB = (BYTE)min(255, max(0, (int)(min(1.0f, c_rkSunColor.b * 0.85f + 0.05f) * 255.0f)));
+	const DWORD dwCoreColor   = D3DCOLOR_ARGB(255, 255, 252, 235);
+	const DWORD dwInnerColor  = D3DCOLOR_ARGB(220, byR, byG, byB);
+	const DWORD dwOuterColor  = D3DCOLOR_ARGB(0, byR, byG, byB);
+
+	struct SSunVertex
+	{
+		float x, y, z;
+		DWORD diffuse;
+	};
+
+	const int SEGMENTS = 24;
+	const float fCoreRadius = 320.0f;
+	const float fCoronaRadius = 1500.0f;
+
+	SSunVertex aCoreFan[SEGMENTS + 2];
+	aCoreFan[0] = { v3SunPos.x, v3SunPos.y, v3SunPos.z, dwCoreColor };
+	for (int i = 0; i <= SEGMENTS; ++i)
+	{
+		const float fAngle = (float)i * (D3DX_PI * 2.0f / (float)SEGMENTS);
+		const D3DXVECTOR3 vOff = (v3Right * cosf(fAngle) + v3Up * sinf(fAngle)) * fCoreRadius;
+		aCoreFan[i + 1] = { v3SunPos.x + vOff.x, v3SunPos.y + vOff.y, v3SunPos.z + vOff.z, dwInnerColor };
+	}
+
+	SSunVertex aCoronaStrip[(SEGMENTS + 1) * 2];
+	for (int i = 0; i <= SEGMENTS; ++i)
+	{
+		const float fAngle = (float)i * (D3DX_PI * 2.0f / (float)SEGMENTS);
+		const D3DXVECTOR3 vDir = v3Right * cosf(fAngle) + v3Up * sinf(fAngle);
+		const D3DXVECTOR3 vIn = v3SunPos + vDir * (fCoreRadius * 0.7f);
+		const D3DXVECTOR3 vOut = v3SunPos + vDir * fCoronaRadius;
+		aCoronaStrip[i * 2 + 0] = { vIn.x, vIn.y, vIn.z, dwInnerColor };
+		aCoronaStrip[i * 2 + 1] = { vOut.x, vOut.y, vOut.z, dwOuterColor };
+	}
+
+	D3DXMATRIX matIdentity;
+	D3DXMatrixIdentity(&matIdentity);
+	STATEMANAGER.SaveTransform(D3DTS_WORLD, &matIdentity);
+
+	STATEMANAGER.SaveRenderState(D3DRS_ZENABLE, TRUE);
+	STATEMANAGER.SaveRenderState(D3DRS_ZWRITEENABLE, FALSE);
+	STATEMANAGER.SaveRenderState(D3DRS_LIGHTING, FALSE);
+	STATEMANAGER.SaveRenderState(D3DRS_FOGENABLE, FALSE);
+	STATEMANAGER.SaveRenderState(D3DRS_CULLMODE, D3DCULL_NONE);
+	STATEMANAGER.SaveRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
+	STATEMANAGER.SaveRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
+	STATEMANAGER.SaveRenderState(D3DRS_DESTBLEND, D3DBLEND_ONE);
+	STATEMANAGER.SaveFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE);
+
+	STATEMANAGER.SetTexture(0, NULL);
+	STATEMANAGER.SaveTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+	STATEMANAGER.SaveTextureStageState(0, D3DTSS_COLORARG1, D3DTA_DIFFUSE);
+	STATEMANAGER.SaveTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
+	STATEMANAGER.SaveTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_DIFFUSE);
+
+	STATEMANAGER.DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, SEGMENTS * 2, aCoronaStrip, sizeof(SSunVertex));
+	STATEMANAGER.DrawPrimitiveUP(D3DPT_TRIANGLEFAN, SEGMENTS, aCoreFan, sizeof(SSunVertex));
+
+	STATEMANAGER.RestoreTextureStageState(0, D3DTSS_COLOROP);
+	STATEMANAGER.RestoreTextureStageState(0, D3DTSS_COLORARG1);
+	STATEMANAGER.RestoreTextureStageState(0, D3DTSS_ALPHAOP);
+	STATEMANAGER.RestoreTextureStageState(0, D3DTSS_ALPHAARG1);
+	STATEMANAGER.RestoreFVF();
+	STATEMANAGER.RestoreRenderState(D3DRS_ALPHABLENDENABLE);
+	STATEMANAGER.RestoreRenderState(D3DRS_SRCBLEND);
+	STATEMANAGER.RestoreRenderState(D3DRS_DESTBLEND);
+	STATEMANAGER.RestoreRenderState(D3DRS_CULLMODE);
+	STATEMANAGER.RestoreRenderState(D3DRS_FOGENABLE);
+	STATEMANAGER.RestoreRenderState(D3DRS_LIGHTING);
+	STATEMANAGER.RestoreRenderState(D3DRS_ZWRITEENABLE);
+	STATEMANAGER.RestoreRenderState(D3DRS_ZENABLE);
+	STATEMANAGER.RestoreTransform(D3DTS_WORLD);
+}
+
+static const char* s_szSkyVS = R"(
+float4x4 g_matWorldViewProj : register(c0);
+
+struct VS_INPUT
+{
+    float3 Position : POSITION0;
+};
+
+struct VS_OUTPUT
+{
+    float4 Position : POSITION0;
+    float3 LocalDir : TEXCOORD0;
+};
+
+VS_OUTPUT vs_main(VS_INPUT input)
+{
+    VS_OUTPUT output;
+    output.Position = mul(float4(input.Position, 1.0f), g_matWorldViewProj);
+    output.LocalDir = input.Position;
+    return output;
+}
+)";
+
+static const char* s_szSkyPS = R"(
+float4 g_vSunDir       : register(c0); // xyz = sun light dir (pointing from sun)
+float4 g_vSunColor     : register(c1); // rgb = sun/moon color
+float4 g_vZenithColor  : register(c2); // rgb = zenith color
+float4 g_vHorizonColor : register(c3); // rgb = horizon color
+float4 g_vTimeStars    : register(c4); // x = timeSec, y = starsIntensity
+
+struct VS_OUTPUT
+{
+    float4 Position : POSITION0;
+    float3 LocalDir : TEXCOORD0;
+};
+
+float Hash21(float2 p)
+{
+    p = frac(p * float2(123.34f, 456.21f));
+    p += dot(p, p + 45.32f);
+    return frac(p.x * p.y);
+}
+
+float ValueNoise(float2 p)
+{
+    float2 i = floor(p);
+    float2 f = frac(p);
+    f = f * f * (3.0f - 2.0f * f);
+    float a = Hash21(i);
+    float b = Hash21(i + float2(1.0f, 0.0f));
+    float c = Hash21(i + float2(0.0f, 1.0f));
+    float d = Hash21(i + float2(1.0f, 1.0f));
+    return lerp(lerp(a, b, f.x), lerp(c, d, f.x), f.y);
+}
+
+float FBM(float2 p)
+{
+    float v = 0.0f;
+    float a = 0.5f;
+    for (int i = 0; i < 4; ++i)
+    {
+        v += a * ValueNoise(p);
+        p = p * 2.03f + float2(17.1f, 31.7f);
+        a *= 0.5f;
+    }
+    return v;
+}
+
+float4 ps_main(VS_OUTPUT input) : COLOR0
+{
+    float3 dir = normalize(input.LocalDir);
+    float elev = saturate(dir.z);
+
+    // Rayleigh-like zenith-to-horizon gradient (no cube seams)
+    float3 sky = lerp(g_vHorizonColor.rgb, g_vZenithColor.rgb, pow(elev, 0.52f));
+
+    // Mie forward scattering & sun/moon disc
+    float3 L = normalize(-g_vSunDir.xyz);
+    float cosTheta = dot(dir, L);
+    float sunDot = saturate(cosTheta);
+
+    float mieWide  = pow(sunDot, 8.0f) * 0.25f;
+    float mieTight = pow(sunDot, 64.0f) * 0.40f;
+    float disc     = smoothstep(0.9994f, 0.99985f, cosTheta) * 1.15f;
+    sky += g_vSunColor.rgb * (mieWide + mieTight + disc) * g_vTimeStars.z;
+
+    // Night stars
+    if (g_vTimeStars.y > 0.01f && dir.z > 0.03f)
+    {
+        float2 starUV = dir.xy / (dir.z + 0.35f) * 85.0f;
+        float2 cell = floor(starUV);
+        float2 local = frac(starUV) - 0.5f;
+        float rnd = Hash21(cell);
+        if (rnd > 0.965f)
+        {
+            float d = length(local);
+            float twinkle = 0.7f + 0.3f * sin(g_vTimeStars.x * 2.5f + rnd * 50.0f);
+            float star = smoothstep(0.22f, 0.02f, d) * twinkle * g_vTimeStars.y * saturate(dir.z * 4.0f);
+            sky += float3(0.85f, 0.90f, 1.0f) * star;
+        }
+    }
+
+    // Soft moving procedural clouds
+    // Multi-layered procedural clouds with horizon haze blend
+    if (dir.z > 0.01f)
+    {
+        float2 cloudUV1 = dir.xy / (dir.z + 0.16f) * 1.15f + float2(g_vTimeStars.x * 0.012f, g_vTimeStars.x * 0.007f);
+        float2 cloudUV2 = dir.xy / (dir.z + 0.32f) * 2.10f - float2(g_vTimeStars.x * 0.008f, g_vTimeStars.x * 0.011f);
+        float n1 = FBM(cloudUV1);
+        float n2 = FBM(cloudUV2);
+        float cloudMask1 = smoothstep(0.46f, 0.78f, n1) * smoothstep(0.01f, 0.22f, dir.z);
+        float cloudMask2 = smoothstep(0.52f, 0.82f, n2) * smoothstep(0.05f, 0.30f, dir.z) * 0.45f;
+        float3 cloudCol1 = lerp(g_vHorizonColor.rgb * 1.05f, g_vSunColor.rgb * 1.15f + float3(0.25f, 0.25f, 0.25f), 0.45f + 0.55f * pow(sunDot, 3.0f));
+        float3 cloudCol2 = lerp(g_vZenithColor.rgb * 0.9f, g_vSunColor.rgb + float3(0.30f, 0.30f, 0.30f), 0.50f + 0.50f * pow(sunDot, 4.0f));
+        sky = lerp(sky, cloudCol2, cloudMask2);
+        sky = lerp(sky, cloudCol1, cloudMask1 * 0.65f);
+    }
+
+    // Smooth atmospheric horizon haze
+    float horizonHaze = pow(1.0f - saturate(dir.z), 6.0f);
+    sky = lerp(sky, g_vHorizonColor.rgb * 1.08f, horizonHaze * 0.45f);
+
+    return float4(sky, 1.0f);
+}
+)";
+
+static bool CompileEmbeddedSkyShader(LPDIRECT3DDEVICE9EX lpDevice, const char* c_szEntry, const char* c_szProfile, LPDIRECT3DVERTEXSHADER9* ppVS, LPDIRECT3DPIXELSHADER9* ppPS)
+{
+	LPD3DXBUFFER lpCode = NULL;
+	LPD3DXBUFFER lpErr = NULL;
+	const char* szSrc = ppVS ? s_szSkyVS : s_szSkyPS;
+	HRESULT hr = D3DXCompileShader(szSrc, (UINT)strlen(szSrc), NULL, NULL, c_szEntry, c_szProfile, 0, &lpCode, &lpErr, NULL);
+	if (FAILED(hr))
+	{
+		if (lpErr)
+		{
+			TraceError("SkyBox HLSL compile error (%s): %s", c_szEntry, (const char*)lpErr->GetBufferPointer());
+			lpErr->Release();
+		}
+		safe_release(lpCode);
+		return false;
+	}
+	safe_release(lpErr);
+	if (ppVS)
+		hr = lpDevice->CreateVertexShader((const DWORD*)lpCode->GetBufferPointer(), ppVS);
+	else if (ppPS)
+		hr = lpDevice->CreatePixelShader((const DWORD*)lpCode->GetBufferPointer(), ppPS);
+	safe_release(lpCode);
+	return SUCCEEDED(hr);
+}
+
+void CSkyBox::RenderAtmospheric(const D3DXVECTOR3& c_rv3SunDir, const D3DXCOLOR& c_rkSunColor, const D3DXCOLOR& c_rkZenithColor, const D3DXCOLOR& c_rkHorizonColor, float fStarsIntensity, float fGlareScale)
+{
+	if (!m_bSkyShaderTried && ms_lpd3dDevice)
+	{
+		m_bSkyShaderTried = true;
+		CompileEmbeddedSkyShader(ms_lpd3dDevice, "vs_main", "vs_3_0", &m_lpSkyVS, NULL);
+		CompileEmbeddedSkyShader(ms_lpd3dDevice, "ps_main", "ps_3_0", NULL, &m_lpSkyPS);
+		if (!m_lpSkyVS || !m_lpSkyPS)
+		{
+			safe_release(m_lpSkyVS);
+			safe_release(m_lpSkyPS);
+		}
+	}
+
+	if (!m_lpSkyVS || !m_lpSkyPS)
+	{
+		Render();
+		RenderSun(c_rv3SunDir, c_rkSunColor);
+		return;
+	}
+
+	D3DXMATRIX matWVP;
+	D3DXMatrixMultiply(&matWVP, &m_matWorld, &ms_matView);
+	D3DXMatrixMultiply(&matWVP, &matWVP, &ms_matProj);
+	D3DXMatrixTranspose(&matWVP, &matWVP);
+
+	const float vfSunDir[4]   = { c_rv3SunDir.x, c_rv3SunDir.y, c_rv3SunDir.z, 0.0f };
+	const float vfSunCol[4]   = { c_rkSunColor.r, c_rkSunColor.g, c_rkSunColor.b, 1.0f };
+	const float vfZenith[4]   = { c_rkZenithColor.r, c_rkZenithColor.g, c_rkZenithColor.b, 1.0f };
+	const float vfHorizon[4]  = { c_rkHorizonColor.r, c_rkHorizonColor.g, c_rkHorizonColor.b, 1.0f };
+	const float vfTimeStars[4]= { ELTimer_GetMSec() * 0.001f, fStarsIntensity, fGlareScale, 0.0f };
+
+	STATEMANAGER.SaveRenderState(D3DRS_ZENABLE, TRUE);
+	STATEMANAGER.SaveRenderState(D3DRS_ZWRITEENABLE, FALSE);
+	STATEMANAGER.SaveRenderState(D3DRS_LIGHTING, FALSE);
+	STATEMANAGER.SaveRenderState(D3DRS_FOGENABLE, FALSE);
+	STATEMANAGER.SaveRenderState(D3DRS_ALPHABLENDENABLE, FALSE);
+	STATEMANAGER.SaveFVF(D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+
+	STATEMANAGER.SetVertexShader(m_lpSkyVS);
+	STATEMANAGER.SetPixelShader(m_lpSkyPS);
+	STATEMANAGER.SetVertexShaderConstant(0, (const float*)&matWVP, 4);
+	STATEMANAGER.SetPixelShaderConstant(0, vfSunDir, 1);
+	STATEMANAGER.SetPixelShaderConstant(1, vfSunCol, 1);
+	STATEMANAGER.SetPixelShaderConstant(2, vfZenith, 1);
+	STATEMANAGER.SetPixelShaderConstant(3, vfHorizon, 1);
+	STATEMANAGER.SetPixelShaderConstant(4, vfTimeStars, 1);
+
+	for (unsigned int i = 0; i < 6; ++i)
+		m_Faces[i].Render();
+
+	STATEMANAGER.SetVertexShader(NULL);
+	STATEMANAGER.SetPixelShader(NULL);
+	STATEMANAGER.RestoreFVF();
+	STATEMANAGER.RestoreRenderState(D3DRS_ALPHABLENDENABLE);
+	STATEMANAGER.RestoreRenderState(D3DRS_FOGENABLE);
+	STATEMANAGER.RestoreRenderState(D3DRS_LIGHTING);
+	STATEMANAGER.RestoreRenderState(D3DRS_ZWRITEENABLE);
+	STATEMANAGER.RestoreRenderState(D3DRS_ZENABLE);
+}
+
 void CSkyBox::RenderCloud()
 {
 	CGraphicImageInstance* pCloudGraphicImageInstance = m_GraphicImageInstanceMap[m_FaceCloud.m_strfacename];
 	if (!pCloudGraphicImageInstance)
 		return;
 
-	// 2004.01.25 myevan √≥∏Æ∏¶ ∑ª¥ı∏µ »ƒπ›¿∏∑Œ ø≈±‚∞Ì, DepthTest √≥∏Æ
+	// 2004.01.25 myevan Ï≤òÎ¶¨Î•º Î†åÎçîÎßÅ ÌõÑÎ∞òÏúºÎ°ú ÏòÆÍ∏∞Í≥†, DepthTest Ï≤òÎ¶¨
 	STATEMANAGER.SaveRenderState(D3DRS_ZENABLE, true);
 	STATEMANAGER.SaveRenderState(D3DRS_ZWRITEENABLE, false);
 	STATEMANAGER.SaveRenderState(D3DRS_LIGHTING, false);

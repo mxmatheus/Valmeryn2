@@ -46,7 +46,7 @@
 ///////////////////////////////////////////////////////////////////////
 // CSpeedTreeForestDirectX8::CSpeedTreeForestDirectX8
 
-CSpeedTreeForestDirectX8::CSpeedTreeForestDirectX8() : m_pDx(NULL), m_dwBranchVertexShader(0), m_dwLeafVertexShader(0) {}
+CSpeedTreeForestDirectX8::CSpeedTreeForestDirectX8() : m_pDx(NULL), m_dwBranchVertexShader(0), m_dwLeafVertexShader(0), m_dwAtmosphereTint(0xFFFFFFFF) {}
 
 ///////////////////////////////////////////////////////////////////////
 // CSpeedTreeForestDirectX8::~CSpeedTreeForestDirectX8
@@ -105,6 +105,11 @@ bool CSpeedTreeForestDirectX8::SetRenderingDevice(LPDIRECT3DDEVICE9EX lpDevice)
 	return true;
 }
 
+void CSpeedTreeForestDirectX8::SetAtmosphereTint(const D3DXCOLOR& kTint)
+{
+	m_dwAtmosphereTint = (DWORD)kTint;
+}
+
 ///////////////////////////////////////////////////////////////////////
 // CSpeedTreeForestDirectX8::UploadWindMatrix
 
@@ -132,12 +137,21 @@ void CSpeedTreeForestDirectX8::UpdateCompundMatrix(const D3DXVECTOR3 & c_rEyeVec
 	STATEMANAGER.SetVertexShaderConstant(c_nVertexShader_CompoundMatrix, &matBlendShader, 4);
 }
 
+void CSpeedTreeForestDirectX8::UpdateShadowCompoundMatrix(const D3DXMATRIX& c_rmatView, const D3DXMATRIX& c_rmatProj)
+{
+	D3DXMATRIX matBlendShader;
+	D3DXMatrixMultiply(&matBlendShader, &c_rmatView, &c_rmatProj);
+	D3DXMatrixTranspose(&matBlendShader, &matBlendShader);
+	STATEMANAGER.SetVertexShaderConstant(c_nVertexShader_CompoundMatrix, &matBlendShader, 4);
+}
+
 ///////////////////////////////////////////////////////////////////////
 // CSpeedTreeForestDirectX8::Render
 
 void CSpeedTreeForestDirectX8::Render(unsigned long ulRenderBitVector)
 {
-	UpdateSystem(CTimer::Instance().GetCurrentSecond());
+	if (!(ulRenderBitVector & Forest_RenderToShadow))
+		UpdateSystem(CTimer::Instance().GetCurrentSecond());
 
 	if (m_pMainTreeMap.empty())
 		return;
@@ -159,20 +173,23 @@ void CSpeedTreeForestDirectX8::Render(unsigned long ulRenderBitVector)
 	TTreeMap::iterator itor;
 	UINT uiCount;
 
-	itor = m_pMainTreeMap.begin();
-
-	while (itor != m_pMainTreeMap.end())
+	if (!(ulRenderBitVector & Forest_RenderToShadow) && !(ulRenderBitVector & Forest_RenderToMiniMap))
 	{
-		SpeedTreeWrapperPtr pMainTree = (itor++)->second;
-		std::list<CSpeedTreeForest::SpeedTreeWrapperWeakPtr> ppInstances = pMainTree->GetInstances(uiCount);
+		itor = m_pMainTreeMap.begin();
 
-		for (auto it : ppInstances)
+		while (itor != m_pMainTreeMap.end())
 		{
-			if (it.expired())
-				continue;
+			SpeedTreeWrapperPtr pMainTree = (itor++)->second;
+			std::list<CSpeedTreeForest::SpeedTreeWrapperWeakPtr> ppInstances = pMainTree->GetInstances(uiCount);
 
-			auto pInstance = it.lock();
-			pInstance->Advance();
+			for (auto it : ppInstances)
+			{
+				if (it.expired())
+					continue;
+
+				auto pInstance = it.lock();
+				pInstance->Advance();
+			}
 		}
 	}
 
@@ -239,7 +256,7 @@ void CSpeedTreeForestDirectX8::Render(unsigned long ulRenderBitVector)
 					continue;
 
 				auto pInstance = it.lock();
-				if (pInstance->isShow())
+				if ((ulRenderBitVector & Forest_RenderToShadow) || pInstance->isShow())
 					pInstance->RenderBranches();
 			}
 		}
@@ -266,7 +283,7 @@ void CSpeedTreeForestDirectX8::Render(unsigned long ulRenderBitVector)
 					continue;
 
 				auto pInstance = it.lock();
-				if (pInstance->isShow())
+				if ((ulRenderBitVector & Forest_RenderToShadow) || pInstance->isShow())
 					pInstance->RenderFronds();
 			}
 		}
@@ -279,6 +296,17 @@ void CSpeedTreeForestDirectX8::Render(unsigned long ulRenderBitVector)
 		STATEMANAGER.SetVertexDeclaration(NULL);
 		STATEMANAGER.SetFVF(m_dwLeafVertexShader);
 
+		const bool bApplyTint = (!(ulRenderBitVector & Forest_RenderToShadow) && m_dwAtmosphereTint != 0xFFFFFFFF);
+		if (bApplyTint)
+		{
+			STATEMANAGER.SaveRenderState(D3DRS_TEXTUREFACTOR, m_dwAtmosphereTint);
+			STATEMANAGER.SetTexture(1, NULL);
+			STATEMANAGER.SetTextureStageState(1, D3DTSS_COLORARG1, D3DTA_CURRENT);
+			STATEMANAGER.SetTextureStageState(1, D3DTSS_COLORARG2, D3DTA_TFACTOR);
+			STATEMANAGER.SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_MODULATE);
+			STATEMANAGER.SetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
+		}
+
 		if (STATEMANAGER.GetRenderState(D3DRS_FOGENABLE))
 		{
 #if defined WRAPPER_USE_GPU_WIND || defined WRAPPER_USE_GPU_LEAF_PLACEMENT
@@ -288,8 +316,8 @@ void CSpeedTreeForestDirectX8::Render(unsigned long ulRenderBitVector)
 
 		if (ulRenderBitVector & Forest_RenderToShadow || ulRenderBitVector & Forest_RenderToMiniMap)
 		{
-			STATEMANAGER.SetRenderState(D3DRS_ALPHAFUNC, D3DCMP_NOTEQUAL);
-			STATEMANAGER.SaveRenderState(D3DRS_ALPHAREF, 0x00000000);
+			STATEMANAGER.SetRenderState(D3DRS_ALPHAFUNC, D3DCMP_GREATEREQUAL);
+			STATEMANAGER.SaveRenderState(D3DRS_ALPHAREF, 128);
 		}
 
 		itor = m_pMainTreeMap.begin();
@@ -307,7 +335,7 @@ void CSpeedTreeForestDirectX8::Render(unsigned long ulRenderBitVector)
 					continue;
 
 				auto pInstance = it.lock();
-				if (pInstance->isShow())
+				if ((ulRenderBitVector & Forest_RenderToShadow) || pInstance->isShow())
 					pInstance->RenderLeaves();
 			}
 		}
@@ -323,6 +351,14 @@ void CSpeedTreeForestDirectX8::Render(unsigned long ulRenderBitVector)
 
 		STATEMANAGER.SetVertexShader(NULL);
 		STATEMANAGER.SetVertexDeclaration(NULL);
+
+		if (bApplyTint)
+		{
+			STATEMANAGER.RestoreRenderState(D3DRS_TEXTUREFACTOR);
+			STATEMANAGER.SetTextureStageState(1, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+			STATEMANAGER.SetTextureStageState(1, D3DTSS_COLORARG2, D3DTA_CURRENT);
+			STATEMANAGER.SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_MODULATE);
+		}
 	}
 
 	// render billboards

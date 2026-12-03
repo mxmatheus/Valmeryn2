@@ -1,1 +1,0 @@
-return math.floor(pc.get_map_index() / 10000) == 419 and (pc.getf("treasure_hunt", "chest_claim_ready") == 1 or pc.getf("treasure_hunt", "escort_started") == 0)
