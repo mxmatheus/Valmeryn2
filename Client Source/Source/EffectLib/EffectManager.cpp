@@ -72,22 +72,20 @@ void CEffectManager::Update()
 	for (TEffectInstanceMap::iterator itor = m_kEftInstMap.begin(); itor != m_kEftInstMap.end();)
 	{
 		CEffectInstance* pEffectInstance = itor->second;
-		if (!pEffectInstance->isShow())
-		{
-			++itor;
-			continue;
-		}
 
 		if (bHasCam)
 		{
 			const D3DXMATRIX& mat = pEffectInstance->GetGlobalMatrix();
-			const float dx = mat._41 - vEye.x;
-			const float dy = mat._42 - vEye.y;
-			const float dSq = dx * dx + dy * dy;
-			if (dSq > fMaxEffectDistSq)
+			if (mat._41 != 0.0f || mat._42 != 0.0f)
 			{
-				++itor;
-				continue;
+				const float dx = mat._41 - vEye.x;
+				const float dy = mat._42 - vEye.y;
+				const float dSq = dx * dx + dy * dy;
+				if (dSq > fMaxEffectDistSq)
+				{
+					++itor;
+					continue;
+				}
 			}
 		}
 
@@ -137,15 +135,16 @@ void CEffectManager::Render()
 		for (TEffectInstanceMap::iterator itor = m_kEftInstMap.begin(); itor != m_kEftInstMap.end(); ++itor)
 		{
 			CEffectInstance* pEffectInstance = itor->second;
-			if (!pEffectInstance->isShow())
-				continue;
 			if (bHasCam)
 			{
 				const D3DXMATRIX& mat = pEffectInstance->GetGlobalMatrix();
-				const float dx = mat._41 - vEye.x;
-				const float dy = mat._42 - vEye.y;
-				if ((dx * dx + dy * dy) > fMaxRenderDistSq)
-					continue;
+				if (mat._41 != 0.0f || mat._42 != 0.0f)
+				{
+					const float dx = mat._41 - vEye.x;
+					const float dy = mat._42 - vEye.y;
+					if ((dx * dx + dy * dy) > fMaxRenderDistSq)
+						continue;
+				}
 			}
 			pEffectInstance->Render();
 		}
@@ -160,15 +159,16 @@ void CEffectManager::Render()
 		for (i = rkMap_pkEftInstSrc.begin(); i != rkMap_pkEftInstSrc.end(); ++i)
 		{
 			CEffectInstance* pEffectInstance = i->second;
-			if (!pEffectInstance->isShow())
-				continue;
 			if (bHasCam)
 			{
 				const D3DXMATRIX& mat = pEffectInstance->GetGlobalMatrix();
-				const float dx = mat._41 - vEye.x;
-				const float dy = mat._42 - vEye.y;
-				if ((dx * dx + dy * dy) > fMaxRenderDistSq)
-					continue;
+				if (mat._41 != 0.0f || mat._42 != 0.0f)
+				{
+					const float dx = mat._41 - vEye.x;
+					const float dy = mat._42 - vEye.y;
+					if ((dx * dx + dy * dy) > fMaxRenderDistSq)
+						continue;
+				}
 			}
 			s_kVct_pkEftInstSort.push_back(pEffectInstance);
 		}

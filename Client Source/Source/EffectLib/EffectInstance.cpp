@@ -74,12 +74,6 @@ struct FEffectUpdator
 
 void CEffectInstance::OnUpdate()
 {
-	if (!isShow())
-	{
-		m_fLastTime = CTimer::Instance().GetCurrentSecond();
-		return;
-	}
-
 	Transform();
 
 #ifdef WORLD_EDITOR
@@ -97,9 +91,6 @@ void CEffectInstance::OnUpdate()
 
 void CEffectInstance::OnRender()
 {
-	if (!isShow())
-		return;
-
 	STATEMANAGER.SaveSamplerState(0, D3DSAMP_MINFILTER, D3DTEXF_NONE);
 	STATEMANAGER.SaveSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_NONE);
 	STATEMANAGER.SaveRenderState(D3DRS_ALPHABLENDENABLE, true);
