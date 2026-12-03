@@ -1157,16 +1157,16 @@ float4 ps_main(VS_OUTPUT input) : COLOR0
     // Multi-layered procedural clouds with horizon haze blend
     if (dir.z > 0.01f)
     {
-        float2 cloudUV1 = dir.xy / (dir.z + 0.16f) * 1.15f + float2(g_vTimeStars.x * 0.012f, g_vTimeStars.x * 0.007f);
-        float2 cloudUV2 = dir.xy / (dir.z + 0.32f) * 2.10f - float2(g_vTimeStars.x * 0.008f, g_vTimeStars.x * 0.011f);
+        float2 cloudUV1 = dir.xy / (dir.z + 0.16f) * 1.15f + float2(g_vTimeStars.x * 0.045f, g_vTimeStars.x * 0.022f);
         float n1 = FBM(cloudUV1);
+        float2 cloudUV2 = dir.xy / (dir.z + 0.32f) * 2.10f - float2(g_vTimeStars.x * 0.032f, g_vTimeStars.x * 0.038f) + n1 * 0.14f;
         float n2 = FBM(cloudUV2);
-        float cloudMask1 = smoothstep(0.46f, 0.78f, n1) * smoothstep(0.01f, 0.22f, dir.z);
-        float cloudMask2 = smoothstep(0.52f, 0.82f, n2) * smoothstep(0.05f, 0.30f, dir.z) * 0.45f;
+        float cloudMask1 = smoothstep(0.32f, 0.72f, n1) * smoothstep(0.01f, 0.22f, dir.z);
+        float cloudMask2 = smoothstep(0.36f, 0.76f, n2) * smoothstep(0.05f, 0.30f, dir.z) * 0.62f;
         float3 cloudCol1 = lerp(g_vHorizonColor.rgb * 1.05f, g_vSunColor.rgb * 1.15f, 0.45f + 0.55f * pow(sunDot, 3.0f));
         float3 cloudCol2 = lerp(g_vZenithColor.rgb * 0.9f, g_vSunColor.rgb, 0.50f + 0.50f * pow(sunDot, 4.0f));
         sky = lerp(sky, cloudCol2, cloudMask2);
-        sky = lerp(sky, cloudCol1, cloudMask1 * 0.65f);
+        sky = lerp(sky, cloudCol1, cloudMask1 * 0.85f);
     }
 
     // Smooth atmospheric horizon haze
