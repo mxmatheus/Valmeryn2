@@ -1157,8 +1157,12 @@ void CMapOutdoor::RenderRain()
 	if (!pCam)
 		return;
 
-	const D3DXVECTOR3& vTarget = pCam->GetTarget();
+	const D3DXVECTOR3 vCenter = (pCam->GetEye() + pCam->GetTarget()) * 0.5f;
 	const float fTime = (float)dwNow * 0.001f;
+	const D3DXCOLOR& kAtmosTint = STATEMANAGER.GetAtmosphereLightTint();
+	const BYTE rCol = (BYTE)min(255, max(20, (int)(220.0f * kAtmosTint.r)));
+	const BYTE gCol = (BYTE)min(255, max(24, (int)(235.0f * kAtmosTint.g)));
+	const BYTE bCol = (BYTE)min(255, max(35, (int)(255.0f * kAtmosTint.b)));
 
 	struct SRainVertex
 	{
@@ -1166,29 +1170,62 @@ void CMapOutdoor::RenderRain()
 		DWORD color;
 	};
 
-	static const int c_iRainDrops = 420;
-	static SRainVertex s_aRainVerts[c_iRainDrops * 2];
+	static const int c_iRainDrops = 2500;
+	static const int c_iSplashes = 180;
+	static SRainVertex s_aRainVerts[c_iRainDrops * 2 + c_iSplashes * 4];
 
 	for (int i = 0; i < c_iRainDrops; ++i)
 	{
-		// Deterministic pseudo-random per drop
 		const float rx = (float)(((i * 73856093) ^ 19349663) & 0xFFFF) / 65535.0f;
 		const float ry = (float)(((i * 83492791) ^ 29712150) & 0xFFFF) / 65535.0f;
 		const float rz = (float)(((i * 49979687) ^ 15485863) & 0xFFFF) / 65535.0f;
 
-		const float x = vTarget.x + (rx - 0.5f) * 2600.0f;
-		const float y = vTarget.y + (ry - 0.5f) * 2600.0f;
-		const float fFall = fmodf(rz * 1400.0f + fTime * 1550.0f, 1400.0f);
-		const float zTop = vTarget.z + 950.0f - fFall;
-		const float zBot = zTop - 52.0f;
+		const int layer = i % 3;
+		const float speed   = (layer == 0) ? 2100.0f : (layer == 1 ? 1600.0f : 1150.0f);
+		const float length  = (layer == 0) ? 72.0f   : (layer == 1 ? 52.0f   : 36.0f);
+		const float angleVar = (rz - 0.5f) * 16.0f;
+		const float gust = sinf(fTime * 1.4f + rx * 6.2831f) * 8.0f;
+		const float windX   = ((layer == 0) ? 14.0f : (layer == 1 ? 9.0f : 5.0f)) + angleVar + gust;
+		const float windY   = ((layer == 0) ? 8.0f  : (layer == 1 ? 5.0f : 3.0f)) - angleVar * 0.5f;
+		const DWORD alphaTop = (layer == 0) ? 0x48   : (layer == 1 ? 0x34    : 0x22);
+		const DWORD alphaBot = (layer == 0) ? 0xB0   : (layer == 1 ? 0x80    : 0x55);
 
-		s_aRainVerts[i * 2 + 0] = { x, y, zTop, 0x38DCEBFF };
-		s_aRainVerts[i * 2 + 1] = { x - 6.0f, y - 4.0f, zBot, 0x88DCEBFF };
+		const float x = vCenter.x + (rx - 0.5f) * 4000.0f;
+		const float y = vCenter.y + (ry - 0.5f) * 4000.0f;
+		const float fFall = fmodf(rz * 1800.0f + fTime * speed, 1800.0f);
+		const float zTop = vCenter.z + 1150.0f - fFall;
+		const float zBot = zTop - length;
+
+		const DWORD cTop = (alphaTop << 24) | (rCol << 16) | (gCol << 8) | bCol;
+		const DWORD cBot = (alphaBot << 24) | (rCol << 16) | (gCol << 8) | bCol;
+
+		s_aRainVerts[i * 2 + 0] = { x, y, zTop, cTop };
+		s_aRainVerts[i * 2 + 1] = { x - windX, y - windY, zBot, cBot };
+	}
+
+	const float fGroundZ = m_v3Player.z + 4.0f;
+	for (int s = 0; s < c_iSplashes; ++s)
+	{
+		const float phase = fmodf(fTime * 4.5f + (float)s * 0.137f, 1.0f);
+		const int seed = s + (int)(fTime * 4.5f + (float)s * 0.137f) * 197;
+		const float sx = (float)(((seed * 73856093) ^ 19349663) & 0xFFFF) / 65535.0f;
+		const float sy = (float)(((seed * 83492791) ^ 29712150) & 0xFFFF) / 65535.0f;
+		const float x = m_v3Player.x + (sx - 0.5f) * 2400.0f;
+		const float y = m_v3Player.y + (sy - 0.5f) * 2400.0f;
+		const float rad = 4.0f + phase * 14.0f;
+		const DWORD a = (DWORD)((1.0f - phase) * 140.0f);
+		const DWORD sc = (a << 24) | (rCol << 16) | (gCol << 8) | bCol;
+		const int base = c_iRainDrops * 2 + s * 4;
+		s_aRainVerts[base + 0] = { x - rad, y, fGroundZ, sc };
+		s_aRainVerts[base + 1] = { x + rad, y, fGroundZ, sc };
+		s_aRainVerts[base + 2] = { x, y - rad, fGroundZ, sc };
+		s_aRainVerts[base + 3] = { x, y + rad, fGroundZ, sc };
 	}
 
 	D3DXMATRIX matIdentity;
 	D3DXMatrixIdentity(&matIdentity);
 	STATEMANAGER.SaveTransform(D3DTS_WORLD, &matIdentity);
+	STATEMANAGER.SaveRenderState(D3DRS_ZENABLE, TRUE);
 	STATEMANAGER.SaveRenderState(D3DRS_LIGHTING, FALSE);
 	STATEMANAGER.SaveRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
 	STATEMANAGER.SaveRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
@@ -1201,7 +1238,7 @@ void CMapOutdoor::RenderRain()
 	STATEMANAGER.SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_DIFFUSE);
 	STATEMANAGER.SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
 
-	STATEMANAGER.DrawPrimitiveUP(D3DPT_LINELIST, c_iRainDrops, s_aRainVerts, sizeof(SRainVertex));
+	STATEMANAGER.DrawPrimitiveUP(D3DPT_LINELIST, c_iRainDrops + c_iSplashes * 2, s_aRainVerts, sizeof(SRainVertex));
 
 	STATEMANAGER.RestoreFVF();
 	STATEMANAGER.RestoreRenderState(D3DRS_ZWRITEENABLE);
@@ -1209,7 +1246,118 @@ void CMapOutdoor::RenderRain()
 	STATEMANAGER.RestoreRenderState(D3DRS_SRCBLEND);
 	STATEMANAGER.RestoreRenderState(D3DRS_ALPHABLENDENABLE);
 	STATEMANAGER.RestoreRenderState(D3DRS_LIGHTING);
+	STATEMANAGER.RestoreRenderState(D3DRS_ZENABLE);
 	STATEMANAGER.RestoreTransform(D3DTS_WORLD);
+}
+
+static LPDIRECT3DVERTEXSHADER9 s_lpPostVS = NULL;
+static LPDIRECT3DPIXELSHADER9  s_lpBrightPassPS = NULL;
+static LPDIRECT3DPIXELSHADER9  s_lpGaussianBlurPS = NULL;
+static LPDIRECT3DPIXELSHADER9  s_lpPostCombinePS = NULL;
+static LPDIRECT3DTEXTURE9      s_lpBloomTempTex = NULL;
+static LPDIRECT3DSURFACE9      s_lpBloomTempSurf = NULL;
+static UINT                    s_uBloomTempW = 0;
+static UINT                    s_uBloomTempH = 0;
+static bool                    s_bPostShadersTried = false;
+
+static const char* s_szPostVS = R"(
+struct VS_INPUT { float3 Pos : POSITION0; float2 UV : TEXCOORD0; };
+struct VS_OUTPUT { float4 Pos : POSITION0; float2 UV : TEXCOORD0; };
+VS_OUTPUT vs_main(VS_INPUT input)
+{
+    VS_OUTPUT o;
+    o.Pos = float4(input.Pos, 1.0f);
+    o.UV = input.UV;
+    return o;
+}
+)";
+
+static const char* s_szBrightPassPS = R"(
+sampler2D g_SceneSampler : register(s0);
+float4 ps_main(float2 uv : TEXCOORD0) : COLOR0
+{
+    float3 c = tex2D(g_SceneSampler, uv).rgb;
+    float luma = dot(c, float3(0.299f, 0.587f, 0.114f));
+    float mask = smoothstep(0.82f, 1.08f, luma);
+    return float4(c * mask, 1.0f);
+}
+)";
+
+static const char* s_szGaussianBlurPS = R"(
+sampler2D g_TexSampler : register(s0);
+float4 g_vTexelDir : register(c0);
+float4 ps_main(float2 uv : TEXCOORD0) : COLOR0
+{
+    float2 step = g_vTexelDir.xy;
+    float3 sum = tex2D(g_TexSampler, uv).rgb * 0.227027f;
+    sum += tex2D(g_TexSampler, uv + step * 1.384615f).rgb * 0.316216f;
+    sum += tex2D(g_TexSampler, uv - step * 1.384615f).rgb * 0.316216f;
+    sum += tex2D(g_TexSampler, uv + step * 3.230769f).rgb * 0.070270f;
+    sum += tex2D(g_TexSampler, uv - step * 3.230769f).rgb * 0.070270f;
+    return float4(sum, 1.0f);
+}
+)";
+
+static const char* s_szPostCombinePS = R"(
+sampler2D g_SceneSampler : register(s0);
+sampler2D g_BloomSampler : register(s1);
+float4 g_vPostParams : register(c0); // x = invW, y = invH, z = bloomIntensity, w = saturation
+
+float4 ps_main(float2 uv : TEXCOORD0) : COLOR0
+{
+    float3 scene = tex2D(g_SceneSampler, uv).rgb;
+    float3 bloom = tex2D(g_BloomSampler, uv).rgb;
+
+    float2 centerDist = uv - float2(0.5f, 0.54f);
+    float centerProtect = smoothstep(0.18f, 0.34f, length(centerDist));
+    float horizonBand = smoothstep(0.46f, 0.28f, uv.y) * smoothstep(0.12f, 0.26f, uv.y);
+    float dofMask = centerProtect * horizonBand * 0.20f;
+    if (dofMask > 0.005f)
+    {
+        float2 t = g_vPostParams.xy * 1.30f;
+        float3 blur4 = (
+            tex2D(g_SceneSampler, uv + float2( t.x,  t.y)).rgb +
+            tex2D(g_SceneSampler, uv + float2(-t.x,  t.y)).rgb +
+            tex2D(g_SceneSampler, uv + float2( t.x, -t.y)).rgb +
+            tex2D(g_SceneSampler, uv + float2(-t.x, -t.y)).rgb
+        ) * 0.25f;
+        scene = lerp(scene, blur4, dofMask);
+    }
+
+    float3 hdr = scene + bloom * g_vPostParams.z;
+    float3 aces = saturate((hdr * (2.51f * hdr + 0.03f)) / (hdr * (2.43f * hdr + 0.59f) + 0.14f));
+    float luma = dot(aces, float3(0.299f, 0.587f, 0.114f));
+    float3 finalCol = saturate(lerp(float3(luma, luma, luma), aces, g_vPostParams.w));
+    return float4(finalCol, 1.0f);
+}
+)";
+
+static void EnsurePostProcessShaders(LPDIRECT3DDEVICE9EX lpDevice)
+{
+    if (s_bPostShadersTried || !lpDevice)
+        return;
+    s_bPostShadersTried = true;
+
+    auto compile = [&](const char* src, const char* entry, const char* prof, LPDIRECT3DVERTEXSHADER9* pVS, LPDIRECT3DPIXELSHADER9* pPS)
+    {
+        LPD3DXBUFFER code = NULL, err = NULL;
+        if (SUCCEEDED(D3DXCompileShader(src, (UINT)strlen(src), NULL, NULL, entry, prof, 0, &code, &err, NULL)) && code != NULL)
+        {
+            if (pVS) lpDevice->CreateVertexShader((const DWORD*)code->GetBufferPointer(), pVS);
+            if (pPS) lpDevice->CreatePixelShader((const DWORD*)code->GetBufferPointer(), pPS);
+            code->Release();
+        }
+        else if (err)
+        {
+            TraceError("PostProcess HLSL error (%s): %s", entry, (const char*)err->GetBufferPointer());
+            err->Release();
+        }
+    };
+
+    compile(s_szPostVS, "vs_main", "vs_3_0", &s_lpPostVS, NULL);
+    compile(s_szBrightPassPS, "ps_main", "ps_3_0", NULL, &s_lpBrightPassPS);
+    compile(s_szGaussianBlurPS, "ps_main", "ps_3_0", NULL, &s_lpGaussianBlurPS);
+    compile(s_szPostCombinePS, "ps_main", "ps_3_0", NULL, &s_lpPostCombinePS);
 }
 
 void CMapOutdoor::RenderGodRays()
@@ -1223,35 +1371,49 @@ void CMapOutdoor::RenderGodRays()
 	GetActiveAtmosphere(v3SunDir, kSunCol, kZenithCol, kHorizonCol, kFogCol, fStars);
 
 	const float fSunLuma = kSunCol.r * 0.299f + kSunCol.g * 0.587f + kSunCol.b * 0.114f;
-	if (fSunLuma < 0.02f)
-		return;
+	bool bDoGodRays = (fSunLuma >= 0.02f);
+	float fSunU = 0.5f, fSunV = 0.5f, fIntensity = 0.0f;
 
-	CCamera* pCam = CCameraManager::Instance().GetCurrentCamera();
-	if (!pCam)
-		return;
-
-	// Project sun/moon position to screen space; skip if behind camera or far offscreen
-	D3DXVECTOR3 v3SunWorld = pCam->GetEye() - v3SunDir * 10000.0f;
-	D3DXMATRIX matVP;
-	D3DXMatrixMultiply(&matVP, &ms_matView, &ms_matProj);
-	D3DXVECTOR4 v4Clip;
-	D3DXVec3Transform(&v4Clip, &v3SunWorld, &matVP);
-	if (v4Clip.w <= 0.001f)
-		return;
-
-	const float fNdcX = v4Clip.x / v4Clip.w;
-	const float fNdcY = v4Clip.y / v4Clip.w;
-	const float fMaxNdc = max(fabsf(fNdcX), fabsf(fNdcY));
-	if (fMaxNdc > 1.6f)
-		return;
-
-	const float fSunU = fNdcX * 0.5f + 0.5f;
-	const float fSunV = -fNdcY * 0.5f + 0.5f;
-	const float fEdgeFade = (fMaxNdc > 1.0f) ? max(0.0f, 1.0f - (fMaxNdc - 1.0f) / 0.6f) : 1.0f;
-	const float fDayFade = min(1.0f, (fSunLuma - 0.02f) / 0.20f);
-	const float fIntensity = fEdgeFade * fDayFade;
-	if (fIntensity <= 0.01f)
-		return;
+	if (bDoGodRays)
+	{
+		CCamera* pCam = CCameraManager::Instance().GetCurrentCamera();
+		if (!pCam)
+		{
+			bDoGodRays = false;
+		}
+		else
+		{
+			D3DXVECTOR3 v3SunWorld = pCam->GetEye() - v3SunDir * 10000.0f;
+			D3DXMATRIX matVP;
+			D3DXMatrixMultiply(&matVP, &ms_matView, &ms_matProj);
+			D3DXVECTOR4 v4Clip;
+			D3DXVec3Transform(&v4Clip, &v3SunWorld, &matVP);
+			if (v4Clip.w <= 0.001f)
+			{
+				bDoGodRays = false;
+			}
+			else
+			{
+				const float fNdcX = v4Clip.x / v4Clip.w;
+				const float fNdcY = v4Clip.y / v4Clip.w;
+				const float fMaxNdc = max(fabsf(fNdcX), fabsf(fNdcY));
+				if (fMaxNdc > 1.6f)
+				{
+					bDoGodRays = false;
+				}
+				else
+				{
+					fSunU = fNdcX * 0.5f + 0.5f;
+					fSunV = -fNdcY * 0.5f + 0.5f;
+					const float fEdgeFade = (fMaxNdc > 1.0f) ? max(0.0f, 1.0f - (fMaxNdc - 1.0f) / 0.6f) : 1.0f;
+					const float fDayFade = min(1.0f, (fSunLuma - 0.02f) / 0.20f);
+					fIntensity = fEdgeFade * fDayFade;
+					if (fIntensity <= 0.01f)
+						bDoGodRays = false;
+				}
+			}
+		}
+	}
 
 	if (!m_bGodRaysShaderTried)
 	{
@@ -1267,8 +1429,7 @@ void CMapOutdoor::RenderGodRays()
 		}
 	}
 
-	if (!m_lpGodRaysVS || !m_lpGodRaysExtractPS || !m_lpGodRaysBlurPS)
-		return;
+	EnsurePostProcessShaders(ms_lpd3dDevice);
 
 	LPDIRECT3DSURFACE9 lpBackBuffer = NULL;
 	if (FAILED(ms_lpd3dDevice->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &lpBackBuffer)) || !lpBackBuffer)
@@ -1276,6 +1437,9 @@ void CMapOutdoor::RenderGodRays()
 
 	D3DSURFACE_DESC bbDesc;
 	lpBackBuffer->GetDesc(&bbDesc);
+
+	const UINT uHalfW = max(1u, bbDesc.Width / 2);
+	const UINT uHalfH = max(1u, bbDesc.Height / 2);
 
 	if (!m_lpGodRaysSceneTex || !m_lpGodRaysHalfTex || m_uGodRaysWidth != bbDesc.Width || m_uGodRaysHeight != bbDesc.Height)
 	{
@@ -1286,8 +1450,6 @@ void CMapOutdoor::RenderGodRays()
 
 		m_uGodRaysWidth = bbDesc.Width;
 		m_uGodRaysHeight = bbDesc.Height;
-		UINT uHalfW = max(1u, m_uGodRaysWidth / 2);
-		UINT uHalfH = max(1u, m_uGodRaysHeight / 2);
 
 		if (FAILED(ms_lpd3dDevice->CreateTexture(m_uGodRaysWidth, m_uGodRaysHeight, 1, D3DUSAGE_RENDERTARGET, bbDesc.Format, D3DPOOL_DEFAULT, &m_lpGodRaysSceneTex, NULL)) ||
 			FAILED(m_lpGodRaysSceneTex->GetSurfaceLevel(0, &m_lpGodRaysSceneSurf)) ||
@@ -1303,8 +1465,17 @@ void CMapOutdoor::RenderGodRays()
 		}
 	}
 
-	// Resolve MSAA BackBuffer into non-MSAA scene texture
-	if (FAILED(ms_lpd3dDevice->StretchRect(lpBackBuffer, NULL, m_lpGodRaysSceneSurf, NULL, D3DTEXF_NONE)))
+	if (!s_lpBloomTempTex || s_uBloomTempW != uHalfW || s_uBloomTempH != uHalfH)
+	{
+		SAFE_RELEASE(s_lpBloomTempSurf);
+		SAFE_RELEASE(s_lpBloomTempTex);
+		s_uBloomTempW = uHalfW;
+		s_uBloomTempH = uHalfH;
+		if (SUCCEEDED(ms_lpd3dDevice->CreateTexture(uHalfW, uHalfH, 1, D3DUSAGE_RENDERTARGET, bbDesc.Format, D3DPOOL_DEFAULT, &s_lpBloomTempTex, NULL)) && s_lpBloomTempTex != NULL)
+			s_lpBloomTempTex->GetSurfaceLevel(0, &s_lpBloomTempSurf);
+	}
+
+	if (!m_lpGodRaysSceneSurf || FAILED(ms_lpd3dDevice->StretchRect(lpBackBuffer, NULL, m_lpGodRaysSceneSurf, NULL, D3DTEXF_NONE)))
 	{
 		SAFE_RELEASE(lpBackBuffer);
 		return;
@@ -1322,8 +1493,6 @@ void CMapOutdoor::RenderGodRays()
 		float x, y, z;
 		float u, v;
 	};
-	const UINT uHalfW = max(1u, m_uGodRaysWidth / 2);
-	const UINT uHalfH = max(1u, m_uGodRaysHeight / 2);
 	const float fHalfOffX = 1.0f / (float)m_uGodRaysWidth;
 	const float fHalfOffY = 1.0f / (float)m_uGodRaysHeight;
 	const SGodRaysQuadVertex aQuad[4] = {
@@ -1345,44 +1514,94 @@ void CMapOutdoor::RenderGodRays()
 	STATEMANAGER.SaveSamplerState(0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
 	STATEMANAGER.SaveSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
 	STATEMANAGER.SaveSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
+	STATEMANAGER.SaveSamplerState(1, D3DSAMP_MINFILTER, D3DTEXF_LINEAR);
+	STATEMANAGER.SaveSamplerState(1, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
+	STATEMANAGER.SaveSamplerState(1, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
+	STATEMANAGER.SaveSamplerState(1, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
 
-	// Pass 1: Extract bright sun sky onto half-res RenderTarget
-	ms_lpd3dDevice->SetRenderTarget(0, m_lpGodRaysHalfSurf);
-	ms_lpd3dDevice->SetDepthStencilSurface(NULL);
 	D3DVIEWPORT9 halfVP = { 0, 0, uHalfW, uHalfH, 0.0f, 1.0f };
-	ms_lpd3dDevice->SetViewport(&halfVP);
 
-	const float fAspect = (float)m_uGodRaysWidth / (float)max(1u, m_uGodRaysHeight);
-	const float vfExtract0[4] = { fSunU, fSunV, fAspect, fIntensity };
-	const float vfExtract1[4] = { kSunCol.r, kSunCol.g, kSunCol.b, 1.0f };
+	if (bDoGodRays && m_lpGodRaysVS && m_lpGodRaysExtractPS && m_lpGodRaysBlurPS && m_lpGodRaysHalfSurf && lpOldRT)
+	{
+		ms_lpd3dDevice->SetRenderTarget(0, m_lpGodRaysHalfSurf);
+		ms_lpd3dDevice->SetDepthStencilSurface(NULL);
+		ms_lpd3dDevice->SetViewport(&halfVP);
 
-	STATEMANAGER.SetVertexShader(m_lpGodRaysVS);
-	STATEMANAGER.SetPixelShader(m_lpGodRaysExtractPS);
-	STATEMANAGER.SetPixelShaderConstant(0, vfExtract0, 1);
-	STATEMANAGER.SetPixelShaderConstant(1, vfExtract1, 1);
-	STATEMANAGER.SetTexture(0, m_lpGodRaysSceneTex);
-	STATEMANAGER.DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, aQuad, sizeof(SGodRaysQuadVertex));
+		const float fAspect = (float)m_uGodRaysWidth / (float)max(1u, m_uGodRaysHeight);
+		const float vfExtract0[4] = { fSunU, fSunV, fAspect, fIntensity };
+		const float vfExtract1[4] = { kSunCol.r, kSunCol.g, kSunCol.b, 1.0f };
 
-	// Pass 2: Radial Blur Light Scattering additively onto BackBuffer
-	ms_lpd3dDevice->SetRenderTarget(0, lpOldRT);
-	ms_lpd3dDevice->SetDepthStencilSurface(lpOldDS);
-	ms_lpd3dDevice->SetViewport(&oldViewport);
+		STATEMANAGER.SetVertexShader(m_lpGodRaysVS);
+		STATEMANAGER.SetPixelShader(m_lpGodRaysExtractPS);
+		STATEMANAGER.SetPixelShaderConstant(0, vfExtract0, 1);
+		STATEMANAGER.SetPixelShaderConstant(1, vfExtract1, 1);
+		STATEMANAGER.SetTexture(0, m_lpGodRaysSceneTex);
+		STATEMANAGER.DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, aQuad, sizeof(SGodRaysQuadVertex));
 
-	const float fExposure = (m_iAtmospherePreset == 0 || m_iAtmospherePreset == 4) ? 0.22f : 0.48f;
-	const float vfBlur0[4] = { fSunU, fSunV, 0.95f, 0.085f };
-	const float vfBlur1[4] = { 0.975f, fExposure, fIntensity, 0.0f };
+		ms_lpd3dDevice->SetRenderTarget(0, lpOldRT);
+		ms_lpd3dDevice->SetDepthStencilSurface(lpOldDS);
+		ms_lpd3dDevice->SetViewport(&oldViewport);
 
-	STATEMANAGER.SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
-	STATEMANAGER.SetPixelShader(m_lpGodRaysBlurPS);
-	STATEMANAGER.SetPixelShaderConstant(0, vfBlur0, 1);
-	STATEMANAGER.SetPixelShaderConstant(1, vfBlur1, 1);
-	STATEMANAGER.SetTexture(0, m_lpGodRaysHalfTex);
-	STATEMANAGER.DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, aQuad, sizeof(SGodRaysQuadVertex));
+		const float fExposure = (m_iAtmospherePreset == 0 || m_iAtmospherePreset == 4) ? 0.22f : 0.48f;
+		const float vfBlur0[4] = { fSunU, fSunV, 0.95f, 0.085f };
+		const float vfBlur1[4] = { 0.975f, fExposure, fIntensity, 0.0f };
+
+		STATEMANAGER.SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
+		STATEMANAGER.SetPixelShader(m_lpGodRaysBlurPS);
+		STATEMANAGER.SetPixelShaderConstant(0, vfBlur0, 1);
+		STATEMANAGER.SetPixelShaderConstant(1, vfBlur1, 1);
+		STATEMANAGER.SetTexture(0, m_lpGodRaysHalfTex);
+		STATEMANAGER.DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, aQuad, sizeof(SGodRaysQuadVertex));
+
+		ms_lpd3dDevice->StretchRect(lpBackBuffer, NULL, m_lpGodRaysSceneSurf, NULL, D3DTEXF_NONE);
+	}
+
+	if (s_lpPostVS && s_lpBrightPassPS && s_lpGaussianBlurPS && s_lpPostCombinePS &&
+		s_lpBloomTempSurf && s_lpBloomTempTex && m_lpGodRaysHalfSurf && m_lpGodRaysHalfTex && m_lpGodRaysSceneTex && lpOldRT)
+	{
+		STATEMANAGER.SetRenderState(D3DRS_ALPHABLENDENABLE, FALSE);
+		STATEMANAGER.SetVertexShader(s_lpPostVS);
+
+		ms_lpd3dDevice->SetRenderTarget(0, m_lpGodRaysHalfSurf);
+		ms_lpd3dDevice->SetDepthStencilSurface(NULL);
+		ms_lpd3dDevice->SetViewport(&halfVP);
+		STATEMANAGER.SetPixelShader(s_lpBrightPassPS);
+		STATEMANAGER.SetTexture(0, m_lpGodRaysSceneTex);
+		STATEMANAGER.DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, aQuad, sizeof(SGodRaysQuadVertex));
+
+		ms_lpd3dDevice->SetRenderTarget(0, s_lpBloomTempSurf);
+		STATEMANAGER.SetPixelShader(s_lpGaussianBlurPS);
+		const float vfBlurH[4] = { 1.0f / (float)uHalfW, 0.0f, 0.0f, 0.0f };
+		STATEMANAGER.SetPixelShaderConstant(0, vfBlurH, 1);
+		STATEMANAGER.SetTexture(0, m_lpGodRaysHalfTex);
+		STATEMANAGER.DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, aQuad, sizeof(SGodRaysQuadVertex));
+
+		ms_lpd3dDevice->SetRenderTarget(0, m_lpGodRaysHalfSurf);
+		const float vfBlurV[4] = { 0.0f, 1.0f / (float)uHalfH, 0.0f, 0.0f };
+		STATEMANAGER.SetPixelShaderConstant(0, vfBlurV, 1);
+		STATEMANAGER.SetTexture(0, s_lpBloomTempTex);
+		STATEMANAGER.DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, aQuad, sizeof(SGodRaysQuadVertex));
+
+		ms_lpd3dDevice->SetRenderTarget(0, lpOldRT);
+		ms_lpd3dDevice->SetDepthStencilSurface(lpOldDS);
+		ms_lpd3dDevice->SetViewport(&oldViewport);
+		STATEMANAGER.SetPixelShader(s_lpPostCombinePS);
+		const float vfPostParams[4] = { fHalfOffX, fHalfOffY, 0.34f, 1.08f };
+		STATEMANAGER.SetPixelShaderConstant(0, vfPostParams, 1);
+		STATEMANAGER.SetTexture(0, m_lpGodRaysSceneTex);
+		STATEMANAGER.SetTexture(1, m_lpGodRaysHalfTex);
+		STATEMANAGER.DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, aQuad, sizeof(SGodRaysQuadVertex));
+	}
 
 	STATEMANAGER.SetVertexShader(NULL);
 	STATEMANAGER.SetPixelShader(NULL);
 	STATEMANAGER.SetTexture(0, NULL);
+	STATEMANAGER.SetTexture(1, NULL);
 
+	STATEMANAGER.RestoreSamplerState(1, D3DSAMP_MINFILTER);
+	STATEMANAGER.RestoreSamplerState(1, D3DSAMP_MAGFILTER);
+	STATEMANAGER.RestoreSamplerState(1, D3DSAMP_ADDRESSU);
+	STATEMANAGER.RestoreSamplerState(1, D3DSAMP_ADDRESSV);
 	STATEMANAGER.RestoreSamplerState(0, D3DSAMP_MINFILTER);
 	STATEMANAGER.RestoreSamplerState(0, D3DSAMP_MAGFILTER);
 	STATEMANAGER.RestoreSamplerState(0, D3DSAMP_ADDRESSU);

@@ -9,7 +9,189 @@
 
 static LPDIRECT3DVERTEXSHADER9 s_lpFlatShadowSlopeVS = NULL;
 static LPDIRECT3DPIXELSHADER9  s_lpFlatShadowSlopePS = NULL;
+static LPDIRECT3DVERTEXSHADER9 s_lpPuddleVS = NULL;
+static LPDIRECT3DPIXELSHADER9  s_lpPuddlePS = NULL;
+static LPDIRECT3DVERTEXSHADER9 s_lpTerrainReliefVS = NULL;
+static LPDIRECT3DPIXELSHADER9  s_lpTerrainReliefPS = NULL;
 static bool s_bFlatShadowSlopeTried = false;
+
+static const char* s_szPuddleVS = R"(
+float4x4 g_matWorldViewProj : register(c0);
+float4x4 g_matWorld         : register(c4);
+
+struct VS_INPUT
+{
+    float3 Position : POSITION0;
+    float3 Normal   : NORMAL0;
+};
+
+struct VS_OUTPUT
+{
+    float4 Position : POSITION0;
+    float3 WorldPos : TEXCOORD0;
+    float  FlatMask : TEXCOORD1;
+};
+
+VS_OUTPUT vs_main(VS_INPUT input)
+{
+    VS_OUTPUT o;
+    float4 pos = float4(input.Position, 1.0f);
+    o.Position = mul(pos, g_matWorldViewProj);
+    o.WorldPos = mul(pos, g_matWorld).xyz;
+    o.FlatMask = saturate((normalize(input.Normal).z - 0.92f) / 0.05f);
+    return o;
+}
+)";
+
+static const char* s_szPuddlePS = R"(
+float4 g_vCamPos     : register(c0);
+float4 g_vRainParams : register(c1); // x = wetness, y = isRaining (0..1), z = timeSec
+float4 g_vSkyCol     : register(c2); // rgb = horizon reflection color
+float4 g_vZenithCol  : register(c3); // rgb = zenith reflection color
+float4 g_vSunDir     : register(c4); // xyz = sun dir
+float4 g_vSunCol     : register(c5); // rgb = sun/moon specular color
+
+struct VS_OUTPUT
+{
+    float4 Position : POSITION0;
+    float3 WorldPos : TEXCOORD0;
+    float  FlatMask : TEXCOORD1;
+};
+
+float hash21(float2 p)
+{
+    p = frac(p * float2(123.34f, 456.21f));
+    p += dot(p, p + 45.32f);
+    return frac(p.x * p.y);
+}
+
+float noise2D(float2 p)
+{
+    float2 i = floor(p);
+    float2 f = frac(p);
+    f = f * f * (3.0f - 2.0f * f);
+    float a = hash21(i);
+    float b = hash21(i + float2(1.0f, 0.0f));
+    float c = hash21(i + float2(0.0f, 1.0f));
+    float d = hash21(i + float2(1.0f, 1.0f));
+    return lerp(lerp(a, b, f.x), lerp(c, d, f.x), f.y);
+}
+
+float4 ps_main(VS_OUTPUT input) : COLOR0
+{
+    float wetness = g_vRainParams.x;
+    float fbm = noise2D(input.WorldPos.xy * 0.0042f) * 0.65f + noise2D(input.WorldPos.xy * 0.011f) * 0.35f;
+    float thresh = 0.72f - wetness * 0.62f;
+    float puddle = smoothstep(thresh, thresh + 0.16f, fbm) * input.FlatMask * wetness;
+    if (puddle < 0.01f)
+        return float4(0.0f, 0.0f, 0.0f, 0.0f);
+
+    float t = g_vRainParams.z;
+    float w1 = noise2D(input.WorldPos.xy * 0.035f + float2(t * 0.4f, t * 0.25f)) - 0.5f;
+    float w2 = noise2D(input.WorldPos.xy * 0.065f - float2(t * 0.3f, t * 0.5f)) - 0.5f;
+    float3 n = float3(w1 * 0.08f, w2 * 0.08f, 1.0f);
+
+    if (g_vRainParams.y > 0.05f && puddle > 0.05f)
+    {
+        float2 c1 = frac(input.WorldPos.xy * 0.017f) - 0.5f;
+        float d1 = length(c1);
+        float r1 = sin(d1 * 38.0f - t * 14.0f) * smoothstep(0.45f, 0.04f, d1);
+
+        float2 c2 = frac(input.WorldPos.xy * 0.023f + float2(0.37f, 0.61f)) - 0.5f;
+        float d2 = length(c2);
+        float r2 = sin(d2 * 42.0f - t * 16.5f + 2.1f) * smoothstep(0.45f, 0.04f, d2);
+
+        n.xy += c1 * r1 * 0.40f + c2 * r2 * 0.35f;
+    }
+    n = normalize(n);
+
+    float3 viewDir = normalize(g_vCamPos.xyz - input.WorldPos);
+    float3 reflDir = reflect(-viewDir, n);
+    float skyGrad = saturate(reflDir.z * 1.4f);
+    float3 skyRefl = lerp(g_vSkyCol.rgb, g_vZenithCol.rgb, skyGrad) * 1.15f;
+
+    float3 lightDir = normalize(-g_vSunDir.xyz);
+    float spec = pow(saturate(dot(reflDir, lightDir)), 48.0f) * 1.6f;
+
+    float fresnel = pow(1.0f - saturate(dot(n, viewDir)), 2.4f);
+    float3 wetBase = g_vSkyCol.rgb * 0.18f;
+    float3 hdrCol = lerp(wetBase, skyRefl, fresnel) + g_vSunCol.rgb * spec;
+    float alpha = saturate(puddle * (0.28f + 0.58f * fresnel));
+    return float4(hdrCol, alpha);
+}
+)";
+
+static const char* s_szTerrainReliefVS = R"(
+float4x4 g_matWorldViewProj : register(c0);
+float4x4 g_matWorld         : register(c4);
+
+struct VS_INPUT
+{
+    float3 Position : POSITION0;
+    float3 Normal   : NORMAL0;
+};
+
+struct VS_OUTPUT
+{
+    float4 Position : POSITION0;
+    float3 WorldPos : TEXCOORD0;
+    float  FlatMask : TEXCOORD1;
+};
+
+VS_OUTPUT vs_main(VS_INPUT input)
+{
+    VS_OUTPUT o;
+    float4 pos = float4(input.Position, 1.0f);
+    o.Position = mul(pos, g_matWorldViewProj);
+    o.WorldPos = mul(pos, g_matWorld).xyz;
+    o.FlatMask = saturate((normalize(input.Normal).z - 0.55f) / 0.30f);
+    return o;
+}
+)";
+
+static const char* s_szTerrainReliefPS = R"(
+float4 g_vLightDir : register(c0);
+float4 g_vCamPos   : register(c1);
+
+struct VS_OUTPUT
+{
+    float4 Position : POSITION0;
+    float3 WorldPos : TEXCOORD0;
+    float  FlatMask : TEXCOORD1;
+};
+
+float hash21(float2 p)
+{
+    p = frac(p * float2(127.1f, 311.7f));
+    p += dot(p, p + 34.23f);
+    return frac(p.x * p.y);
+}
+
+float noise2D(float2 p)
+{
+    float2 i = floor(p);
+    float2 f = frac(p);
+    f = f * f * (3.0f - 2.0f * f);
+    return lerp(lerp(hash21(i), hash21(i + float2(1.0f, 0.0f)), f.x),
+                lerp(hash21(i + float2(0.0f, 1.0f)), hash21(i + float2(1.0f, 1.0f)), f.x), f.y);
+}
+
+float4 ps_main(VS_OUTPUT input) : COLOR0
+{
+    float dist = length(input.WorldPos.xy - g_vCamPos.xy);
+    float distMask = saturate(1.0f - dist / 4000.0f) * input.FlatMask;
+    float2 uv = input.WorldPos.xy * 0.035f;
+    float d = 0.06f;
+    float hL = noise2D(uv + float2(-d, 0.0f));
+    float hR = noise2D(uv + float2( d, 0.0f));
+    float hU = noise2D(uv + float2(0.0f, -d));
+    float hD = noise2D(uv + float2(0.0f,  d));
+    float3 n = normalize(float3((hL - hR) * 1.2f, (hU - hD) * 1.2f, 1.0f));
+    float ndotl = saturate(dot(n, normalize(float3(g_vLightDir.xy, max(abs(g_vLightDir.z), 0.45f)))));
+    float val = lerp(0.5f, lerp(0.44f, 0.56f, ndotl), distMask);
+    return float4(val, val, val, 1.0f);
+}
+)";
 
 static const char* s_szFlatShadowSlopeVS = R"(
 float4x4 g_matWorldViewProj  : register(c0);
@@ -88,6 +270,34 @@ static void EnsureFlatShadowSlopeShaders(LPDIRECT3DDEVICE9EX lpDev)
     {
         err->Release();
     }
+    code = NULL; err = NULL;
+    if (SUCCEEDED(D3DXCompileShader(s_szPuddleVS, (UINT)strlen(s_szPuddleVS), NULL, NULL, "vs_main", "vs_3_0", 0, &code, &err, NULL)) && code != NULL)
+    {
+        lpDev->CreateVertexShader((const DWORD*)code->GetBufferPointer(), &s_lpPuddleVS);
+        code->Release();
+    }
+    else if (err) { err->Release(); }
+    code = NULL; err = NULL;
+    if (SUCCEEDED(D3DXCompileShader(s_szPuddlePS, (UINT)strlen(s_szPuddlePS), NULL, NULL, "ps_main", "ps_3_0", 0, &code, &err, NULL)) && code != NULL)
+    {
+        lpDev->CreatePixelShader((const DWORD*)code->GetBufferPointer(), &s_lpPuddlePS);
+        code->Release();
+    }
+    else if (err) { err->Release(); }
+    code = NULL; err = NULL;
+    if (SUCCEEDED(D3DXCompileShader(s_szTerrainReliefVS, (UINT)strlen(s_szTerrainReliefVS), NULL, NULL, "vs_main", "vs_3_0", 0, &code, &err, NULL)) && code != NULL)
+    {
+        lpDev->CreateVertexShader((const DWORD*)code->GetBufferPointer(), &s_lpTerrainReliefVS);
+        code->Release();
+    }
+    else if (err) { err->Release(); }
+    code = NULL; err = NULL;
+    if (SUCCEEDED(D3DXCompileShader(s_szTerrainReliefPS, (UINT)strlen(s_szTerrainReliefPS), NULL, NULL, "ps_main", "ps_3_0", 0, &code, &err, NULL)) && code != NULL)
+    {
+        lpDev->CreatePixelShader((const DWORD*)code->GetBufferPointer(), &s_lpTerrainReliefPS);
+        code->Release();
+    }
+    else if (err) { err->Release(); }
 }
 
 void CMapOutdoor::__RenderTerrain_RenderHardwareTransformPatch()
@@ -893,6 +1103,97 @@ void CMapOutdoor::__HardwareTransformPatch_RenderPatchSplat(long patchnum, WORD 
 		STATEMANAGER.SetRenderState(D3DRS_FOGCOLOR, dwFogColor);
 
 		STATEMANAGER.SetRenderState(D3DRS_LIGHTING, FALSE);
+	}
+
+	{
+		EnsureFlatShadowSlopeShaders(ms_lpd3dDevice);
+		if (s_lpTerrainReliefVS && s_lpTerrainReliefPS)
+		{
+			D3DXMATRIX matWorld, matWVP;
+			STATEMANAGER.GetTransform(D3DTS_WORLD, &matWorld);
+			D3DXMatrixMultiply(&matWVP, &matWorld, &ms_matView);
+			D3DXMatrixMultiply(&matWVP, &matWVP, &ms_matProj);
+			D3DXMatrixTranspose(&matWVP, &matWVP);
+			D3DXMatrixTranspose(&matWorld, &matWorld);
+
+			const D3DXVECTOR3& vSun = STATEMANAGER.GetSunDirection();
+			const float vfLight[4] = { -vSun.x, -vSun.y, -vSun.z, 0.0f };
+			const float vfCam[4] = { m_matViewInverse._41, m_matViewInverse._42, m_matViewInverse._43, 1.0f };
+
+			STATEMANAGER.SaveRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
+			STATEMANAGER.SaveRenderState(D3DRS_SRCBLEND, D3DBLEND_DESTCOLOR);
+			STATEMANAGER.SaveRenderState(D3DRS_DESTBLEND, D3DBLEND_SRCCOLOR);
+			STATEMANAGER.SaveRenderState(D3DRS_ZWRITEENABLE, FALSE);
+
+			STATEMANAGER.SetVertexShader(s_lpTerrainReliefVS);
+			STATEMANAGER.SetPixelShader(s_lpTerrainReliefPS);
+			STATEMANAGER.SetVertexShaderConstant(0, (const float*)&matWVP, 4);
+			STATEMANAGER.SetVertexShaderConstant(4, (const float*)&matWorld, 4);
+			STATEMANAGER.SetPixelShaderConstant(0, vfLight, 1);
+			STATEMANAGER.SetPixelShaderConstant(1, vfCam, 1);
+
+			ms_faceCount += wPrimitiveCount;
+			STATEMANAGER.DrawIndexedPrimitive(ePrimitiveType, 0, m_iPatchTerrainVertexCount, 0, wPrimitiveCount);
+
+			STATEMANAGER.SetVertexShader(NULL);
+			STATEMANAGER.SetPixelShader(NULL);
+			STATEMANAGER.RestoreRenderState(D3DRS_ZWRITEENABLE);
+			STATEMANAGER.RestoreRenderState(D3DRS_DESTBLEND);
+			STATEMANAGER.RestoreRenderState(D3DRS_SRCBLEND);
+			STATEMANAGER.RestoreRenderState(D3DRS_ALPHABLENDENABLE);
+		}
+	}
+
+	if (m_fWetness > 0.01f)
+	{
+		EnsureFlatShadowSlopeShaders(ms_lpd3dDevice);
+		if (s_lpPuddleVS && s_lpPuddlePS)
+		{
+			D3DXMATRIX matWorld, matWVP;
+			STATEMANAGER.GetTransform(D3DTS_WORLD, &matWorld);
+			D3DXMatrixMultiply(&matWVP, &matWorld, &ms_matView);
+			D3DXMatrixMultiply(&matWVP, &matWVP, &ms_matProj);
+			D3DXMatrixTranspose(&matWVP, &matWVP);
+			D3DXMatrixTranspose(&matWorld, &matWorld);
+
+			D3DXVECTOR3 v3SunDir;
+			D3DXCOLOR kSunCol, kZenithCol, kHorizonCol, kFogCol;
+			float fStars = 0.0f;
+			GetActiveAtmosphere(v3SunDir, kSunCol, kZenithCol, kHorizonCol, kFogCol, fStars);
+
+			STATEMANAGER.SaveRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
+			STATEMANAGER.SaveRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
+			STATEMANAGER.SaveRenderState(D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
+			STATEMANAGER.SaveRenderState(D3DRS_ZWRITEENABLE, FALSE);
+
+			STATEMANAGER.SetVertexShader(s_lpPuddleVS);
+			STATEMANAGER.SetPixelShader(s_lpPuddlePS);
+			STATEMANAGER.SetVertexShaderConstant(0, (const float*)&matWVP, 4);
+			STATEMANAGER.SetVertexShaderConstant(4, (const float*)&matWorld, 4);
+
+			const float vfCam[4] = { m_matViewInverse._41, m_matViewInverse._42, m_matViewInverse._43, 1.0f };
+			const float vfRain[4] = { m_fWetness, m_bRainMode ? 1.0f : 0.0f, (float)ELTimer_GetMSec() * 0.001f, 0.0f };
+			const float vfSky[4] = { kHorizonCol.r, kHorizonCol.g, kHorizonCol.b, 1.0f };
+			const float vfZen[4] = { kZenithCol.r, kZenithCol.g, kZenithCol.b, 1.0f };
+			const float vfSunD[4] = { v3SunDir.x, v3SunDir.y, v3SunDir.z, 0.0f };
+			const float vfSunC[4] = { kSunCol.r, kSunCol.g, kSunCol.b, 1.0f };
+			STATEMANAGER.SetPixelShaderConstant(0, vfCam, 1);
+			STATEMANAGER.SetPixelShaderConstant(1, vfRain, 1);
+			STATEMANAGER.SetPixelShaderConstant(2, vfSky, 1);
+			STATEMANAGER.SetPixelShaderConstant(3, vfZen, 1);
+			STATEMANAGER.SetPixelShaderConstant(4, vfSunD, 1);
+			STATEMANAGER.SetPixelShaderConstant(5, vfSunC, 1);
+
+			ms_faceCount += wPrimitiveCount;
+			STATEMANAGER.DrawIndexedPrimitive(ePrimitiveType, 0, m_iPatchTerrainVertexCount, 0, wPrimitiveCount);
+
+			STATEMANAGER.SetVertexShader(NULL);
+			STATEMANAGER.SetPixelShader(NULL);
+			STATEMANAGER.RestoreRenderState(D3DRS_ZWRITEENABLE);
+			STATEMANAGER.RestoreRenderState(D3DRS_DESTBLEND);
+			STATEMANAGER.RestoreRenderState(D3DRS_SRCBLEND);
+			STATEMANAGER.RestoreRenderState(D3DRS_ALPHABLENDENABLE);
+		}
 	}
 	++m_iRenderedPatchNum;
 

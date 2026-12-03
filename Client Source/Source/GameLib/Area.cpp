@@ -254,6 +254,7 @@ void CArea::Render()
 	const D3DXCOLOR& kAtmosTint = STATEMANAGER.GetAtmosphereLightTint();
 	const bool bApplyNightMat = (!STATEMANAGER.IsShadowCasterMode() && (kAtmosTint.r < 0.99f || kAtmosTint.g < 0.99f || kAtmosTint.b < 0.99f));
 	D3DMATERIAL9 kPrevMat;
+	D3DLIGHT9 kPrevLight0;
 	if (bApplyNightMat)
 	{
 		STATEMANAGER.GetMaterial(&kPrevMat);
@@ -266,7 +267,31 @@ void CArea::Render()
 		kNightMat.Ambient.b *= kAtmosTint.b;
 		kNightMat.Emissive = { 0.0f, 0.0f, 0.0f, 0.0f };
 		STATEMANAGER.SetMaterial(&kNightMat);
+
+		STATEMANAGER.GetLight(0, &kPrevLight0);
+		D3DLIGHT9 kNightLight = kPrevLight0;
+		kNightLight.Diffuse.r *= kAtmosTint.r;
+		kNightLight.Diffuse.g *= kAtmosTint.g;
+		kNightLight.Diffuse.b *= kAtmosTint.b;
+		kNightLight.Ambient.r *= kAtmosTint.r;
+		kNightLight.Ambient.g *= kAtmosTint.g;
+		kNightLight.Ambient.b *= kAtmosTint.b;
+		STATEMANAGER.SetLight(0, &kNightLight);
+
+		const BYTE rAmb = (BYTE)(min(255, max(0, (int)(kAtmosTint.r * 255.0f * 0.45f))));
+		const BYTE gAmb = (BYTE)(min(255, max(0, (int)(kAtmosTint.g * 255.0f * 0.45f))));
+		const BYTE bAmb = (BYTE)(min(255, max(0, (int)(kAtmosTint.b * 255.0f * 0.45f))));
+		STATEMANAGER.SaveRenderState(D3DRS_AMBIENT, D3DCOLOR_XRGB(rAmb, gAmb, bAmb));
 		STATEMANAGER.SaveRenderState(D3DRS_LIGHTING, TRUE);
+		STATEMANAGER.SaveRenderState(D3DRS_COLORVERTEX, FALSE);
+		STATEMANAGER.SaveRenderState(D3DRS_AMBIENTMATERIALSOURCE, D3DMCS_MATERIAL);
+		STATEMANAGER.SaveRenderState(D3DRS_DIFFUSEMATERIALSOURCE, D3DMCS_MATERIAL);
+		STATEMANAGER.SaveRenderState(D3DRS_TEXTUREFACTOR, (DWORD)kAtmosTint);
+		STATEMANAGER.SaveTextureStageState(1, D3DTSS_COLORARG1, D3DTA_CURRENT);
+		STATEMANAGER.SaveTextureStageState(1, D3DTSS_COLORARG2, D3DTA_TFACTOR);
+		STATEMANAGER.SaveTextureStageState(1, D3DTSS_COLOROP, D3DTOP_MODULATE);
+		STATEMANAGER.SaveTextureStageState(1, D3DTSS_ALPHAARG1, D3DTA_CURRENT);
+		STATEMANAGER.SaveTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
 	}
 
 	while (i != m_ThingCloneInstaceVector.end())
@@ -297,7 +322,18 @@ void CArea::Render()
 	}
 	if (bApplyNightMat)
 	{
+		STATEMANAGER.RestoreTextureStageState(1, D3DTSS_ALPHAOP);
+		STATEMANAGER.RestoreTextureStageState(1, D3DTSS_ALPHAARG1);
+		STATEMANAGER.RestoreTextureStageState(1, D3DTSS_COLOROP);
+		STATEMANAGER.RestoreTextureStageState(1, D3DTSS_COLORARG2);
+		STATEMANAGER.RestoreTextureStageState(1, D3DTSS_COLORARG1);
+		STATEMANAGER.RestoreRenderState(D3DRS_TEXTUREFACTOR);
+		STATEMANAGER.RestoreRenderState(D3DRS_DIFFUSEMATERIALSOURCE);
+		STATEMANAGER.RestoreRenderState(D3DRS_AMBIENTMATERIALSOURCE);
+		STATEMANAGER.RestoreRenderState(D3DRS_COLORVERTEX);
+		STATEMANAGER.SetLight(0, &kPrevLight0);
 		STATEMANAGER.SetMaterial(&kPrevMat);
+		STATEMANAGER.RestoreRenderState(D3DRS_AMBIENT);
 		STATEMANAGER.RestoreRenderState(D3DRS_LIGHTING);
 	}
 	std::sort(m_kRenderedThingInstanceCRCWithNumberVector.begin(), m_kRenderedThingInstanceCRCWithNumberVector.end(), CRCNumComp());

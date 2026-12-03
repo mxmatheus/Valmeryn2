@@ -143,7 +143,7 @@ bool CPythonBackground::SetShadowLevel(int eLevel)
 	case SHADOW_ALL_MAX:
 		rkMap.SetDrawShadow(true);
 		rkMap.SetDrawCharacterShadow(true);
-		rkMap.SetShadowTextureSize(4096);
+		rkMap.SetShadowTextureSize(8192);
 		rkMap.CreateCharacterShadowTexture();
 		break;
 	}
@@ -173,7 +173,7 @@ bool CPythonBackground::SetShadowQualityLevel(int eLevel)
 		rkMap.CreateCharacterShadowTexture();
 		break;
 	case SHADOW_QUALITY_GOOD:
-		rkMap.SetShadowTextureSize(4096);
+		rkMap.SetShadowTextureSize(8192);
 		rkMap.CreateCharacterShadowTexture();
 		break;
 	}

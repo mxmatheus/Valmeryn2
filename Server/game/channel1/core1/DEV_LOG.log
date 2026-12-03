@@ -38638,3 +38638,20 @@
 0101 09:40.59.3900 DEB0 (cmd_general.cpp,2632,do_ride                 ) [DO_RIDE] USE UNIQUE ITEM
 0101 09:41.37.3900 DEB0 (cmd_general.cpp,2575,do_ride                 ) [DO_RIDE] start
 0101 09:41.37.3900 DEB0 (cmd_general.cpp,2603,do_ride                 ) [DO_RIDE] unmount
+0101 10:25.43.5620 DEB0 (input_login.cpp, 155,CInputLogin::LoginByKey ) check_blocked_country_start
+0101 10:25.43.5620 INFO (block_country.cpp, 121,is_blocked_country_ip   ) BLOCKED_COUNTRY_IP (127.0.0.1) : NO
+0101 10:25.43.5620 DEB0 (input_login.cpp, 164,CInputLogin::LoginByKey ) check_blocked_country_end
+0101 10:25.43.8280 DEB0 (desc_manager.cpp, 229,DESC_MANAGER::ConnectAccount) BBBB ConnectAccount(mxmatheus)
+0101 10:25.50.4680 DEB0 (desc_manager.cpp, 235,DESC_MANAGER::DisconnectAccount) BBBB DisConnectAccount(mxmatheus)
+0101 10:25.50.9680 DEB0 (input_login.cpp, 155,CInputLogin::LoginByKey ) check_blocked_country_start
+0101 10:25.50.9680 INFO (block_country.cpp, 121,is_blocked_country_ip   ) BLOCKED_COUNTRY_IP (172.18.224.1) : NO
+0101 10:25.50.9680 DEB0 (input_login.cpp, 164,CInputLogin::LoginByKey ) check_blocked_country_end
+0101 10:25.51.2810 DEB0 (desc_manager.cpp, 229,DESC_MANAGER::ConnectAccount) BBBB ConnectAccount(mxmatheus)
+0101 10:27.41.7500 DEB0 (cmd_general.cpp,2575,do_ride                 ) [DO_RIDE] start
+0101 10:27.41.7500 DEB0 (cmd_general.cpp,2632,do_ride                 ) [DO_RIDE] USE UNIQUE ITEM
+0101 10:27.54.7030 DEB0 (cmd_general.cpp,2575,do_ride                 ) [DO_RIDE] start
+0101 10:27.54.7030 DEB0 (cmd_general.cpp,2603,do_ride                 ) [DO_RIDE] unmount
+0101 10:28.32.9530 DEB0 (cmd_general.cpp,2575,do_ride                 ) [DO_RIDE] start
+0101 10:28.32.9530 DEB0 (cmd_general.cpp,2632,do_ride                 ) [DO_RIDE] USE UNIQUE ITEM
+0101 10:29.55.9060 DEB0 (cmd_general.cpp,2575,do_ride                 ) [DO_RIDE] start
+0101 10:29.55.9060 DEB0 (cmd_general.cpp,2603,do_ride                 ) [DO_RIDE] unmount

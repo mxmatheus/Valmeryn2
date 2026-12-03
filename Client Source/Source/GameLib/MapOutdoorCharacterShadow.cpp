@@ -13,7 +13,7 @@ static D3DXVECTOR3 s_v3LightEye(0.0f, 0.0f, 0.0f);
 
 void CMapOutdoor::SetShadowTextureSize(WORD size)
 {
-	WORD targetSize = (size >= 4096) ? 4096 : (size >= 2048 ? 2048 : 1024);
+	WORD targetSize = (size >= 8192) ? 8192 : (size >= 4096 ? 4096 : (size >= 2048 ? 2048 : 1024));
 	if (m_wShadowMapSize != targetSize)
 	{
 		recreate = true;
@@ -58,9 +58,44 @@ void CMapOutdoor::CreateCharacterShadowTexture()
 	ReleaseCharacterShadowTexture();
 
 	if (m_wShadowMapSize < 1024)
-		m_wShadowMapSize = 4096;
+		m_wShadowMapSize = 8192;
 	if (IsLowTextureMemory() && m_wShadowMapSize > 2048)
 		m_wShadowMapSize = 2048;
+
+	auto tryCreateShadowRT = [&](WORD wSize) -> bool
+	{
+		SAFE_RELEASE(m_lpCharacterShadowMapRenderTargetSurface);
+		SAFE_RELEASE(m_lpCharacterShadowMapDepthSurface);
+		SAFE_RELEASE(m_lpCharacterShadowMapTexture);
+
+		if (FAILED(ms_lpd3dDevice->CreateTexture(wSize, wSize, 1, D3DUSAGE_RENDERTARGET, D3DFMT_A8R8G8B8, D3DPOOL_DEFAULT, &m_lpCharacterShadowMapTexture, NULL)))
+		{
+			if (FAILED(ms_lpd3dDevice->CreateTexture(wSize, wSize, 1, D3DUSAGE_RENDERTARGET, D3DFMT_X8R8G8B8, D3DPOOL_DEFAULT, &m_lpCharacterShadowMapTexture, NULL)))
+				return false;
+		}
+		if (FAILED(m_lpCharacterShadowMapTexture->GetSurfaceLevel(0, &m_lpCharacterShadowMapRenderTargetSurface)))
+			return false;
+		if (FAILED(ms_lpd3dDevice->CreateDepthStencilSurface(wSize, wSize, D3DFMT_D24S8, D3DMULTISAMPLE_NONE, 0, TRUE, &m_lpCharacterShadowMapDepthSurface, NULL)))
+		{
+			if (FAILED(ms_lpd3dDevice->CreateDepthStencilSurface(wSize, wSize, D3DFMT_D16, D3DMULTISAMPLE_NONE, 0, TRUE, &m_lpCharacterShadowMapDepthSurface, NULL)))
+				return false;
+		}
+		return true;
+	};
+
+	if (!tryCreateShadowRT(m_wShadowMapSize))
+	{
+		if (m_wShadowMapSize > 4096 && tryCreateShadowRT(4096))
+		{
+			m_wShadowMapSize = 4096;
+		}
+		else
+		{
+			TraceError("CMapOutdoor Unable to create Character Shadow render target (%dx%d)\n", m_wShadowMapSize, m_wShadowMapSize);
+			ReleaseCharacterShadowTexture();
+			return;
+		}
+	}
 
 	m_ShadowMapViewport.X = 0;
 	m_ShadowMapViewport.Y = 0;
@@ -68,30 +103,6 @@ void CMapOutdoor::CreateCharacterShadowTexture()
 	m_ShadowMapViewport.Height = m_wShadowMapSize;
 	m_ShadowMapViewport.MinZ = 0.0f;
 	m_ShadowMapViewport.MaxZ = 1.0f;
-
-	if (FAILED(ms_lpd3dDevice->CreateTexture(m_wShadowMapSize, m_wShadowMapSize, 1, D3DUSAGE_RENDERTARGET, D3DFMT_A8R8G8B8, D3DPOOL_DEFAULT, &m_lpCharacterShadowMapTexture, NULL)))
-	{
-		if (FAILED(ms_lpd3dDevice->CreateTexture(m_wShadowMapSize, m_wShadowMapSize, 1, D3DUSAGE_RENDERTARGET, D3DFMT_X8R8G8B8, D3DPOOL_DEFAULT, &m_lpCharacterShadowMapTexture, NULL)))
-		{
-			TraceError("CMapOutdoor Unable to create Character Shadow render target (%dx%d)\n", m_wShadowMapSize, m_wShadowMapSize);
-			return;
-		}
-	}
-
-	if (FAILED(m_lpCharacterShadowMapTexture->GetSurfaceLevel(0, &m_lpCharacterShadowMapRenderTargetSurface)))
-	{
-		TraceError("CMapOutdoor Unable to GetSurfaceLevel Character Shadow render target texture\n");
-		return;
-	}
-
-	if (FAILED(ms_lpd3dDevice->CreateDepthStencilSurface(m_wShadowMapSize, m_wShadowMapSize, D3DFMT_D24S8, D3DMULTISAMPLE_NONE, 0, TRUE, &m_lpCharacterShadowMapDepthSurface, NULL)))
-	{
-		if (FAILED(ms_lpd3dDevice->CreateDepthStencilSurface(m_wShadowMapSize, m_wShadowMapSize, D3DFMT_D16, D3DMULTISAMPLE_NONE, 0, TRUE, &m_lpCharacterShadowMapDepthSurface, NULL)))
-		{
-			TraceError("CMapOutdoor Unable to create Character Shadow depth Surface\n");
-			return;
-		}
-	}
 
 	m_lpShadowCasterVS = NULL;
 	m_lpShadowCasterPS = NULL;
