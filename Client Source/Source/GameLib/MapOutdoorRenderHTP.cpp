@@ -81,8 +81,7 @@ float4 ps_main(VS_OUTPUT input) : COLOR0
 {
     float wetness = g_vRainParams.x;
     float fbm = noise2D(input.WorldPos.xy * 0.0042f) * 0.65f + noise2D(input.WorldPos.xy * 0.011f) * 0.35f;
-    float thresh = 0.72f - wetness * 0.62f;
-    float puddle = smoothstep(thresh, thresh + 0.16f, fbm) * input.FlatMask * wetness;
+    float puddle = smoothstep(0.55f, 0.78f, fbm) * input.FlatMask * wetness;
     if (puddle < 0.01f)
         return float4(0.0f, 0.0f, 0.0f, 0.0f);
 
@@ -91,6 +90,7 @@ float4 ps_main(VS_OUTPUT input) : COLOR0
     float w2 = noise2D(input.WorldPos.xy * 0.065f - float2(t * 0.3f, t * 0.5f)) - 0.5f;
     float3 n = float3(w1 * 0.08f, w2 * 0.08f, 1.0f);
 
+    float rippleRim = 0.0f;
     if (g_vRainParams.y > 0.05f && puddle > 0.05f)
     {
         float2 grid1 = input.WorldPos.xy * 0.017f;
@@ -108,21 +108,24 @@ float4 ps_main(VS_OUTPUT input) : COLOR0
         float r2 = sin(d2 * 42.0f - t * 16.5f + ph2) * smoothstep(0.45f, 0.04f, d2);
 
         n.xy += c1 * r1 * 0.35f + c2 * r2 * 0.30f;
+        rippleRim = saturate(abs(r1) + abs(r2));
     }
     n = normalize(n);
 
     float3 viewDir = normalize(g_vCamPos.xyz - input.WorldPos);
     float3 reflDir = reflect(-viewDir, n);
     float skyGrad = saturate(reflDir.z * 1.4f);
-    float3 skyRefl = lerp(g_vSkyCol.rgb, g_vZenithCol.rgb, skyGrad) * 1.15f;
+    float3 wetBase = float3(0.05f, 0.06f, 0.07f);
+    float3 atmosRefl = lerp(g_vSkyCol.rgb, g_vZenithCol.rgb, skyGrad);
+    float3 reflCol = lerp(wetBase * 1.6f, atmosRefl, 0.22f);
 
     float3 lightDir = normalize(-g_vSunDir.xyz);
-    float spec = pow(saturate(dot(reflDir, lightDir)), 48.0f) * 1.6f;
+    float fresnel = pow(1.0f - saturate(dot(n, viewDir)), 2.2f);
+    float spec = pow(saturate(dot(reflDir, lightDir)), 48.0f) * (0.55f + 0.45f * rippleRim + 0.35f * fresnel);
+    float3 specTint = lerp(float3(1.0f, 1.0f, 1.0f), g_vSunCol.rgb, 0.22f);
 
-    float fresnel = pow(1.0f - saturate(dot(n, viewDir)), 2.4f);
-    float3 wetBase = g_vSkyCol.rgb * 0.16f;
-    float3 hdrCol = lerp(wetBase, skyRefl, fresnel) + g_vSunCol.rgb * spec;
-    float alpha = saturate(puddle * (0.28f + 0.58f * fresnel));
+    float3 hdrCol = lerp(wetBase, reflCol, fresnel) + specTint * spec;
+    float alpha = min(saturate(puddle * (0.18f + 0.14f * fresnel)), 0.32f);
     return float4(hdrCol, alpha);
 }
 )";
