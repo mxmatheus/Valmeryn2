@@ -410,20 +410,24 @@ class MiniMap(ui.ScriptWindow):
 			self.VSaat = self.GetChild("Vectors1")
 			self.VTarih = self.GetChild("Vectors2")
 			try:
-				(vx, vy) = self.VTarih.GetLocalPosition()
-				parent = self.VTarih.GetParent()
-				if parent and parent.GetHeight() < vy + 32:
-					parent.SetSize(parent.GetWidth(), vy + 32)
-				fpsText = ui.TextLine()
-				fpsText.SetParent(parent)
-				fpsText.SetPosition(vx, vy + 14)
-				fpsText.SetHorizontalAlignCenter()
-				fpsText.SetOutline()
-				fpsText.SetText("|cff66ff66FPS: 0|r")
-				fpsText.Show()
-				self.VFpsText = fpsText
+				self.VFpsText = self.GetChild("Vectors3")
+				self.VFpsText.SetText("|cff66ff66FPS: 0|r")
+				self.VFpsText.Show()
 			except:
-				self.VFpsText = None
+				try:
+					(vx, vy) = self.VTarih.GetLocalPosition()
+					if self.GetHeight() < vy + 32:
+						self.SetSize(self.GetWidth(), vy + 32)
+					fpsText = ui.TextLine()
+					fpsText.SetParent(self)
+					fpsText.SetPosition(vx, vy + 14)
+					fpsText.SetHorizontalAlignCenter()
+					fpsText.SetOutline()
+					fpsText.SetText("|cff66ff66FPS: 0|r")
+					fpsText.Show()
+					self.VFpsText = fpsText
+				except:
+					self.VFpsText = None
 
 			if localeInfo.IsARABIC():
 				self.OpenWindowBGI.LeftRightReverse()
@@ -502,16 +506,20 @@ class MiniMap(ui.ScriptWindow):
 
 		import time
 		self.VSaat.SetText(time.strftime("|cffffcc00%H:%M:%S"))
-		self.VTarih.SetText(time.strftime("|cffffcc00%d.%m.%Y"))
+		fps = app.GetRenderFPS()
+		if fps >= 60:
+			fpsColor = "|cff66ff66"
+		elif fps >= 30:
+			fpsColor = "|cffff9900"
+		else:
+			fpsColor = "|cffff3333"
+		fpsLine = "%sFPS: %d|r" % (fpsColor, fps)
 		if getattr(self, "VFpsText", None):
-			fps = app.GetRenderFPS()
-			if fps >= 60:
-				fpsColor = "|cff66ff66"
-			elif fps >= 30:
-				fpsColor = "|cffff9900"
-			else:
-				fpsColor = "|cffff3333"
-			self.VFpsText.SetText("%sFPS: %d|r" % (fpsColor, fps))
+			self.VTarih.SetText(time.strftime("|cffffcc00%d.%m.%Y"))
+			self.VFpsText.SetText(fpsLine)
+			self.VFpsText.Show()
+		else:
+			self.VTarih.SetText("%s\n%s" % (time.strftime("|cffffcc00%d.%m.%Y"), fpsLine))
 
 		if self.tooltipInfo:
 			if 1 == self.MiniMapWindow.IsIn():

@@ -10,7 +10,7 @@ window = {
 	"y" : 0,
 
 	"width" : 136,
-	"height" : 137,
+	"height" : 215,
 
 	"children" :
 	[
@@ -250,6 +250,15 @@ window["children"][0]["children"] = window["children"][0]["children"] + [
 			"outline" : 1,
 			"x" : 85,
 			"y" : 187,
+			"text" : "",
+		},
+		{
+			"name" : "Vectors3",
+			"type" : "text",
+			"text_horizontal_align" : "center",
+			"outline" : 1,
+			"x" : 85,
+			"y" : 201,
 			"text" : "",
 		},
 	]
