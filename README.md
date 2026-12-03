@@ -46,6 +46,15 @@ UltraMega Valmeryn2/
 | **Large Dynamic Packet** | `ENABLE_LARGE_DYNAMIC_PACKET` | `ENABLE_LARGE_DYNAMIC_PACKET` | Büyük paket iletimi (Sandık Aynası / Drop) |
 | **Windows Tema Uyumu** | `ENABLE_WIN_DARKMODE` | — | Windows koyu/açık tema uyumlu pencere başlığı |
 
+### 🎨 Grafik, Atmosfer & FPS İyileştirmeleri
+| Özellik | Kapsam | Açıklama |
+| :--- | :--- | :--- |
+| **Prosedürel Atmosferik SkyBox** | `EterLib/SkyBox.cpp` | Rayleigh/Mie ufuk-tepe gradyanı, Samanyolu galaksi bandı, asenkron parıldayan yıldızlar, kayan yıldızlar, ay halosu ve rüzgarla akan tek katmanlı dinamik bulutlar (`vs_3_0` / `ps_3_0`) |
+| **2 Katmanlı Gölge & Kalite** | `GameLib/MapOutdoorCharacterShadow.cpp` | Yakın (`Cascade 0`) ve Uzak (`Cascade 1`) katmanlı gölge haritası, uzak katman yenileme optimizasyonu ve gölge kalitesi kademeleri |
+| **3D Yağmur & Saydam Gölet** | `GameLib/MapOutdoorRender.cpp` | Kamera yönüne odaklı geniş alan (`4500` birim) `GetHeight` rampa uyumlu 3D yağmur, zemin sıçramaları ve saydam gölet shader'ı |
+| **Arazi Seam & Efekt Düzeltmeleri** | `GameLib/MapOutdoorRenderHTP.cpp`, `EffectLib` | Arazi splatting katmanlarında `D3DTADDRESS_CLAMP` ile blok birleşim çizgisi giderimi ve yaya/binek Hava Kılıcı/ekipman efektlerinin tam görünürlüğü |
+| **Tek Çekirdek FPS & Minimap** | `EterLib/GrpDevice.cpp`, `PythonCharacterManager.cpp`, `root/uiminimap.py` | D3D9 cihaz kilidi (`D3DCREATE_MULTITHREADED`) optimizasyonu, kalabalık sahne deformasyon seyreltmesi ve minimap FPS sayacı |
+
 ### 🐉 Simya, Karakter & Ekipman
 | Özellik | Define (Client / Server) | Durum |
 | :--- | :--- | :---: |
